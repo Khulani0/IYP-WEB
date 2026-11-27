@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { allArticles } from '../../lib/articles';
+import { SECTIONS, SITE } from '../../data/site';
+export async function getStaticPaths() {
+  const all = await allArticles();
+  return SECTIONS.map((s) => ({ params: { slug: s.slug }, props: { s, items: all.filter((a) => a.data.section === s.slug) } }));
+}
+const { s, items } = Astro.props;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) },
+}];
+---
+<Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} {jsonLd}>
+  <header class="page-head wrap"><span class="label">Section</span><h1>{s.name}</h1><p>{s.blurb}</p></header>
+  <div class="band wrap">
+    {items.length ? (
+      <div class="grid g3">{items.map((a, i) => <Card a={a} delay={(i % 3) * 0.08} />)}</div>
+    ) : (
+      <div class="prose" style="margin:0"><p>No stories here yet. Student work is reviewed by a teacher and an IYP editor before it appears, so new pieces arrive as they pass every gate.</p><p><a class="btn" href="/">Back to the front page</a></p></div>
+    )}
+  </div>
+</Base>

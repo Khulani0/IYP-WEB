@@ -1,0 +1,46 @@
+---
+import { SITE } from '../data/site';
+interface Props {
+  title: string; description: string; path: string; type?: 'website' | 'article';
+  image?: string; noindex?: boolean; publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[];
+}
+const { title, description, path, type = 'website', image, noindex = false, publishDate, updatedDate, section, jsonLd = [] } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const fullTitle = path === '/' ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const img = new URL(image ?? '/og-default.png', SITE.url).toString();
+const org = {
+  '@context': 'https://schema.org', '@type': ['NewsMediaOrganization', 'NGO'], '@id': SITE.url + '/#org',
+  name: SITE.name, alternateName: SITE.short, url: SITE.url, legalName: SITE.legalName,
+  logo: { '@type': 'ImageObject', url: SITE.url + '/logo-512.png', width: 512, height: 512 },
+  email: SITE.email, description: SITE.description, areaServed: 'ZA',
+  publishingPrinciples: SITE.url + '/editorial-ethics-policy/', ethicsPolicy: SITE.url + '/editorial-ethics-policy/',
+};
+const website = {
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE.url + '/#website', url: SITE.url, name: SITE.name,
+  publisher: { '@id': SITE.url + '/#org' }, inLanguage: 'en-ZA',
+  potentialAction: { '@type': 'SearchAction', target: SITE.url + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+};
+const graphs = path === '/' ? [org, website, ...jsonLd] : [org, ...jsonLd];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={img} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={img} />
+{publishDate && <meta property="article:published_time" content={publishDate.toISOString()} />}
+{updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+{section && <meta property="article:section" content={section} />}
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+{graphs.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}

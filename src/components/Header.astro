@@ -1,0 +1,52 @@
+---
+import { NAV, SECTIONS, SITE } from '../data/site';
+const { path } = Astro.props;
+const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg' });
+---
+<div class="topbar"><div class="wrap">
+  <span>{today}<span class="hide-sm"> &nbsp;·&nbsp; {SITE.tagline}</span></span>
+  <a href="/register-your-school/">Register your school →</a>
+</div></div>
+<header class="masthead" id="masthead">
+  <div class="wrap">
+    <div class="row">
+      <div class="mast-left">
+        <button class="btn-ic" id="menu-btn" aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button>
+      </div>
+      <a class="brand" href="/" aria-label="Independent Youth Press home">
+        <span class="brand-name">Independent <i>Youth</i> Press</span>
+        <span class="brand-sub">Student-powered · Editor-verified</span>
+      </a>
+      <div class="mast-right"><a class="btn-ic" href="/search/" aria-label="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+        </a><a class="cta-pill" href="/writing-competition/">Write for us</a></div>
+    </div>
+  </div>
+  <nav class="nav-row" aria-label="Primary"><div class="wrap"><ul>
+    {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+  </ul></div></nav>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="overlay-grid">
+    <ul class="big-links">
+      {SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}
+    </ul>
+    <div>
+      <form action="/search/" method="get" role="search">
+        <label class="sr" for="mq">Search</label>
+        <input id="mq" name="q" type="search" placeholder="Search articles" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <h2>Explore</h2>
+      <ul class="small-links">
+        <li><a href="/about/">About IYP</a></li>
+        <li><a href="/how-it-works/">How we publish</a></li>
+        <li><a href="/writing-competition/">Writing competition</a></li>
+        <li><a href="/register-your-school/">Register your school</a></li>
+        <li><a href="/editorial-ethics-policy/">Editorial ethics</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+---
+// Original generative cover art. Deterministic per slug, so every article keeps its own look.
+// Used whenever an article has no photograph. Real photos always win when supplied.
+import { sectionBySlug } from '../data/site';
+interface Props { slug: string; section: string; }
+const { slug, section } = Astro.props;
+const hue = sectionBySlug(section)?.hue ?? 'ink';
+const P: Record<string, string[]> = {
+  ember: ['#e5412d', '#0e1530', '#f5b800', '#f6f2e9'],
+  gold: ['#f5b800', '#0e1530', '#e5412d', '#f6f2e9'],
+  ink: ['#0e1530', '#f5b800', '#e5412d', '#f6f2e9'],
+};
+const alt = ['ember', 'gold', 'ink'];
+let h = 2166136261;
+for (const ch of slug) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+let s = h >>> 0;
+const rnd = () => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return (s >>> 8) / 16777216; };
+const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+const pal = P[rnd() < 0.7 ? hue : pick(alt)];
+const [bg, c1, c2, c3] = pal;
+const kind = Math.floor(rnd() * 4);
+const cx = 150 + rnd() * 500, cy = 120 + rnd() * 300, R = 105 + rnd() * 95;
+const cells = Array.from({ length: 12 }, (_, i) => ({ x: (i % 4) * 200, y: Math.floor(i / 4) * 200, t: Math.floor(rnd() * 5), c: pick([c1, c2, c3, bg]) }));
+const bars = Array.from({ length: 6 }, (_, i) => ({ y: i * 100 + rnd() * 30, h: 14 + rnd() * 40, c: pick([c1, c2, c3]) }));
+---
+<svg class="cover" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="800" height="600" fill={bg} />
+  {kind === 0 && (<>
+    <g class="float">{bars.map((b) => <rect x="-20" y={b.y} width="840" height={b.h} fill={b.c} opacity=".9" />)}</g>
+    <g class="float b"><circle cx={cx} cy={cy} r={R} fill={c3} /><circle cx={cx} cy={cy} r={R * 0.62} fill={c2} /><circle cx={cx} cy={cy} r={R * 0.28} fill={c1} /></g>
+  </>)}
+  {kind === 1 && (<>
+    <g class="float">{[0, 1, 2, 3, 4].map((i) => <path d={`M ${-100 + i * 70} 640 A ${300 - i * 50} ${300 - i * 50} 0 0 1 ${500 - i * 70 + 300} 640 Z`} transform={`translate(${rnd() * 120 - 20} 0)`} fill={[c1, c2, c3, bg, c1][i]} stroke={bg} stroke-width="6" />)}</g>
+    <g class="float c"><circle cx={600 + rnd() * 120} cy={110 + rnd() * 60} r={60 + rnd() * 40} fill={c2} /></g>
+  </>)}
+  {kind === 2 && (<>
+    <g class="float b">{cells.map((c) => (
+      c.t === 0 ? <path d={`M${c.x} ${c.y + 200} A200 200 0 0 1 ${c.x + 200} ${c.y} L${c.x + 200} ${c.y + 200} Z`} fill={c.c} /> :
+      c.t === 1 ? <circle cx={c.x + 100} cy={c.y + 100} r="70" fill={c.c} /> :
+      c.t === 2 ? <rect x={c.x + 20} y={c.y + 20} width="160" height="160" fill={c.c} /> :
+      c.t === 3 ? <path d={`M${c.x} ${c.y} A200 200 0 0 1 ${c.x + 200} ${c.y + 200} L${c.x} ${c.y + 200} Z`} fill={c.c} /> :
+      <rect x={c.x} y={c.y + 70} width="200" height="60" fill={c.c} />
+    ))}</g>
+  </>)}
+  {kind === 3 && (<>
+    <g class="float"><rect x="-100" y="260" width="1000" height="90" fill={c1} transform={`rotate(${-18 + rnd() * 10} 400 300)`} /><rect x="-100" y="380" width="1000" height="40" fill={c2} transform={`rotate(${-18 + rnd() * 10} 400 300)`} /></g>
+    <g class="spin"><circle cx={cx} cy={cy} r={R} fill="none" stroke={c3} stroke-width="38" stroke-dasharray="90 28" /></g>
+    <g class="float c"><circle cx={cx} cy={cy} r={R * 0.5} fill={c2} /></g>
+  </>)}
+</svg>

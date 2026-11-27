@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Cover from '../../components/Cover.astro';
+import { allArticles, fmtDate, readMinutes } from '../../lib/articles';
+import { SITE, sectionBySlug } from '../../data/site';
+export async function getStaticPaths() {
+  const all = await allArticles();
+  return all.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const sec = sectionBySlug(d.section);
+const all = await allArticles();
+const related = [...all.filter((x) => x.id !== a.id && x.data.section === d.section), ...all.filter((x) => x.id !== a.id && x.data.section !== d.section)].slice(0, 3);
+const url = `${SITE.url}/articles/${a.id}/`;
+const title = d.seoTitle ?? d.title;
+const desc = d.seoDescription ?? d.dek;
+const mins = readMinutes(a.body);
+const image = d.cover ? new URL(d.cover, SITE.url).toString() : undefined;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'NewsArticle', mainEntityOfPage: url, headline: d.title, description: desc,
+    datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
+    articleSection: sec.name, inLanguage: 'en-ZA', timeRequired: `PT${mins}M`,
+    ...(image ? { image: [image] } : {}),
+    author: d.byline.startsWith('IYP') ? { '@type': 'Organization', name: d.byline, url: SITE.url } : { '@type': 'Person', name: d.byline },
+    publisher: { '@id': SITE.url + '/#org' },
+    keywords: d.tags.join(', ') || undefined,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: sec.name, item: `${SITE.url}/section/${sec.slug}/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+const enc = encodeURIComponent;
+---
+<Base title={title} description={desc} path={`/articles/${a.id}/`} type="article" {image} publishDate={d.publishDate} updatedDate={d.updatedDate} section={sec.name} {jsonLd} progress>
+  <article data-article>
+    <header class="a-head wrap">
+      <span class="label"><a href={`/section/${sec.slug}/`}>{sec.name}</a></span>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      <div class="byline meta">
+        <span>By <b>{d.byline}</b>{d.school && <> · {d.school}</>}</span>
+        <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time>
+        <span>{mins} min read</span>
+      </div>
+    </header>
+    <div class="wrap">
+      <figure style="margin:0">
+        <div class="a-cover">{d.cover ? <img src={d.cover} alt={d.coverAlt ?? ''} fetchpriority="high" /> : <Cover slug={a.id} section={d.section} />}</div>
+        {d.coverCredit && <figcaption class="credit">{d.coverCredit}</figcaption>}
+      </figure>
+    </div>
+    <div class="a-body wrap" data-pagefind-body><Content /></div>
+    {d.verified && (
+      <aside class="verified wrap" aria-label="Verification">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="20" cy="20" r="17"/><path d="m12 20.5 5.5 5.5L28 14.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Verified by IYP editors</b>This story was checked for accuracy and fairness by {d.editor} before publication, in line with our <a href="/editorial-ethics-policy/">editorial ethics policy</a>.</div>
+      </aside>
+    )}
+    <div class="share wrap">
+      <span>Share</span>
+      <a href={`https://wa.me/?text=${enc(d.title + ' ' + url)}`} rel="noopener" target="_blank">WhatsApp</a>
+      <a href={`https://x.com/intent/post?text=${enc(d.title)}&url=${enc(url)}`} rel="noopener" target="_blank">X</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} rel="noopener" target="_blank">Facebook</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} rel="noopener" target="_blank">LinkedIn</a>
+      <button type="button" data-copy={url}>Copy link</button>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="band wrap" aria-labelledby="more">
+      <div class="sec-head"><h2 id="more">Keep reading</h2></div>
+      <div class="grid g3">{related.map((r, i) => <Card a={r} delay={i * 0.08} />)}</div>
+    </section>
+  )}
+</Base>

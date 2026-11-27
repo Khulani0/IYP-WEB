@@ -1,0 +1,35 @@
+---
+title: "Inside the IYP Newsroom; From Pitch to Publication"
+dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to teacher review, editor verification and publication."
+section: inside-iyp
+publishDate: 2026-02-24T19:47:26+02:00
+byline: "IYP Editorial Desk"
+tags: ["newsroom", "editorial process"]
+featured: false
+verified: true
+editor: "IYP Editorial Desk"
+draft: false
+---
+How does IYP actually work? It is a fair question. When people hear that school learners are involved in reporting stories, they want to know what the process looks like and how everything is managed. There is a clear structure behind every story that appears on the platform. Nothing is rushed, and nothing goes straight online without being checked.
+
+At the centre of the project is the idea of a supervised school newsroom. This is not a physical newsroom with desks and cameras. It is more of a working routine that happens inside schools, guided by teachers and supported by the central IYP team. It usually starts with a simple idea.
+
+A learner might notice something worth sharing. It could be a school event, a community activity, or an issue people are talking about locally. They bring the idea to their group during a session, much like pitching a story. The Teacher Champion listens and helps decide if the idea is suitable and safe to work on.  
+If the idea is approved, the learner begins working on it.
+
+They might speak to someone involved, take notes, or gather details about what is happening. This is done carefully and within clear boundaries. Learners are not sent into risky situations. The focus is on everyday stories that are close to home and safe to report on.
+
+Once the learner has written a first draft, the teacher reviews it. This stage is important. The teacher checks that the story makes sense, that it is respectful, and that it follows the basic rules of responsible reporting. Sometimes the learner is asked to make changes. Sometimes they are asked to add more detail.  
+After that, the story moves to the IYP editor.
+
+The editor checks the facts, reviews the writing, and makes sure everything meets the project’s standards. If something is unclear, it is sent back for correction. If it is ready, it moves to the final stage.  
+Only then can it be published.
+
+This step-by-step process is there for a reason. It protects the learners. It protects the schools. And it helps maintain trust with the public. It also gives learners the chance to improve their work through guidance and feedback.
+
+There is no direct posting. A learner cannot upload something straight to the website. Every story passes through the same path: learner, teacher, then editor. This keeps the system steady and safe, and it helps everyone involved feel more comfortable.
+
+Over time, learners begin to understand how stories grow from an idea into something complete. They learn patience. They learn how to accept feedback. They learn that good work often takes a few tries before it is ready.
+
+The newsroom is not about speed. It is about learning how to do things properly.  
+And that is what makes the process meaningful.

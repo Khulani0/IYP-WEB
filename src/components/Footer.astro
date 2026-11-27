@@ -1,0 +1,25 @@
+---
+import { SECTIONS, SITE } from '../data/site';
+const y = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Independent Youth Press</h2>
+        <p class="about">A student-powered, editor-verified news platform for South African learners. Every story is signed off by a teacher and verified by a professional editor before it is published.</p>
+        <p class="about"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div><h2>Sections</h2><ul>{SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+      <div><h2>IYP</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="/how-it-works/">How we publish</a></li>
+        <li><a href="/writing-competition/">Writing competition</a></li><li><a href="/register-your-school/">Register your school</a></li>
+        <li><a href="/contact/">Contact</a></li></ul></div>
+      <div><h2>Trust</h2><ul>
+        <li><a href="/editorial-ethics-policy/">Editorial ethics policy</a></li><li><a href="/student-agreement/">Student agreement</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/rss.xml">RSS feed</a></li><li><a href="/sitemap-index.xml">Sitemap</a></li></ul></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Independent Youth Press</div>
+    <div class="legal"><span>© {y} {SITE.legalName}. Reg. {SITE.regNo}.</span><span>Learners never publish on their own. All stories are teacher-approved and editor-verified.</span></div>
+  </div>
+</footer>

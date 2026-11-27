@@ -1,0 +1,23 @@
+# IYP-WEB: Independent Youth Press website
+
+Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Pages CMS (`.pages.yml`).
+
+## Rules that must never break
+- Learners never publish on their own. Every story needs teacher sign-off and editor verification (`verified: true`).
+- No anonymous content. Bylines use consented names only. No author profile pages for minors.
+- No outside company or organisation names in copy unless they have agreed to be named.
+- No em-dashes in site copy. Plain, human English. No invented statistics or quotes.
+- No AI-written learner stories. Real photographs where possible; the generative cover art (`src/components/Cover.astro`) is the fallback.
+- Do not publish the PBO reference number until confirmed against a SARS letter.
+
+## Structure
+- `src/content/articles/*.md` stories. `src/content/pages/*.md` static pages. Schema in `src/content.config.ts`.
+- `src/data/site.ts` site name, sections, nav. Add or rename sections there AND in `.pages.yml` AND the schema enum.
+- `src/styles/global.css` the whole design system. `public/_redirects` old WordPress URLs (301). `public/_headers` security headers.
+- SEO: `src/components/Seo.astro` (meta, Open Graph, JSON-LD), sitemap and RSS are generated at build.
+
+## Commands
+`npm install`, `npm run dev`, `npm run build` (also builds the Pagefind search index), `npm run preview`.
+
+## Deploy
+Cloudflare Pages: build command `npm run build`, output directory `dist`, Node 22. Auto-deploys from `main`.

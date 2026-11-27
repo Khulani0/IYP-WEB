@@ -1,0 +1,63 @@
+# Pages CMS (https://app.pagescms.org) configuration for the IYP website.
+# Editors write and publish here. Students never log in: they submit drafts to their
+# Teacher Champion, then an IYP editor enters the verified story below.
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    view:
+      fields: [title, section, publishDate, draft]
+      primary: title
+      sort: [publishDate]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - { name: title, label: Headline, type: string, required: true, description: 'Maximum 110 characters. Put the main keyword near the start.' }
+      - { name: dek, label: Standfirst (summary), type: text, required: true, description: '40 to 220 characters. Shown under the headline, on cards and in search results.' }
+      - name: section
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: society, label: Society }
+            - { value: education, label: Education & Careers }
+            - { value: tech-media, label: Tech & Media }
+            - { value: culture, label: Culture & Life }
+            - { value: voices, label: Voices }
+            - { value: science, label: Science & Environment }
+            - { value: sport, label: Sport }
+            - { value: inside-iyp, label: Inside IYP }
+      - { name: publishDate, label: Publish date and time, type: date, options: { time: true }, required: true, description: 'Set the real date. Articles dated in the future stay hidden until that moment (after the next build).' }
+      - { name: updatedDate, label: Updated date (only after a correction), type: date, options: { time: true } }
+      - { name: byline, label: Byline, type: string, default: 'IYP Editorial Desk', description: 'Use the first name and surname initial a learner and parent have consented to. Never publish anonymously.' }
+      - { name: school, label: School (optional), type: string }
+      - { name: tags, label: Tags, type: string, list: true, description: '2 to 5 specific tags.' }
+      - { name: cover, label: Cover photo, type: image, description: 'Landscape, at least 1600 px wide. Leave empty to use IYP artwork.' }
+      - { name: coverAlt, label: Cover photo description (alt text), type: string, description: 'Describe what is in the photo. Required when a cover photo is set.' }
+      - { name: coverCredit, label: Photo credit, type: string }
+      - { name: featured, label: Feature on the front page, type: boolean, default: false }
+      - { name: verified, label: Teacher signed off and editor verified, type: boolean, default: false, description: 'Only tick when both sign-offs are done.' }
+      - { name: editor, label: Verifying editor, type: string, default: 'IYP Editorial Desk' }
+      - { name: seoTitle, label: Search title (optional, 70 characters max), type: string }
+      - { name: seoDescription, label: Search description (optional, 165 characters max), type: text }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Story, type: rich-text }
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    filename: '{primary}.md'
+    view: { fields: [title, description], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Summary for search (max 165 characters), type: text, required: true }
+      - { name: updatedDate, label: Last updated, type: date }
+      - { name: body, label: Content, type: rich-text }

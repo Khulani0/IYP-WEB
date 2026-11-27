@@ -1,0 +1,20 @@
+---
+import Cover from './Cover.astro';
+import { sectionBySlug } from '../data/site';
+import { fmtDate, readMinutes, type Article } from '../lib/articles';
+interface Props { a: Article; variant?: 'default' | 'lead' | 'row'; delay?: number; }
+const { a, variant = 'default', delay = 0 } = Astro.props;
+const d = a.data;
+const sec = sectionBySlug(d.section);
+---
+<a class={`card ${variant} reveal`} href={`/articles/${a.id}/`} style={`--d:${delay}s`}>
+  <div class="frame">
+    {d.cover ? <img src={d.cover} alt={d.coverAlt ?? ''} loading="lazy" decoding="async" width="800" height="600" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" class="cover" /> : <Cover slug={a.id} section={d.section} />}
+  </div>
+  <div>
+    <span class="label">{sec.name}</span>
+    <h3>{d.title}</h3>
+    <p>{d.dek}</p>
+    <span class="meta"><b>{d.byline}</b> · {fmtDate(d.publishDate)} · {readMinutes(a.body)} min read</span>
+  </div>
+</a>

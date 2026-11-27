@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Cover from '../components/Cover.astro';
+import { allArticles, fmtDate } from '../lib/articles';
+import { SECTIONS, SITE, sectionBySlug } from '../data/site';
+const all = await allArticles();
+const hero = all.find((a) => a.data.featured) ?? all[0];
+const rest = all.filter((a) => a.id !== hero?.id);
+const latest = rest.slice(0, 5);
+const bySec = SECTIONS.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && a.id !== hero?.id).slice(0, 3) })).filter((x) => x.items.length);
+const startHere = rest.slice(0, 8);
+const steps = [
+  ['Pitch', 'A learner proposes a story and a teacher champion approves the idea.'],
+  ['Report', 'Research and interviews follow the safety rules in the student agreement.'],
+  ['Write', 'The draft is written in the learner’s own words, without AI doing the writing.'],
+  ['Sign off', 'The teacher champion reads and approves the story.'],
+  ['Verify', 'An IYP editor checks every fact before anything goes live.'],
+];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
+---
+<Base title={SITE.name} description={SITE.description} path="/" {jsonLd}>
+  {all.length > 0 && (
+    <div class="ticker" aria-label="Latest headlines">
+      <div class="ticker-tag">Latest</div>
+      <div class="ticker-track"><div class="ticker-move">
+        {[...all, ...all].map((a, i) => <a href={`/articles/${a.id}/`} aria-hidden={i >= all.length ? 'true' : undefined} tabindex={i >= all.length ? -1 : undefined}>{a.data.title}</a>)}
+      </div></div>
+    </div>
+  )}
+  {hero && (
+    <section class="hero" aria-label="Top story">
+      <a class="hero-main" href={`/articles/${hero.id}/`}>
+        <div class="cover-wrap">{hero.data.cover ? <img class="cover" src={hero.data.cover} alt={hero.data.coverAlt ?? ''} style="object-fit:cover" fetchpriority="high" /> : <Cover slug={hero.id} section={hero.data.section} />}</div>
+        <div class="hero-copy">
+          <span class="tag">{sectionBySlug(hero.data.section).name}</span>
+          <h1>{hero.data.title}</h1>
+          <p>{hero.data.dek}</p>
+          <span class="meta"><b>{hero.data.byline}</b> · {fmtDate(hero.data.publishDate)}</span>
+        </div>
+      </a>
+      <aside class="latest" aria-label="The latest">
+        <h2>The Latest</h2>
+        <ol>
+          {latest.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a><span class="meta">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>
+          ))}
+        </ol>
+      </aside>
+    </section>
+  )}
+
+  <section class="band wrap" aria-labelledby="start">
+    <div class="sec-head reveal"><h2 id="start">Start here</h2><a href="/search/">Search all →</a></div>
+    <div class="scroller">{startHere.map((a, i) => <Card a={a} delay={i * 0.05} />)}</div>
+  </section>
+
+  <section class="band process" aria-labelledby="proc">
+    <div class="wrap" style="position:relative">
+      <h2 id="proc" class="reveal">Written by students. <em>Checked by editors.</em></h2>
+      <p class="lede reveal">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
+      <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><g class="spin"><circle cx="200" cy="200" r="170" fill="none" stroke="#f5b800" stroke-width="26" stroke-dasharray="120 36"/></g><g class="float"><circle cx="200" cy="200" r="96" fill="#e5412d"/></g><g class="float b"><circle cx="200" cy="200" r="38" fill="#f6f2e9"/></g></svg>
+      <ol class="steps">{steps.map(([t, d], i) => <li class="reveal" style={`--d:${i * 0.1}s`}><b>{t}</b><span>{d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  {bySec.map(({ s, items }) => (
+    <section class="band wrap" aria-labelledby={`s-${s.slug}`} style="padding-block: clamp(32px,5vw,60px)">
+      <div class="sec-head reveal"><h2 id={`s-${s.slug}`}>{s.name}</h2><a href={`/section/${s.slug}/`}>All {s.name} →</a></div>
+      <div class={`grid ${items.length === 3 ? 'g-feature' : 'g3'}`}>
+        {items.length === 3 ? (<>
+          <Card a={items[0]} variant="lead" />
+          <Card a={items[1]} /><Card a={items[2]} />
+        </>) : items.map((a, i) => <Card a={a} delay={i * 0.08} />)}
+      </div>
+    </section>
+  ))}
+
+  <section class="ctas" aria-label="Get involved">
+    <a href="/writing-competition/"><span class="label">For learners</span><h3>Write for us</h3><p>Our national writing competition is on its way. Find out how to take part.</p><span class="arrow">→</span></a>
+    <a href="/register-your-school/"><span class="label">For schools</span><h3>Start a press club</h3><p>Low admin, CAPS-aligned and built around safeguarding from day one.</p><span class="arrow">→</span></a>
+    <a href="/about/"><span class="label">For everyone</span><h3>Back the mission</h3><p>Read how IYP works and how you can support student journalism.</p><span class="arrow">→</span></a>
+  </section>
+</Base>
