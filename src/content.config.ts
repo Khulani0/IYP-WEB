@@ -20,6 +20,8 @@ const articles = defineCollection({
     coverAlt: z.string().optional(),
     coverCredit: z.string().optional(),
     featured: z.boolean().default(false),
+    // A sentence copied word for word from the story, used as an oversized quote. The build fails if it is not in the text.
+    pullquote: z.string().max(240).optional(),
     verified: z.boolean().default(true),
     editor: z.string().default('IYP Editorial Desk'),
     seoTitle: z.string().max(70).optional(),

@@ -6,6 +6,7 @@ publishDate: 2026-10-30T10:00:00+02:00
 byline: "Khulani Mhlophe"
 tags: ["journalism course", "curriculum", "five checks"]
 featured: false
+pullquote: "We would rather a learner do the real thing once than hear about it many times."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

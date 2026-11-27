@@ -1,0 +1,18 @@
+---
+// A numbered, contents-page style list of stories.
+import { sectionBySlug } from '../data/site';
+import { fmtShort, readMinutes, type Article } from '../lib/articles';
+interface Props { items: Article[]; nums: Map<string, number>; }
+const { items, nums } = Astro.props;
+---
+<ol class="index">
+  {items.map((a) => (
+    <li class="reveal"><a href={`/articles/${a.id}/`}>
+      <span class="no" aria-hidden="true">{nums.get(a.id)}</span>
+      <span class="cap credit">{sectionBySlug(a.data.section).name}<span class="sr">, story number {nums.get(a.id)}</span></span>
+      <h3>{a.data.title}</h3>
+      <p>{a.data.dek}</p>
+      <span class="cap credit" style="margin-top:8px"><b>{a.data.byline}</b> · <span style="white-space:nowrap">{fmtShort(a.data.publishDate)} · {readMinutes(a.body)} min</span></span>
+    </a></li>
+  ))}
+</ol>

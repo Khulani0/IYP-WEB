@@ -2,7 +2,7 @@
 title: "What Does It Take to Succeed?"
 dek: "Success begins with trying your best and sharpening skills like observing, thinking critically and communicating clearly. Here is how IYP helps learners build them."
 section: education
-publishDate: 2026-08-07T10:00:00+02:00
+publishDate: 2026-09-08T10:00:00+02:00
 originalPublishDate: 2026-02-26T20:02:10+02:00
 byline: "IYP Editorial Desk"
 tags: ["success", "critical thinking"]

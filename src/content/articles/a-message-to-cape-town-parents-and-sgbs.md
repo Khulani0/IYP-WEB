@@ -2,7 +2,7 @@
 title: "A Message to Cape Town Parents and SGBs"
 dek: "Parents and School Governing Bodies deserve clear answers. Here is what learners do in IYP, who supervises them, and how safety comes first."
 section: inside-iyp
-publishDate: 2026-08-28T10:00:00+02:00
+publishDate: 2026-10-02T10:00:00+02:00
 originalPublishDate: 2026-03-10T17:53:53+02:00
 byline: "IYP Editorial Desk"
 tags: ["parents", "school governing bodies", "Western Cape"]

@@ -6,6 +6,7 @@ publishDate: 2026-11-19T10:00:00+02:00
 byline: "Khulani Mhlophe"
 tags: ["evaluation", "impact", "misinformation"]
 featured: false
+pullquote: "We would rather publish a modest finding we can defend than a large one we cannot."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

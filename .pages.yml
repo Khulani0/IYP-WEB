@@ -44,7 +44,8 @@ content:
       - { name: cover, label: Cover photo, type: image, description: 'Landscape, at least 1600 px wide. Leave empty to use IYP artwork.' }
       - { name: coverAlt, label: Cover photo description (alt text), type: string, description: 'Describe what is in the photo. Required when a cover photo is set.' }
       - { name: coverCredit, label: Photo credit, type: string }
-      - { name: featured, label: Feature on the front page, type: boolean, default: false }
+      - { name: featured, label: Feature on the front page (not used now, the newest story leads), type: boolean, default: false }
+      - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. It may be shown large on the front page. The website will not build if the sentence is not in the story exactly.' }
       - { name: verified, label: Teacher signed off and editor verified, type: boolean, default: false, description: 'Only tick when both sign-offs are done.' }
       - { name: editor, label: Verifying editor, type: string, default: 'IYP Editorial Desk' }
       - { name: seoTitle, label: Search title (optional, 70 characters max), type: string }

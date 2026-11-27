@@ -6,6 +6,7 @@ publishDate: 2026-10-16T10:00:00+02:00
 byline: "Khulani Mhlophe"
 tags: ["pilot", "tutors", "access"]
 featured: false
+pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

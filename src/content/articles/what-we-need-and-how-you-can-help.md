@@ -6,6 +6,7 @@ publishDate: 2026-11-26T10:00:00+02:00
 byline: "Khulani Mhlophe"
 tags: ["volunteers", "support", "writing competition"]
 featured: false
+pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

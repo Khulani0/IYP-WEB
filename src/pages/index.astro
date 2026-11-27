@@ -2,17 +2,23 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cover from '../components/Cover.astro';
-import { allArticles, fmtDate, liveSections } from '../lib/articles';
+import IndexList from '../components/IndexList.astro';
+import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, editionName, sameMonth } from '../lib/articles';
 import { SITE, sectionBySlug } from '../data/site';
+
 const all = await allArticles();
-const hero = all.find((a) => a.data.featured) ?? all[0];
-const rest = all.filter((a) => a.id !== hero?.id);
-const latest = rest.slice(0, 5);
+const nums = await storyNumbers();
 const live = await liveSections();
-// Only sections with at least MIN_SECTION_STORIES published stories get a home row.
-const bySec = live.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && a.id !== hero?.id).slice(0, 3) })).filter((x) => x.items.length);
-const startHere = rest.slice(0, 8);
-// Ticker: real article titles only, newest first, each listed once.
+// The newest story is always the cover story.
+const lead = all[0];
+const rest = all.slice(1);
+const edition = lead ? editionName(lead.data.publishDate) : '';
+// "In this edition": the rest of the newest month, topped up to six with the latest earlier stories.
+const inMonth = rest.filter((a) => sameMonth(a.data.publishDate, lead.data.publishDate));
+const contents = [...inMonth, ...rest.filter((a) => !inMonth.includes(a))].slice(0, 6);
+const quoted = all.find((a) => a.data.pullquote);
+const shown = new Set([lead?.id, ...contents.map((a) => a.id)]);
+const rails = live.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && !shown.has(a.id)), total: all.filter((a) => a.data.section === s.slug).length })).filter((r) => r.items.length);
 const seen = new Set<string>();
 const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
@@ -23,11 +29,14 @@ const steps = [
   ['Verify', 'An IYP editor checks every fact before anything goes live.'],
 ];
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
+const arrow = (dir: number) => `<path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/>`;
 ---
-<Base title={SITE.name} description={SITE.description} path="/" {jsonLd}>
+<Base title={SITE.name} description={SITE.description} path="/" {jsonLd} home>
+  <h1 class="sr">Independent Youth Press, the {edition} edition</h1>
+
   {tick.length > 0 && (
-    <section class="ticker on-dark" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(40, tick.length * 9)}s`}>
-      <div class="ticker-tag" aria-hidden="true">Latest</div>
+    <section class="ticker" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(50, tick.length * 10)}s`}>
+      <div class="ticker-tag cap" aria-hidden="true">Latest</div>
       <div class="ticker-track"><div class="ticker-move">
         <ul class="ticker-list">{tick.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
         <ul class="ticker-list" aria-hidden="true">{tick.map((a) => <li><a href={`/articles/${a.id}/`} tabindex="-1">{a.data.title}</a></li>)}</ul>
@@ -38,68 +47,85 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       </button>
     </section>
   )}
-  {hero && (
-    <section class="hero" aria-label="Top story">
-      <a class="hero-main on-dark" href={`/articles/${hero.id}/`}>
-        <div class="cover-wrap">{hero.data.cover ? <img class="cover" src={hero.data.cover} alt={hero.data.coverAlt ?? ''} style="object-fit:cover" fetchpriority="high" /> : <Cover slug={hero.id} section={hero.data.section} />}</div>
-        <div class="hero-copy">
-          <span class="tag">{sectionBySlug(hero.data.section).name}</span>
-          <h1>{hero.data.title}</h1>
-          <p>{hero.data.dek}</p>
-          <span class="meta"><b>{hero.data.byline}</b> · {fmtDate(hero.data.publishDate)}</span>
+
+  {lead && (
+    <section class="cover wrap" aria-labelledby="cover-title">
+      <div class="cover-grid">
+        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true">
+          {lead.data.cover ? <img src={lead.data.cover} alt="" fetchpriority="high" style="width:100%;height:100%;object-fit:cover" /> : <Cover slug={lead.id} n={nums.get(lead.id)} date={lead.data.publishDate} tone="deep" accent />}
+        </a>
+        <div class="cover-copy">
+          <div class="cover-head cap"><span class="kicker">Cover story</span><span class="credit">{sectionBySlug(lead.data.section).name}</span></div>
+          <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{lead.data.title}</a></h2>
+          <p class="dek">{lead.data.dek}</p>
+          <div class="cover-foot">
+            <span class="cap credit">By <b>{lead.data.byline}</b> · {fmtDate(lead.data.publishDate)} · {readMinutes(lead.body)} min read</span>
+            <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
+          </div>
         </div>
-      </a>
-      <aside class="latest" aria-label="The latest">
-        <h2>The Latest</h2>
-        <ol>
-          {latest.map((a) => (
-            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a><span class="meta">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>
-          ))}
-        </ol>
-      </aside>
+      </div>
     </section>
   )}
 
-  <section class="band wrap" aria-labelledby="start">
-    <div class="sec-head reveal"><h2 id="start">Start here</h2>
-      <div class="sec-tools">
-        <a href="/search/">Search all →</a>
-        <div class="scroll-btns">
-          <button class="scroll-btn" type="button" data-scroll="-1" aria-controls="start-list" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="scroll-btn" type="button" data-scroll="1" aria-controls="start-list" aria-label="More stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  {contents.length > 0 && (
+    <section class="contents wrap" aria-labelledby="contents-title">
+      <div class="contents-grid">
+        <div class="contents-title">
+          <p class="cap kicker" style="margin:0 0 10px">Contents</p>
+          <h2 id="contents-title">In this edition</h2>
+          <p>{inMonth.length >= contents.length ? `${edition}.` : `${edition}, and the stories just before it.`} Every story is numbered in the order it was published.</p>
         </div>
+        <IndexList items={contents} {nums} />
       </div>
-    </div>
-    <div class="scroller" id="start-list" data-scroller tabindex="0" role="region" aria-label="Start here stories, scroll sideways">{startHere.map((a) => <Card a={a} />)}</div>
-  </section>
+    </section>
+  )}
 
-  <section class="band process on-dark" aria-labelledby="proc">
-    <div class="wrap" style="position:relative">
-      <h2 id="proc" class="reveal">Written by students. <em>Checked by editors.</em></h2>
-      <p class="lede reveal">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
-      <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
-        <g class="spin">{[0, 1, 2, 3, 4, 5].map((i) => <circle cx="200" cy="200" r={80 + i * 22} fill="none" stroke="#ffffff" stroke-width="1.4" opacity={0.5 - i * 0.07} />)}<circle cx="332" cy="200" r="6" fill="#d00828" /></g>
-        <g class="float"><circle cx="200" cy="200" r="62" fill="#003878" /></g>
-      </svg>
-      <ol class="steps">{steps.map(([t, d], i) => <li class="reveal" style={`--d:${i * 0.1}s`}><b>{t}</b><span>{d}</span></li>)}</ol>
-    </div>
-  </section>
+  {quoted && (
+    <figure class="quote dark wrap-full" style="margin:0">
+      <div class="wrap">
+        <blockquote class="reveal">{quoted.data.pullquote}</blockquote>
+        <figcaption class="cap credit">{quoted.data.byline} · <a href={`/articles/${quoted.id}/`}>{quoted.data.title}</a></figcaption>
+      </div>
+    </figure>
+  )}
 
-  {bySec.map(({ s, items }) => (
-    <section class="band wrap" aria-labelledby={`s-${s.slug}`} style="padding-block: clamp(32px,5vw,60px)">
-      <div class="sec-head reveal"><h2 id={`s-${s.slug}`}>{s.name}</h2><a href={`/section/${s.slug}/`}>All {s.name} →</a></div>
-      <div class={`grid ${items.length === 3 ? 'g-feature' : 'g3'}`}>
-        {items.length === 3 ? (<>
-          <Card a={items[0]} variant="lead" />
-          <Card a={items[1]} /><Card a={items[2]} />
-        </>) : items.map((a, i) => <Card a={a} delay={i * 0.08} />)}
+  {rails.map(({ s, items, total }, i) => (
+    <section class={`opener${i % 2 ? ' alt' : ''}`} aria-labelledby={`s-${s.slug}`}>
+      <div class="wrap">
+        <div class="opener-head">
+          <div>
+            <p class="cap kicker" style="margin:0 0 12px">Section {String(i + 1).padStart(2, '0')} · {total} stories</p>
+            <h2 id={`s-${s.slug}`}><a href={`/section/${s.slug}/`}>{s.name}</a></h2>
+          </div>
+          <div class="opener-tools">
+            <p class="blurb">{s.blurb}</p>
+            <a class="read-link cap" href={`/section/${s.slug}/`}>All {s.name} →</a>
+            {items.length > 1 && (
+              <div class="arrows">
+                <button class="arrow" type="button" data-dir="-1" aria-controls={`rail-${s.slug}`} aria-label={`Previous ${s.name} stories`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow(-1)} /></button>
+                <button class="arrow" type="button" data-dir="1" aria-controls={`rail-${s.slug}`} aria-label={`More ${s.name} stories`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow(1)} /></button>
+              </div>
+            )}
+          </div>
+        </div>
+        <div class="rail" id={`rail-${s.slug}`} data-rail tabindex="0" role="region" aria-label={`${s.name} stories, scroll sideways`}>
+          {items.map((a) => <Card a={a} n={nums.get(a.id)} />)}
+        </div>
       </div>
     </section>
   ))}
 
-  <section class="ctas" aria-label="Get involved">
-    <a href="/writing-competition/"><span class="label">For learners</span><h3>Write for us</h3><p>Our national writing competition is on its way. Find out how to take part.</p><span class="arrow">→</span></a>
-    <a href="/register-your-school/"><span class="label">For schools</span><h3>Start a press club</h3><p>Low admin, CAPS-aligned and built around safeguarding from day one.</p><span class="arrow">→</span></a>
-    <a href="/about/"><span class="label">For everyone</span><h3>Back the mission</h3><p>Read how IYP works and how you can support student journalism.</p><span class="arrow">→</span></a>
+  <section class="process dark" aria-labelledby="proc">
+    <div class="wrap">
+      <p class="cap" style="color:var(--mist);margin:0 0 14px">How a story reaches you</p>
+      <h2 id="proc" class="reveal">Written by learners. <em>Checked by editors.</em></h2>
+      <p class="lede">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
+      <ol class="steps">{steps.map(([t, dsc]) => <li class="reveal"><b>{t}</b><span>{dsc}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="involve" aria-label="Get involved">
+    <a href="/register-your-school/"><span class="cap kicker">For schools</span><h2>Start a press club</h2><p>Low admin, CAPS-aligned and built around safeguarding from day one.</p><span class="btn-red cap go">Register your school</span></a>
+    <a href="/writing-competition/"><span class="cap kicker">For learners</span><h2>Write for the magazine</h2><p>Our national writing competition is on its way. Find out how to take part.</p><span class="read-link cap go">The writing competition →</span></a>
   </section>
 </Base>

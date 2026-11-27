@@ -2,7 +2,7 @@
 title: "The Fake News Epidemic, Rebuilding Trust in the Digital Age"
 dek: "False information can cross WhatsApp groups and Facebook pages in seconds. Why trust in the media has slipped, and how careful checking can rebuild it."
 section: tech-media
-publishDate: 2026-04-27T10:00:00+02:00
+publishDate: 2026-05-08T10:00:00+02:00
 originalPublishDate: 2026-02-24T14:06:49+02:00
 byline: "IYP Editorial Desk"
 tags: ["misinformation", "trust", "media literacy"]

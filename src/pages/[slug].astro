@@ -10,6 +10,6 @@ const { p } = Astro.props;
 const { Content } = await render(p);
 ---
 <Base title={p.data.title} description={p.data.description} path={`/${p.id}/`}>
-  <header class="page-head wrap"><h1>{p.data.title}</h1><p>{p.data.description}</p></header>
-  <div class="prose wrap"><Content />{p.data.updatedDate && <p class="meta" style="margin-top:3em">Last updated {fmtDate(p.data.updatedDate)}</p>}</div>
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Independent Youth Press</p><h1>{p.data.title}</h1><p class="blurb">{p.data.description}</p></header>
+  <div class="prose wrap"><Content />{p.data.updatedDate && <p class="cap credit" style="margin-top:3em">Last updated {fmtDate(p.data.updatedDate)}</p>}</div>
 </Base>

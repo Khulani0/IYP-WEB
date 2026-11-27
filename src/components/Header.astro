@@ -1,72 +1,96 @@
 ---
 import { NAV_PAGES, SITE } from '../data/site';
-import { liveSections } from '../lib/articles';
+import { allArticles, liveSections, editionName } from '../lib/articles';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
-const { path } = Astro.props;
+interface Props { path: string; home?: boolean; }
+const { path, home = false } = Astro.props;
+const all = await allArticles();
 const live = await liveSections();
+const count = (slug: string) => all.filter((a) => a.data.section === slug).length;
 const nav = [...live.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })), ...NAV_PAGES];
-const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg' });
+const edition = all[0] ? editionName(all[0].data.publishDate) : '';
+const icon = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+};
 ---
-<div class="topbar on-dark"><div class="wrap">
-  <span>{today}<span class="hide-sm"> &nbsp;·&nbsp; {SITE.tagline}</span></span>
-  <a href="/writing-competition/">Writing competition →</a>
-</div></div>
-<header class="masthead" id="masthead">
-  <div class="wrap">
-    <div class="row">
-      <div class="mast-left">
-        <button class="btn-ic" id="menu-btn" data-menu-open aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button>
-      </div>
-      <a class="brand" href="/" aria-label="Independent Youth Press home">
-        <span class="brand-full"><Logo eager /><span class="brand-sub">Student-powered · Editor-verified</span></span>
-      </a>
-      <div class="mast-right"><a class="btn-ic" href="/search/" aria-label="Search">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-        </a><a class="cta-pill" href="/register-your-school/">Register your school</a></div>
+<header class={`mast${home ? ' mast--home' : ''}`} id="masthead">
+  <div class="wrap mast-top cap">
+    <span style="white-space:nowrap">{edition && <><span class="lg">The </span>{edition}<span class="lg"> edition</span></>}</span>
+    <span class="where">Cape Town, South Africa</span>
+    <a href="/writing-competition/" style="white-space:nowrap"><span class="lg">Writing&nbsp;</span>competition →</a>
+  </div>
+  <div class="wrap plate">
+    <div class="plate-side">
+      <button class="btn-text cap" type="button" data-menu-open aria-expanded="false" aria-controls="overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.menu} />Contents
+      </button>
+    </div>
+    <div>
+      <a class="plate-mark" href="/" aria-label="Independent Youth Press, front page"><Logo eager decorative /></a>
+      {home && <p class="plate-tag cap">{SITE.tagline}<span class="lg"> A magazine by South African learners.</span></p>}
+    </div>
+    <div class="plate-side right">
+      <a class="btn-text" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.search} /></a>
+      <a class="btn-red cap" href="/register-your-school/">Register your school</a>
     </div>
   </div>
-  <nav class="nav-row" aria-label="Primary"><div class="wrap"><ul>
+  <nav class="mast-nav cap" aria-label="Sections"><div class="wrap"><ul>
     {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
   </ul></div></nav>
 </header>
-<div class="stickybar" id="stickybar">
-  <div class="wrap row">
-    <div class="mast-left"><button class="btn-ic" data-menu-open aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button></div>
-    <a class="brand-compact" href="/" aria-label="Independent Youth Press home"><Logo variant="mark" /><span>Independent Youth Press</span></a>
-    <div class="mast-right"><a class="btn-ic" href="/search/" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></a><a class="cta-pill" href="/register-your-school/">Register your school</a></div>
-  </div>
-</div>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="ov-head">
-    <div class="wrap">
-      <a class="brand-compact" href="/" aria-label="Independent Youth Press home"><Logo variant="mark" /><span>Independent Youth Press</span></a>
-      <button class="ov-close" id="menu-close" type="button">Close
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
-      </button>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <a class="bar-mark" href="/" aria-label="Independent Youth Press, front page"><Logo variant="monogram" decorative /><Logo decorative /></a>
+    <nav class="cap" aria-label="Sections, compact"><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+    <div class="bar-r">
+      <button class="btn-text cap" type="button" data-menu-open aria-expanded="false" aria-controls="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.menu} />Contents</button>
+      <a class="btn-red cap" href="/register-your-school/">Register your school</a>
     </div>
   </div>
-  <div class="overlay-grid">
-    <nav aria-label="Sections">
-      <ul class="big-links">
-        {live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}
-      </ul>
-    </nav>
+</div>
+
+<nav class="thumb" aria-label="Quick links">
+  <button type="button" data-menu-open aria-expanded="false" aria-controls="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.menu} />Contents</button>
+  <a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.search} />Search</a>
+  <a class="go" href="/register-your-school/">Register a school</a>
+</nav>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Contents">
+  <div class="ov-head">
+    <div class="wrap">
+      <a class="bar-mark" href="/" aria-label="Independent Youth Press, front page"><Logo variant="monogram" decorative /><Logo decorative /></a>
+      <button class="btn-text cap" id="menu-close" type="button">Close <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.close} /></button>
+    </div>
+  </div>
+  <div class="wrap ov-body">
     <div>
-      <form action="/search/" method="get" role="search">
-        <label class="sr" for="mq">Search</label>
-        <input id="mq" name="q" type="search" placeholder="Search articles" autocomplete="off" />
-        <button type="submit">Search</button>
+      <form class="ov-search" action="/search/" method="get" role="search">
+        <label class="sr" for="mq">Search stories</label>
+        <input id="mq" name="q" type="search" placeholder="Search the magazine" autocomplete="off" />
+        <button class="btn-text cap" type="submit">Search</button>
       </form>
-      <h2>Explore</h2>
-      <ul class="small-links">
+      <h2>Sections</h2>
+      <ul class="toc">
+        {live.map((s, i) => <li><a href={`/section/${s.slug}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{s.name}</span><span class="c cap">{count(s.slug)} stories</span></a></li>)}
+      </ul>
+      <h2 style="margin-top:40px">Latest stories</h2>
+      <ul class="links latest-links">
+        {all.slice(0, 5).map((x, i) => <li><a href={`/articles/${x.id}/`}><span class="no">{all.length - i}</span>{x.data.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>The magazine</h2>
+      <ul class="links">
         <li><a href="/about/">About IYP</a></li>
         <li><a href="/how-it-works/">How we publish</a></li>
         <li><a href="/writing-competition/">Writing competition</a></li>
         <li><a href="/register-your-school/">Register your school</a></li>
         <li><a href="/editorial-ethics-policy/">Editorial ethics</a></li>
         <li><a href="/contact/">Contact</a></li>
-        <li><a href="/rss.xml">RSS</a></li>
       </ul>
       <h2>Follow IYP</h2>
       <Social />

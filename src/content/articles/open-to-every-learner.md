@@ -6,6 +6,7 @@ publishDate: 2026-11-12T10:00:00+02:00
 byline: "Khulani Mhlophe"
 tags: ["writing competition", "access", "parental consent"]
 featured: false
+pullquote: "A school's approval is not consent. A parent's is."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

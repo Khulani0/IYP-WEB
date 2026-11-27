@@ -1,25 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Card from '../../components/Card.astro';
-import { allArticles } from '../../lib/articles';
+import Cover from '../../components/Cover.astro';
+import IndexList from '../../components/IndexList.astro';
+import { allArticles, fmtDate, readMinutes, storyNumbers } from '../../lib/articles';
 import { SECTIONS, SITE } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
   return SECTIONS.map((s) => ({ params: { slug: s.slug }, props: { s, items: all.filter((a) => a.data.section === s.slug) } }));
 }
 const { s, items } = Astro.props;
+const nums = await storyNumbers();
+const [lead, ...rest] = items;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
   mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) },
 }];
 ---
 <Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} noindex={items.length === 0} {jsonLd}>
-  <header class="page-head wrap"><span class="label">Section</span><h1>{s.name}</h1><p>{s.blurb}</p></header>
-  <div class="band wrap">
-    {items.length ? (
-      <div class="grid g3">{items.map((a, i) => <Card a={a} delay={(i % 3) * 0.08} />)}</div>
-    ) : (
-      <div class="prose" style="margin:0"><p>No stories here yet. Student work is reviewed by a teacher and an IYP editor before it appears, so new pieces arrive as they pass every gate.</p><p><a class="btn" href="/">Back to the front page</a></p></div>
-    )}
-  </div>
+  <header class="s-open wrap">
+    <p class="cap kicker" style="margin:0">Section</p>
+    <h1>{s.name}</h1>
+    <p class="blurb">{s.blurb}</p>
+    <p class="count cap credit">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>
+  </header>
+  {lead ? (
+    <div class="wrap">
+      <a class="s-lead" href={`/articles/${lead.id}/`}>
+        <div class="frame">{lead.data.cover ? <img src={lead.data.cover} alt={lead.data.coverAlt ?? ''} style="width:100%;height:100%;object-fit:cover" /> : <Cover slug={lead.id} n={nums.get(lead.id)} date={lead.data.publishDate} />}</div>
+        <div>
+          <p class="cap kicker" style="margin:0">Latest in {s.name} · No. {nums.get(lead.id)}</p>
+          <h2>{lead.data.title}</h2>
+          <p class="dek">{lead.data.dek}</p>
+          <p class="cap credit">By <b>{lead.data.byline}</b> · {fmtDate(lead.data.publishDate)} · {readMinutes(lead.body)} min read</p>
+        </div>
+      </a>
+      {rest.length > 0 && <div class="s-index"><IndexList items={rest} {nums} /></div>}
+    </div>
+  ) : (
+    <div class="wrap empty">
+      <p>No stories here yet. Every learner's story is reviewed by a teacher and an IYP editor before it appears, so this section fills up as pieces pass every check.</p>
+      <p><a class="btn-line cap" href="/">Back to the front page</a></p>
+    </div>
+  )}
 </Base>

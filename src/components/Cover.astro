@@ -1,56 +1,19 @@
 ---
-// Generative fallback cover art, shown only when an article has no real photograph.
-// Restrained IYP palette: blue tones and off-white, with at most one small red accent.
-// Deterministic per slug, so every article keeps its own look. Motion is slow and stops for reduced-motion users.
-interface Props { slug: string; section?: string; }
-const { slug } = Astro.props;
-const INK = '#0a2a55', BLUE = '#003878', PAPER = '#f7f4ec', RED = '#d00828';
-
+// Typographic cover, used until a story has a real photograph.
+// Like a magazine section opener: the story number set large under a running head,
+// with a print halftone. Deterministic per slug. Red appears only when "accent" is set.
+import { editionName } from '../lib/articles';
+interface Props { slug: string; n?: number; date?: Date; tone?: 'auto' | 'navy' | 'deep'; accent?: boolean; section?: string; }
+const { slug, n, date, tone = 'auto', accent = false } = Astro.props;
 let h = 2166136261;
 for (const ch of slug) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-let s = h >>> 0;
-const rnd = () => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return (s >>> 8) / 16777216; };
-const between = (a: number, b: number) => a + rnd() * (b - a);
-
-// Dark grounds only: off-white covers disappear against the paper page.
-const light = false; rnd();
-const bg = light ? PAPER : rnd() < 0.55 ? INK : BLUE;
-const line = light ? BLUE : PAPER;          // hairlines and strokes
-const mass = light ? BLUE : bg === INK ? BLUE : INK; // one calm solid shape
-const massOpacity = light ? 0.12 : 0.9;
-const kind = Math.floor(rnd() * 4);
-const accent = rnd() < 0.5;
-
-const cx = between(420, 760), cy = between(140, 460), R = between(150, 240);
-const rings = Array.from({ length: 7 }, (_, i) => ({ r: R * 0.45 + i * between(26, 40), o: 0.5 - i * 0.06 }));
-const gap = between(22, 34);
-const hLines = Array.from({ length: Math.ceil(600 / gap) }, (_, i) => i * gap + gap / 2);
-const cols = (() => { const out: { x: number; w: number; o: number }[] = []; let x = 0; while (x < 800) { const w = between(60, 180); out.push({ x, w, o: between(0.05, 0.22) }); x += w + between(8, 22); } return out; })();
-const corner = Math.floor(rnd() * 4);
-const ox = corner % 2 ? 800 : 0, oy = corner > 1 ? 600 : 0;
-const arcs = Array.from({ length: 6 }, (_, i) => 120 + i * between(70, 90));
-const dot = { x: between(80, 720), y: between(80, 520) };
+const r = (k: number) => ((h >>> k) & 0xff) / 255;
+const bg = tone === 'auto' ? (r(0) < 0.62 ? 'navy' : 'deep') : tone;
+const pos = r(8) < 0.6 ? 'bl' : 'tr';
+const dots = r(16) < 0.4 ? 'l' : r(16) < 0.85 ? 'r' : 'n';
 ---
-<svg class="cover" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <rect width="800" height="600" fill={bg} />
-  {kind === 0 && (<>
-    <g class="float"><circle cx={cx} cy={cy} r={R * 0.42} fill={mass} opacity={massOpacity} /></g>
-    <g class="spin">{rings.map((g) => <circle cx={cx} cy={cy} r={g.r} fill="none" stroke={line} stroke-width="1.6" opacity={Math.max(g.o, 0.12)} />)}</g>
-    {accent && <circle cx={cx + rings[3].r} cy={cy} r="7" fill={RED} />}
-  </>)}
-  {kind === 1 && (<>
-    {hLines.map((y) => <rect x="0" y={y} width="800" height="1.4" fill={line} opacity=".16" />)}
-    <g class="float"><circle cx={cx} cy="600" r={R * 1.3} fill={mass} opacity={massOpacity} /><circle cx={cx} cy="600" r={R * 1.3} fill="none" stroke={line} stroke-width="2" opacity=".55" /></g>
-    {accent && <rect x="64" y="72" width="64" height="5" fill={RED} />}
-  </>)}
-  {kind === 2 && (<>
-    <g class="float b">{cols.map((c) => <rect x={c.x} y="-20" width={c.w} height="640" fill={line} opacity={c.o} />)}</g>
-    <circle cx={ox} cy={oy} r={R * 1.4} fill={mass} opacity={massOpacity} />
-    <circle cx={ox} cy={oy} r={R * 1.4 + 18} fill="none" stroke={line} stroke-width="1.6" opacity=".5" />
-    {accent && <rect x={dot.x} y={dot.y} width="14" height="14" fill={RED} />}
-  </>)}
-  {kind === 3 && (<>
-    <g class="float">{arcs.map((r, i) => <circle cx={ox} cy={oy} r={r} fill="none" stroke={i % 2 ? line : mass} stroke-width={i % 2 ? 2 : 34} opacity={i % 2 ? 0.45 : light ? 0.14 : 0.85} />)}</g>
-    {accent && <circle cx={800 - ox ? 690 : 110} cy={600 - oy ? 500 : 100} r="8" fill={RED} />}
-  </>)}
-</svg>
+<div class={`tc tc--${bg} tc--${pos} tc--${dots}`} aria-hidden="true">
+  <span class="tc-sec">{n !== undefined && <span>No. {n}</span>}<i></i>{date && <span>{editionName(date)}</span>}</span>
+  {n !== undefined && <span class="tc-no">{n}</span>}
+  {accent && <span class="tc-rule"></span>}
+</div>

@@ -6,26 +6,27 @@ import Social from './Social.astro';
 const live = await liveSections();
 const y = new Date().getFullYear();
 ---
-<footer class="footer">
+<footer class="back">
   <div class="wrap">
-    <div class="foot-grid">
+    <p class="cap credit" style="margin-bottom:14px">The back page</p>
+    <a class="back-plate" href="/" aria-label="Independent Youth Press, front page"><Logo decorative /></a>
+    <div class="back-grid">
       <div>
-        <a class="foot-logo" href="/" aria-label="Independent Youth Press home"><Logo /></a>
-        <p class="about">A student-powered, editor-verified news platform for South African learners. Every story is signed off by a teacher and verified by a professional editor before it is published.</p>
+        <p class="about">A student-powered, editor-verified magazine for South African learners. Every story is signed off by a teacher and verified by a professional editor before it is published.</p>
         <p class="about"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-        <h2>Follow IYP</h2>
+        <h2 class="cap kicker">Follow IYP</h2>
         <Social />
       </div>
-      {live.length > 0 && <div><h2>Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>}
-      <div><h2>IYP</h2><ul>
+      {live.length > 0 && <div><h2 class="cap kicker">Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>}
+      <div><h2 class="cap kicker">IYP</h2><ul>
         <li><a href="/about/">About</a></li><li><a href="/how-it-works/">How we publish</a></li>
         <li><a href="/writing-competition/">Writing competition</a></li><li><a href="/register-your-school/">Register your school</a></li>
         <li><a href="/contact/">Contact</a></li></ul></div>
-      <div><h2>Trust</h2><ul>
+      <div><h2 class="cap kicker">Trust</h2><ul>
         <li><a href="/editorial-ethics-policy/">Editorial ethics policy</a></li><li><a href="/student-agreement/">Student agreement</a></li>
         <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/rss.xml">RSS feed</a></li><li><a href="/sitemap-index.xml">Sitemap</a></li></ul></div>
     </div>
-    <div class="foot-word" aria-hidden="true">Independent Youth Press</div>
+    <p class="colophon">Set in Fraunces, Newsreader and Archivo. Made in Cape Town, South Africa. Learners never publish on their own.</p>
   </div>
-  <div class="legal on-dark"><div class="wrap"><span>© {y} {SITE.legalName}. Reg. {SITE.regNo}.</span><span>Learners never publish on their own. All stories are teacher-approved and editor-verified.</span></div></div>
+  <div class="legal dark cap"><div class="wrap"><span>© {y} {SITE.legalName}. Reg. {SITE.regNo}.</span><span>Teacher-approved. Editor-verified.</span></div></div>
 </footer>
