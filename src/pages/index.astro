@@ -2,14 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cover from '../components/Cover.astro';
-import { allArticles, fmtDate } from '../lib/articles';
-import { SECTIONS, SITE, sectionBySlug } from '../data/site';
+import { allArticles, fmtDate, liveSections } from '../lib/articles';
+import { SITE, sectionBySlug } from '../data/site';
 const all = await allArticles();
 const hero = all.find((a) => a.data.featured) ?? all[0];
 const rest = all.filter((a) => a.id !== hero?.id);
 const latest = rest.slice(0, 5);
-const bySec = SECTIONS.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && a.id !== hero?.id).slice(0, 3) })).filter((x) => x.items.length);
+const live = await liveSections();
+// Only sections with at least MIN_SECTION_STORIES published stories get a home row.
+const bySec = live.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && a.id !== hero?.id).slice(0, 3) })).filter((x) => x.items.length);
 const startHere = rest.slice(0, 8);
+// Ticker: real article titles only, newest first, each listed once.
+const seen = new Set<string>();
+const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
   ['Pitch', 'A learner proposes a story and a teacher champion approves the idea.'],
   ['Report', 'Research and interviews follow the safety rules in the student agreement.'],
@@ -20,17 +25,22 @@ const steps = [
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
 ---
 <Base title={SITE.name} description={SITE.description} path="/" {jsonLd}>
-  {all.length > 0 && (
-    <div class="ticker" aria-label="Latest headlines">
-      <div class="ticker-tag">Latest</div>
+  {tick.length > 0 && (
+    <section class="ticker on-dark" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(40, tick.length * 9)}s`}>
+      <div class="ticker-tag" aria-hidden="true">Latest</div>
       <div class="ticker-track"><div class="ticker-move">
-        {[...all, ...all].map((a, i) => <a href={`/articles/${a.id}/`} aria-hidden={i >= all.length ? 'true' : undefined} tabindex={i >= all.length ? -1 : undefined}>{a.data.title}</a>)}
+        <ul class="ticker-list">{tick.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+        <ul class="ticker-list" aria-hidden="true">{tick.map((a) => <li><a href={`/articles/${a.id}/`} tabindex="-1">{a.data.title}</a></li>)}</ul>
       </div></div>
-    </div>
+      <button class="ticker-pause" type="button" id="ticker-pause" aria-pressed="false" aria-label="Pause the moving headlines">
+        <svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>
+        <svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+      </button>
+    </section>
   )}
   {hero && (
     <section class="hero" aria-label="Top story">
-      <a class="hero-main" href={`/articles/${hero.id}/`}>
+      <a class="hero-main on-dark" href={`/articles/${hero.id}/`}>
         <div class="cover-wrap">{hero.data.cover ? <img class="cover" src={hero.data.cover} alt={hero.data.coverAlt ?? ''} style="object-fit:cover" fetchpriority="high" /> : <Cover slug={hero.id} section={hero.data.section} />}</div>
         <div class="hero-copy">
           <span class="tag">{sectionBySlug(hero.data.section).name}</span>
@@ -51,15 +61,26 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   )}
 
   <section class="band wrap" aria-labelledby="start">
-    <div class="sec-head reveal"><h2 id="start">Start here</h2><a href="/search/">Search all →</a></div>
-    <div class="scroller">{startHere.map((a, i) => <Card a={a} delay={i * 0.05} />)}</div>
+    <div class="sec-head reveal"><h2 id="start">Start here</h2>
+      <div class="sec-tools">
+        <a href="/search/">Search all →</a>
+        <div class="scroll-btns">
+          <button class="scroll-btn" type="button" data-scroll="-1" aria-controls="start-list" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="scroll-btn" type="button" data-scroll="1" aria-controls="start-list" aria-label="More stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="scroller" id="start-list" data-scroller tabindex="0" role="region" aria-label="Start here stories, scroll sideways">{startHere.map((a) => <Card a={a} />)}</div>
   </section>
 
-  <section class="band process" aria-labelledby="proc">
+  <section class="band process on-dark" aria-labelledby="proc">
     <div class="wrap" style="position:relative">
       <h2 id="proc" class="reveal">Written by students. <em>Checked by editors.</em></h2>
       <p class="lede reveal">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
-      <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><g class="spin"><circle cx="200" cy="200" r="170" fill="none" stroke="#f5b800" stroke-width="26" stroke-dasharray="120 36"/></g><g class="float"><circle cx="200" cy="200" r="96" fill="#e5412d"/></g><g class="float b"><circle cx="200" cy="200" r="38" fill="#f6f2e9"/></g></svg>
+      <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="spin">{[0, 1, 2, 3, 4, 5].map((i) => <circle cx="200" cy="200" r={80 + i * 22} fill="none" stroke="#ffffff" stroke-width="1.4" opacity={0.5 - i * 0.07} />)}<circle cx="332" cy="200" r="6" fill="#d00828" /></g>
+        <g class="float"><circle cx="200" cy="200" r="62" fill="#003878" /></g>
+      </svg>
       <ol class="steps">{steps.map(([t, d], i) => <li class="reveal" style={`--d:${i * 0.1}s`}><b>{t}</b><span>{d}</span></li>)}</ol>
     </div>
   </section>

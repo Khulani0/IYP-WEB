@@ -13,7 +13,7 @@ const jsonLd = [{
   mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) },
 }];
 ---
-<Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} {jsonLd}>
+<Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} noindex={items.length === 0} {jsonLd}>
   <header class="page-head wrap"><span class="label">Section</span><h1>{s.name}</h1><p>{s.blurb}</p></header>
   <div class="band wrap">
     {items.length ? (

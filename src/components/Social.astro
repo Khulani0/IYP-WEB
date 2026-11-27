@@ -1,0 +1,17 @@
+---
+import { SOCIALS } from '../data/site';
+// Simple line icons, drawn in currentColor so they follow the palette.
+const icons: Record<string, string> = {
+  WhatsApp: '<path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.6 19z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.5-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/>',
+  Facebook: '<path d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-1.6 1.7-1.6h1.9V3a20 20 0 0 0-2.6-.2c-2.8 0-4.5 1.6-4.5 4.6v2.1H7.5V13h3v8"/>',
+  Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+};
+---
+<ul class="social">
+  {SOCIALS.map((s) => (
+    <li><a href={s.href} rel="noopener me" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={icons[s.short]} />
+      <span>{s.short}<span class="sr"> (IYP {s.name}, opens in a new tab)</span></span>
+    </a></li>
+  ))}
+</ul>

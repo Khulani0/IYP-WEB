@@ -1,3 +1,4 @@
+import { SECTIONS, MIN_SECTION_STORIES } from '../data/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 export type Article = CollectionEntry<'articles'>;
 
@@ -12,3 +13,9 @@ export function readMinutes(body: string | undefined): number {
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg' });
 export const isoDate = (d: Date) => d.toISOString();
+
+/** Sections with enough published stories to be shown in nav, menu, home rows and footer. */
+export async function liveSections() {
+  const all = await allArticles();
+  return SECTIONS.filter((s) => all.filter((a) => a.data.section === s.slug).length >= MIN_SECTION_STORIES);
+}

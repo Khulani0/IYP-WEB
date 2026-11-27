@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, SOCIALS } from '../data/site';
 interface Props {
   title: string; description: string; path: string; type?: 'website' | 'article';
   image?: string; noindex?: boolean; publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[];
@@ -12,6 +12,8 @@ const org = {
   '@context': 'https://schema.org', '@type': ['NewsMediaOrganization', 'NGO'], '@id': SITE.url + '/#org',
   name: SITE.name, alternateName: SITE.short, url: SITE.url, legalName: SITE.legalName,
   logo: { '@type': 'ImageObject', url: SITE.url + '/logo-512.png', width: 512, height: 512 },
+  image: SITE.url + '/og-default.png',
+  sameAs: SOCIALS.map((s) => s.href),
   email: SITE.email, description: SITE.description, areaServed: 'ZA',
   publishingPrinciples: SITE.url + '/editorial-ethics-policy/', ethicsPolicy: SITE.url + '/editorial-ethics-policy/',
 };

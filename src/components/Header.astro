@@ -1,9 +1,14 @@
 ---
-import { NAV, SECTIONS, SITE } from '../data/site';
+import { NAV_PAGES, SITE } from '../data/site';
+import { liveSections } from '../lib/articles';
+import Logo from './Logo.astro';
+import Social from './Social.astro';
 const { path } = Astro.props;
+const live = await liveSections();
+const nav = [...live.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })), ...NAV_PAGES];
 const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg' });
 ---
-<div class="topbar"><div class="wrap">
+<div class="topbar on-dark"><div class="wrap">
   <span>{today}<span class="hide-sm"> &nbsp;·&nbsp; {SITE.tagline}</span></span>
   <a href="/register-your-school/">Register your school →</a>
 </div></div>
@@ -11,26 +16,42 @@ const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'nu
   <div class="wrap">
     <div class="row">
       <div class="mast-left">
-        <button class="btn-ic" id="menu-btn" aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button>
+        <button class="btn-ic" id="menu-btn" data-menu-open aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button>
       </div>
       <a class="brand" href="/" aria-label="Independent Youth Press home">
-        <span class="brand-name">Independent <i>Youth</i> Press</span>
-        <span class="brand-sub">Student-powered · Editor-verified</span>
+        <span class="brand-full"><Logo eager /><span class="brand-sub">Student-powered · Editor-verified</span></span>
       </a>
       <div class="mast-right"><a class="btn-ic" href="/search/" aria-label="Search">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
         </a><a class="cta-pill" href="/writing-competition/">Write for us</a></div>
     </div>
   </div>
   <nav class="nav-row" aria-label="Primary"><div class="wrap"><ul>
-    {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+    {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
   </ul></div></nav>
 </header>
+<div class="stickybar" id="stickybar">
+  <div class="wrap row">
+    <div class="mast-left"><button class="btn-ic" data-menu-open aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span class="burger"><i></i></span></button></div>
+    <a class="brand-compact" href="/" aria-label="Independent Youth Press home"><Logo variant="mark" /><span>Independent Youth Press</span></a>
+    <div class="mast-right"><a class="btn-ic" href="/search/" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></a><a class="cta-pill" href="/writing-competition/">Write for us</a></div>
+  </div>
+</div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="ov-head">
+    <div class="wrap">
+      <a class="brand-compact" href="/" aria-label="Independent Youth Press home"><Logo variant="mark" /><span>Independent Youth Press</span></a>
+      <button class="ov-close" id="menu-close" type="button">Close
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </div>
   <div class="overlay-grid">
-    <ul class="big-links">
-      {SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}
-    </ul>
+    <nav aria-label="Sections">
+      <ul class="big-links">
+        {live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
     <div>
       <form action="/search/" method="get" role="search">
         <label class="sr" for="mq">Search</label>
@@ -47,6 +68,8 @@ const today = new Date().toLocaleDateString('en-ZA', { weekday: 'long', day: 'nu
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/rss.xml">RSS</a></li>
       </ul>
+      <h2>Follow IYP</h2>
+      <Social />
     </div>
   </div>
 </div>

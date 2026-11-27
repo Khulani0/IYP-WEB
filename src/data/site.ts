@@ -12,24 +12,29 @@ export const SITE = {
 };
 
 export const SECTIONS = [
-  { slug: 'society', name: 'Society', blurb: 'Communities, civic life and the issues young South Africans live with.', hue: 'ember' },
-  { slug: 'education', name: 'Education & Careers', blurb: 'School, skills, study and the road to work.', hue: 'gold' },
-  { slug: 'tech-media', name: 'Tech & Media', blurb: 'Technology, misinformation and how news reaches us.', hue: 'ink' },
-  { slug: 'culture', name: 'Culture & Life', blurb: 'Music, art, food, identity and everyday life.', hue: 'ember' },
-  { slug: 'voices', name: 'Voices', blurb: 'Opinion and first-person writing from our students.', hue: 'gold' },
-  { slug: 'science', name: 'Science & Environment', blurb: 'Science, climate and the world around us.', hue: 'ink' },
-  { slug: 'sport', name: 'Sport', blurb: 'Teams, athletes and the stories behind the scores.', hue: 'ember' },
-  { slug: 'inside-iyp', name: 'Inside IYP', blurb: 'How we work, what we believe and how to take part.', hue: 'gold' },
+  { slug: 'society', name: 'Society', blurb: 'Communities, civic life and the issues young South Africans live with.' },
+  { slug: 'education', name: 'Education & Careers', blurb: 'School, skills, study and the road to work.' },
+  { slug: 'tech-media', name: 'Tech & Media', blurb: 'Technology, misinformation and how news reaches us.' },
+  { slug: 'culture', name: 'Culture & Life', blurb: 'Music, art, food, identity and everyday life.' },
+  { slug: 'voices', name: 'Voices', blurb: 'Opinion and first-person writing from our students.' },
+  { slug: 'science', name: 'Science & Environment', blurb: 'Science, climate and the world around us.' },
+  { slug: 'sport', name: 'Sport', blurb: 'Teams, athletes and the stories behind the scores.' },
+  { slug: 'inside-iyp', name: 'Inside IYP', blurb: 'How we work, what we believe and how to take part.' },
 ] as const;
 
 export type SectionSlug = (typeof SECTIONS)[number]['slug'];
 export const sectionBySlug = (s: string) => SECTIONS.find((x) => x.slug === s)!;
 
-export const NAV = [
-  { href: '/section/society/', label: 'Society' },
-  { href: '/section/education/', label: 'Education & Careers' },
-  { href: '/section/tech-media/', label: 'Tech & Media' },
-  { href: '/section/culture/', label: 'Culture & Life' },
-  { href: '/section/voices/', label: 'Voices' },
-  { href: '/about/', label: 'About' },
-];
+// Pages that always sit in the main nav after the live sections.
+export const NAV_PAGES = [{ href: '/about/', label: 'About' }];
+
+// A section appears in nav, menu, home rows and footer only once it has this many published stories.
+// Its page at /section/<slug>/ keeps working either way.
+export const MIN_SECTION_STORIES = 3;
+
+// Official IYP social channels, restored from the old WordPress site. Add no others without the owner's say-so.
+export const SOCIALS = [
+  { name: 'WhatsApp channel', short: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbBrxxkF6smxX5Xng51T' },
+  { name: 'Facebook', short: 'Facebook', href: 'https://www.facebook.com/independentyouthpress' },
+  { name: 'Instagram', short: 'Instagram', href: 'https://www.instagram.com/independentyouthpress' },
+] as const;

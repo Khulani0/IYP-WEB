@@ -1,0 +1,9 @@
+---
+// The real IYP logo. variant "full" is the stacked logo with the name; "mark" is the IYP letters only.
+interface Props { variant?: 'full' | 'mark'; eager?: boolean; }
+const { variant = 'full', eager = false } = Astro.props;
+const f = variant === 'full'
+  ? { s1: '/brand/iyp-logo-360.webp', s2: '/brand/iyp-logo-720.webp', w: 360, h: 152 }
+  : { s1: '/brand/iyp-mark-120.webp', s2: '/brand/iyp-mark-240.webp', w: 120, h: 37 };
+---
+<img src={f.s1} srcset={`${f.s1} 1x, ${f.s2} 2x`} width={f.w} height={f.h} alt="Independent Youth Press" loading={eager ? 'eager' : 'lazy'} decoding="async" />

@@ -1,50 +1,56 @@
 ---
-// Original generative cover art. Deterministic per slug, so every article keeps its own look.
-// Used whenever an article has no photograph. Real photos always win when supplied.
-import { sectionBySlug } from '../data/site';
-interface Props { slug: string; section: string; }
-const { slug, section } = Astro.props;
-const hue = sectionBySlug(section)?.hue ?? 'ink';
-const P: Record<string, string[]> = {
-  ember: ['#e5412d', '#0e1530', '#f5b800', '#f6f2e9'],
-  gold: ['#f5b800', '#0e1530', '#e5412d', '#f6f2e9'],
-  ink: ['#0e1530', '#f5b800', '#e5412d', '#f6f2e9'],
-};
-const alt = ['ember', 'gold', 'ink'];
+// Generative fallback cover art, shown only when an article has no real photograph.
+// Restrained IYP palette: blue tones and off-white, with at most one small red accent.
+// Deterministic per slug, so every article keeps its own look. Motion is slow and stops for reduced-motion users.
+interface Props { slug: string; section?: string; }
+const { slug } = Astro.props;
+const INK = '#0a2a55', BLUE = '#003878', PAPER = '#f7f4ec', RED = '#d00828';
+
 let h = 2166136261;
 for (const ch of slug) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
 let s = h >>> 0;
 const rnd = () => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return (s >>> 8) / 16777216; };
-const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
-const pal = P[rnd() < 0.7 ? hue : pick(alt)];
-const [bg, c1, c2, c3] = pal;
+const between = (a: number, b: number) => a + rnd() * (b - a);
+
+// Dark grounds only: off-white covers disappear against the paper page.
+const light = false; rnd();
+const bg = light ? PAPER : rnd() < 0.55 ? INK : BLUE;
+const line = light ? BLUE : PAPER;          // hairlines and strokes
+const mass = light ? BLUE : bg === INK ? BLUE : INK; // one calm solid shape
+const massOpacity = light ? 0.12 : 0.9;
 const kind = Math.floor(rnd() * 4);
-const cx = 150 + rnd() * 500, cy = 120 + rnd() * 300, R = 105 + rnd() * 95;
-const cells = Array.from({ length: 12 }, (_, i) => ({ x: (i % 4) * 200, y: Math.floor(i / 4) * 200, t: Math.floor(rnd() * 5), c: pick([c1, c2, c3, bg]) }));
-const bars = Array.from({ length: 6 }, (_, i) => ({ y: i * 100 + rnd() * 30, h: 14 + rnd() * 40, c: pick([c1, c2, c3]) }));
+const accent = rnd() < 0.5;
+
+const cx = between(420, 760), cy = between(140, 460), R = between(150, 240);
+const rings = Array.from({ length: 7 }, (_, i) => ({ r: R * 0.45 + i * between(26, 40), o: 0.5 - i * 0.06 }));
+const gap = between(22, 34);
+const hLines = Array.from({ length: Math.ceil(600 / gap) }, (_, i) => i * gap + gap / 2);
+const cols = (() => { const out: { x: number; w: number; o: number }[] = []; let x = 0; while (x < 800) { const w = between(60, 180); out.push({ x, w, o: between(0.05, 0.22) }); x += w + between(8, 22); } return out; })();
+const corner = Math.floor(rnd() * 4);
+const ox = corner % 2 ? 800 : 0, oy = corner > 1 ? 600 : 0;
+const arcs = Array.from({ length: 6 }, (_, i) => 120 + i * between(70, 90));
+const dot = { x: between(80, 720), y: between(80, 520) };
 ---
 <svg class="cover" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="600" fill={bg} />
   {kind === 0 && (<>
-    <g class="float">{bars.map((b) => <rect x="-20" y={b.y} width="840" height={b.h} fill={b.c} opacity=".9" />)}</g>
-    <g class="float b"><circle cx={cx} cy={cy} r={R} fill={c3} /><circle cx={cx} cy={cy} r={R * 0.62} fill={c2} /><circle cx={cx} cy={cy} r={R * 0.28} fill={c1} /></g>
+    <g class="float"><circle cx={cx} cy={cy} r={R * 0.42} fill={mass} opacity={massOpacity} /></g>
+    <g class="spin">{rings.map((g) => <circle cx={cx} cy={cy} r={g.r} fill="none" stroke={line} stroke-width="1.6" opacity={Math.max(g.o, 0.12)} />)}</g>
+    {accent && <circle cx={cx + rings[3].r} cy={cy} r="7" fill={RED} />}
   </>)}
   {kind === 1 && (<>
-    <g class="float">{[0, 1, 2, 3, 4].map((i) => <path d={`M ${-100 + i * 70} 640 A ${300 - i * 50} ${300 - i * 50} 0 0 1 ${500 - i * 70 + 300} 640 Z`} transform={`translate(${rnd() * 120 - 20} 0)`} fill={[c1, c2, c3, bg, c1][i]} stroke={bg} stroke-width="6" />)}</g>
-    <g class="float c"><circle cx={600 + rnd() * 120} cy={110 + rnd() * 60} r={60 + rnd() * 40} fill={c2} /></g>
+    {hLines.map((y) => <rect x="0" y={y} width="800" height="1.4" fill={line} opacity=".16" />)}
+    <g class="float"><circle cx={cx} cy="600" r={R * 1.3} fill={mass} opacity={massOpacity} /><circle cx={cx} cy="600" r={R * 1.3} fill="none" stroke={line} stroke-width="2" opacity=".55" /></g>
+    {accent && <rect x="64" y="72" width="64" height="5" fill={RED} />}
   </>)}
   {kind === 2 && (<>
-    <g class="float b">{cells.map((c) => (
-      c.t === 0 ? <path d={`M${c.x} ${c.y + 200} A200 200 0 0 1 ${c.x + 200} ${c.y} L${c.x + 200} ${c.y + 200} Z`} fill={c.c} /> :
-      c.t === 1 ? <circle cx={c.x + 100} cy={c.y + 100} r="70" fill={c.c} /> :
-      c.t === 2 ? <rect x={c.x + 20} y={c.y + 20} width="160" height="160" fill={c.c} /> :
-      c.t === 3 ? <path d={`M${c.x} ${c.y} A200 200 0 0 1 ${c.x + 200} ${c.y + 200} L${c.x} ${c.y + 200} Z`} fill={c.c} /> :
-      <rect x={c.x} y={c.y + 70} width="200" height="60" fill={c.c} />
-    ))}</g>
+    <g class="float b">{cols.map((c) => <rect x={c.x} y="-20" width={c.w} height="640" fill={line} opacity={c.o} />)}</g>
+    <circle cx={ox} cy={oy} r={R * 1.4} fill={mass} opacity={massOpacity} />
+    <circle cx={ox} cy={oy} r={R * 1.4 + 18} fill="none" stroke={line} stroke-width="1.6" opacity=".5" />
+    {accent && <rect x={dot.x} y={dot.y} width="14" height="14" fill={RED} />}
   </>)}
   {kind === 3 && (<>
-    <g class="float"><rect x="-100" y="260" width="1000" height="90" fill={c1} transform={`rotate(${-18 + rnd() * 10} 400 300)`} /><rect x="-100" y="380" width="1000" height="40" fill={c2} transform={`rotate(${-18 + rnd() * 10} 400 300)`} /></g>
-    <g class="spin"><circle cx={cx} cy={cy} r={R} fill="none" stroke={c3} stroke-width="38" stroke-dasharray="90 28" /></g>
-    <g class="float c"><circle cx={cx} cy={cy} r={R * 0.5} fill={c2} /></g>
+    <g class="float">{arcs.map((r, i) => <circle cx={ox} cy={oy} r={r} fill="none" stroke={i % 2 ? line : mass} stroke-width={i % 2 ? 2 : 34} opacity={i % 2 ? 0.45 : light ? 0.14 : 0.85} />)}</g>
+    {accent && <circle cx={800 - ox ? 690 : 110} cy={600 - oy ? 500 : 100} r="8" fill={RED} />}
   </>)}
 </svg>
