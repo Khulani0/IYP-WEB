@@ -11,13 +11,11 @@ The repo already has a working Astro 5 site (design system in `src/styles/global
 - Logo: `public/brand/iyp-logo.png` (wide) and `public/brand/iyp-logo-square.png`.
 
 ## 1. Brand and colour (Phase A)
-Brand source of truth is the real IYP logo (blue about #003878, red about #D00828). Replace the invented navy/gold/ember palette with a South African school-magazine palette built from the logo plus the South African flag, with strict roles:
+DECISION BY THE OWNER: simple, clean, classy. No rainbow. The whole site uses only three colours plus neutrals, taken from the real IYP logo (blue about #003878, red about #D00828):
 - Ink and primary: IYP blue, deepened for text and dark bands (start from #0A2A55; sample the logo for the exact blue).
-- Signal: IYP red #D00828 for labels, links, key accents.
-- Warmth: flag gold #FFB81C for highlights and the ticker.
-- Growth: flag green #007749 used sparingly (one section colour, success states), plus flag blue only if the logo blue is not enough.
-- Paper: warm off-white #F7F4EC, with a cooler tint for alternating bands.
-Give each section its own accent from this set (documented in `src/data/site.ts`). Check every text/background pair for WCAG AA contrast and fix failures. Put the real logo in the masthead (keep the wordmark option for the compact sticky header), footer, favicon, Open Graph default and schema.org logo. Regenerate `og-default.png`, `favicon.svg`, icons.
+- One accent: IYP red #D00828, used sparingly for small labels, thin rules, link hover and the single most important button on a page.
+- Paper: warm off-white #F7F4EC, white #FFFFFF, and two quiet greys for lines and secondary text.
+REMOVE the gold (#F5B800), ember orange and any green from the whole site, including the ticker, buttons, labels, section accents, step numbers, cover art, favicon and Open Graph image. All sections share the same look (no per-section colours). The yellow ticker becomes IYP blue with white text. Rework `src/components/Cover.astro` so the fallback cover art is elegant and restrained: blue tones, off-white, at most one small red accent, calmer shapes, slower motion. On any single screen no more than three colours should be visible besides photographs. Check every text/background pair for WCAG AA contrast. Put the real logo in the masthead (keep a compact wordmark for the sticky header), footer, favicon, Open Graph default and schema.org logo. Regenerate `og-default.png`, `favicon.svg` and icons in the new palette.
 
 Also restore from the old site: WhatsApp channel https://whatsapp.com/channel/0029VbBrxxkF6smxX5Xng51T , Facebook https://www.facebook.com/independentyouthpress , Instagram https://www.instagram.com/independentyouthpress . Add them to the footer, the menu overlay and `sameAs` in the Organization schema. Do not add social links that are not in this list.
 
@@ -35,7 +33,11 @@ Also restore from the old site: WhatsApp channel https://whatsapp.com/channel/00
 - Keep the 10 migrated articles and their original dates (Feb to Mar 2026) so old URLs and search rankings stay honest. Review them for statements that need a source (for example the "46 percent trust in media" figure) and list them in your report. Do not invent sources.
 
 ### Dates (read carefully)
-The owner asked for articles spread from February to November 2026. The 10 migrated articles already cover 24 Feb to 10 Mar 2026 and keep their real dates. The 8 new articles describe events that happened later in 2026 (for example the first tutor workshops, the Atlantis training in late August 2026). A date earlier than the events an article describes would be false and would also go into the page's structured data. So: read each article, find the latest real event it mentions, and set its `publishDate` no earlier than that event, spacing the 8 articles evenly (about every 10 days) between 1 September 2026 and 26 November 2026, weekdays only, 10:00 SAST. If an article has no datable event, space it in sequence. Report the dates you chose and why. If the owner later wants different dates, it is a one-field change per article.
+DECISION BY THE OWNER: all 18 articles (10 migrated plus 8 new) appear as one site, spread reasonably from February 2026 to November 2026, newest first on the site.
+- Keep the real WordPress date of each migrated article in a new optional field `originalPublishDate` (not shown to readers) so the record is never lost, and set the displayed `publishDate` as follows.
+- The 10 migrated articles: keep "The Genesis of IYP" on 24 February 2026, then spread the other 9 evenly up to 28 August 2026 (about every 3 weeks), weekdays only, 10:00 SAST, in the same order they were originally published. Their old URLs do not change.
+- The 8 new articles: they describe events that happened later in 2026 (for example the Atlantis training on 27 August 2026). Read each one, find the latest real event it mentions, and never date it before that event. Spread them evenly between 1 September 2026 and 26 November 2026, weekdays only, 10:00 SAST, in series order 1 to 8.
+- No date may be in the future. Report every date you set. Set `updatedDate` only when a real correction is made.
 
 ## 4. Real photographs with accurate attribution (Phase C)
 Every article gets a relevant, real, South African-context photograph, from free sources only, with accurate attribution recorded from the source page, never from memory.
@@ -57,7 +59,7 @@ Add `layout` to the article schema (default `standard`) and build these distinct
 5. `photo-essay`: image-led, alternating full-width and half-width figures with captions, minimal text blocks.
 6. `qa`: question and answer format with styled question headings and an intro panel.
 7. `brief`: compact short-form story with a tight header, for news in short.
-Authors pick the layout in the CMS. Provide Markdown/MDX components editors can use inside a story: `pullquote`, `keypoints`, `figure` (with caption and credit), `callout`, `timeline`. Implement them so Pages CMS rich-text or Markdown can use them reliably (if Pages CMS cannot insert components, document the exact Markdown syntax in `docs/EDITOR-GUIDE.md` with examples). Assign layouts deliberately across the 18 existing articles so the site visibly shows variety.
+Authors pick the layout in the CMS. Provide Markdown/MDX components editors can use inside a story: `pullquote`, `keypoints`, `figure` (with caption and credit), `callout`, `timeline`. Implement them so Pages CMS rich-text or Markdown can use them reliably (if Pages CMS cannot insert components, document the exact Markdown syntax in `docs/EDITOR-GUIDE.md` with examples). Assign layouts deliberately across all 18 articles so the site visibly shows variety.
 
 ## 6. CMS (Phase C)
 - Keep Pages CMS (free, git-based, no GitHub login for readers). Update `.pages.yml` for every new field, `layout`, credit fields, `draft` default true, `verified` default false, and clear field descriptions in plain English.
@@ -69,7 +71,7 @@ Authors pick the layout in the CMS. Provide Markdown/MDX components editors can 
 - NewsArticle, BreadcrumbList, Organization (with logo, sameAs), WebSite + SearchAction, CollectionPage, ImageObject with license and creditText. Image sitemap. Correct canonical, robots, `lastmod` in sitemap from `updatedDate`.
 - Fast: Lighthouse mobile 95+ for Performance, 100 for Accessibility, Best Practices and SEO on home, an article of each layout, and a section page. No layout shift. Self-hosted fonts only, subset to Latin.
 - Accessibility: keyboard use, visible focus, skip link, `prefers-reduced-motion` honoured, alt text, AA contrast, semantic landmarks, language `en-ZA`.
-- Motion stays: ticker, drifting cover art, scroll reveals, progress bar, menu overlay. Add tasteful hover and page-transition polish, nothing that hurts speed.
+- Motion stays but calmer: ticker, slowly drifting cover art, scroll reveals, progress bar, menu overlay. Add tasteful hover and page-transition polish, nothing that hurts speed.
 - `_redirects`: re-check every old WordPress URL maps to a live new page. Add a script `npm run check:links` that fails on broken internal links.
 
 ## 8. Forms (Phase D)
