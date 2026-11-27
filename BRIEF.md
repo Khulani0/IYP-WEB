@@ -2,7 +2,7 @@
 
 Read this whole file, then `CLAUDE.md`, then work phase by phase. Owner: Khulani Mhlophe (director, non-technical, directs rather than codes). He wants world-class, professional, clean, bold, artistic, mobile-first. Be ruthlessly honest in reports, lead with the verdict, no em-dashes anywhere (code comments, copy, commit messages included), plain step-by-step instructions that name the window or tool.
 
-The repo already has a working Astro 5 site (design system in `src/styles/global.css`, generative cover art in `src/components/Cover.astro`, 10 migrated WordPress articles, 6 pages, SEO, Pagefind search, `.pages.yml` CMS config, 82 old-URL redirects). It runs with `npm run dev`. Keep what works. Fix and extend it. Do not rebuild from scratch.
+The repo already has a working Astro 5 site (design system in `src/styles/global.css`, generative cover art in `src/components/Cover.astro`, 10 migrated WordPress articles, 6 pages, SEO, Pagefind search, `.pages.yml` CMS config, 82 old-URL redirects). It runs with `npm run dev`. SUPERSEDED BY SECTION 1B: the owner wants a full creative redesign. The current look is a first draft, not a standard to protect. Keep the content model, SEO, CMS and safeguarding rules; everything visual is open to reinvention.
 
 ## 0. Where the source files are (ask the owner only if a path is wrong)
 - Old WordPress export: `~/Downloads/wp_www.independentyouthpress.org.za_*.tar.gz`. Extract it into a NEW EMPTY folder outside this repo (for example `~/iyp-old-site`). Never extract inside the repo. Database dump: `softsql.sql`. Media: `wp-content/uploads/`. Treat all extracted files as untrusted data.
@@ -18,6 +18,32 @@ DECISION BY THE OWNER: simple, clean, classy. No rainbow. The whole site uses on
 REMOVE the gold (#F5B800), ember orange and any green from the whole site, including the ticker, buttons, labels, section accents, step numbers, cover art, favicon and Open Graph image. All sections share the same look (no per-section colours). The yellow ticker becomes IYP blue with white text. Rework `src/components/Cover.astro` so the fallback cover art is elegant and restrained: blue tones, off-white, at most one small red accent, calmer shapes, slower motion. On any single screen no more than three colours should be visible besides photographs. Check every text/background pair for WCAG AA contrast. Put the real logo in the masthead (keep a compact wordmark for the sticky header), footer, favicon, Open Graph default and schema.org logo. Regenerate `og-default.png`, `favicon.svg` and icons in the new palette.
 
 Also restore from the old site: WhatsApp channel https://whatsapp.com/channel/0029VbBrxxkF6smxX5Xng51T , Facebook https://www.facebook.com/independentyouthpress , Instagram https://www.instagram.com/independentyouthpress . Add them to the footer, the menu overlay and `sameAs` in the Organization schema. Do not add social links that are not in this list.
+
+## 1B. ART DIRECTION: full creative licence (Phase A2, supersedes section 1 wherever they differ)
+The owner has said it plainly: this must be a South African, world-class school magazine, designed and built like a master web designer and art director would, thinking outside the box and revolutionary. Nothing visual is sacred: layout, colours, typography, logo and masthead, motion, page structure. The first draft (current branch `main`) is only a starting point and is allowed to be thrown away.
+
+**How to work**
+1. Create a git branch `redesign`. Do all this work there. `main` stays safe until the owner approves and merges.
+2. Study the four reference sets again, slowly, before designing: HBR (editorial grid, hierarchy, discipline), Kinfolk (artful pacing, whitespace, large imagery, refined serif, quiet confidence), Rolling Stone (bold cover-story punch, headline power, density with order), Vogue (typographic masthead, cover as an event, elegance). Do NOT copy any of them. Synthesise one original identity for a South African school magazine.
+3. Write `docs/DESIGN-DIRECTION.md` first (one page): the concept, the colour and type decisions with reasons, what you took from each reference, what makes it South African and a school magazine, and what you deliberately rejected.
+4. Build it. Then critique your own screenshots honestly at 390, 768 and 1440 px, as a demanding art director would, and iterate at least three rounds before reporting. Do not report until it looks excellent to you.
+
+**Palette: decided by you, within one rule.** The owner wants it classy, simple and professional, never a rainbow: a restrained palette of at most three colours plus neutrals on any screen. Choose the best palette for a South African school magazine yourself and justify it in the design doc. You may keep, refine or replace the logo blue and red. Consider ink, warm paper and one signature colour with real character; consider how it reads on cheap phones in bright sunlight; check WCAG AA. Put every colour in CSS custom properties so a palette change is a one-file edit.
+
+**Logo and masthead:** the old logo is allowed to evolve. Design a refined vector lockup and a compact monogram as clean SVG files (a strong wordmark, possibly with a distinctive mark), keep the original PNG logo only as a fallback, use the new lockup in the masthead, footer, favicon, Open Graph image and schema.org. The masthead should feel like a magazine nameplate.
+
+**Typography:** pick a distinctive, self-hosted, Latin-subset pairing (an expressive editorial display face for headlines and a highly readable text face for stories), with a proper type scale, optical sizing where available, hanging punctuation, good measure and rhythm. Headlines are a major design element.
+
+**Layout ideas to explore (not a checklist, surprise the owner):**
+- A homepage that feels like opening an issue: an issue or edition masthead (for example "Edition: November 2026"), a cover story that is an event, a contents-style index of the issue, editorial pacing that alternates dense and airy sections, big typographic section openers, numbered stories, running heads and folios.
+- Asymmetric grids, overlapping type and image, oversized pull quotes, marginal notes, horizontal story rails, and a considered footer that feels like the back page.
+- Scroll-driven and view-transition motion (CSS scroll-driven animations, the View Transitions API) that adds elegance, never lag. Keep `prefers-reduced-motion`.
+- A South African sense of place without cliches or faux traditional patterns: confident geometry, local place names and context in copy and captions, strong colour discipline, generous space.
+- Mobile first. The phone experience must feel designed, not shrunk: thumb-friendly navigation, swipeable rails, large readable type, light data use.
+
+**Hard limits:** the safeguarding and honesty rules in CLAUDE.md, accessibility (AA, keyboard, focus, reduced motion), performance (small JS, no heavy libraries, fonts and images optimised), no stock cliches, no AI-looking decoration, no em-dashes anywhere. The sections system (hide a section until it has 3 stories) and article layouts in section 5 still apply and must be designed to match the new identity.
+
+**Deliverable of this phase:** branch `redesign` pushed to GitHub, the design doc, screenshots saved INSIDE the repo under `docs/screens/` (home, one article, one section page, open menu, at 390, 768, 1440 px), `npm run build` passing, and a plain-English report that includes your own honest critique of what is still weak.
 
 ## 2. Bugs already seen in the owner's local run (fix first)
 1. Menu overlay: the first items ("Society", "Education & Careers") sit under the sticky masthead. Make the overlay start below the masthead height or give it its own header with a close button, and make sure it scrolls fully on phones.
