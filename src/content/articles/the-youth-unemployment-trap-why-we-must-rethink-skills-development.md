@@ -2,7 +2,8 @@
 title: "The Youth Unemployment Trap: Why We Must Rethink Skills Development"
 dek: "Young people often leave school with certificates but without hands-on experience. Why skills development needs rethinking, and where student journalism fits in."
 section: education
-publishDate: 2026-02-24T19:39:41+02:00
+publishDate: 2026-05-18T10:00:00+02:00
+originalPublishDate: 2026-02-24T19:39:41+02:00
 byline: "IYP Editorial Desk"
 tags: ["youth unemployment", "skills development"]
 featured: false

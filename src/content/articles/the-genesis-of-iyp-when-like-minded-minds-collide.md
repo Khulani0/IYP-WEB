@@ -2,7 +2,8 @@
 title: "The Genesis of IYP: When Like-Minded Minds Collide"
 dek: "The Independent Youth Press began as a conversation about local problems and young voices that go unheard. This is how that idea grew into a student newsroom."
 section: inside-iyp
-publishDate: 2026-02-24T11:52:06+02:00
+publishDate: 2026-02-24T10:00:00+02:00
+originalPublishDate: 2026-02-24T11:52:06+02:00
 byline: "IYP Editorial Desk"
 tags: ["IYP", "origin story"]
 featured: false

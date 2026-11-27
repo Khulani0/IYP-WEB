@@ -2,7 +2,8 @@
 title: "Overcoming the Data Barrier: Designing for Township Realities"
 dek: "Data is expensive and connections are unreliable for many families. IYP was planned from the start to stay light, simple and fair for every learner."
 section: tech-media
-publishDate: 2026-02-24T19:57:13+02:00
+publishDate: 2026-07-17T10:00:00+02:00
+originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
 tags: ["data costs", "access", "townships"]
 featured: false

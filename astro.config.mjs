@@ -7,5 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap()],
+  // Show text exactly as written: no automatic curly quotes, and no turning -- into a dash.
+  markdown: { smartypants: false },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
 });

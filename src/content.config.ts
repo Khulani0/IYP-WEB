@@ -11,6 +11,8 @@ const articles = defineCollection({
     section: z.enum(sections),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    // Real first publication date on the old WordPress site. Kept for the record, never shown to readers.
+    originalPublishDate: z.coerce.date().optional(),
     byline: z.string().default('IYP Editorial Desk'),
     school: z.string().optional(),
     tags: z.array(z.string()).default([]),

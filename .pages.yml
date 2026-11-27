@@ -37,6 +37,7 @@ content:
             - { value: inside-iyp, label: Inside IYP }
       - { name: publishDate, label: Publish date and time, type: date, options: { time: true }, required: true, description: 'Set the real date. Articles dated in the future stay hidden until that moment (after the next build).' }
       - { name: updatedDate, label: Updated date (only after a correction), type: date, options: { time: true } }
+      - { name: originalPublishDate, label: Original date on the old website (do not change), type: date, options: { time: true }, description: 'Only for stories moved from the old WordPress site. Records when the story first went live there. Not shown to readers. Leave empty for new stories.' }
       - { name: byline, label: Byline, type: string, default: 'IYP Editorial Desk', description: 'Use the first name and surname initial a learner and parent have consented to. Never publish anonymously.' }
       - { name: school, label: School (optional), type: string }
       - { name: tags, label: Tags, type: string, list: true, description: '2 to 5 specific tags.' }

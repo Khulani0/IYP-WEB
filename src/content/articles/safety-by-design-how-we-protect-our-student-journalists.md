@@ -2,7 +2,8 @@
 title: "Safety by Design: How We Protect Our Student Journalists"
 dek: "Safety comes first. How IYP keeps learners reporting close to home, protects their privacy and sets clear boundaries around what they cover."
 section: inside-iyp
-publishDate: 2026-02-24T19:52:19+02:00
+publishDate: 2026-06-26T10:00:00+02:00
+originalPublishDate: 2026-02-24T19:52:19+02:00
 byline: "IYP Editorial Desk"
 tags: ["safeguarding", "child safety"]
 featured: false

@@ -2,7 +2,8 @@
 title: "Inside the IYP Newsroom; From Pitch to Publication"
 dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to teacher review, editor verification and publication."
 section: inside-iyp
-publishDate: 2026-02-24T19:47:26+02:00
+publishDate: 2026-06-08T10:00:00+02:00
+originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
 tags: ["newsroom", "editorial process"]
 featured: false
