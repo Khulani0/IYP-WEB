@@ -1,11 +1,12 @@
 ---
 title: "What We Will Measure, and What We Will Not Promise"
 dek: "Why we have set no numerical targets, what we will count and track, and the outcomes we will not claim to measure in our first two years."
+layout: opinion
 section: inside-iyp
 publishDate: 2026-11-19T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["evaluation", "impact", "misinformation"]
-featured: false
 pullquote: "We would rather publish a modest finding we can defend than a large one we cannot."
 verified: false
 editor: "IYP Editorial Desk"

@@ -1,12 +1,13 @@
 ---
 title: "Building Portfolios, Not Just Passing Grades"
 dek: "Marks matter, but young people are also asked what they have actually done. IYP helps learners build a portfolio of real, published work."
+layout: standard
 section: education
 publishDate: 2026-04-14T10:00:00+02:00
 originalPublishDate: 2026-02-24T12:38:51+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["portfolios", "skills", "learners"]
-featured: false
 verified: true
 editor: "IYP Editorial Desk"
 draft: false

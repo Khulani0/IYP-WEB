@@ -1,15 +1,57 @@
 ---
 title: "Overcoming the Data Barrier: Designing for Township Realities"
 dek: "Data is expensive and connections are unreliable for many families. IYP was planned from the start to stay light, simple and fair for every learner."
+layout: photo-essay
 section: tech-media
 publishDate: 2026-08-14T10:00:00+02:00
 originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["data costs", "access", "townships"]
-featured: false
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/khayelitsha-aerial.jpg"
+coverAlt: "Aerial view of Khayelitsha stretching towards the sea, with mountains in the distance."
+coverCredit: "Kno-Biesdorf"
+coverSource: "https://commons.wikimedia.org/wiki/File:2018_02_28_Luftbild-Khayelitsha.jpg"
+coverLicence: "CC BY-SA 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+coverCaption: "Khayelitsha from the air."
+coverFocus: "50% 60%"
+gallery:
+  - src: "../../../photos/khayelitsha-lookout-hill.jpg"
+    alt: "Rows of houses in Ilitha Park seen from a hill, with mountains on the horizon."
+    credit: "FreddieA"
+    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha_Lookout-Hill_Ilitha-Park.jpg"
+    licence: "CC BY-SA 3.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    caption: "Ilitha Park, Khayelitsha, seen from Lookout Hill."
+    wide: true
+  - src: "../../../photos/khayelitsha-n2.jpg"
+    alt: "Homes and power lines beside a main road in Khayelitsha."
+    credit: "Olga Ernst"
+    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha_at_N2_road,_Cape_Town_(2015).jpg"
+    licence: "CC BY-SA 4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    caption: "Homes and power lines beside the N2 in Khayelitsha, 2015."
+    wide: false
+  - src: "../../../photos/khayelitsha-road-signs.jpg"
+    alt: "Road signs at a junction in Khayelitsha pointing to nearby neighbourhoods."
+    credit: "KeMang??"
+    source: "https://commons.wikimedia.org/wiki/File:Road_signs_in_Khayelitsha_03.jpg"
+    licence: "CC0"
+    licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    caption: "Road signs in Khayelitsha pointing to nearby neighbourhoods."
+    wide: false
+  - src: "../../../photos/khayelitsha-baden-powell-drive.jpg"
+    alt: "Closely built homes along Baden Powell Drive in Khayelitsha."
+    credit: "Olga Ernst"
+    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha,_Baden_Powell_Drive_(South_Africa).jpg"
+    licence: "CC BY-SA 4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    caption: "Khayelitsha along Baden Powell Drive, 2019."
+    wide: true
 ---
 In many parts of South Africa, access to the internet is not always easy. For some families, data is expensive. For others, connection can be slow or unreliable. This is a reality that affects how people learn, work, and stay informed.
 

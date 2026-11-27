@@ -1,11 +1,12 @@
 ---
 title: "What We Need, and How You Can Help"
 dek: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues, people to spread the word and money for running costs."
+layout: standard
 section: inside-iyp
 publishDate: 2026-11-26T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["volunteers", "support", "writing competition"]
-featured: false
 pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
 verified: false
 editor: "IYP Editorial Desk"

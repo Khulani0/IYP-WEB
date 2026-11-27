@@ -1,9 +1,9 @@
-# Design direction: The Edition
+# Design direction: The Magazine
 
 ## The concept
-Independent Youth Press should feel like a school magazine you could hold, not a news app. The website behaves like a printed edition. It has a nameplate across the top, a cover story that is an event, a contents page, numbered stories, running heads and a back page. Each month the newest stories form "the edition" (for example "The November 2026 edition"), so the front page changes the way a magazine does: one cover, one contents list, then the rest of the magazine.
+Independent Youth Press should feel like a school magazine you could hold, not a news app. The website borrows the parts of a printed magazine that help a reader: a nameplate across the top, a cover story that is an event, a contents list of the latest stories, numbered stories, running heads and a back page. There are no issues or editions: the front page simply leads with the editor's chosen cover story (or the newest one) and the latest stories follow.
 
-It is built on typography rather than decoration. Until real photographs arrive, every story without a photo gets a typographic cover: its story number set very large, the way a magazine prints a numeral on a section opener. Nothing is invented and nothing looks generated.
+It is built on typography and real South African photographs, never decoration. Stories without a suitable photograph get a typographic cover (the story number set large, the way a magazine sets a numeral on a section opener). Nothing is invented and nothing looks generated.
 
 ## Colour: three colours, used with intent
 | Role | Colour | Why |
@@ -40,6 +40,14 @@ All three fonts are self-hosted, Latin subset and variable, with about 165 KB of
 - Large type that holds up in sunlight.
 - A thumb bar at the bottom of the screen on phones (Contents, Search, Register).
 - Every story carries the publishing promise: written by a learner, signed off by a teacher, verified by an editor.
+
+## Movement and texture (Phase C)
+- Stories move, quietly: the cover photograph zooms very slowly; "More stories" drift sideways and stop on hover, on keyboard focus, on touch and with a Pause button; cards rise into place as you scroll; feature heroes and section photographs move with a light parallax; page changes cross-fade.
+- Backgrounds: a fine paper grain on every page, section doors printed as navy-and-paper duotones, and very large cropped italic type set faintly behind sections.
+- Everything that moves stops for readers who ask their device for reduced motion, and the drifting rail becomes a plain sideways-scrolling row.
+
+## Photographs
+Only real photographs taken in South Africa, from Wikimedia Commons (CC0, CC BY, CC BY-SA), each checked on its source page for place and licence, labelled "Illustration" and credited under the photo and on /photo-credits/. Never identifiable children, never anything that could look like IYP learners, tutors, schools or events, and no brand-led images. See photos/SOURCES.json for the record of every file.
 
 ## Deliberately rejected
 Flags, beadwork, "rainbow nation" palettes and faux traditional patterns. Stock photos of smiling children. Gradients, glassmorphism and blob illustrations. The busy circles cover art from the first draft. Gold and orange. Anything that moves without a reason. Motion is limited to page cross-fades (View Transitions), scroll-linked reveals (pure CSS) and a pausable headline ticker, and all of it switches off for reduced-motion users.

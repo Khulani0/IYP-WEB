@@ -1,14 +1,23 @@
 ---
 title: "Their Own Words: Why Learners Write Without AI"
 dek: "Learners who enter our competition will declare that they used no AI tools to write their work. Why we ask, and how we plan to handle doubt fairly."
+layout: opinion
 section: inside-iyp
 publishDate: 2026-11-05T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["AI", "writing competition", "originality"]
-featured: false
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/student-notes-phone.jpg"
+coverAlt: "A man photographs notes on a classroom chalkboard with his phone."
+coverCredit: "Kabelo bokaba"
+coverSource: "https://commons.wikimedia.org/wiki/File:How_Students_Take_Notes_These_Days.jpg"
+coverLicence: "CC BY-SA 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+coverCaption: "Taking notes with a phone, South Africa."
+coverFocus: "60% 40%"
 ---
 When a learner enters our competition, she will be asked to declare that the work is her own and that she used no AI tools to write it.
 

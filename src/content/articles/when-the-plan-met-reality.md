@@ -1,15 +1,24 @@
 ---
 title: "When the Plan Met Reality"
 dek: "After we trained four tutors at two partner branches, one tutor started studying and one centre was being renovated. What the delay has taught us about how a programme can break."
+layout: feature
 section: inside-iyp
 publishDate: 2026-10-16T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["pilot", "tutors", "access"]
-featured: false
 pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/muizenberg-seawall-construction.jpg"
+coverAlt: "Construction machines working on a seawall at the edge of Muizenberg Beach, below the mountain."
+coverCredit: "Husskeyy"
+coverSource: "https://commons.wikimedia.org/wiki/File:Muizenberg_Beach_Seawall_Construction,_August_2026_(1).jpg"
+coverLicence: "CC BY-SA 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+coverCaption: "Seawall construction at Muizenberg Beach, August 2026."
+coverFocus: "50% 50%"
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 

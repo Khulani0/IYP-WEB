@@ -8,16 +8,17 @@
 
   // Contents overlay: above everything, own Close button, focus kept inside while open.
   var openers = d.querySelectorAll('[data-menu-open]'), opener = null;
-  function setMenu(open, restore) {
+  // Keyboard users land on Close; mouse and touch users get focus on the panel itself, so no focus ring flashes.
+  function setMenu(open, restore, byKeyboard) {
     ov.classList.toggle('open', open);
     openers.forEach(function (b) { b.setAttribute('aria-expanded', open); });
     d.body.classList.toggle('menu-open', open);
-    if (open) setTimeout(function () { closeBtn && closeBtn.focus(); }, 60);
-    else if (restore !== false && opener) opener.focus();
+    if (open) setTimeout(function () { (byKeyboard && closeBtn ? closeBtn : ov).focus({ preventScroll: true }); }, 60);
+    else if (restore !== false && opener) opener.focus({ preventScroll: true });
   }
   if (ov) {
-    openers.forEach(function (b) { b.addEventListener('click', function () { opener = b; setMenu(true); }); });
-    if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
+    openers.forEach(function (b) { b.addEventListener('click', function (e) { opener = b; setMenu(true, true, e.detail === 0); }); });
+    if (closeBtn) closeBtn.addEventListener('click', function (e) { setMenu(false, e.detail === 0); });
     d.addEventListener('keydown', function (e) {
       if (!ov.classList.contains('open')) return;
       if (e.key === 'Escape') { setMenu(false); return; }
@@ -30,13 +31,23 @@
     ov.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
   }
 
-  // Ticker pause control.
-  var tk = d.getElementById('ticker'), tp = d.getElementById('ticker-pause');
-  if (tk && tp) tp.addEventListener('click', function () {
-    var p = tk.classList.toggle('paused');
-    tp.setAttribute('aria-pressed', p);
-    tp.setAttribute('aria-label', p ? 'Play the moving headlines' : 'Pause the moving headlines');
+  // Pause controls for everything that moves by itself (the headline ticker and the drifting stories).
+  d.querySelectorAll('[data-pause]').forEach(function (btn) {
+    var box = d.getElementById(btn.getAttribute('data-pause')), label = btn.getAttribute('aria-label') || '';
+    var state = btn.querySelector('.drift-state');
+    btn.addEventListener('click', function () {
+      var p = box.classList.toggle('paused');
+      btn.setAttribute('aria-pressed', p);
+      btn.setAttribute('aria-label', p ? label.replace('Pause', 'Play') : label.replace('Play', 'Pause'));
+      if (state) state.textContent = p ? 'Play' : 'Pause';
+    });
   });
+  // Touch pauses the drifting stories, and they resume a moment after the finger lifts.
+  var drift = d.getElementById('drift'), resume;
+  if (drift) {
+    drift.addEventListener('touchstart', function () { clearTimeout(resume); drift.classList.add('touching'); }, { passive: true });
+    drift.addEventListener('touchend', function () { resume = setTimeout(function () { drift.classList.remove('touching'); }, 2500); }, { passive: true });
+  }
 
   // Horizontal rails: arrows and edge fade follow the scroll position.
   d.querySelectorAll('[data-rail]').forEach(function (sc) {

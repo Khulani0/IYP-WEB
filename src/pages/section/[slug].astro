@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import IndexList from '../../components/IndexList.astro';
@@ -26,7 +27,7 @@ const jsonLd = [{
   {lead ? (
     <div class="wrap">
       <a class="s-lead" href={`/articles/${lead.id}/`}>
-        <div class="frame">{lead.data.cover ? <img src={lead.data.cover} alt={lead.data.coverAlt ?? ''} style="width:100%;height:100%;object-fit:cover" /> : <Cover slug={lead.id} n={nums.get(lead.id)} date={lead.data.publishDate} />}</div>
+        <div class="frame">{lead.data.cover ? <Picture src={lead.data.cover} alt={lead.data.coverAlt ?? ''} formats={['avif', 'webp']} widths={[480, 800, 1200].filter((w) => w <= lead.data.cover!.width)} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" style={`object-position:${lead.data.coverFocus}`} /> : <Cover slug={lead.id} n={nums.get(lead.id)} section={lead.data.section} />}</div>
         <div>
           <p class="cap kicker" style="margin:0">Latest in {s.name} · No. {nums.get(lead.id)}</p>
           <h2>{lead.data.title}</h2>

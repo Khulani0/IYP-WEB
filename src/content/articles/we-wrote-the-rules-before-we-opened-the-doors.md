@@ -1,11 +1,12 @@
 ---
 title: "We Wrote the Rules Before We Opened the Doors"
 dek: "A learner can enter our writing competition without her school's permission, but not without her parent's. How the law on children's information shaped our rules."
+layout: standard
 section: inside-iyp
 publishDate: 2026-10-23T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["parental consent", "child safeguarding", "data privacy", "writing competition"]
-featured: false
 verified: false
 editor: "IYP Editorial Desk"
 draft: false

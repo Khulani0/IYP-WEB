@@ -1,9 +1,18 @@
 ---
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Card from '../../components/Card.astro';
-import Cover from '../../components/Cover.astro';
-import { allArticles, fmtDate, readMinutes, storyNumbers } from '../../lib/articles';
+import Standard from '../../layouts/article/Standard.astro';
+import Feature from '../../layouts/article/Feature.astro';
+import Opinion from '../../layouts/article/Opinion.astro';
+import Explainer from '../../layouts/article/Explainer.astro';
+import PhotoEssay from '../../layouts/article/PhotoEssay.astro';
+import Qa from '../../layouts/article/Qa.astro';
+import Brief from '../../layouts/article/Brief.astro';
+import Verified from '../../components/article/Verified.astro';
+import Share from '../../components/article/Share.astro';
+import Related from '../../components/article/Related.astro';
+import { allArticles, readMinutes, storyNumbers } from '../../lib/articles';
 import { SITE, sectionBySlug } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
@@ -13,25 +22,28 @@ const { a } = Astro.props;
 const d = a.data;
 // Honesty check: a pull quote must appear in the story word for word.
 if (d.pullquote && !(a.body ?? '').includes(d.pullquote)) throw new Error(`Pull quote for "${a.id}" is not in the story text word for word.`);
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
 const sec = sectionBySlug(d.section);
 const all = await allArticles();
 const nums = await storyNumbers();
 const n = nums.get(a.id);
-const related = [...all.filter((x) => x.id !== a.id && x.data.section === d.section), ...all.filter((x) => x.id !== a.id && x.data.section !== d.section)].slice(0, 4);
+const related = [...all.filter((x) => x.id !== a.id && x.data.section === d.section), ...all.filter((x) => x.id !== a.id && x.data.section !== d.section)].slice(0, 6);
 const url = `${SITE.url}/articles/${a.id}/`;
 const title = d.seoTitle ?? d.title;
 const desc = d.seoDescription ?? d.dek;
 const mins = readMinutes(a.body);
-const image = d.cover ? new URL(d.cover, SITE.url).toString() : undefined;
+const og = d.cover ? await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
+const image = og ? new URL(og.src, SITE.url).toString() : undefined;
+const author = d.authorType === 'staff'
+  ? { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url }
+  : { '@type': 'Person', name: d.byline };
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'NewsArticle', mainEntityOfPage: url, headline: d.title, description: desc,
     datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
     articleSection: sec.name, inLanguage: 'en-ZA', timeRequired: `PT${mins}M`,
-    ...(image ? { image: [image] } : {}),
-    author: d.byline.startsWith('IYP') ? { '@type': 'Organization', name: d.byline, url: SITE.url } : { '@type': 'Person', name: d.byline },
-    publisher: { '@id': SITE.url + '/#org' },
+    ...(image ? { image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, creditText: d.coverCredit, license: d.coverLicenceUrl ?? d.coverSource, acquireLicensePage: d.coverSource, caption: d.coverAlt }] } : {}),
+    author, publisher: { '@id': SITE.url + '/#org' },
     keywords: d.tags.join(', ') || undefined,
   },
   {
@@ -42,54 +54,13 @@ const jsonLd = [
     ],
   },
 ];
-const enc = encodeURIComponent;
+const L = { standard: Standard, feature: Feature, opinion: Opinion, explainer: Explainer, 'photo-essay': PhotoEssay, qa: Qa, brief: Brief }[d.layout];
 ---
 <Base title={title} description={desc} path={`/articles/${a.id}/`} type="article" {image} publishDate={d.publishDate} updatedDate={d.updatedDate} section={sec.name} {jsonLd} progress>
-  <article data-article>
-    <header class="a-head wrap">
-      <p class="runhead cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit" aria-hidden="true">·</span><span class="credit">No. {n}</span></p>
-      <h1>{d.title}</h1>
-      <p class="dek">{d.dek}</p>
-      <p class="credit cap">By <b>{d.byline}</b>{d.school && <> · {d.school}</>} · <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time> · {mins} min read</p>
-    </header>
-    <div class="wrap">
-      <figure style="margin:0">
-        <div class="a-art">{d.cover ? <img src={d.cover} alt={d.coverAlt ?? ''} fetchpriority="high" /> : <Cover slug={a.id} n={n} date={d.publishDate} />}</div>
-        {d.coverCredit && <figcaption class="cap credit" style="margin-top:10px">{d.coverCredit}</figcaption>}
-      </figure>
-      <div class="a-grid">
-        <aside class="a-margin" aria-label="About this story">
-          <dl>
-            <dt class="cap credit">Section</dt><dd><a class="dd-link" href={`/section/${sec.slug}/`}>{sec.name}</a></dd>
-            <dt class="cap credit">Story</dt><dd>No. {n}</dd>
-            <dt class="cap credit">Published</dt><dd>{fmtDate(d.publishDate)}</dd>
-            {d.updatedDate && <><dt class="cap credit">Updated</dt><dd>{fmtDate(d.updatedDate)}</dd></>}
-            <dt class="cap credit">Reading time</dt><dd>{mins} minutes</dd>
-          </dl>
-        </aside>
-        <div class="a-body" data-pagefind-body><Content /></div>
-      </div>
-    </div>
-    {d.verified && (
-      <aside class="verified wrap" aria-label="Verification">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="17"/><path d="m12 20.5 5.5 5.5L28 14.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><span class="cap">Verified by IYP editors</span><p>This story was checked for accuracy and fairness by {d.editor} before publication, in line with our <a href="/editorial-ethics-policy/">editorial ethics policy</a>.</p></div>
-      </aside>
-    )}
-    <div class="share wrap cap">
-      <span class="credit">Share</span>
-      <a href={`https://wa.me/?text=${enc(d.title + ' ' + url)}`} rel="noopener" target="_blank">WhatsApp</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} rel="noopener" target="_blank">Facebook</a>
-      <a href={`https://x.com/intent/post?text=${enc(d.title)}&url=${enc(url)}`} rel="noopener" target="_blank">X</a>
-      <button type="button" data-copy={url}>Copy link</button>
-    </div>
+  <article data-article class={`layout-${d.layout}`}>
+    <L {a} {n} {sec} {mins} {Content} {headings} />
+    <Verified d={d} />
+    <Share title={d.title} {url} />
   </article>
-  {related.length > 0 && (
-    <section class="more opener alt" aria-labelledby="more">
-      <div class="wrap">
-        <div class="opener-head"><div><p class="cap kicker" style="margin:0 0 12px">Keep reading</p><h2 id="more">More from IYP</h2></div></div>
-        <div class="rail" id="rail-more" data-rail tabindex="0" role="region" aria-label="More stories, scroll sideways">{related.map((r) => <Card a={r} n={nums.get(r.id)} />)}</div>
-      </div>
-    </section>
-  )}
+  <Related {related} {nums} />
 </Base>

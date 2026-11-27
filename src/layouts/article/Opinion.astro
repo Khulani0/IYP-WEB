@@ -1,0 +1,26 @@
+---
+// opinion: large first-person headline, narrow column, the big pull quote up front, no hero crop,
+// and a byline block. Never shows portraits of minors.
+import Photo from '../../components/Photo.astro';
+import { fmtDate } from '../../lib/articles';
+const { a, sec, mins, Content } = Astro.props;
+const d = a.data;
+---
+<header class="o-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Comment</span></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+</header>
+<div class="wrap o-grid">
+  <aside class="o-byline">
+    <p class="cap credit">Written by</p>
+    <p class="o-name">{d.byline}</p>
+    {d.school && <p class="credit">{d.school}</p>}
+    <p class="cap credit" style="margin-top:14px">{fmtDate(d.publishDate)} · {mins} min read</p>
+  </aside>
+  <div class="o-col">
+    {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
+    {d.cover && <Photo src={d.cover} alt={d.coverAlt} credit={d.coverCredit} source={d.coverSource} licence={d.coverLicence} licenceUrl={d.coverLicenceUrl} caption={d.coverCaption} focus={d.coverFocus} sizes="(min-width: 900px) 620px, 100vw" widths={[480, 800, 1240]} eager class="o-img" />}
+    <div class="a-body o-body" data-pagefind-body><Content /></div>
+  </div>
+</div>

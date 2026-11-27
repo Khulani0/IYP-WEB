@@ -1,15 +1,21 @@
 ---
 title: "Inside the IYP Newsroom; From Pitch to Publication"
 dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to teacher review, editor verification and publication."
+layout: explainer
 section: inside-iyp
 publishDate: 2026-06-26T10:00:00+02:00
 originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["newsroom", "editorial process"]
-featured: false
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
+keypoints:
+  - "A story starts as an idea a learner brings to the group."
+  - "The Teacher Champion decides if the idea is suitable and safe."
+  - "The teacher reviews the first draft, then an IYP editor checks it."
+  - "There is no direct posting: every story goes learner, teacher, then editor."
 ---
 How does IYP actually work? It is a fair question. When people hear that school learners are involved in reporting stories, they want to know what the process looks like and how everything is managed. There is a clear structure behind every story that appears on the platform. Nothing is rushed, and nothing goes straight online without being checked.
 

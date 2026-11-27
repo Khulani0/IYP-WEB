@@ -1,14 +1,23 @@
 ---
 title: "Could Someone Else Teach This? Our First Tutor Workshops"
 dek: "In August 2026 IYP ran the same four-hour tutor workshop twice. Both times the question was the same: could someone other than the person who wrote the course teach it?"
+layout: feature
 section: inside-iyp
 publishDate: 2026-10-09T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["tutor training", "curriculum", "pilot"]
-featured: false
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/cape-town-library-computer-lab.jpg"
+coverAlt: "Rows of computer desks in a large, bright library computer room."
+coverCredit: "Derek J Moore"
+coverSource: "https://commons.wikimedia.org/wiki/File:Computer_Lab_-_Cape_town_Central_Library.jpg"
+coverLicence: "CC BY 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
+coverCaption: "A public library computer room in Cape Town."
+coverFocus: "50% 55%"
 ---
 In August 2026, I ran the same workshop twice, on two different days, at two different partner branches. The two sessions were less than two weeks apart. Each lasted about four hours, and each had two tutors.
 

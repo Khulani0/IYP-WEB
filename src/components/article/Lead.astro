@@ -1,0 +1,11 @@
+---
+// The article's lead visual: the credited cover photograph, or the typographic cover when there is none.
+import Photo from '../Photo.astro';
+import Cover from '../Cover.astro';
+interface Props { a: any; n?: number; sizes?: string; cls?: string; eager?: boolean; }
+const { a, n, sizes = '(min-width: 1360px) 1280px, 100vw', cls = 'a-art', eager = true } = Astro.props;
+const d = a.data;
+---
+{d.cover
+  ? <Photo src={d.cover} alt={d.coverAlt} credit={d.coverCredit} source={d.coverSource} licence={d.coverLicence} licenceUrl={d.coverLicenceUrl} caption={d.coverCaption} focus={d.coverFocus} sizes={sizes} eager={eager} class={cls} />
+  : <div class={cls}><Cover slug={a.id} n={n} section={d.section} /></div>}

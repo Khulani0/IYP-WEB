@@ -1,0 +1,12 @@
+---
+interface Props { title: string; url: string; }
+const { title, url } = Astro.props;
+const enc = encodeURIComponent;
+---
+<div class="share wrap cap">
+  <span class="credit">Share</span>
+  <a href={`https://wa.me/?text=${enc(title + ' ' + url)}`} rel="noopener" target="_blank">WhatsApp</a>
+  <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} rel="noopener" target="_blank">Facebook</a>
+  <a href={`https://x.com/intent/post?text=${enc(title)}&url=${enc(url)}`} rel="noopener" target="_blank">X</a>
+  <button type="button" data-copy={url}>Copy link</button>
+</div>

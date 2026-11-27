@@ -1,15 +1,30 @@
 ---
 title: "One Article, Ten Hours"
 dek: "Ten one-hour sessions over five weeks. Each learner carries one real story from her own community to a full article of at least 300 words, written in the tenth hour."
+layout: explainer
 section: inside-iyp
 publishDate: 2026-10-30T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["journalism course", "curriculum", "five checks"]
-featured: false
 pullquote: "We would rather a learner do the real thing once than hear about it many times."
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
+keypoints:
+  - "Ten sessions of an hour each, two a week for five weeks."
+  - "Each learner chooses one real story from where she lives and keeps it for the whole course."
+  - "The full article, at least 300 words, is written in the tenth hour."
+  - "Every piece must pass five checks before it is published."
+  - "A tutor guides, but the story and the writing belong to the learner."
+cover: "../../../photos/cape-town-library-aisle.jpg"
+coverAlt: "A long aisle between bookshelves under an iron balcony in a library."
+coverCredit: "Antony-22"
+coverSource: "https://commons.wikimedia.org/wiki/File:Cape_Town_Central_Library_interior_2018b.jpg"
+coverLicence: "CC BY-SA 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+coverCaption: "Inside a public library in central Cape Town."
+coverFocus: "50% 62%"
 ---
 In our ten-hour course, a learner writes her full article in the tenth hour, and not before.
 

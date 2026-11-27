@@ -1,0 +1,13 @@
+---
+import { fmtDate } from '../../lib/articles';
+const { d, sec, mins } = Astro.props;
+---
+<aside class="a-margin" aria-label="About this story">
+  <dl>
+    <dt class="cap credit">Section</dt><dd><a class="dd-link" href={`/section/${sec.slug}/`}>{sec.name}</a></dd>
+    <dt class="cap credit">Published</dt><dd>{fmtDate(d.publishDate)}</dd>
+    {d.updatedDate && <><dt class="cap credit">Updated</dt><dd>{fmtDate(d.updatedDate)}</dd></>}
+    <dt class="cap credit">Reading time</dt><dd>{mins} minutes</dd>
+    {d.tags.length > 0 && <><dt class="cap credit">Topics</dt><dd>{d.tags.join(', ')}</dd></>}
+  </dl>
+</aside>

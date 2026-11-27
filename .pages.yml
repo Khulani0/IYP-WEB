@@ -1,9 +1,11 @@
 # Pages CMS (https://app.pagescms.org) configuration for the IYP website.
-# Editors write and publish here. Students never log in: they submit drafts to their
-# Teacher Champion, then an IYP editor enters the verified story below.
+# Editors write and publish here. Learners never log in: they submit drafts to their
+# Teacher Champion, then an IYP editor enters the checked story below.
+# Step-by-step instructions for editors: docs/EDITOR-GUIDE.md
 media:
-  input: public/uploads
-  output: /uploads
+  # Photos are stored outside src/ and optimised by the website (AVIF and WebP, several sizes).
+  input: photos
+  output: ../../../photos
   extensions: [jpg, jpeg, png, webp]
 content:
   - name: articles
@@ -12,7 +14,7 @@ content:
     path: src/content/articles
     filename: '{primary}.md'
     view:
-      fields: [title, section, publishDate, draft]
+      fields: [title, section, layout, publishDate, draft]
       primary: title
       sort: [publishDate]
       default:
@@ -20,7 +22,7 @@ content:
         order: desc
     fields:
       - { name: title, label: Headline, type: string, required: true, description: 'Maximum 110 characters. Put the main keyword near the start.' }
-      - { name: dek, label: Standfirst (summary), type: text, required: true, description: '40 to 220 characters. Shown under the headline, on cards and in search results.' }
+      - { name: dek, label: Standfirst (summary), type: text, required: true, description: '40 to 220 characters. Shown under the headline, on cards and in search results. Only say what the story says.' }
       - name: section
         label: Section
         type: select
@@ -35,23 +37,73 @@ content:
             - { value: science, label: Science & Environment }
             - { value: sport, label: Sport }
             - { value: inside-iyp, label: Inside IYP }
-      - { name: publishDate, label: Publish date and time, type: date, options: { time: true }, required: true, description: 'Set the real date. Articles dated in the future stay hidden until that moment (after the next build).' }
+      - name: layout
+        label: Layout (how the story looks)
+        type: select
+        default: standard
+        description: 'Standard for most stories. Feature needs a strong landscape photo. Opinion for first-person pieces. Explainer adds a key points panel. Photo essay needs gallery photos. Q&A needs questions. Brief for short news.'
+        options:
+          values:
+            - { value: standard, label: Standard }
+            - { value: feature, label: Feature (big photo with headline on it) }
+            - { value: opinion, label: Opinion }
+            - { value: explainer, label: Explainer (key points panel) }
+            - { value: photo-essay, label: Photo essay }
+            - { value: qa, label: Questions and answers }
+            - { value: brief, label: In brief (short news) }
+      - name: authorType
+        label: Who wrote it
+        type: select
+        default: learner
+        description: 'Learner: a story by a learner. It can only be published after teacher sign-off and editor verification. Staff: a piece written by IYP itself.'
+        options:
+          values:
+            - { value: learner, label: A learner }
+            - { value: staff, label: IYP staff }
+      - { name: byline, label: Byline, type: string, required: true, default: 'IYP Editorial Desk', description: 'For learners: the first name and surname initial that the learner and parent agreed to. Never publish anonymously. For staff pieces: "IYP Editorial Desk" or "The Editor".' }
+      - { name: school, label: School (optional, learners only), type: string, description: 'Only if the learner and parent agreed to name the school.' }
+      - { name: publishDate, label: Publish date and time, type: date, options: { time: true }, required: true, description: 'Set the real date. Stories dated in the future stay hidden until that moment (after the next build).' }
       - { name: updatedDate, label: Updated date (only after a correction), type: date, options: { time: true } }
-      - { name: originalPublishDate, label: Original date on the old website (do not change), type: date, options: { time: true }, description: 'Only for stories moved from the old WordPress site. Records when the story first went live there. Not shown to readers. Leave empty for new stories.' }
-      - { name: byline, label: Byline, type: string, default: 'IYP Editorial Desk', description: 'Use the first name and surname initial a learner and parent have consented to. Never publish anonymously.' }
-      - { name: school, label: School (optional), type: string }
+      - { name: originalPublishDate, label: Original date on the old website (do not change), type: date, options: { time: true }, description: 'Only for stories moved from the old WordPress site. Not shown to readers. Leave empty for new stories.' }
       - { name: tags, label: Tags, type: string, list: true, description: '2 to 5 specific tags.' }
-      - { name: cover, label: Cover photo, type: image, description: 'Landscape, at least 1600 px wide. Leave empty to use IYP artwork.' }
-      - { name: coverAlt, label: Cover photo description (alt text), type: string, description: 'Describe what is in the photo. Required when a cover photo is set.' }
-      - { name: coverCredit, label: Photo credit, type: string }
-      - { name: featured, label: Feature on the front page (not used now, the newest story leads), type: boolean, default: false }
-      - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. It may be shown large on the front page. The website will not build if the sentence is not in the story exactly.' }
-      - { name: verified, label: Teacher signed off and editor verified, type: boolean, default: false, description: 'Only tick when both sign-offs are done.' }
+      - { name: cover, label: Cover photo, type: image, description: 'A real photograph taken in South Africa, at least 2000 px wide, from Wikimedia Commons (CC0, CC BY or CC BY-SA), Unsplash, Pexels or Pixabay. Leave empty to use the IYP typographic cover. If you add a photo, you must fill in the four fields below or the website will not build.' }
+      - { name: coverAlt, label: Photo description for blind readers (alt text), type: string, description: 'Describe what is in the photo in one sentence. Only name a place if the source page names it.' }
+      - { name: coverCredit, label: Photographer, type: string, description: 'Copy the photographer or author name exactly from the source page.' }
+      - { name: coverSource, label: Photo source web address, type: string, description: 'The full address of the page the photo came from, starting with https://' }
+      - { name: coverLicence, label: Photo licence, type: string, description: 'Copied from the source page, for example "CC BY-SA 4.0". Never use NC or ND licences.' }
+      - { name: coverLicenceUrl, label: Licence web address (optional), type: string }
+      - { name: coverCaption, label: Photo caption (optional), type: string, description: 'Shown under the photo after the word "Illustration". Never say or suggest it shows IYP learners, tutors, schools or events.' }
+      - { name: coverFocus, label: Photo focus point (optional), type: string, default: '50% 50%', description: 'Which part of the photo to keep when it is cropped. "50% 50%" is the centre; "50% 20%" keeps the top.' }
+      - name: gallery
+        label: Photo essay photos (only for the photo essay layout)
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image, required: true }
+          - { name: alt, label: Photo description (alt text), type: string, required: true }
+          - { name: credit, label: Photographer, type: string, required: true }
+          - { name: source, label: Source web address, type: string, required: true }
+          - { name: licence, label: Licence, type: string, required: true }
+          - { name: licenceUrl, label: Licence web address (optional), type: string }
+          - { name: caption, label: Caption (optional), type: string }
+          - { name: wide, label: Show full width, type: boolean, default: false }
+      - { name: keypoints, label: Key points (explainer layout), type: string, list: true, description: '3 to 5 short points that only restate what the story says.' }
+      - name: qa
+        label: Questions (Q&A layout)
+        type: object
+        list: true
+        description: 'Each question must be copied word for word from the story. "Before paragraph" is the number of the paragraph that answers it.'
+        fields:
+          - { name: q, label: Question, type: string, required: true }
+          - { name: before, label: Before paragraph number, type: number, required: true }
+      - { name: coverStory, label: Make this the front-page cover story, type: boolean, default: false, description: 'Tick for one story only. If no story is ticked, the newest story leads the front page.' }
+      - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. The website will not build if the sentence is not in the story exactly.' }
+      - { name: verified, label: Teacher signed off and editor verified, type: boolean, default: false, description: 'Learner stories only. Tick only when both sign-offs are done. A learner story cannot be published without this.' }
       - { name: editor, label: Verifying editor, type: string, default: 'IYP Editorial Desk' }
       - { name: seoTitle, label: Search title (optional, 70 characters max), type: string }
       - { name: seoDescription, label: Search description (optional, 165 characters max), type: text }
-      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
-      - { name: body, label: Story, type: rich-text }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true, description: 'Untick only when the story is ready to go live.' }
+      - { name: body, label: Story, type: rich-text, description: 'Paste the approved text. For pull quotes, key points, figures, callouts and timelines, use the short codes in the editor guide.' }
   - name: pages
     label: Pages
     type: collection

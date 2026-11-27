@@ -1,18 +1,22 @@
 ---
-// A numbered, contents-page style list of stories.
+// A numbered, contents-page style list of stories, optionally with small photographs.
+import { Picture } from 'astro:assets';
 import { sectionBySlug } from '../data/site';
 import { fmtShort, readMinutes, type Article } from '../lib/articles';
-interface Props { items: Article[]; nums: Map<string, number>; }
-const { items, nums } = Astro.props;
+interface Props { items: Article[]; nums: Map<string, number>; thumbs?: boolean; }
+const { items, nums, thumbs = false } = Astro.props;
 ---
-<ol class="index">
-  {items.map((a) => (
-    <li class="reveal"><a href={`/articles/${a.id}/`}>
+<ol class={`index${thumbs ? ' index--thumbs' : ''}`}>
+  {items.map((a, i) => (
+    <li class="reveal" style={`--i:${i % 2}`}><a href={`/articles/${a.id}/`}>
       <span class="no" aria-hidden="true">{nums.get(a.id)}</span>
-      <span class="cap credit">{sectionBySlug(a.data.section).name}<span class="sr">, story number {nums.get(a.id)}</span></span>
-      <h3>{a.data.title}</h3>
-      <p>{a.data.dek}</p>
-      <span class="cap credit" style="margin-top:8px"><b>{a.data.byline}</b> · <span style="white-space:nowrap">{fmtShort(a.data.publishDate)} · {readMinutes(a.body)} min</span></span>
+      <span class="ix-text">
+        <span class="cap credit">{sectionBySlug(a.data.section).name}<span class="sr">, story number {nums.get(a.id)}</span></span>
+        <h3><span class="ul">{a.data.title}</span></h3>
+        <p>{a.data.dek}</p>
+        <span class="cap credit ix-credit"><b>{a.data.byline}</b><span class="nw">{fmtShort(a.data.publishDate)} · {readMinutes(a.body)} min</span></span>
+      </span>
+      {thumbs && a.data.cover && <span class="ix-thumb"><Picture src={a.data.cover} alt="" formats={['avif', 'webp']} widths={[200, 400].filter((w) => w <= a.data.cover!.width)} sizes="120px" loading="lazy" style={`object-position:${a.data.coverFocus}`} /></span>}
     </a></li>
   ))}
 </ol>

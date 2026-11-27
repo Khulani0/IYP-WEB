@@ -1,6 +1,6 @@
 ---
 import { NAV_PAGES, SITE } from '../data/site';
-import { allArticles, liveSections, editionName } from '../lib/articles';
+import { allArticles, liveSections } from '../lib/articles';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
 interface Props { path: string; home?: boolean; }
@@ -9,7 +9,6 @@ const all = await allArticles();
 const live = await liveSections();
 const count = (slug: string) => all.filter((a) => a.data.section === slug).length;
 const nav = [...live.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })), ...NAV_PAGES];
-const edition = all[0] ? editionName(all[0].data.publishDate) : '';
 const icon = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
@@ -18,7 +17,7 @@ const icon = {
 ---
 <header class={`mast${home ? ' mast--home' : ''}`} id="masthead">
   <div class="wrap mast-top cap">
-    <span style="white-space:nowrap">{edition && <><span class="lg">The </span>{edition}<span class="lg"> edition</span></>}</span>
+    <span class="lg" style="white-space:nowrap">{SITE.tagline}</span><span class="sm-only"></span>
     <span class="where">Cape Town, South Africa</span>
     <a href="/writing-competition/" style="white-space:nowrap"><span class="lg">Writing&nbsp;</span>competition →</a>
   </div>
@@ -30,7 +29,7 @@ const icon = {
     </div>
     <div>
       <a class="plate-mark" href="/" aria-label="Independent Youth Press, front page"><Logo eager decorative /></a>
-      {home && <p class="plate-tag cap">{SITE.tagline}<span class="lg"> A magazine by South African learners.</span></p>}
+      {home && <p class="plate-tag cap">A magazine by South African learners</p>}
     </div>
     <div class="plate-side right">
       <a class="btn-text" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.search} /></a>
@@ -59,7 +58,7 @@ const icon = {
   <a class="go" href="/register-your-school/">Register a school</a>
 </nav>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Contents">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">
   <div class="ov-head">
     <div class="wrap">
       <a class="bar-mark" href="/" aria-label="Independent Youth Press, front page"><Logo variant="monogram" decorative /><Logo decorative /></a>

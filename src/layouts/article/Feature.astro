@@ -1,0 +1,40 @@
+---
+// feature: full-bleed hero photograph with the headline over a navy gradient, slow zoom and parallax,
+// generous type, and the story's pull quote dropped in part-way through.
+import Photo from '../../components/Photo.astro';
+import Cover from '../../components/Cover.astro';
+import Byline from '../../components/article/Byline.astro';
+import { topBlocks } from '../../lib/blocks';
+import { sourceName } from '../../lib/remark-iyp.mjs';
+const { a, n, sec, mins, Content } = Astro.props;
+const d = a.data;
+const blocks = topBlocks(a.rendered?.html);
+const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
+---
+<header class="f-hero dark">
+  <div class="f-media">
+    {d.cover
+      ? <Photo src={d.cover} alt={d.coverAlt} focus={d.coverFocus} sizes="100vw" eager showCredit={false} class="f-img" />
+      : <Cover slug={a.id} n={n} section={d.section} tone="navy" />}
+  </div>
+  <div class="f-copy wrap">
+    <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+  </div>
+</header>
+{d.cover && (
+  <p class="wrap f-credit photo-credit">
+    {d.coverCaption && <><span class="cap">Illustration</span> {d.coverCaption}{' '}</>}Photo: {d.coverCredit} / <a href={d.coverSource} rel="noopener">{sourceName(d.coverSource)}</a>, {d.coverLicenceUrl ? <a href={d.coverLicenceUrl} rel="license noopener">{d.coverLicence}</a> : d.coverLicence}
+  </p>
+)}
+<div class="wrap">
+  <div class="a-body f-body" data-pagefind-body>
+    {blocks ? (<>
+      <Fragment set:html={blocks.slice(0, at).join('\n')} />
+      {d.pullquote && <figure class="pq pq--drop"><blockquote>{d.pullquote}</blockquote></figure>}
+      <Fragment set:html={blocks.slice(at).join('\n')} />
+    </>) : <Content />}
+  </div>
+</div>

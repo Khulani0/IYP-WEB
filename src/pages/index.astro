@@ -1,24 +1,26 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cover from '../components/Cover.astro';
 import IndexList from '../components/IndexList.astro';
-import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, editionName, sameMonth } from '../lib/articles';
+import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, coverStory } from '../lib/articles';
 import { SITE, sectionBySlug } from '../data/site';
+import { sourceName } from '../lib/remark-iyp.mjs';
 
 const all = await allArticles();
 const nums = await storyNumbers();
 const live = await liveSections();
-// The newest story is always the cover story.
-const lead = all[0];
-const rest = all.slice(1);
-const edition = lead ? editionName(lead.data.publishDate) : '';
-// "In this edition": the rest of the newest month, topped up to six with the latest earlier stories.
-const inMonth = rest.filter((a) => sameMonth(a.data.publishDate, lead.data.publishDate));
-const contents = [...inMonth, ...rest.filter((a) => !inMonth.includes(a))].slice(0, 6);
-const quoted = all.find((a) => a.data.pullquote);
-const shown = new Set([lead?.id, ...contents.map((a) => a.id)]);
-const rails = live.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && !shown.has(a.id)), total: all.filter((a) => a.data.section === s.slug).length })).filter((r) => r.items.length);
+// The editor's chosen cover story, or the newest story if none is chosen.
+const lead = await coverStory();
+const rest = all.filter((a) => a.id !== lead?.id);
+const latest = rest.slice(0, 6);
+const drift = rest.slice(6);
+const quoted = all.find((a) => a.data.pullquote && a.id !== lead?.id) ?? all.find((a) => a.data.pullquote);
+const openers = live.map((s) => {
+  const inSec = all.filter((a) => a.data.section === s.slug);
+  return { s, total: inSec.length, photo: inSec.find((a) => a.data.cover && a.id !== lead?.id) ?? inSec.find((a) => a.data.cover) };
+});
 const seen = new Set<string>();
 const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
@@ -29,10 +31,11 @@ const steps = [
   ['Verify', 'An IYP editor checks every fact before anything goes live.'],
 ];
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
-const arrow = (dir: number) => `<path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/>`;
+const pauseIcons = '<svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg><svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>';
+const ld = lead?.data;
 ---
 <Base title={SITE.name} description={SITE.description} path="/" {jsonLd} home>
-  <h1 class="sr">Independent Youth Press, the {edition} edition</h1>
+  <h1 class="sr">Independent Youth Press</h1>
 
   {tick.length > 0 && (
     <section class="ticker" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(50, tick.length * 10)}s`}>
@@ -41,86 +44,112 @@ const arrow = (dir: number) => `<path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 
         <ul class="ticker-list">{tick.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
         <ul class="ticker-list" aria-hidden="true">{tick.map((a) => <li><a href={`/articles/${a.id}/`} tabindex="-1">{a.data.title}</a></li>)}</ul>
       </div></div>
-      <button class="ticker-pause" type="button" id="ticker-pause" aria-pressed="false" aria-label="Pause the moving headlines">
-        <svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>
-        <svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
-      </button>
+      <button class="ticker-pause" type="button" id="ticker-pause" data-pause="ticker" aria-pressed="false" aria-label="Pause the moving headlines" set:html={pauseIcons} />
     </section>
   )}
 
-  {lead && (
+  {lead && ld && (ld.cover ? (
+    <section class="hero dark" aria-labelledby="cover-title">
+      <div class="hero-media" aria-hidden="true">
+        <Picture src={ld.cover} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1440, 1920, 2400].filter((w) => w <= ld.cover!.width)} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${ld.coverFocus}`} />
+      </div>
+      <div class="hero-copy wrap">
+        <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}</p>
+        <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
+        <p class="dek">{ld.dek}</p>
+        <div class="cover-foot">
+          <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
+          <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
+        </div>
+      </div>
+      <p class="hero-credit wrap">{ld.coverCaption && <><span class="cap">Illustration</span> {ld.coverCaption}{' '}</>}Photo: {ld.coverCredit} / <a href={ld.coverSource} rel="noopener">{sourceName(ld.coverSource!)}</a>, {ld.coverLicence}</p>
+    </section>
+  ) : (
     <section class="cover wrap" aria-labelledby="cover-title">
       <div class="cover-grid">
-        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true">
-          {lead.data.cover ? <img src={lead.data.cover} alt="" fetchpriority="high" style="width:100%;height:100%;object-fit:cover" /> : <Cover slug={lead.id} n={nums.get(lead.id)} date={lead.data.publishDate} tone="deep" accent />}
-        </a>
+        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover slug={lead.id} n={nums.get(lead.id)} section={ld.section} tone="deep" accent /></a>
         <div class="cover-copy">
-          <div class="cover-head cap"><span class="kicker">Cover story</span><span class="credit">{sectionBySlug(lead.data.section).name}</span></div>
-          <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{lead.data.title}</a></h2>
-          <p class="dek">{lead.data.dek}</p>
+          <div class="cover-head cap"><span class="kicker">Cover story</span><span class="credit">{sectionBySlug(ld.section).name}</span></div>
+          <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
+          <p class="dek">{ld.dek}</p>
           <div class="cover-foot">
-            <span class="cap credit">By <b>{lead.data.byline}</b> · {fmtDate(lead.data.publishDate)} · {readMinutes(lead.body)} min read</span>
+            <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
             <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
           </div>
         </div>
       </div>
     </section>
-  )}
+  ))}
 
-  {contents.length > 0 && (
-    <section class="contents wrap" aria-labelledby="contents-title">
+  {latest.length > 0 && (
+    <section class="contents wrap" aria-labelledby="latest-title">
       <div class="contents-grid">
         <div class="contents-title">
           <p class="cap kicker" style="margin:0 0 10px">Contents</p>
-          <h2 id="contents-title">In this edition</h2>
-          <p>{inMonth.length >= contents.length ? `${edition}.` : `${edition}, and the stories just before it.`} Every story is numbered in the order it was published.</p>
+          <h2 id="latest-title">Latest stories</h2>
+          <p>Every story is numbered in the order it was published.</p>
         </div>
-        <IndexList items={contents} {nums} />
+        <IndexList items={latest} {nums} />
+      </div>
+    </section>
+  )}
+
+  {drift.length > 0 && (
+    <section class="drift" id="drift" aria-labelledby="drift-title">
+      <span class="giant" aria-hidden="true">Stories</span>
+      <div class="wrap drift-head">
+        <div><p class="cap kicker" style="margin:0 0 10px">From the archive</p><h2 id="drift-title">More stories</h2></div>
+        <button class="btn-text cap drift-pause" type="button" data-pause="drift" aria-pressed="false" aria-label="Pause the moving stories"><span set:html={pauseIcons} /><span class="drift-state" aria-hidden="true">Pause</span></button>
+      </div>
+      <div class="drift-track">
+        <div class="drift-move" style={`--dur:${Math.max(60, drift.length * 9)}s`}>
+          <ul class="drift-list">{drift.map((a) => <li><Card a={a} n={nums.get(a.id)} /></li>)}</ul>
+          <ul class="drift-list" aria-hidden="true">{drift.map((a) => <li><Card a={a} n={nums.get(a.id)} tabbable={false} /></li>)}</ul>
+        </div>
       </div>
     </section>
   )}
 
   {quoted && (
-    <figure class="quote dark wrap-full" style="margin:0">
-      <div class="wrap">
-        <blockquote class="reveal">{quoted.data.pullquote}</blockquote>
-        <figcaption class="cap credit">{quoted.data.byline} · <a href={`/articles/${quoted.id}/`}>{quoted.data.title}</a></figcaption>
-      </div>
+    <figure class="quote wrap">
+      <span class="giant giant--quote" aria-hidden="true">&ldquo;</span>
+      <blockquote class="reveal">{quoted.data.pullquote}</blockquote>
+      <figcaption class="cap credit">{quoted.data.byline} · <a href={`/articles/${quoted.id}/`}>{quoted.data.title}</a></figcaption>
     </figure>
   )}
 
-  {rails.map(({ s, items, total }, i) => (
-    <section class={`opener${i % 2 ? ' alt' : ''}`} aria-labelledby={`s-${s.slug}`}>
+  {openers.length > 0 && (
+    <section class="doors" aria-labelledby="doors-title">
       <div class="wrap">
-        <div class="opener-head">
-          <div>
-            <p class="cap kicker" style="margin:0 0 12px">Section {String(i + 1).padStart(2, '0')} · {total} stories</p>
-            <h2 id={`s-${s.slug}`}><a href={`/section/${s.slug}/`}>{s.name}</a></h2>
-          </div>
-          <div class="opener-tools">
-            <p class="blurb">{s.blurb}</p>
-            <a class="read-link cap" href={`/section/${s.slug}/`}>All {s.name} →</a>
-            {items.length > 1 && (
-              <div class="arrows">
-                <button class="arrow" type="button" data-dir="-1" aria-controls={`rail-${s.slug}`} aria-label={`Previous ${s.name} stories`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow(-1)} /></button>
-                <button class="arrow" type="button" data-dir="1" aria-controls={`rail-${s.slug}`} aria-label={`More ${s.name} stories`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow(1)} /></button>
-              </div>
-            )}
-          </div>
-        </div>
-        <div class="rail" id={`rail-${s.slug}`} data-rail tabindex="0" role="region" aria-label={`${s.name} stories, scroll sideways`}>
-          {items.map((a) => <Card a={a} n={nums.get(a.id)} />)}
+        <p class="cap kicker" style="margin:0 0 10px">Sections</p>
+        <h2 id="doors-title" class="sr">Sections</h2>
+        <div class="doors-grid">
+          {openers.map(({ s, total, photo }, i) => (
+            <a class="door reveal" href={`/section/${s.slug}/`} style={`--i:${i}`}>
+              <span class="door-media" aria-hidden="true">
+                {photo?.data.cover
+                  ? <span class="duo"><Picture src={photo.data.cover} alt="" formats={['avif', 'webp']} widths={[640, 1100, 1600].filter((w) => w <= photo.data.cover!.width)} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style={`object-position:${photo.data.coverFocus}`} /></span>
+                  : <span class="door-plain"></span>}
+              </span>
+              <span class="door-copy">
+                <span class="cap credit">{String(i + 1).padStart(2, '0')} · {total} stories</span>
+                <span class="door-name">{s.name}</span>
+                <span class="door-blurb">{s.blurb}</span>
+                <span class="read-link cap">Open the section →</span>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
-  ))}
+  )}
 
   <section class="process dark" aria-labelledby="proc">
     <div class="wrap">
       <p class="cap" style="color:var(--mist);margin:0 0 14px">How a story reaches you</p>
       <h2 id="proc" class="reveal">Written by learners. <em>Checked by editors.</em></h2>
-      <p class="lede">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
-      <ol class="steps">{steps.map(([t, dsc]) => <li class="reveal"><b>{t}</b><span>{dsc}</span></li>)}</ol>
+      <p class="lede">Learners never publish on their own. Every learner's story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
+      <ol class="steps">{steps.map(([t, dsc], i) => <li class="reveal" style={`--i:${i}`}><b>{t}</b><span>{dsc}</span></li>)}</ol>
     </div>
   </section>
 

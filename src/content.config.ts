@@ -2,31 +2,70 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const sections = ['society','education','tech-media','culture','voices','science','sport','inside-iyp'] as const;
+export const LAYOUTS = ['standard', 'feature', 'opinion', 'explainer', 'photo-essay', 'qa', 'brief'] as const;
+
+// Every photograph must carry full credit data, copied from its source page. The build fails otherwise.
+const credit = {
+  alt: z.string().min(10, 'Describe what is in the photo (alt text).'),
+  credit: z.string().min(2, 'Photographer name is required.'),
+  source: z.string().url('Source must be the full web address of the photo page.'),
+  licence: z.string().min(3, 'Licence is required, for example "CC BY-SA 4.0".'),
+  licenceUrl: z.string().url().optional(),
+  caption: z.string().optional(),
+};
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(110),
     dek: z.string().min(40).max(220),
     section: z.enum(sections),
+    layout: z.enum(LAYOUTS).default('standard'),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     // Real first publication date on the old WordPress site. Kept for the record, never shown to readers.
     originalPublishDate: z.coerce.date().optional(),
-    byline: z.string().default('IYP Editorial Desk'),
+    byline: z.string().trim().min(1, 'Byline must not be empty.'),
+    // "learner" stories need teacher sign-off and editor verification; "staff" pieces are written by IYP itself.
+    authorType: z.enum(['learner', 'staff']).default('learner'),
     school: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    cover: z.string().optional(),
+    // Cover photograph (optional). If set, all credit fields below are required.
+    cover: image().optional(),
     coverAlt: z.string().optional(),
     coverCredit: z.string().optional(),
-    featured: z.boolean().default(false),
+    coverSource: z.string().url().optional(),
+    coverLicence: z.string().optional(),
+    coverLicenceUrl: z.string().url().optional(),
+    coverCaption: z.string().optional(),
+    coverFocus: z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%'),
+    // Extra photographs for the photo-essay layout.
+    gallery: z.array(z.object({ src: image(), ...credit, wide: z.boolean().default(false) })).default([]),
+    // Explainer layout: short points that only restate the story.
+    keypoints: z.array(z.string().max(200)).default([]),
+    // Q&A layout: questions taken word for word from the story, shown as headings before paragraph number "before".
+    qa: z.array(z.object({ q: z.string(), before: z.number().int().min(1) })).default([]),
+    // The editor's chosen cover story for the front page. If none is ticked, the newest story leads.
+    coverStory: z.boolean().default(false),
     // A sentence copied word for word from the story, used as an oversized quote. The build fails if it is not in the text.
     pullquote: z.string().max(240).optional(),
-    verified: z.boolean().default(true),
+    verified: z.boolean().default(false),
     editor: z.string().default('IYP Editorial Desk'),
     seoTitle: z.string().max(70).optional(),
     seoDescription: z.string().max(165).optional(),
-    draft: z.boolean().default(false),
+    draft: z.boolean().default(true),
+  }).superRefine((d, ctx) => {
+    if (d.cover) {
+      for (const k of ['coverAlt', 'coverCredit', 'coverSource', 'coverLicence'] as const) {
+        if (!d[k] || !String(d[k]).trim()) ctx.addIssue({ code: 'custom', path: [k], message: `A cover photo needs ${k} (alt text, photographer, source web address and licence).` });
+      }
+    }
+    if (d.authorType === 'learner' && !d.draft && !d.verified) {
+      ctx.addIssue({ code: 'custom', path: ['verified'], message: 'A learner story can only be published after teacher sign-off and editor verification. Tick "verified" or keep it as a draft.' });
+    }
+    if (d.authorType === 'learner' && d.byline.trim() === '') {
+      ctx.addIssue({ code: 'custom', path: ['byline'], message: 'Learner stories need the consented byline.' });
+    }
   }),
 });
 

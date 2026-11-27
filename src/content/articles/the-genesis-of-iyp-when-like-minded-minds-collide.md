@@ -1,15 +1,24 @@
 ---
 title: "The Genesis of IYP: When Like-Minded Minds Collide"
 dek: "The Independent Youth Press began as a conversation about local problems and young voices that go unheard. This is how that idea grew into a student newsroom."
+layout: feature
 section: inside-iyp
 publishDate: 2026-02-24T10:00:00+02:00
 originalPublishDate: 2026-02-24T11:52:06+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["IYP", "origin story"]
-featured: false
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/muizenberg-beach-and-mountain.jpg"
+coverAlt: "Muizenberg Beach on a hazy day, with houses below a steep mountain."
+coverCredit: "lumoplank"
+coverSource: "https://commons.wikimedia.org/wiki/File:Cape_Town_coastal_suburbs_-_CapeTowncoastal4202.jpg"
+coverLicence: "CC0"
+coverLicenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+coverCaption: "Muizenberg Beach, with the village and mountain behind it."
+coverFocus: "50% 55%"
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.
 

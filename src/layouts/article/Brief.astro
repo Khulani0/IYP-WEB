@@ -1,0 +1,17 @@
+---
+// brief: compact short-form story with a tight header, for news in short.
+import Photo from '../../components/Photo.astro';
+import { fmtDate } from '../../lib/articles';
+const { a, sec, mins, Content } = Astro.props;
+const d = a.data;
+---
+<article class="b-card wrap">
+  <header class="b-head">
+    <p class="cap"><span class="b-tag">In brief</span> <a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{fmtDate(d.publishDate)} · {mins} min</span></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <p class="cap credit">By <b>{d.byline}</b></p>
+  </header>
+  {d.cover && <Photo src={d.cover} alt={d.coverAlt} credit={d.coverCredit} source={d.coverSource} licence={d.coverLicence} licenceUrl={d.coverLicenceUrl} caption={d.coverCaption} focus={d.coverFocus} sizes="(min-width: 900px) 760px, 100vw" widths={[480, 800, 1520]} eager class="b-img" />}
+  <div class="a-body b-body" data-pagefind-body><Content /></div>
+</article>
