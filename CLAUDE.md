@@ -1,5 +1,7 @@
 # IYP-WEB: Independent Youth Press website
 
+The full build plan, phases and acceptance checks are in `BRIEF.md`. Read it first.
+
 Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Pages CMS (`.pages.yml`).
 
 ## Rules that must never break
