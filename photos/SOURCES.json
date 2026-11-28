@@ -1,275 +1,97 @@
 {
- "muizenberg-beach-and-mountain": {
-  "title": "File:Cape Town coastal suburbs - CapeTowncoastal4202.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_coastal_suburbs_-_CapeTowncoastal4202.jpg",
-  "artist": "lumoplank",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "description": "Muizenberg Beach with the village and mountain backdrop behind it.",
-  "date": "before 10 July 2025date QS:P,+2025-07-10T00:00:00Z/7,P1326,+2025-07-10T00:00:00Z/11",
+ "kzn-internet-cafe": {
+  "source": "Wikimedia Commons",
+  "title": "File:Internet Café, KZN.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Internet_Caf%C3%A9,_KZN.jpg",
+  "artist": "Ossewa",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "description": "Internet Café in rural KwaZulu-Natal, South Africa",
+  "date": "2009-02-10 16:55:48",
   "gps": [
-   "-33.955000",
-   "18.377000"
+   "",
+   ""
   ],
   "categories": [
-   "Muizenberg",
-   "Muizenberg Beach",
-   "Table Mountain National Park"
+   "Internet cafés in South Africa"
   ],
   "size": [
    2400,
    1600
   ],
   "original": [
-   5184,
-   3456
+   2780,
+   1853
   ]
  },
- "kalk-bay-railway": {
-  "title": "File:Kalk Bay, Sudáfrica, 2018-07-23, DD 06.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Kalk_Bay,_Sud%C3%A1frica,_2018-07-23,_DD_06.jpg",
-  "artist": "Diego Delso",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Kalk Bay, South Africa",
-  "date": "2018-07-23 10:14:08",
+ "constitutional-court-entrance": {
+  "source": "Wikimedia Commons",
+  "title": "File:ConstitutionalCourtofSouthAfrica-entrance-20070622.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ConstitutionalCourtofSouthAfrica-entrance-20070622.jpg",
+  "artist": "André-Pierre from Stellenbosch, South Africa.",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "description": "The entrance of the Constitutional Court of South Africa at Constitution Hill, Braamfontein, Johannesburg.",
+  "date": "2007-06-22 09:03",
   "gps": [
-   "-34.124158",
-   "18.450382"
+   "-26.188638",
+   "28.040542"
   ],
   "categories": [
-   "July 2018 South Africa photographs",
-   "Kalk Bay",
-   "Rail tracks in South Africa",
-   "Southern Line (Cape Town)"
-  ],
-  "size": [
-   2400,
-   1204
-  ],
-  "original": [
-   7826,
-   3927
-  ]
- },
- "cape-town-library-computer-lab": {
-  "title": "File:Computer Lab - Cape town Central Library.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Computer_Lab_-_Cape_town_Central_Library.jpg",
-  "artist": "Derek J Moore",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "description": "Computer Lab - Cape town Central Library",
-  "date": "2025-08-29",
-  "gps": [
-   "",
-   ""
-  ],
-  "categories": [
-   "Computers in South Africa",
-   "Interiors of libraries in South Africa",
-   "Old Drill Hall, Darling Street"
-  ],
-  "size": [
-   2400,
-   1800
-  ],
-  "original": [
-   4032,
-   3024
-  ]
- },
- "cape-town-library-aisle": {
-  "title": "File:Cape Town Central Library interior 2018b.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_Central_Library_interior_2018b.jpg",
-  "artist": "Antony-22",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Interior of Central Library Cape Town in Cape Town, South Africa in 2018",
-  "date": "2018-07-17 07:42:49",
-  "gps": [
-   "-33.925950",
-   "18.424310"
-  ],
-  "categories": [
-   "Interiors of libraries in South Africa",
-   "Old Drill Hall, Darling Street"
-  ],
-  "size": [
-   2400,
-   3200
-  ],
-  "original": [
-   3456,
-   4608
-  ]
- },
- "rosebank-library-interior": {
-  "title": "File:Rosebank Public Library interior.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rosebank_Public_Library_interior.jpg",
-  "artist": "Derek J Moore",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "description": "Rosebank Public Library Issue desk and computers",
-  "date": "2025-09-24",
-  "gps": [
-   "",
-   ""
-  ],
-  "categories": [
-   "Interiors of libraries in South Africa",
-   "Rosebank Library"
-  ],
-  "size": [
-   2400,
-   1800
-  ],
-  "original": [
-   4032,
-   3024
-  ]
- },
- "fish-hoek-beach-huts": {
-  "title": "File:Fish Hoek, Cape Town, 7975, South Africa - panoramio.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Fish_Hoek,_Cape_Town,_7975,_South_Africa_-_panoramio.jpg",
-  "artist": "Pavel Špindler",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "description": "Fish Hoek, Cape Town, 7975, South Africa",
-  "date": "Taken on 12 October 2014",
-  "gps": [
-   "-34.139586",
-   "18.432307"
-  ],
-  "categories": [
-   "Colorful buildings",
-   "Fish Hoek"
-  ],
-  "size": [
-   2400,
-   1589
-  ],
-  "original": [
-   4928,
-   3264
-  ]
- },
- "student-notes-phone": {
-  "title": "File:How Students Take Notes These Days.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:How_Students_Take_Notes_These_Days.jpg",
-  "artist": "Kabelo bokaba",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "I took this picture while i myself, was doing the exact thing the guy in the picture's doing",
-  "date": "2015-09-07 11:50:45",
-  "gps": [
-   "",
-   ""
-  ],
-  "categories": [
-   "Students in South Africa"
-  ],
-  "size": [
-   2400,
-   1348
-  ],
-  "original": [
-   2592,
-   1456
-  ]
- },
- "khayelitsha-aerial": {
-  "title": "File:2018 02 28 Luftbild-Khayelitsha.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:2018_02_28_Luftbild-Khayelitsha.jpg",
-  "artist": "Kno-Biesdorf",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Luftaufnahme Khayelitsha",
-  "date": "2018-02-28",
-  "gps": [
-   "",
-   ""
-  ],
-  "categories": [
-   "Khayelitsha"
+   "Constitutional Court of South Africa",
+   "Entrances in South Africa"
   ],
   "size": [
    2400,
    1600
   ],
   "original": [
-   6000,
-   4000
+   2496,
+   1664
   ]
  },
- "khayelitsha-lookout-hill": {
-  "title": "File:Khayelitsha Lookout-Hill Ilitha-Park.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Khayelitsha_Lookout-Hill_Ilitha-Park.jpg",
-  "artist": "FreddieA",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "description": "View from Khayelitsha Lookout Hill over Ilitha Park",
-  "date": "2012-03-15",
+ "johannesburg-library-training": {
+  "source": "Wikimedia Commons",
+  "title": "File:Wikipedia Training at the Johannesburg City Library 22.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_Training_at_the_Johannesburg_City_Library_22.jpg",
+  "artist": "Slippery slope302",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "description": "Wikipedia Training at the Johannesburg City Library facilitated by Matete Lesele",
+  "date": "2026-06-05 10:28:33",
   "gps": [
-   "-34.046441",
-   "18.656783"
+   "-26.204344",
+   "28.038450"
   ],
   "categories": [
-   "Houses in South Africa",
-   "Khayelitsha",
-   "Townships in the Western Cape"
+   "Training",
+   "Wikipedia Training",
+   "Workshops"
   ],
   "size": [
-   2088,
-   1392
+   2048,
+   1536
   ],
   "original": [
-   2088,
-   1392
+   2048,
+   1536
   ]
  },
- "khayelitsha-n2": {
-  "title": "File:Khayelitsha at N2 road, Cape Town (2015).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Khayelitsha_at_N2_road,_Cape_Town_(2015).jpg",
-  "artist": "Olga Ernst",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Khayelitsha, Township bei Kapstadt (2015)",
-  "date": "2015-12-07 06:30:09",
-  "gps": [
-   "-34.018018",
-   "18.670232"
-  ],
-  "categories": [
-   "December 2015 in South Africa",
-   "Electricity pylons in South Africa",
-   "Khayelitsha shanty town",
-   "N2 road (South Africa)",
-   "Townships in the Western Cape"
-  ],
-  "size": [
-   2400,
-   1588
-  ],
-  "original": [
-   4635,
-   3067
-  ]
- },
- "khayelitsha-road-signs": {
-  "title": "File:Road signs in Khayelitsha 03.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Road_signs_in_Khayelitsha_03.jpg",
-  "artist": "KeMang??",
+ "community-skills-centre-unfinished": {
+  "source": "Wikimedia Commons",
+  "title": "File:Unfinished Tjheseho Community Skills Developmental Centre 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Unfinished_Tjheseho_Community_Skills_Developmental_Centre_01.jpg",
+  "artist": "Pereng051",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "description": "Road signs in Khayelitsha pointing to different nearby neighborhoods",
-  "date": "2025-06-14 15:35:42",
+  "description": "Tjheseho Community Skills Development Centre e so qetwe",
+  "date": "2024-12-26 14:41:09",
   "gps": [
    "",
    ""
   ],
   "categories": [
-   "Road signs in South Africa",
-   "Roads in South Africa"
+   "Unidentified locations in South Africa"
   ],
   "size": [
    2400,
@@ -280,58 +102,58 @@
    3000
   ]
  },
- "khayelitsha-baden-powell-drive": {
-  "title": "File:Khayelitsha, Baden Powell Drive (South Africa).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Khayelitsha,_Baden_Powell_Drive_(South_Africa).jpg",
-  "artist": "Olga Ernst",
+ "kzn-workshop-table": {
+  "source": "Wikimedia Commons",
+  "title": "File:Workshopping transfer of information for rural development.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Workshopping_transfer_of_information_for_rural_development.jpg",
+  "artist": "Bianca Lawrence53",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Khayelitsha am Baden Powell Drive (R310)",
-  "date": "2019-10-29 14:59:23",
+  "description": "This is an image of \"African people at work\" from",
+  "date": "2008-12-04 09:14:57",
   "gps": [
-   "-34.059896",
-   "18.709442"
+   "-29.533900",
+   "30.273300"
   ],
   "categories": [
-   "2019 in South Africa",
-   "Khayelitsha shanty town",
-   "Regional roads in South Africa",
-   "Roads in the Western Cape",
-   "Shacks in South Africa",
-   "Townships in the Western Cape"
-  ],
-  "size": [
-   2400,
-   1590
-  ],
-  "original": [
-   3696,
-   2448
-  ]
- },
- "muizenberg-seawall-construction": {
-  "title": "File:Muizenberg Beach Seawall Construction, August 2026 (1).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Muizenberg_Beach_Seawall_Construction,_August_2026_(1).jpg",
-  "artist": "Husskeyy",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "description": "Muizenberg Beach seawall construction, August 2026",
-  "date": "2026-08-16",
-  "gps": [
-   "",
-   ""
-  ],
-  "categories": [
-   "Construction in Cape Town",
-   "Muizenberg Beach"
+   "Agriculture in KwaZulu-Natal",
+   "Education in South Africa",
+   "People at work in South Africa",
+   "Rural development in South Africa"
   ],
   "size": [
    2400,
    1800
   ],
   "original": [
-   4096,
-   3072
+   3264,
+   2448
+  ]
+ },
+ "matric-jacket": {
+  "source": "Wikimedia Commons",
+  "title": "File:Sinenjongo graduation matric 2013-10-12 0342.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sinenjongo_graduation_matric_2013-10-12_0342.jpg",
+  "artist": "Sydellewillowsmith",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "description": "SINENJONGO HIGHSCHOOL GRADUATION",
+  "date": "Taken on 12 October 2013, 11:45:39",
+  "gps": [
+   "",
+   ""
+  ],
+  "categories": [
+   "School children of South Africa",
+   "Sinenjongo High School"
+  ],
+  "size": [
+   2400,
+   1600
+  ],
+  "original": [
+   5616,
+   3744
   ]
  }
 }

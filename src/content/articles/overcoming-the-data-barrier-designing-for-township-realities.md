@@ -11,47 +11,14 @@ tags: ["data costs", "access", "townships"]
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
-cover: "../../../photos/khayelitsha-aerial.jpg"
-coverAlt: "Aerial view of Khayelitsha stretching towards the sea, with mountains in the distance."
-coverCredit: "Kno-Biesdorf"
-coverSource: "https://commons.wikimedia.org/wiki/File:2018_02_28_Luftbild-Khayelitsha.jpg"
+cover: "../../../photos/kzn-internet-cafe.jpg"
+coverAlt: "A small corrugated-iron internet cafe with a hand-painted sign offering internet, typing and faxing, with plastic chairs outside."
+coverCredit: "Ossewa"
+coverSource: "https://commons.wikimedia.org/wiki/File:Internet_Caf%C3%A9,_KZN.jpg"
 coverLicence: "CC BY-SA 4.0"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-coverCaption: "Khayelitsha from the air."
-coverFocus: "50% 60%"
-gallery:
-  - src: "../../../photos/khayelitsha-lookout-hill.jpg"
-    alt: "Rows of houses in Ilitha Park seen from a hill, with mountains on the horizon."
-    credit: "FreddieA"
-    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha_Lookout-Hill_Ilitha-Park.jpg"
-    licence: "CC BY-SA 3.0"
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
-    caption: "Ilitha Park, Khayelitsha, seen from Lookout Hill."
-    wide: true
-  - src: "../../../photos/khayelitsha-n2.jpg"
-    alt: "Homes and power lines beside a main road in Khayelitsha."
-    credit: "Olga Ernst"
-    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha_at_N2_road,_Cape_Town_(2015).jpg"
-    licence: "CC BY-SA 4.0"
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-    caption: "Homes and power lines beside the N2 in Khayelitsha, 2015."
-    wide: false
-  - src: "../../../photos/khayelitsha-road-signs.jpg"
-    alt: "Road signs at a junction in Khayelitsha pointing to nearby neighbourhoods."
-    credit: "KeMang??"
-    source: "https://commons.wikimedia.org/wiki/File:Road_signs_in_Khayelitsha_03.jpg"
-    licence: "CC0"
-    licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-    caption: "Road signs in Khayelitsha pointing to nearby neighbourhoods."
-    wide: false
-  - src: "../../../photos/khayelitsha-baden-powell-drive.jpg"
-    alt: "Closely built homes along Baden Powell Drive in Khayelitsha."
-    credit: "Olga Ernst"
-    source: "https://commons.wikimedia.org/wiki/File:Khayelitsha,_Baden_Powell_Drive_(South_Africa).jpg"
-    licence: "CC BY-SA 4.0"
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-    caption: "Khayelitsha along Baden Powell Drive, 2019."
-    wide: true
+coverCaption: "A small internet cafe in rural KwaZulu-Natal."
+coverFocus: "60% 55%"
 ---
 In many parts of South Africa, access to the internet is not always easy. For some families, data is expensive. For others, connection can be slow or unreliable. This is a reality that affects how people learn, work, and stay informed.
 

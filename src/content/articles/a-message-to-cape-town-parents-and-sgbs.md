@@ -15,14 +15,6 @@ qa:
   - { q: "What will learners be doing?", before: 3 }
   - { q: "Who is involved?", before: 4 }
   - { q: "Is it safe?", before: 5 }
-cover: "../../../photos/fish-hoek-beach-huts.jpg"
-coverAlt: "A row of brightly painted wooden beach huts in red, green, yellow and blue under a blue sky."
-coverCredit: "Pavel Špindler"
-coverSource: "https://commons.wikimedia.org/wiki/File:Fish_Hoek,_Cape_Town,_7975,_South_Africa_-_panoramio.jpg"
-coverLicence: "CC BY 3.0"
-coverLicenceUrl: "https://creativecommons.org/licenses/by/3.0"
-coverCaption: "Beach huts in Fish Hoek, Cape Town."
-coverFocus: "40% 55%"
 ---
 When something new is introduced into a school environment, it is natural for parents and School Governing Bodies to ask questions. Who is involved? What will learners be doing? Is it safe? These are responsible questions, and they deserve clear and honest answers.
 

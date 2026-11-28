@@ -17,14 +17,6 @@ keypoints:
   - "The competition page collects nothing from people who visit it."
   - "Entries are text, not heavy files, because data costs money."
   - "Someone from IYP phones the parent before any entry is published."
-cover: "../../../photos/rosebank-library-interior.jpg"
-coverAlt: "Reading tables and bookshelves in a quiet public library, with a children's library sign hanging from the ceiling."
-coverCredit: "Derek J Moore"
-coverSource: "https://commons.wikimedia.org/wiki/File:Rosebank_Public_Library_interior.jpg"
-coverLicence: "CC BY 4.0"
-coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
-coverCaption: "A public library in Rosebank, Johannesburg."
-coverFocus: "50% 55%"
 ---
 There is no school sign-up form for our writing competition. A learner does not need her principal's signature, and her school does not need to have heard of us.
 

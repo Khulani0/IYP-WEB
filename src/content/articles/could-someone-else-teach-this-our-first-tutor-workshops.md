@@ -10,14 +10,14 @@ tags: ["tutor training", "curriculum", "pilot"]
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
-cover: "../../../photos/cape-town-library-computer-lab.jpg"
-coverAlt: "Rows of computer desks in a large, bright library computer room."
-coverCredit: "Derek J Moore"
-coverSource: "https://commons.wikimedia.org/wiki/File:Computer_Lab_-_Cape_town_Central_Library.jpg"
+cover: "../../../photos/johannesburg-library-training.jpg"
+coverAlt: "Adults working on laptops at long tables while a facilitator walks between them in a library training room."
+coverCredit: "Slippery slope302"
+coverSource: "https://commons.wikimedia.org/wiki/File:Wikipedia_Training_at_the_Johannesburg_City_Library_22.jpg"
 coverLicence: "CC BY 4.0"
 coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
-coverCaption: "A public library computer room in Cape Town."
-coverFocus: "50% 55%"
+coverCaption: "A training session for adults at the Johannesburg City Library."
+coverFocus: "50% 50%"
 ---
 In August 2026, I ran the same workshop twice, on two different days, at two different partner branches. The two sessions were less than two weeks apart. Each lasted about four hours, and each had two tutors.
 

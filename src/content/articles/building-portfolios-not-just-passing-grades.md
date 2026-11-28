@@ -11,6 +11,14 @@ tags: ["portfolios", "skills", "learners"]
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
+cover: "../../../photos/matric-jacket.jpg"
+coverAlt: "A school-leaver seen from behind wearing a blue and yellow jacket embroidered 'Matric 13'."
+coverCredit: "Sydellewillowsmith"
+coverSource: "https://commons.wikimedia.org/wiki/File:Sinenjongo_graduation_matric_2013-10-12_0342.jpg"
+coverLicence: "CC BY-SA 3.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+coverCaption: "A matric leaver's jacket, Cape Town, 2013."
+coverFocus: "50% 40%"
 ---
 For many young people, school is about passing subjects, writing exams, and moving from one grade to the next. Marks matter. Reports matter. But when school ends, another question often follows; “What experience do you have?”
 

@@ -11,13 +11,13 @@ tags: ["IYP", "origin story"]
 verified: true
 editor: "IYP Editorial Desk"
 draft: false
-cover: "../../../photos/muizenberg-beach-and-mountain.jpg"
-coverAlt: "Muizenberg Beach on a hazy day, with houses below a steep mountain."
-coverCredit: "lumoplank"
-coverSource: "https://commons.wikimedia.org/wiki/File:Cape_Town_coastal_suburbs_-_CapeTowncoastal4202.jpg"
-coverLicence: "CC0"
-coverLicenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-coverCaption: "Muizenberg Beach, with the village and mountain behind it."
+cover: "../../../photos/kzn-workshop-table.jpg"
+coverAlt: "Six adults talk around a table covered with papers, notes and name cards during a workshop."
+coverCredit: "Bianca Lawrence53"
+coverSource: "https://commons.wikimedia.org/wiki/File:Workshopping_transfer_of_information_for_rural_development.jpg"
+coverLicence: "CC BY-SA 4.0"
+coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+coverCaption: "A planning workshop in KwaZulu-Natal."
 coverFocus: "50% 55%"
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.

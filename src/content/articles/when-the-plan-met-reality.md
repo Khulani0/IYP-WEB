@@ -11,14 +11,14 @@ pullquote: "Sometimes the first thing a pilot teaches you is not whether the ide
 verified: false
 editor: "IYP Editorial Desk"
 draft: false
-cover: "../../../photos/muizenberg-seawall-construction.jpg"
-coverAlt: "Construction machines working on a seawall at the edge of Muizenberg Beach, below the mountain."
-coverCredit: "Husskeyy"
-coverSource: "https://commons.wikimedia.org/wiki/File:Muizenberg_Beach_Seawall_Construction,_August_2026_(1).jpg"
-coverLicence: "CC BY-SA 4.0"
-coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-coverCaption: "Seawall construction at Muizenberg Beach, August 2026."
-coverFocus: "50% 50%"
+cover: "../../../photos/community-skills-centre-unfinished.jpg"
+coverAlt: "An unfinished community skills centre behind green construction netting, with a brick building under a steel roof frame."
+coverCredit: "Pereng051"
+coverSource: "https://commons.wikimedia.org/wiki/File:Unfinished_Tjheseho_Community_Skills_Developmental_Centre_01.jpg"
+coverLicence: "CC0"
+coverLicenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+coverCaption: "An unfinished community skills development centre in South Africa."
+coverFocus: "50% 40%"
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 

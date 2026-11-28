@@ -12,14 +12,6 @@ verified: true
 editor: "IYP Editorial Desk"
 draft: false
 coverStory: true
-cover: "../../../photos/kalk-bay-railway.jpg"
-coverAlt: "A railway line running beside the sea at Kalk Bay, with mountains across the bay."
-coverCredit: "Diego Delso"
-coverSource: "https://commons.wikimedia.org/wiki/File:Kalk_Bay,_Sud%C3%A1frica,_2018-07-23,_DD_06.jpg"
-coverLicence: "CC BY-SA 4.0"
-coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-coverCaption: "The railway line along the coast at Kalk Bay, Cape Town."
-coverFocus: "62% 50%"
 ---
 There comes a point where you stop asking, “Why is this a problem?” and start asking, “What can we do about it?” That question sits at the heart of the Independent Youth Press. IYP was not started because of a trend. It was not started to copy anything that already exists. It grew out of a simple concern shared by three people who live in the same part of Cape Town and care deeply about what happens in the communities around them.
 
