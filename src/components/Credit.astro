@@ -7,7 +7,7 @@ import { sourceName } from '../lib/remark-iyp.mjs';
 interface Props { pic: Pic; caption?: boolean; class?: string; }
 const { pic, caption = true, class: cls = '' } = Astro.props;
 ---
-{caption && pic.caption && <span class="photo-caption">{!pic.own && <span class="cap">Illustration</span>} {pic.caption} </span>}
+{caption && pic.caption && <><span class="photo-caption">{!pic.own && <><span class="cap">Illustration</span>{' '}</>}{pic.caption}</span>{' '}</>}
 <span class={`photo-credit ${cls}`}>{pic.own
   ? <>Photo: {pic.credit} for Independent Youth Press</>
   : <>Photo: {pic.credit} / <a href={pic.source} rel="noopener">{sourceName(pic.source!)}</a>, {pic.licenceUrl ? <a href={pic.licenceUrl} rel="license noopener">{pic.licence}</a> : pic.licence}</>}</span>

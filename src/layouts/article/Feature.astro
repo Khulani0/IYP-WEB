@@ -15,7 +15,7 @@ const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
   <div class="f-media">
     {d.photo
       ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
-      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} tone="navy" />}
+      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} tone="navy" design="numeral" />}
   </div>
   <div class="f-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>

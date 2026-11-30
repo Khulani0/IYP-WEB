@@ -141,7 +141,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .thumb a, .thumb button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; background: none; border: 0; color: inherit; text-decoration: none; font-family: var(--label); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .thumb svg { width: 20px; height: 20px; }
   .thumb .go { background: var(--red); color: var(--white); text-align: center; padding-inline: 6px; }
-  @media (max-width: 380px) { .thumb { grid-template-columns: 1fr 1fr 1.5fr; } .thumb a, .thumb button { letter-spacing: .08em; } }
+  @media (max-width: 400px) { .thumb { grid-template-columns: 1fr 1fr 1.5fr; } .thumb a, .thumb button { letter-spacing: .08em; } }
 }
 
 /* ---------- Contents overlay (menu) ---------- */
