@@ -1,6 +1,6 @@
 ---
 // One uploaded photo, cut by sharp into the shape this spot needs (hero 16:9, card 3:2, tall 4:5,
-// banner 21:9, square 1:1), as AVIF and WebP with a JPEG fallback, in several widths.
+// banner 21:9, square 1:1), as AVIF and WebP in several widths, with one JPEG fallback.
 // width and height are always set, so the page never jumps while the photo loads.
 // "mobile" swaps in a second shape on phones (up to 700 px wide), for example a tall crop under a hero.
 import { getImage } from 'astro:assets';
@@ -26,9 +26,10 @@ async function cut(sh: Shape) {
     const imgs = await Promise.all(ws.map((w) => one(w, format)));
     return { srcset: imgs.map((i) => `${i.src} ${i.attributes.width}w`).join(', '), imgs };
   };
-  const [avif, webp, jpg] = await Promise.all([set('avif'), set('webp'), set('jpg')]);
-  const mid = jpg.imgs[Math.min(jpg.imgs.length - 1, 2)];
-  return { avif, webp, jpg, fallback: mid.src, w: ws[ws.length - 1], h: Math.round(ws[ws.length - 1] / r) };
+  // AVIF and WebP in every width; browsers that support neither (very few) get one mid-size JPEG.
+  const fw = ws[Math.min(ws.length - 1, Math.floor(ws.length / 2))];
+  const [avif, webp, jpg] = await Promise.all([set('avif'), set('webp'), one(fw, 'jpg')]);
+  return { avif, webp, fallback: jpg.src, w: ws[ws.length - 1], h: Math.round(ws[ws.length - 1] / r) };
 }
 const main = await cut(shape);
 const small = mobile && mobile !== shape ? await cut(mobile) : undefined;
@@ -37,10 +38,9 @@ const small = mobile && mobile !== shape ? await cut(mobile) : undefined;
   {small && <>
     <source media="(max-width: 700px)" type="image/avif" srcset={small.avif.srcset} sizes="100vw" width={small.w} height={small.h} />
     <source media="(max-width: 700px)" type="image/webp" srcset={small.webp.srcset} sizes="100vw" width={small.w} height={small.h} />
-    <source media="(max-width: 700px)" type="image/jpeg" srcset={small.jpg.srcset} sizes="100vw" width={small.w} height={small.h} />
   </>}
   <source type="image/avif" srcset={main.avif.srcset} sizes={sizes} />
   <source type="image/webp" srcset={main.webp.srcset} sizes={sizes} />
-  <img src={main.fallback} srcset={main.jpg.srcset} sizes={sizes} width={main.w} height={main.h} alt={alt}
+  <img src={main.fallback} width={main.w} height={main.h} alt={alt}
     loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" style={`object-position:${FOCUS_CSS[pic.focus]}`} />
 </picture>

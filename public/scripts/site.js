@@ -3,8 +3,10 @@
   var mast = d.getElementById('masthead'), bar = d.getElementById('bar'), ov = d.getElementById('overlay'), closeBtn = d.getElementById('menu-close');
 
   // Compact bar slides in once the masthead has scrolled out of view.
-  function onScroll() { if (bar && mast) bar.classList.toggle('show', mast.getBoundingClientRect().bottom < 0); }
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  // Watched with an observer, so nothing reads the page layout while it loads.
+  if (bar && mast && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(mast);
+  }
 
   // Contents overlay: above everything, own Close button, focus kept inside while open.
   var openers = d.querySelectorAll('[data-menu-open]'), opener = null;
@@ -63,14 +65,16 @@
         sc.scrollBy({ left: Number(b.getAttribute('data-dir')) * step * Math.max(1, Math.floor(sc.clientWidth / step)), behavior: 'smooth' });
       });
     });
-    sc.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    sc.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    // Measure only once the rail is near the screen, not while the page is loading.
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); requestAnimationFrame(upd); } }, { rootMargin: '200px' }); io.observe(sc); } else upd();
   });
 
   // Reading progress fallback where CSS scroll timelines are not supported.
   var pb = d.getElementById('progress');
   if (pb && !(window.CSS && CSS.supports('animation-timeline: scroll()'))) {
     var prog = function () { var h = d.documentElement.scrollHeight - innerHeight; pb.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
-    prog(); window.addEventListener('scroll', prog, { passive: true });
+    requestAnimationFrame(prog); window.addEventListener('scroll', prog, { passive: true });
   }
 
   d.querySelectorAll('[data-copy]').forEach(function (b) {

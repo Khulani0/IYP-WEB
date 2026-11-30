@@ -25,3 +25,5 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 
 ## Deploy
 Cloudflare Pages: build command `npm run build`, output directory `dist`, Node 22. Auto-deploys from `main`.
+Keep Astro's image cache between builds: in the Cloudflare dashboard, Workers & Pages > the project > Settings > Build > Build cache: Enable. Pages then keeps `node_modules/.astro` (the optimised images), so only new photos are processed. Without it every build re-makes every image.
+`npm run build` also runs `scripts/check-seo.mjs` (`npm run check:links`): broken links, h1, canonical, alt, titles, descriptions, sitemap, orphans.

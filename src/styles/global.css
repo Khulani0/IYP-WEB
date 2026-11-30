@@ -1036,3 +1036,5 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 .rn .kicker { margin: 0; }
 .rn-t { font-family: var(--display); font-size: var(--step-1); font-weight: 520; line-height: 1.15; }
 .rn a:hover .rn-t { text-decoration: underline; text-decoration-thickness: 1px; }
+/* Speed: the browser skips rendering home sections below the first screen until they come near it. */
+.drift, .doors, .process, .quote, .involve, .contents, .more { content-visibility: auto; contain-intrinsic-size: auto 900px; }
