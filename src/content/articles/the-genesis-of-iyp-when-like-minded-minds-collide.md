@@ -33,6 +33,7 @@ blocks:
     items:
       - { title: "Statistics South Africa, Quarterly Labour Force Survey, second quarter 2026 (media release)", url: "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q2%202026.pdf" }
       - { title: "Competition Commission, Final Report of the Media and Digital Platforms Market Inquiry, Government Gazette 53673, 14 November 2025", url: "https://www.gov.za/sites/default/files/gcis_document/202511/53673gon6844.pdf" }
+seoDescription: "The Independent Youth Press began as a conversation about local problems and unheard young voices. How that idea grew into a student newsroom."
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.
 

@@ -15,6 +15,7 @@ keypoints:
   - "The competition page collects nothing from people who visit it."
   - "Entries are text, not heavy files, because data costs money."
   - "Someone from IYP phones the parent before any entry is published."
+seoDescription: "There is no school sign-up form for our writing competition. A learner needs a story worth telling and a parent who says yes."
 ---
 There is no school sign-up form for our writing competition. A learner does not need her principal's signature, and her school does not need to have heard of us.
 

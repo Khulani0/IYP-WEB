@@ -18,6 +18,7 @@ parts:
   - { title: "Money for running costs", start: "And we need money for running" }
 resume: "A yes does not have to"
 cta: { label: "Tell us how you can help", url: "mailto:hello@independentyouthpress.org.za" }
+seoDescription: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues and money for running costs."
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.
 

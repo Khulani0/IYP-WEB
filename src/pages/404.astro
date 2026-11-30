@@ -1,7 +1,16 @@
 ---
+// Helpful 404: the newest stories and every live section, so a reader who followed an old link can carry on reading. noindex.
 import Base from '../layouts/Base.astro';
+import { allArticles, liveSections, fmtShort } from '../lib/articles';
+const latest = (await allArticles()).slice(0, 5);
+const live = await liveSections();
 ---
-<Base title="Page not found" description="This page could not be found." path="/404/" noindex>
-  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Error 404</p><h1>Lost the story</h1><p class="blurb">That page has moved or never existed. Try the front page or search the magazine.</p></header>
-  <div class="wrap empty"><p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-red cap" href="/">Front page</a><a class="btn-line cap" href="/search/">Search</a></p></div>
+<Base title="Page not found" description="This page could not be found. Try the newest stories, a section, or a search of the magazine." path="/404/" noindex>
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Error 404</p><h1>Lost the story</h1><p class="blurb">That page has moved or never existed. Old links from our first website usually lead straight to the new page; if this one did not, the story may still be below.</p></header>
+  <div class="wrap prose">
+    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-red cap" href="/">Front page</a><a class="btn-line cap" href="/search/">Search the magazine</a></p>
+    <h2>The newest stories</h2>
+    <ul>{latest.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{fmtShort(a.data.publishDate)}</span></li>)}</ul>
+    {live.length > 0 && <><h2>Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></>}
+  </div>
 </Base>

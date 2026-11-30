@@ -14,7 +14,13 @@ const nums = await storyNumbers();
 const [lead, ...rest] = items;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
+  inLanguage: 'en-ZA', isPartOf: { '@id': SITE.url + '/#website' }, publisher: { '@id': SITE.url + '/#org' },
   mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) },
+}, {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: s.name, item: `${SITE.url}/section/${s.slug}/` },
+  ],
 }];
 ---
 <Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} noindex={items.length === 0} {jsonLd}>

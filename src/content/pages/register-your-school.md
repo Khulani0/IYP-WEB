@@ -1,6 +1,6 @@
 ---
 title: "Register your school"
-description: "Start an IYP press club at your school. Low admin, CAPS-aligned and built around safeguarding."
+description: "Start an IYP press club at your school. Low admin, CAPS-aligned and built around safeguarding, with IYP handling the editing and publishing."
 updatedDate: 2026-11-27
 ---
 

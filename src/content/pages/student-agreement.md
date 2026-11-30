@@ -1,6 +1,6 @@
 ---
 title: "Student Agreement"
-description: "The commitments every IYP student journalist makes about behaviour, safety and data."
+description: "The commitments every IYP student journalist makes about behaviour, safety and data, from respecting privacy to never meeting an interviewee alone."
 ---
 
 Our student journalists agree to the following and understand that:

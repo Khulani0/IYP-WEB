@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { LAYOUT_COMPONENTS } from '../../layouts/article';
 import Share from '../../components/article/Share.astro';
@@ -25,17 +24,17 @@ const url = `${SITE.url}/articles/${a.id}/`;
 const title = d.seoTitle ?? d.title;
 const desc = d.seoDescription ?? d.dek;
 const mins = readMinutes(a.body);
-const og = d.photo ? await getImage({ src: d.photo.src, width: 1200, height: 630, fit: 'cover', position: { centre: 'centre', top: 'top', bottom: 'bottom', left: 'left', right: 'right' }[d.photo.focus], format: 'jpg', quality: 78 }) : undefined;
-const image = og ? new URL(og.src, SITE.url).toString() : undefined;
+// The share image made for this story at build time (src/pages/og/[slug].png.ts), with or without a photo.
+const image = `${SITE.url}/og/${a.id}.png`;
 const author = d.authorType === 'staff'
   ? { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url }
   : { '@type': 'Person', name: d.byline };
 const jsonLd = [
   {
-    '@context': 'https://schema.org', '@type': 'NewsArticle', mainEntityOfPage: url, headline: d.title, description: desc,
+    '@context': 'https://schema.org', '@type': 'NewsArticle', mainEntityOfPage: url, url, isAccessibleForFree: true, headline: d.title, description: desc,
     datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
     articleSection: sec.name, inLanguage: 'en-ZA', timeRequired: `PT${mins}M`,
-    ...(image ? { image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, creditText: d.photo!.credit, ...(d.photo!.own ? {} : { license: d.photo!.licenceUrl ?? d.photo!.source, acquireLicensePage: d.photo!.source }), caption: d.photo!.alt }] } : {}),
+    image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, ...(d.photo ? { creditText: d.photo.credit, ...(d.photo.own ? {} : { license: d.photo.licenceUrl ?? d.photo.source, acquireLicensePage: d.photo.source }) } : {}) }],
     author, publisher: { '@id': SITE.url + '/#org' },
     keywords: d.tags.join(', ') || undefined,
   },

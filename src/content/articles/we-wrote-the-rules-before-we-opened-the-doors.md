@@ -29,6 +29,7 @@ blocks:
     items:
       - { title: "Protection of Personal Information Act" }
       - { title: "Children's Act" }
+seoDescription: "A learner can enter our writing competition without her school's permission, but not without her parent's. How the law shaped our rules."
 ---
 There is one sentence at the centre of our national writing competition: a learner can enter without her school's permission, but not without her parent's.
 

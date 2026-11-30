@@ -17,6 +17,7 @@ coverLicence: "CC BY"
 coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
 coverCaption: "A training session for adults at the Johannesburg City Library."
 coverFocus: "centre"
+seoDescription: "In August 2026 IYP ran the same four-hour tutor workshop twice, to answer one question: could someone other than the course's author teach it?"
 ---
 In August 2026, I ran the same workshop twice, on two different days, at two different partner branches. The two sessions were less than two weeks apart. Each lasted about four hours, and each had two tutors.
 

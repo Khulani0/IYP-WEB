@@ -27,6 +27,7 @@ summary:
   did: "Trained four tutors across two partner branches. Then the timetable we had planned began to change."
   learned: "A programme can be well designed and still depend on things outside the design."
   next: "A backup tutor at every branch, a competition learners can enter directly, and a self-paced online course."
+seoDescription: "After we trained four tutors, one started studying and one centre was being renovated. What the delay taught us about how a programme can break."
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 

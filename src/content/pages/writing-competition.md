@@ -1,6 +1,6 @@
 ---
 title: "Writing competition"
-description: "IYP's national student writing competition is on its way. Find out what to expect and how to hear first."
+description: "IYP's national student writing competition is on its way. Find out what to expect, the rules every entry follows, and how to hear first."
 updatedDate: 2026-11-27
 ---
 

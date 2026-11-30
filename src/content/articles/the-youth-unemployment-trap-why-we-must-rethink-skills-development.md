@@ -15,6 +15,7 @@ blocks:
     title: "Sources"
     items:
       - { title: "Statistics South Africa, Quarterly Labour Force Survey, second quarter 2026 (media release)", url: "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q2%202026.pdf" }
+seoDescription: "Young people often leave school with certificates but no hands-on experience. Why skills development needs rethinking, and where student news fits."
 ---
 For many young people, finishing school is meant to be the start of something new. But for some, the path forward is not clear. They leave with certificates and results, but not always with the experience that helps them take the next step. This can be frustrating. A learner may have worked hard for years, only to find that when opportunities come up, they are asked for skills they have not yet had the chance to practise.
 

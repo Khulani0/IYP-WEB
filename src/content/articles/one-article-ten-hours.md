@@ -30,6 +30,7 @@ blocks:
       - { value: "10", label: "one-hour sessions", source: "IYP course outline, as set out in this story" }
       - { value: "5", label: "weeks, at two sessions a week", source: "IYP course outline, as set out in this story" }
       - { value: "300", label: "words at least, written in the tenth hour", source: "IYP course outline, as set out in this story" }
+seoDescription: "Ten one-hour sessions over five weeks. Each learner carries one real story from her community to a full article, written in the tenth hour."
 ---
 In our ten-hour course, a learner writes her full article in the tenth hour, and not before.
 
