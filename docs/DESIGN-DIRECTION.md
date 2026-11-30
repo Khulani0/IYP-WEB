@@ -8,10 +8,10 @@ It is built on typography and real South African photographs, never decoration. 
 ## Colour: three colours, used with intent
 | Role | Colour | Why |
 |---|---|---|
-| Ink and dark bands | Blazer navy `#0E2240` | A deep version of the IYP logo blue. It reads as near-black in text (13.9:1 on paper) and as a confident navy in large areas. It echoes the navy blazers of many South African schools. |
-| Signature | Press red `#C2092A` | The logo red, deepened slightly so small red text passes WCAG AA on both paper tones (5.45:1 and 4.75:1). Used for one moment per screen: the cover-story kicker, a section label, the single most important button. |
-| Paper | Newsprint `#F4EFE6` | Warm, calm, and gentler than white in bright sunlight on cheap screens. |
-| Neutrals | `#E8E0D0` paper-deep, `#5C6271` grey (5.3:1), white, navy hairlines | Structure without adding colour. |
+| Ink and dark bands | Blazer navy `#0E2240` | A deep version of the IYP logo blue. It reads as near-black in text (15.9:1 on white) and as a confident navy in large areas. It echoes the navy blazers of many South African schools. |
+| Signature | Press red `#C2092A` | The logo red, deepened slightly so small red text passes WCAG AA on white and light grey (6.2:1 and 5.7:1). Used for one moment per screen: the cover-story kicker, a section label, the single most important button. |
+| Page | Pure white `#FFFFFF` | Owner decision, 30 November 2026: the cream paper and the grain are gone. |
+| Neutrals | `#F4F5F7` light grey for alternate bands, cards and panels only; `#12161C` near-black body text (18.2:1); `#4F5563` grey for credits only (7.5:1); navy hairlines | Structure without adding colour. Red text is never set on navy (2.6:1 fails). |
 
 Red text is never placed on navy (2.8:1). Every colour lives in CSS custom properties in `src/styles/global.css`, so a palette change is a one-file edit.
 
@@ -43,7 +43,7 @@ All three fonts are self-hosted, Latin subset and variable, with about 165 KB of
 
 ## Movement and texture (Phase C)
 - Stories move, quietly: the cover photograph zooms very slowly; "More stories" drift sideways and stop on hover, on keyboard focus, on touch and with a Pause button; cards rise into place as you scroll; feature heroes and section photographs move with a light parallax; page changes cross-fade.
-- Backgrounds: a fine paper grain on every page, section doors printed as navy-and-paper duotones, and very large cropped italic type set faintly behind sections.
+- Backgrounds: plain white (no grain since 30 November 2026), section doors printed as navy-and-white duotones, and very large cropped italic type set faintly behind sections.
 - Everything that moves stops for readers who ask their device for reduced motion, and the drifting rail becomes a plain sideways-scrolling row.
 
 ## Photographs
