@@ -11,6 +11,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // Show text exactly as written: no automatic curly quotes, and no turning -- into a dash.
   markdown: { smartypants: false, remarkPlugins: [remarkDirective, remarkIyp] },
-  image: { responsiveStyles: false },
+  // Photos inside story text get several sizes (srcset), capped at the reading width.
+  image: { responsiveStyles: false, layout: 'constrained' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
 });

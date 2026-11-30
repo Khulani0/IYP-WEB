@@ -1,12 +1,12 @@
 ---
-import { Picture } from 'astro:assets';
+import Shot from '../components/Shot.astro';
+import Credit from '../components/Credit.astro';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cover from '../components/Cover.astro';
 import IndexList from '../components/IndexList.astro';
 import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, coverStory } from '../lib/articles';
 import { SITE, sectionBySlug } from '../data/site';
-import { sourceName } from '../lib/remark-iyp.mjs';
 
 const all = await allArticles();
 const nums = await storyNumbers();
@@ -19,7 +19,7 @@ const drift = rest.slice(6);
 const quoted = all.find((a) => a.data.pullquote && a.id !== lead?.id) ?? all.find((a) => a.data.pullquote);
 const openers = live.map((s) => {
   const inSec = all.filter((a) => a.data.section === s.slug);
-  return { s, total: inSec.length, photo: inSec.find((a) => a.data.cover && a.id !== lead?.id) ?? inSec.find((a) => a.data.cover) };
+  return { s, total: inSec.length, photo: inSec.find((a) => a.data.photo && a.id !== lead?.id) ?? inSec.find((a) => a.data.photo) };
 });
 const seen = new Set<string>();
 const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
@@ -47,10 +47,10 @@ const ld = lead?.data;
     </section>
   )}
 
-  {lead && ld && (ld.cover ? (
+  {lead && ld && (ld.photo ? (
     <section class="hero dark" aria-labelledby="cover-title">
       <div class="hero-media" aria-hidden="true">
-        <Picture src={ld.cover} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1440, 1920, 2400].filter((w) => w <= ld.cover!.width)} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${ld.coverFocus}`} />
+        <Shot pic={ld.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager />
       </div>
       <div class="hero-copy wrap">
         <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}</p>
@@ -61,12 +61,12 @@ const ld = lead?.data;
           <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
         </div>
       </div>
-      <p class="hero-credit wrap">{ld.coverCaption && <><span class="cap">Illustration</span> {ld.coverCaption}{' '}</>}Photo: {ld.coverCredit} / <a href={ld.coverSource} rel="noopener">{sourceName(ld.coverSource!)}</a>, {ld.coverLicence}</p>
+      <p class="hero-credit wrap"><Credit pic={ld.photo} /></p>
     </section>
   ) : (
     <section class="cover wrap" aria-labelledby="cover-title">
       <div class="cover-grid">
-        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover slug={lead.id} n={nums.get(lead.id)} section={ld.section} tone="deep" accent /></a>
+        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover slug={lead.id} n={nums.get(lead.id)} section={ld.section} layout={ld.layout} tone="deep" accent /></a>
         <div class="cover-copy">
           <div class="cover-head cap"><span class="kicker">Cover story</span><span class="credit">{sectionBySlug(ld.section).name}</span></div>
           <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
@@ -126,8 +126,8 @@ const ld = lead?.data;
           {openers.map(({ s, total, photo }, i) => (
             <a class="door reveal" href={`/section/${s.slug}/`} style={`--i:${i}`}>
               <span class="door-media" aria-hidden="true">
-                {photo?.data.cover
-                  ? <span class="duo"><Picture src={photo.data.cover} alt="" formats={['avif', 'webp']} widths={[640, 1100, 1600].filter((w) => w <= photo.data.cover!.width)} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style={`object-position:${photo.data.coverFocus}`} /></span>
+                {photo?.data.photo
+                  ? <span class="duo"><Shot pic={photo.data.photo} alt="" shape="card" sizes="(min-width: 900px) 50vw, 100vw" /></span>
                   : <span class="door-plain"></span>}
               </span>
               <span class="door-copy">

@@ -9,14 +9,15 @@ byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["data costs", "access", "townships"]
 draft: false
-cover: "../../../photos/kzn-internet-cafe.jpg"
+cover: "/photos/kzn-internet-cafe.jpg"
 coverAlt: "A small corrugated-iron internet cafe with a hand-painted sign offering internet, typing and faxing, with plastic chairs outside."
 coverCredit: "Ossewa"
 coverSource: "https://commons.wikimedia.org/wiki/File:Internet_Caf%C3%A9,_KZN.jpg"
-coverLicence: "CC BY-SA 4.0"
+coverImageSource: "licensed"
+coverLicence: "CC BY-SA"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 coverCaption: "A small internet cafe in rural KwaZulu-Natal."
-coverFocus: "60% 55%"
+coverFocus: "centre"
 ---
 In many parts of South Africa, access to the internet is not always easy. For some families, data is expensive. For others, connection can be slow or unreliable. This is a reality that affects how people learn, work, and stay informed.
 

@@ -4,19 +4,28 @@ import { glob } from 'astro/loaders';
 const sections = ['society','education','tech-media','culture','voices','science','sport','inside-iyp'] as const;
 export const LAYOUTS = ['standard', 'feature', 'opinion', 'explainer', 'photo-essay', 'qa', 'brief'] as const;
 
-// Every photograph must carry full credit data, copied from its source page. The build fails otherwise.
-const credit = {
-  alt: z.string().min(10, 'Describe what is in the photo (alt text).'),
-  credit: z.string().min(2, 'Photographer name is required.'),
-  source: z.string().url('Source must be the full web address of the photo page.'),
-  licence: z.string().min(3, 'Licence is required, for example "CC BY-SA 4.0".'),
+// Photo fields. The full rules (size, landscape, alt text, credit, consent) are checked in plain English
+// by scripts/check-content.mjs before every build. These types only make sure the values are the right kind.
+const FOCUS = ['centre', 'top', 'bottom', 'left', 'right'] as const;
+const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain'] as const;
+const photo = {
+  alt: z.string().optional(),
+  focus: z.enum(FOCUS).default('centre'),
+  // "own": a photograph taken by or for IYP. "licensed": a free licensed photograph from another site.
+  imageSource: z.enum(['own', 'licensed']).default('own'),
+  credit: z.string().optional(),
+  // Own photo only: everyone identifiable in it, or their parent or guardian, agreed.
+  consent: z.boolean().default(false),
+  // Licensed photo only.
+  source: z.string().url().optional(),
+  licence: z.enum(LICENCES).optional(),
   licenceUrl: z.string().url().optional(),
   caption: z.string().optional(),
 };
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
-  schema: ({ image }) => z.object({
+  schema: z.object({
     title: z.string().max(110),
     dek: z.string().min(40).max(220),
     section: z.enum(sections),
@@ -30,17 +39,21 @@ const articles = defineCollection({
     authorType: z.enum(['learner', 'staff']).default('learner'),
     school: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    // Cover photograph (optional). If set, all credit fields below are required.
-    cover: image().optional(),
+    // Cover photograph (optional): one landscape photo, at least 1600 px wide. Stored as "/photos/name.jpg".
+    // Every other shape (hero, cards, banner, social card, square) is cut from it at build time.
+    cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    coverFocus: z.enum(FOCUS).default('centre'),
+    coverImageSource: z.enum(['own', 'licensed']).default('own'),
     coverCredit: z.string().optional(),
+    coverConsent: z.boolean().default(false),
     coverSource: z.string().url().optional(),
-    coverLicence: z.string().optional(),
+    coverLicence: z.enum(LICENCES).optional(),
     coverLicenceUrl: z.string().url().optional(),
     coverCaption: z.string().optional(),
-    coverFocus: z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%'),
-    // Extra photographs for the photo-essay layout.
-    gallery: z.array(z.object({ src: image(), ...credit, wide: z.boolean().default(false) })).default([]),
+    // Gallery: 2 to 12 photos, shown as a grid or a slider (the photo-essay layout weaves them into the story).
+    gallery: z.array(z.object({ src: z.string(), ...photo, wide: z.boolean().default(false) })).default([]),
+    galleryStyle: z.enum(['grid', 'slider']).default('grid'),
     // Explainer layout: short points that only restate the story.
     keypoints: z.array(z.string().max(200)).default([]),
     // Q&A layout: questions taken word for word from the story, shown as headings before paragraph number "before".
@@ -57,10 +70,8 @@ const articles = defineCollection({
     seoDescription: z.string().max(165).optional(),
     draft: z.boolean().default(true),
   }).superRefine((d, ctx) => {
-    if (d.cover) {
-      for (const k of ['coverAlt', 'coverCredit', 'coverSource', 'coverLicence'] as const) {
-        if (!d[k] || !String(d[k]).trim()) ctx.addIssue({ code: 'custom', path: [k], message: `A cover photo needs ${k} (alt text, photographer, source web address and licence).` });
-      }
+    if (d.gallery.length === 1 || d.gallery.length > 12) {
+      ctx.addIssue({ code: 'custom', path: ['gallery'], message: 'A gallery needs between 2 and 12 photos.' });
     }
     if (d.authorType === 'learner' && !d.draft && !d.parentConsent) {
       ctx.addIssue({ code: 'custom', path: ['parentConsent'], message: 'This learner story cannot be published yet. Tick "A parent or guardian agreed to this story being published" once you have their consent, or keep the story as a draft.' });

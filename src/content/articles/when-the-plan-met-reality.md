@@ -9,14 +9,15 @@ authorType: staff
 tags: ["pilot", "tutors", "access"]
 pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
 draft: false
-cover: "../../../photos/community-skills-centre-unfinished.jpg"
+cover: "/photos/community-skills-centre-unfinished.jpg"
 coverAlt: "An unfinished community skills centre behind green construction netting, with a brick building under a steel roof frame."
 coverCredit: "Pereng051"
 coverSource: "https://commons.wikimedia.org/wiki/File:Unfinished_Tjheseho_Community_Skills_Developmental_Centre_01.jpg"
+coverImageSource: "licensed"
 coverLicence: "CC0"
-coverLicenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+coverLicenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 coverCaption: "An unfinished community skills development centre in South Africa."
-coverFocus: "50% 40%"
+coverFocus: "centre"
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 

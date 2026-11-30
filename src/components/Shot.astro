@@ -1,0 +1,46 @@
+---
+// One uploaded photo, cut by sharp into the shape this spot needs (hero 16:9, card 3:2, tall 4:5,
+// banner 21:9, square 1:1), as AVIF and WebP with a JPEG fallback, in several widths.
+// width and height are always set, so the page never jumps while the photo loads.
+// "mobile" swaps in a second shape on phones (up to 700 px wide), for example a tall crop under a hero.
+import { getImage } from 'astro:assets';
+import { SHAPES, FOCUS_CSS, type Pic, type Shape } from '../lib/photos';
+interface Props { pic: Pic; shape: Shape; mobile?: Shape; sizes?: string; eager?: boolean; alt?: string; class?: string; }
+const { pic, shape, mobile, sizes = '100vw', eager = false, alt = pic.alt, class: cls } = Astro.props;
+const src = pic.src;
+const WIDTHS: Record<Shape, number[]> = {
+  hero: [640, 960, 1280, 1600, 1920, 2400], banner: [640, 960, 1280, 1600, 1920, 2400],
+  card: [400, 600, 900, 1200], tall: [360, 540, 720, 960], square: [120, 240, 480], social: [1200],
+};
+const position = { centre: 'centre', top: 'top', bottom: 'bottom', left: 'left', right: 'right' }[pic.focus];
+
+async function cut(sh: Shape) {
+  const r = SHAPES[sh];
+  // Never ask for more pixels than the upload has, so every file really has this shape.
+  const maxW = Math.min(src.width, Math.floor(src.height * r));
+  const ws = WIDTHS[sh].filter((w) => w <= maxW);
+  if (!ws.length) ws.push(maxW);
+  const one = (w: number, format: 'avif' | 'webp' | 'jpg') =>
+    getImage({ src, width: w, height: Math.round(w / r), fit: 'cover', position, format, quality: format === 'avif' ? 55 : 72 });
+  const set = async (format: 'avif' | 'webp' | 'jpg') => {
+    const imgs = await Promise.all(ws.map((w) => one(w, format)));
+    return { srcset: imgs.map((i) => `${i.src} ${i.attributes.width}w`).join(', '), imgs };
+  };
+  const [avif, webp, jpg] = await Promise.all([set('avif'), set('webp'), set('jpg')]);
+  const mid = jpg.imgs[Math.min(jpg.imgs.length - 1, 2)];
+  return { avif, webp, jpg, fallback: mid.src, w: ws[ws.length - 1], h: Math.round(ws[ws.length - 1] / r) };
+}
+const main = await cut(shape);
+const small = mobile && mobile !== shape ? await cut(mobile) : undefined;
+---
+<picture class={cls}>
+  {small && <>
+    <source media="(max-width: 700px)" type="image/avif" srcset={small.avif.srcset} sizes="100vw" width={small.w} height={small.h} />
+    <source media="(max-width: 700px)" type="image/webp" srcset={small.webp.srcset} sizes="100vw" width={small.w} height={small.h} />
+    <source media="(max-width: 700px)" type="image/jpeg" srcset={small.jpg.srcset} sizes="100vw" width={small.w} height={small.h} />
+  </>}
+  <source type="image/avif" srcset={main.avif.srcset} sizes={sizes} />
+  <source type="image/webp" srcset={main.webp.srcset} sizes={sizes} />
+  <img src={main.fallback} srcset={main.jpg.srcset} sizes={sizes} width={main.w} height={main.h} alt={alt}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" style={`object-position:${FOCUS_CSS[pic.focus]}`} />
+</picture>

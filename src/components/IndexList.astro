@@ -1,6 +1,6 @@
 ---
 // A numbered, contents-page style list of stories, optionally with small photographs.
-import { Picture } from 'astro:assets';
+import Shot from './Shot.astro';
 import { sectionBySlug } from '../data/site';
 import { fmtShort, readMinutes, type Article } from '../lib/articles';
 interface Props { items: Article[]; nums: Map<string, number>; thumbs?: boolean; }
@@ -16,7 +16,7 @@ const { items, nums, thumbs = false } = Astro.props;
         <p>{a.data.dek}</p>
         <span class="cap credit ix-credit"><b>{a.data.byline}</b><span class="nw">{fmtShort(a.data.publishDate)} · {readMinutes(a.body)} min</span></span>
       </span>
-      {thumbs && a.data.cover && <span class="ix-thumb"><Picture src={a.data.cover} alt="" formats={['avif', 'webp']} widths={[200, 400].filter((w) => w <= a.data.cover!.width)} sizes="120px" loading="lazy" style={`object-position:${a.data.coverFocus}`} /></span>}
+      {thumbs && a.data.photo && <span class="ix-thumb"><Shot pic={a.data.photo} alt="" shape="square" sizes="96px" /></span>}
     </a></li>
   ))}
 </ol>

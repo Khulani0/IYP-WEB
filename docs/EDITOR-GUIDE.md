@@ -44,17 +44,43 @@ Pick one in **Layout**:
 - **Questions and answers**: add **Questions** copied word for word from the story, with the number of the paragraph that answers each one.
 - **In brief**: short news.
 
-## 6. Add a photo and its credit (web browser: the photo page, then Pages CMS)
-1. Find a real photo taken in South Africa on Wikimedia Commons, Unsplash, Pexels or Pixabay. It must be at least 2000 px wide.
-2. On the photo's own page, check that it was taken in South Africa. Look at the place in the description, the location or the categories. If the place is unclear, do not use it.
-3. Check the licence on that page. Allowed: CC0, CC BY, CC BY-SA, or the Unsplash, Pexels or Pixabay licence. Never NC or ND.
-4. Do not use photos of identifiable children, and never a photo that could look like IYP learners, tutors, schools or events.
-5. In Pages CMS, upload the photo in **Cover photo**, then fill in:
-   - **Photo description (alt text)**: what is in the photo.
-   - **Photographer**: copied from the source page.
-   - **Photo source web address**: the full address of the photo page.
-   - **Photo licence**: copied from the source page.
-6. If any of these four is empty, the website will not build. That is on purpose.
+## 6. Add a photo (Pages CMS)
+**The rule in one line: a landscape photo, at least 1600 pixels wide, JPG, no text on it.**
+
+You upload one photo. The website makes every shape it needs from it: the big top photo, the cards, the wide banner, the small square and the picture people see when the story is shared on WhatsApp or Facebook. You never crop or resize anything yourself.
+
+### Before you upload
+1. **Landscape.** The photo must be wider than it is tall. Turn the phone sideways when you take it.
+2. **At least 1600 pixels wide.** Use the original file from the camera or phone. A photo saved from WhatsApp, Facebook or a screenshot is usually too small.
+3. **JPG.** Phone photos are JPG already.
+4. **No text on the photo.** No words, logos, watermarks or dates added on top.
+5. **No brand names, no named schools, no political posters** in the picture.
+6. **Children:** never use a photo where a child can be recognised unless a parent or guardian has agreed in writing.
+
+### Fill in the photo fields
+1. **Cover photo**: click it and upload the JPG.
+2. **Photo description for blind readers (alt text)**: one sentence about what is in the photo. Example: "Two learners interview a shop owner outside a spaza shop."
+3. **Most important part of the photo**: choose Centre, Top, Bottom, Left or Right. This part is kept when the photo is cut into a narrow or tall shape. If a face or the main thing is near the top, choose Top.
+4. **Where the photo comes from**:
+   - **IYP own photo**: a photo taken by IYP, a learner or a teacher for IYP.
+     - **Photographer**: their name.
+     - Tick **IYP own photo: everyone identifiable in this photo, or their parent or guardian, agreed** only when you have that agreement. Without this tick the website will not build.
+   - **Free licensed photo**: a photo from Wikimedia Commons, Unsplash, Pexels or Pixabay.
+     - **Photographer**: copied exactly from the photo's page.
+     - **Source web address**: the full address of the photo's page, starting with https://
+     - **Licence**: CC0, CC BY, CC BY-SA or Public domain, as the photo's page says. Never use NC or ND licences.
+     - **Licence web address**: optional. Copy it from the photo's page if there is one.
+     - The photo must really be from South Africa and must show what the story is about. It must never look like IYP learners, tutors, schools or events.
+5. **Photo caption**: optional. Licensed photos are labelled "Illustration" automatically.
+
+### A story without a photo
+That is fine. The website gives it a designed cover instead, in one of five designs. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.
+
+### A gallery (optional)
+Under **Gallery**, add between 2 and 12 photos. Each one follows the same rules and has the same fields as the cover photo. Choose **Grid** or **Slider (swipe sideways)** in **How to show the gallery**. Tick **Show full width** on a photo to make it span the grid. In the **Photo essay** layout the gallery photos are placed between the paragraphs instead.
+
+### If the website does not build
+Pages CMS shows that the build failed. The build log starts with "The website was not built" and lists, in plain words, which story and which photo to fix, for example "the photo is 1200 pixels wide. It must be at least 1600 pixels wide." Fix it and save again.
 
 ## 7. Preview (Pages CMS, then the web browser)
 1. Keep **Draft** ticked and click **Save**.
@@ -104,9 +130,15 @@ The opening lines of a news story.
 :::
 ```
 
-**Photo inside a story.** The photo file must first be uploaded to the media library. All five details are required:
+**Photo inside a story.** Upload the photo to the media library first (same rules: landscape JPG, at least 1600 pixels wide, no text on it). Then type one of these on its own line.
+
+A free licensed photo:
 ```
-::figure[Caption text]{src="../../../photos/file-name.jpg" alt="What is in the photo" credit="Photographer" source="https://commons.wikimedia.org/wiki/File:..." licence="CC BY-SA 4.0"}
+::figure[Caption text]{src="/photos/file-name.jpg" alt="What is in the photo" credit="Photographer" source="https://commons.wikimedia.org/wiki/File:..." licence="CC BY-SA"}
+```
+An IYP own photo, once everyone identifiable in it (or their parent or guardian) agreed:
+```
+::figure[Caption text]{src="/photos/file-name.jpg" alt="What is in the photo" credit="Photographer" imageSource="own" consent="yes"}
 ```
 Add `wide` inside the curly brackets to make the photo wider than the text.
 

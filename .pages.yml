@@ -3,10 +3,12 @@
 # an IYP editor enters the story, checks it and publishes it.
 # Step-by-step instructions for editors: docs/EDITOR-GUIDE.md
 media:
-  # Photos are stored outside src/ and optimised by the website (AVIF and WebP, several sizes).
+  # Photos are stored in the photos/ folder of the repository. Pages CMS writes "/photos/name.jpg" into the story;
+  # the website finds the file and makes every shape it needs from it (AVIF, WebP and JPG, several sizes).
   input: photos
-  output: ../../../photos
-  extensions: [jpg, jpeg, png, webp]
+  output: /photos
+  extensions: [jpg, jpeg]
+  rename: safe
 content:
   - name: articles
     label: Articles
@@ -66,27 +68,80 @@ content:
       - { name: updatedDate, label: Updated date (only after a correction), type: date, options: { time: true } }
       - { name: originalPublishDate, label: Original date on the old website (do not change), type: date, options: { time: true }, description: 'Only for stories moved from the old WordPress site. Not shown to readers. Leave empty for new stories.' }
       - { name: tags, label: Tags, type: string, list: true, description: '2 to 5 specific tags.' }
-      - { name: cover, label: Cover photo, type: image, description: 'A real photograph taken in South Africa, at least 2000 px wide, from Wikimedia Commons (CC0, CC BY or CC BY-SA), Unsplash, Pexels or Pixabay. Leave empty to use the IYP typographic cover. If you add a photo, you must fill in the four fields below or the website will not build.' }
-      - { name: coverAlt, label: Photo description for blind readers (alt text), type: string, description: 'Describe what is in the photo in one sentence. Only name a place if the source page names it.' }
-      - { name: coverCredit, label: Photographer, type: string, description: 'Copy the photographer or author name exactly from the source page.' }
-      - { name: coverSource, label: Photo source web address, type: string, description: 'The full address of the page the photo came from, starting with https://' }
-      - { name: coverLicence, label: Photo licence, type: string, description: 'Copied from the source page, for example "CC BY-SA 4.0". Never use NC or ND licences.' }
-      - { name: coverLicenceUrl, label: Licence web address (optional), type: string }
-      - { name: coverCaption, label: Photo caption (optional), type: string, description: 'Shown under the photo after the word "Illustration". Never say or suggest it shows IYP learners, tutors, schools or events.' }
-      - { name: coverFocus, label: Photo focus point (optional), type: string, default: '50% 50%', description: 'Which part of the photo to keep when it is cropped. "50% 50%" is the centre; "50% 20%" keeps the top.' }
+      - { name: cover, label: Cover photo, type: image, description: 'One landscape photo, at least 1600 pixels wide, JPG, no text on it. The website cuts every shape it needs from it. Leave empty to use a designed cover. If you add a photo, fill in the photo fields below or the website will not build.' }
+      - { name: coverAlt, label: Photo description for blind readers (alt text), type: string, description: 'Required with a photo. Describe what is in the photo in one sentence. Only name a place if you know it.' }
+      - name: coverFocus
+        label: Most important part of the photo
+        type: select
+        default: centre
+        description: 'Which part to keep when the photo is cut into a narrow or tall shape.'
+        options:
+          values:
+            - { value: centre, label: Centre }
+            - { value: top, label: Top }
+            - { value: bottom, label: Bottom }
+            - { value: left, label: Left }
+            - { value: right, label: Right }
+      - name: coverImageSource
+        label: Where the photo comes from
+        type: select
+        default: own
+        options:
+          values:
+            - { value: own, label: IYP own photo }
+            - { value: licensed, label: Free licensed photo }
+      - { name: coverCredit, label: Photographer, type: string, description: 'Required with a photo. For a free licensed photo, copy the name exactly from the source page.' }
+      - { name: coverConsent, label: 'IYP own photo: everyone identifiable in this photo, or their parent or guardian, agreed', type: boolean, default: false, description: 'Required for IYP own photos. Tick only when you have that agreement. Never show identifiable children without a parent or guardian agreeing.' }
+      - { name: coverSource, label: 'Free licensed photo: source web address', type: string, description: 'The full address of the page the photo came from, starting with https://' }
+      - name: coverLicence
+        label: 'Free licensed photo: licence'
+        type: select
+        description: 'Copied from the source page. Never use photos with NC or ND licences.'
+        options:
+          values: [CC0, CC BY, CC BY-SA, Public domain]
+      - { name: coverLicenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string, description: 'For example https://creativecommons.org/licenses/by-sa/4.0/' }
+      - { name: coverCaption, label: Photo caption (optional), type: string, description: 'For a free licensed photo it is shown after the word "Illustration". Never say or suggest it shows IYP learners, tutors, schools or events.' }
       - name: gallery
-        label: Photo essay photos (only for the photo essay layout)
+        label: Gallery (optional, 2 to 12 photos)
         type: object
-        list: true
+        list:
+          max: 12
+          collapsible: { collapsed: true, summary: '{fields.alt}' }
+        description: 'Leave empty for no gallery, or add between 2 and 12 photos. Each one follows the same rules as the cover photo.'
         fields:
-          - { name: src, label: Photo, type: image, required: true }
+          - { name: src, label: Photo, type: image, required: true, description: 'Landscape JPG, at least 1600 pixels wide, no text on it.' }
           - { name: alt, label: Photo description (alt text), type: string, required: true }
+          - name: focus
+            label: Most important part of the photo
+            type: select
+            default: centre
+            options: { values: [centre, top, bottom, left, right] }
+          - name: imageSource
+            label: Where the photo comes from
+            type: select
+            default: own
+            options:
+              values:
+                - { value: own, label: IYP own photo }
+                - { value: licensed, label: Free licensed photo }
           - { name: credit, label: Photographer, type: string, required: true }
-          - { name: source, label: Source web address, type: string, required: true }
-          - { name: licence, label: Licence, type: string, required: true }
-          - { name: licenceUrl, label: Licence web address (optional), type: string }
+          - { name: consent, label: 'IYP own photo: everyone identifiable in this photo, or their parent or guardian, agreed', type: boolean, default: false }
+          - { name: source, label: 'Free licensed photo: source web address', type: string }
+          - name: licence
+            label: 'Free licensed photo: licence'
+            type: select
+            options: { values: [CC0, CC BY, CC BY-SA, Public domain] }
+          - { name: licenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string }
           - { name: caption, label: Caption (optional), type: string }
-          - { name: wide, label: Show full width, type: boolean, default: false }
+          - { name: wide, label: Show full width (grid only), type: boolean, default: false }
+      - name: galleryStyle
+        label: How to show the gallery
+        type: select
+        default: grid
+        options:
+          values:
+            - { value: grid, label: Grid }
+            - { value: slider, label: Slider (swipe sideways) }
       - { name: keypoints, label: Key points (explainer layout), type: string, list: true, description: '3 to 5 short points that only restate what the story says.' }
       - name: qa
         label: Questions (Q&A layout)

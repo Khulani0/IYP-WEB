@@ -1,19 +1,55 @@
 ---
-// Typographic cover, used until a story has a real photograph.
-// Like a magazine section opener: the story number set large under a running head,
-// with a print halftone. Deterministic per slug. Red appears only when "accent" is set.
-import { sectionBySlug } from '../data/site';
-interface Props { slug: string; n?: number; section: string; tone?: 'auto' | 'navy' | 'deep'; accent?: boolean; }
-const { slug, n, section, tone = 'auto', accent = false } = Astro.props;
+// Typographic cover, used when a story has no photograph. Five designs in navy, white and light grey,
+// so a page of photo-less stories never looks like one design repeated:
+//   numeral  the story number set large with a print halftone (the original IYP cover)
+//   word     the section's first word, huge and cropped off the edge, on light grey
+//   quote    a giant opening quotation mark, for opinion pieces
+//   ledger   ruled lines like a reporter's notebook, for explainers, Q&As and briefs
+//   plate    a framed bookplate with the number in the centre
+// The layout picks first (opinion, explainer, Q&A, brief); other stories are spread across the rest by section
+// and story, deterministically, so a story always keeps its cover. Red appears only when "accent" is set.
+import { sectionBySlug, SECTIONS } from '../data/site';
+type Design = 'numeral' | 'word' | 'quote' | 'ledger' | 'plate';
+interface Props { slug: string; n?: number; section: string; layout?: string; tone?: 'auto' | 'navy' | 'deep'; accent?: boolean; design?: Design; }
+const { slug, n, section, layout, tone = 'auto', accent = false } = Astro.props;
 let h = 2166136261;
 for (const ch of slug) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
 const r = (k: number) => ((h >>> k) & 0xff) / 255;
-const bg = tone === 'auto' ? (r(0) < 0.62 ? 'navy' : 'deep') : tone;
-const pos = r(8) < 0.6 ? 'bl' : 'tr';
-const dots = r(16) < 0.4 ? 'l' : r(16) < 0.85 ? 'r' : 'n';
+const secIx = Math.max(0, SECTIONS.findIndex((s) => s.slug === section));
+const byLayout: Record<string, Design> = { opinion: 'quote', explainer: 'ledger', qa: 'ledger', brief: 'ledger' };
+const spread: Design[] = ['numeral', 'word', 'plate', 'numeral', 'word', 'plate', 'ledger'];
+const design: Design = Astro.props.design ?? byLayout[layout ?? ''] ?? spread[(secIx + Math.floor(r(0) * spread.length)) % spread.length];
+const name = sectionBySlug(section)?.name ?? '';
+const word = name.split(/[\s&]+/)[0];
+const bg = tone !== 'auto' ? tone : design === 'word' || design === 'ledger' ? 'deep' : design === 'plate' ? 'navy' : r(8) < 0.62 ? 'navy' : 'deep';
+const pos = r(16) < 0.6 ? 'bl' : 'tr';
+const dots = r(24) < 0.4 ? 'l' : 'r';
 ---
-<div class={`tc tc--${bg} tc--${pos} tc--${dots}`} aria-hidden="true">
-  <span class="tc-sec">{n !== undefined && <span>No. {n}</span>}<i></i><span>{sectionBySlug(section)?.name}</span></span>
-  {n !== undefined && <span class="tc-no">{n}</span>}
+<div class={`tc tc--${design} tc--${bg} tc--${pos} tc--${dots}`} aria-hidden="true">
+  {design === 'numeral' && <>
+    <span class="tc-sec">{n !== undefined && <span>No. {n}</span>}<i></i><span>{name}</span></span>
+    {n !== undefined && <span class="tc-no">{n}</span>}
+  </>}
+  {design === 'word' && <>
+    <span class="tc-sec"><span>{name}</span><i></i>{n !== undefined && <span>No. {n}</span>}</span>
+    <span class="tc-word">{word}</span>
+  </>}
+  {design === 'quote' && <>
+    <span class="tc-sec"><span>Comment</span><i></i><span>{name}</span></span>
+    <span class="tc-quote">&ldquo;</span>
+    {n !== undefined && <span class="tc-foot">No. {n}</span>}
+  </>}
+  {design === 'ledger' && <>
+    <span class="tc-sec"><span>{name}</span><i></i>{n !== undefined && <span>No. {n}</span>}</span>
+    <span class="tc-margin"></span>
+    {n !== undefined && <span class="tc-ledger-no">{n}</span>}
+  </>}
+  {design === 'plate' && <>
+    <span class="tc-plate">
+      <span class="tc-plate-sec">{name}</span>
+      {n !== undefined && <span class="tc-plate-no">{n}</span>}
+      <span class="tc-plate-foot">Independent Youth Press</span>
+    </span>
+  </>}
   {accent && <span class="tc-rule"></span>}
 </div>

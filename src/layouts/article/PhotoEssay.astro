@@ -7,7 +7,7 @@ import { topBlocks } from '../../lib/blocks';
 const { a, n, sec, mins, Content } = Astro.props;
 const d = a.data;
 const blocks = topBlocks(a.rendered?.html);
-const pics = d.gallery;
+const pics = d.pics;
 const groups: string[][] = [];
 if (blocks) { const per = Math.max(1, Math.ceil(blocks.length / (pics.length + 1))); for (let i = 0; i < blocks.length; i += per) groups.push(blocks.slice(i, i + per)); }
 ---
@@ -17,10 +17,10 @@ if (blocks) { const per = Math.max(1, Math.ceil(blocks.length / (pics.length + 1
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
-<div class="pe-lead"><Lead a={a} n={n} cls="pe-hero" sizes="100vw" /></div>
+<div class="pe-lead"><Lead a={a} n={n} cls="pe-hero" sizes="100vw" shape="banner" mobile="hero" /></div>
 <div class="wrap pe-flow" data-pagefind-body>
   {blocks ? groups.map((g, i) => (<>
     <div class="a-body pe-text"><Fragment set:html={g.join('\n')} /></div>
-    {pics[i] && <Photo src={pics[i].src} alt={pics[i].alt} credit={pics[i].credit} source={pics[i].source} licence={pics[i].licence} licenceUrl={pics[i].licenceUrl} caption={pics[i].caption} sizes={pics[i].wide ? '100vw' : '(min-width: 900px) 62vw, 100vw'} figClass={pics[i].wide ? 'pe-fig pe-fig--wide' : `pe-fig pe-fig--half ${i % 2 ? 'pe-r' : 'pe-l'}`} class="pe-frame" />}
+    {pics[i] && <Photo pic={pics[i]} shape={d.gallery[i].wide ? 'banner' : 'card'} mobile={d.gallery[i].wide ? 'hero' : undefined} sizes={d.gallery[i].wide ? '100vw' : '(min-width: 900px) 62vw, 100vw'} figClass={d.gallery[i].wide ? 'pe-fig pe-fig--wide' : `pe-fig pe-fig--half ${i % 2 ? 'pe-r' : 'pe-l'}`} class="pe-frame" />}
   </>)) : <div class="a-body"><Content /></div>}
 </div>

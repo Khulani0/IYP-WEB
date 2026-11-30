@@ -9,14 +9,15 @@ byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["IYP", "origin story"]
 draft: false
-cover: "../../../photos/kzn-workshop-table.jpg"
+cover: "/photos/kzn-workshop-table.jpg"
 coverAlt: "Six adults talk around a table covered with papers, notes and name cards during a workshop."
 coverCredit: "Bianca Lawrence53"
 coverSource: "https://commons.wikimedia.org/wiki/File:Workshopping_transfer_of_information_for_rural_development.jpg"
-coverLicence: "CC BY-SA 4.0"
+coverImageSource: "licensed"
+coverLicence: "CC BY-SA"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 coverCaption: "A planning workshop in KwaZulu-Natal."
-coverFocus: "50% 55%"
+coverFocus: "centre"
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.
 

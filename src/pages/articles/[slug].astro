@@ -10,6 +10,7 @@ import PhotoEssay from '../../layouts/article/PhotoEssay.astro';
 import Qa from '../../layouts/article/Qa.astro';
 import Brief from '../../layouts/article/Brief.astro';
 import Share from '../../components/article/Share.astro';
+import Gallery from '../../components/article/Gallery.astro';
 import Related from '../../components/article/Related.astro';
 import { allArticles, readMinutes, storyNumbers } from '../../lib/articles';
 import { SITE, sectionBySlug } from '../../data/site';
@@ -31,7 +32,7 @@ const url = `${SITE.url}/articles/${a.id}/`;
 const title = d.seoTitle ?? d.title;
 const desc = d.seoDescription ?? d.dek;
 const mins = readMinutes(a.body);
-const og = d.cover ? await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
+const og = d.photo ? await getImage({ src: d.photo.src, width: 1200, height: 630, fit: 'cover', position: { centre: 'centre', top: 'top', bottom: 'bottom', left: 'left', right: 'right' }[d.photo.focus], format: 'jpg', quality: 78 }) : undefined;
 const image = og ? new URL(og.src, SITE.url).toString() : undefined;
 const author = d.authorType === 'staff'
   ? { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url }
@@ -41,7 +42,7 @@ const jsonLd = [
     '@context': 'https://schema.org', '@type': 'NewsArticle', mainEntityOfPage: url, headline: d.title, description: desc,
     datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
     articleSection: sec.name, inLanguage: 'en-ZA', timeRequired: `PT${mins}M`,
-    ...(image ? { image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, creditText: d.coverCredit, license: d.coverLicenceUrl ?? d.coverSource, acquireLicensePage: d.coverSource, caption: d.coverAlt }] } : {}),
+    ...(image ? { image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, creditText: d.photo!.credit, ...(d.photo!.own ? {} : { license: d.photo!.licenceUrl ?? d.photo!.source, acquireLicensePage: d.photo!.source }), caption: d.photo!.alt }] } : {}),
     author, publisher: { '@id': SITE.url + '/#org' },
     keywords: d.tags.join(', ') || undefined,
   },
@@ -58,6 +59,7 @@ const L = { standard: Standard, feature: Feature, opinion: Opinion, explainer: E
 <Base title={title} description={desc} path={`/articles/${a.id}/`} type="article" {image} publishDate={d.publishDate} updatedDate={d.updatedDate} section={sec.name} {jsonLd} progress>
   <article data-article class={`layout-${d.layout}`}>
     <L {a} {n} {sec} {mins} {Content} {headings} />
+    {d.layout !== 'photo-essay' && <Gallery d={d} />}
     <Share title={d.title} {url} />
   </article>
   <Related {related} {nums} />

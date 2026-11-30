@@ -1,0 +1,13 @@
+---
+// The credit line for one photo. IYP's own photos say so. Licensed photos name the photographer,
+// link the source page and the licence, and carry an "Illustration" label on the caption,
+// because they never show IYP learners, tutors, schools or events.
+import type { Pic } from '../lib/photos';
+import { sourceName } from '../lib/remark-iyp.mjs';
+interface Props { pic: Pic; caption?: boolean; class?: string; }
+const { pic, caption = true, class: cls = '' } = Astro.props;
+---
+{caption && pic.caption && <span class="photo-caption">{!pic.own && <span class="cap">Illustration</span>} {pic.caption} </span>}
+<span class={`photo-credit ${cls}`}>{pic.own
+  ? <>Photo: {pic.credit} for Independent Youth Press</>
+  : <>Photo: {pic.credit} / <a href={pic.source} rel="noopener">{sourceName(pic.source!)}</a>, {pic.licenceUrl ? <a href={pic.licenceUrl} rel="license noopener">{pic.licence}</a> : pic.licence}</>}</span>

@@ -5,7 +5,7 @@ import Photo from '../../components/Photo.astro';
 import Cover from '../../components/Cover.astro';
 import Byline from '../../components/article/Byline.astro';
 import { topBlocks } from '../../lib/blocks';
-import { sourceName } from '../../lib/remark-iyp.mjs';
+import Credit from '../../components/Credit.astro';
 const { a, n, sec, mins, Content } = Astro.props;
 const d = a.data;
 const blocks = topBlocks(a.rendered?.html);
@@ -13,9 +13,9 @@ const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
 ---
 <header class="f-hero dark">
   <div class="f-media">
-    {d.cover
-      ? <Photo src={d.cover} alt={d.coverAlt} focus={d.coverFocus} sizes="100vw" eager showCredit={false} class="f-img" />
-      : <Cover slug={a.id} n={n} section={d.section} tone="navy" />}
+    {d.photo
+      ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
+      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} tone="navy" />}
   </div>
   <div class="f-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
@@ -24,10 +24,8 @@ const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
     <Byline d={d} mins={mins} />
   </div>
 </header>
-{d.cover && (
-  <p class="wrap f-credit photo-credit">
-    {d.coverCaption && <><span class="cap">Illustration</span> {d.coverCaption}{' '}</>}Photo: {d.coverCredit} / <a href={d.coverSource} rel="noopener">{sourceName(d.coverSource)}</a>, {d.coverLicenceUrl ? <a href={d.coverLicenceUrl} rel="license noopener">{d.coverLicence}</a> : d.coverLicence}
-  </p>
+{d.photo && (
+  <p class="wrap f-credit"><Credit pic={d.photo} /></p>
 )}
 <div class="wrap">
   <div class="a-body f-body" data-pagefind-body>

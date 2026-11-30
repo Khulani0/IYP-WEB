@@ -1,24 +1,12 @@
 ---
-// A credited photograph: AVIF and WebP in responsive sizes, explicit width and height,
-// lazy unless it is the lead image. Stock photos are labelled as illustrations.
-import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import { sourceName } from '../lib/remark-iyp.mjs';
-interface Props {
-  src: ImageMetadata; alt: string; credit?: string; source?: string; licence?: string; licenceUrl?: string; caption?: string;
-  widths?: number[]; sizes?: string; eager?: boolean; focus?: string; class?: string; showCredit?: boolean; figClass?: string;
-}
-const { src, alt, credit, source, licence, licenceUrl, caption, widths = [480, 800, 1200, 1600, 2000], sizes = '100vw', eager = false, focus = '50% 50%', class: cls = '', showCredit = true, figClass = '' } = Astro.props;
-const w = widths.filter((x) => x <= src.width);
+// A credited photograph in a figure: the right shape for its spot (see Shot.astro) and its credit line.
+import Shot from './Shot.astro';
+import Credit from './Credit.astro';
+import type { Pic, Shape } from '../lib/photos';
+interface Props { pic: Pic; shape: Shape; mobile?: Shape; sizes?: string; eager?: boolean; class?: string; showCredit?: boolean; figClass?: string; }
+const { pic, shape, mobile, sizes = '100vw', eager = false, class: cls = '', showCredit = true, figClass = '' } = Astro.props;
 ---
 <figure class={`photo ${figClass}`}>
-  <div class={`photo-frame ${cls}`}>
-    <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={w.length ? w : [src.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" style={`object-position:${focus}`} />
-  </div>
-  {showCredit && credit && source && (
-    <figcaption class="photo-cap">
-      {caption && <span class="photo-caption"><span class="cap">Illustration</span> {caption}</span>}
-      <span class="photo-credit">Photo: {credit} / <a href={source} rel="noopener">{sourceName(source)}</a>, {licenceUrl ? <a href={licenceUrl} rel="license noopener">{licence}</a> : licence}</span>
-    </figcaption>
-  )}
+  <div class={`photo-frame ${cls}`}><Shot {pic} {shape} {mobile} {sizes} {eager} /></div>
+  {showCredit && <figcaption class="photo-cap"><Credit {pic} /></figcaption>}
 </figure>

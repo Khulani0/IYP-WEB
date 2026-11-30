@@ -13,6 +13,7 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 - Do not publish the PBO reference number until confirmed against a SARS letter.
 
 ## Structure
+- `photos/` uploaded photos (Pages CMS writes `/photos/name.jpg`). `src/lib/photos.ts` resolves them; `src/components/Shot.astro` cuts every shape; `scripts/check-content.mjs` enforces the photo rules (landscape, 1600 px wide, alt, credit, consent or licence) before the build and prints "Stories without a photograph" after it.
 - `src/content/articles/*.md` stories. `src/content/pages/*.md` static pages. Schema in `src/content.config.ts`.
 - `src/data/site.ts` site name, sections, nav. Add or rename sections there AND in `.pages.yml` AND the schema enum.
 - `src/styles/global.css` the whole design system. `public/_redirects` old WordPress URLs (301). `public/_headers` security headers.

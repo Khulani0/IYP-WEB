@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import Shot from './Shot.astro';
 import Cover from './Cover.astro';
 import { sectionBySlug } from '../data/site';
 import { fmtShort, type Article } from '../lib/articles';
@@ -9,9 +9,9 @@ const d = a.data;
 ---
 <a class="card reveal" href={`/articles/${a.id}/`} tabindex={tabbable ? undefined : -1}>
   <div class="frame">
-    {d.cover
-      ? <Picture src={d.cover} alt={d.coverAlt ?? ''} formats={['avif', 'webp']} widths={[360, 560, 840].filter((w) => w <= d.cover!.width)} sizes="(min-width: 1200px) 300px, (min-width: 560px) 42vw, 72vw" loading="lazy" decoding="async" style={`object-position:${d.coverFocus}`} />
-      : <Cover slug={a.id} n={n} section={d.section} />}
+    {d.photo
+      ? <Shot pic={d.photo} shape="tall" sizes="(min-width: 1200px) 300px, (min-width: 560px) 42vw, 72vw" />
+      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} />}
   </div>
   <div class="meta cap credit"><span>{sectionBySlug(d.section).name}</span>{n !== undefined && <span>No. {n}</span>}</div>
   <h3><span class="ul">{d.title}</span></h3>

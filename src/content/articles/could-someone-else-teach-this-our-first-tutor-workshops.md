@@ -8,14 +8,15 @@ byline: "The Editor"
 authorType: staff
 tags: ["tutor training", "curriculum", "pilot"]
 draft: false
-cover: "../../../photos/johannesburg-library-training.jpg"
+cover: "/photos/johannesburg-library-training.jpg"
 coverAlt: "Adults working on laptops at long tables while a facilitator walks between them in a library training room."
 coverCredit: "Slippery slope302"
 coverSource: "https://commons.wikimedia.org/wiki/File:Wikipedia_Training_at_the_Johannesburg_City_Library_22.jpg"
-coverLicence: "CC BY 4.0"
+coverImageSource: "licensed"
+coverLicence: "CC BY"
 coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
 coverCaption: "A training session for adults at the Johannesburg City Library."
-coverFocus: "50% 50%"
+coverFocus: "centre"
 ---
 In August 2026, I ran the same workshop twice, on two different days, at two different partner branches. The two sessions were less than two weeks apart. Each lasted about four hours, and each had two tutors.
 

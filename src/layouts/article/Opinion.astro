@@ -21,7 +21,7 @@ const d = a.data;
   </aside>
   <div class="o-col">
     {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
-    {d.cover && <Photo src={d.cover} alt={d.coverAlt} credit={d.coverCredit} source={d.coverSource} licence={d.coverLicence} licenceUrl={d.coverLicenceUrl} caption={d.coverCaption} focus={d.coverFocus} sizes="(min-width: 900px) 620px, 100vw" widths={[480, 800, 1240]} eager class="o-img" />}
+    {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 620px, 100vw" eager class="o-img" />}
     <div class="a-body o-body" data-pagefind-body><Content /></div>
   </div>
 </div>

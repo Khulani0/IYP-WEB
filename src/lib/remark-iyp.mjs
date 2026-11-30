@@ -4,11 +4,13 @@
 //   Words copied from the story.          - First point           Short explanation.
 //   :::                                   :::                     :::
 //
-//   :::timeline                            ::figure[Caption]{src="../../../photos/x.jpg" alt="..." credit="..." source="https://..." licence="CC BY-SA 4.0"}
+//   :::timeline                            ::figure[Caption]{src="/photos/x.jpg" alt="..." credit="..." source="https://..." licence="CC BY-SA"}
+//                                          ::figure[Caption]{src="/photos/x.jpg" alt="..." credit="..." imageSource="own" consent="yes"}
 //   - **27 August 2026** What happened
 //   :::
 //
-// The build stops if a figure is missing alt text, photographer, source address or licence.
+// The full photo rules are checked by scripts/check-content.mjs before the build.
+import { dirname, relative, resolve, basename } from 'node:path';
 
 const NAMES = new Set(['pullquote', 'keypoints', 'callout', 'timeline', 'figure']);
 
@@ -49,16 +51,25 @@ export default function remarkIyp() {
       } else if (node.name === 'timeline') {
         node.data = { hName: 'div', hProperties: { className: ['timeline'] } };
       } else if (node.name === 'figure') {
-        const missing = ['src', 'alt', 'credit', 'source', 'licence'].filter((k) => !a[k] || !String(a[k]).trim());
-        if (missing.length) throw new Error(`Figure in ${file.path || 'a story'} is missing: ${missing.join(', ')}. Every photo needs alt text, photographer, source web address and licence.`);
+        const own = a.imageSource === 'own';
+        const missing = ['src', 'alt', 'credit', ...(own ? [] : ['source', 'licence'])].filter((k) => !a[k] || !String(a[k]).trim());
+        if (missing.length) throw new Error(`Photo in ${file.path || 'a story'} is missing: ${missing.join(', ')}.`);
+        if (own && a.consent !== 'yes') throw new Error(`IYP photo in ${file.path || 'a story'} needs consent="yes": everyone identifiable in it, or their parent or guardian, agreed.`);
+        // The CMS writes "/photos/name.jpg". Point Astro at the real file so it is optimised.
+        let src = a.src;
+        if (src.startsWith('/photos/') && file.path) src = relative(dirname(file.path), resolve(file.cwd || process.cwd(), 'photos', basename(src))).split('\\').join('/');
         const caption = (node.children || []).map((c) => c.value || '').join('');
+        const licUrl = a.licenceUrl;
         node.type = 'containerDirective';
         node.data = { hName: 'figure', hProperties: { className: ['fig', a.wide !== undefined ? 'fig--wide' : 'fig--text'] } };
+        const credit = own
+          ? [text(`Photo: ${a.credit} for Independent Youth Press`)]
+          : [text(`Photo: ${a.credit} / `), { type: 'link', url: a.source, children: [text(sourceName(a.source))] }, text(', '), licUrl ? { type: 'link', url: licUrl, children: [text(a.licence)] } : text(a.licence)];
         node.children = [
-          { type: 'paragraph', children: [{ type: 'image', url: a.src, alt: a.alt }] },
+          { type: 'paragraph', children: [{ type: 'image', url: src, alt: a.alt }] },
           el('figcaption', {}, [
-            ...(caption ? [text(caption + ' ')] : []),
-            { type: 'emphasis', data: { hName: 'span', hProperties: { className: ['photo-credit'] } }, children: [text(`Photo: ${a.credit} / `), { type: 'link', url: a.source, children: [text(sourceName(a.source))] }, text(`, ${a.licence}`)] },
+            ...(caption ? [...(own ? [] : [{ type: 'emphasis', data: { hName: 'span', hProperties: { className: ['cap'] } }, children: [text('Illustration')] }, text(' ')]), text(caption + ' ')] : []),
+            { type: 'emphasis', data: { hName: 'span', hProperties: { className: ['photo-credit'] } }, children: credit },
           ]),
         ];
       }
