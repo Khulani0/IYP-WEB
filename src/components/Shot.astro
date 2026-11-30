@@ -21,7 +21,7 @@ async function cut(sh: Shape) {
   const ws = WIDTHS[sh].filter((w) => w <= maxW);
   if (!ws.length) ws.push(maxW);
   const one = (w: number, format: 'avif' | 'webp' | 'jpg') =>
-    getImage({ src, width: w, height: Math.round(w / r), fit: 'cover', position, format, quality: format === 'avif' ? 55 : 72 });
+    getImage({ src, width: w, height: Math.round(w / r), fit: 'cover', position, format, quality: format === 'avif' ? 55 : 72, layout: 'none' } as any);
   const set = async (format: 'avif' | 'webp' | 'jpg') => {
     const imgs = await Promise.all(ws.map((w) => one(w, format)));
     return { srcset: imgs.map((i) => `${i.src} ${i.attributes.width}w`).join(', '), imgs };

@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !page.includes('/layouts/') })],
   // Show text exactly as written: no automatic curly quotes, and no turning -- into a dash.
   markdown: { smartypants: false, remarkPlugins: [remarkDirective, remarkIyp] },
-  // Photos inside story text get several sizes (srcset), capped at the reading width.
-  image: { responsiveStyles: false, layout: 'constrained' },
+  // Every photo is cut by src/components/Shot.astro, which asks only for the sizes it uses. No automatic extra widths.
+  image: { responsiveStyles: false },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
 });
