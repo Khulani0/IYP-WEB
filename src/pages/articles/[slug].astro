@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { LAYOUT_COMPONENTS } from '../../layouts/article';
 import Share from '../../components/article/Share.astro';
 import Gallery from '../../components/article/Gallery.astro';
-import Related from '../../components/article/Related.astro';
+import ReadNext from '../../components/article/ReadNext.astro';
 import { allArticles, readMinutes, storyNumbers } from '../../lib/articles';
 import { SITE, sectionBySlug } from '../../data/site';
 export async function getStaticPaths() {
@@ -21,7 +21,6 @@ const sec = sectionBySlug(d.section);
 const all = await allArticles();
 const nums = await storyNumbers();
 const n = nums.get(a.id);
-const related = [...all.filter((x) => x.id !== a.id && x.data.section === d.section), ...all.filter((x) => x.id !== a.id && x.data.section !== d.section)].slice(0, 6);
 const url = `${SITE.url}/articles/${a.id}/`;
 const title = d.seoTitle ?? d.title;
 const desc = d.seoDescription ?? d.dek;
@@ -56,5 +55,5 @@ const L = LAYOUT_COMPONENTS[d.layout as keyof typeof LAYOUT_COMPONENTS];
     {!['photo-essay', 'visual-story'].includes(d.layout) && <Gallery d={d} />}
     <Share title={d.title} {url} />
   </article>
-  <Related {related} {nums} />
+  <ReadNext {a} {all} />
 </Base>

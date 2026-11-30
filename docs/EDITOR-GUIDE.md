@@ -60,10 +60,13 @@ Pick one in **Layout**. Every layout works with or without a photo. To see each 
 
 ### Parts: naming sections without retyping the story
 Some layouts show a story in sections: chapters, cards, timeline stops, screens or need cards. You make these with **Parts**.
-1. Count the paragraphs in the story, starting at 1. A paragraph is a block of text with an empty line before it.
-2. Under **Parts**, add one part for each section. Give it a short **Part title** and the paragraph number it **starts at**.
-3. If the story ends with a closing line or a contact line that is not part of any section, put the last section's final paragraph number in **Last paragraph of the parts**.
-4. If you leave Parts empty, the layout uses the subheads that came with the story from Google Docs. With no subheads either, it still works: each paragraph becomes a card, stop or screen.
+1. Under **Parts**, add one part for each section and give it a short **Part title**.
+2. In **Starts at**, copy the first six words of the paragraph where that section begins, exactly as they are in the story. Example: `We need judges. Entries will be`.
+3. If the story ends with a closing line or a contact line that is not part of any section, copy the first six words of that paragraph into **Back to normal text from**.
+4. If the words match no paragraph, or more than one, the website will not build and will tell you which part to fix. Add a few more words to make it unique.
+5. If you leave Parts empty, the layout uses the subheads that came with the story from Google Docs. With no subheads either, it still works: each paragraph becomes a card, stop or screen.
+
+Because parts follow the words and not paragraph numbers, adding or removing a paragraph elsewhere never moves them.
 
 ### What the website does to every story by itself
 - The first paragraph is set larger, with a large first letter (untick **Large first letter** to turn this off).

@@ -3,7 +3,6 @@ import Shot from '../components/Shot.astro';
 import Credit from '../components/Credit.astro';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import Cover from '../components/Cover.astro';
 import IndexList from '../components/IndexList.astro';
 import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, coverStory } from '../lib/articles';
 import { SITE, sectionBySlug } from '../data/site';
@@ -64,17 +63,14 @@ const ld = lead?.data;
       <p class="hero-credit wrap"><Credit pic={ld.photo} /></p>
     </section>
   ) : (
-    <section class="cover wrap" aria-labelledby="cover-title">
-      <div class="cover-grid">
-        <a class="cover-art" href={`/articles/${lead.id}/`} tabindex="-1" aria-hidden="true"><Cover slug={lead.id} n={nums.get(lead.id)} section={ld.section} layout={ld.layout} tone="deep" accent /></a>
-        <div class="cover-copy">
-          <div class="cover-head cap"><span class="kicker">Cover story</span><span class="credit">{sectionBySlug(ld.section).name}</span></div>
-          <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
-          <p class="dek">{ld.dek}</p>
-          <div class="cover-foot">
-            <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
-            <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
-          </div>
+    <section class="hero hero--type dark" aria-labelledby="cover-title">
+      <div class="hero-copy wrap">
+        <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}{nums.get(lead.id) !== undefined && <span class="hero-no">No. {nums.get(lead.id)}</span>}</p>
+        <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
+        <p class="dek">{ld.dek}</p>
+        <div class="cover-foot">
+          <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
+          <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
         </div>
       </div>
     </section>

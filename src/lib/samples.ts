@@ -37,6 +37,8 @@ const P = [
   'This is the end of the sample text. The real stories on the site show each layout with real writing.',
 ];
 const QA = ['What is this layout for?', 'Does it need a photo?'];
+/** The first six words of sample paragraph n (1-based): parts start at an anchor, not a number. */
+const at = (n: number) => P[n - 1].split(' ').slice(0, 6).join(' ');
 
 function html(n: number, opts: { heads?: string[]; qa?: boolean } = {}) {
   const out: string[] = [];
@@ -55,14 +57,14 @@ export async function sampleArticle(layout: (typeof LAYOUTS)[number], withPhoto:
   const rendered = html(10, { qa: layout === 'qa' || layout === 'profile-interview' });
   const body = rendered.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"');
   const parts =
-    layout === 'long-read' ? [{ title: 'Pasting a story', from: 2 }, { title: 'Blocks and parts', from: 3 }, { title: 'Photos', from: 6 }, { title: 'The rules', from: 7 }]
-    : layout === 'timeline' ? [{ title: 'First', from: 2 }, { title: 'Then', from: 3 }, { title: 'Next', from: 4 }, { title: 'After that', from: 6 }, { title: 'Now', from: 8 }]
-    : layout === 'list-guide' ? [{ title: 'Paste the story', from: 2 }, { title: 'Add blocks', from: 3 }, { title: 'Name the parts', from: 4 }, { title: 'Upload one photo', from: 6 }, { title: 'Check the rules', from: 7 }, { title: 'Read it on a phone', from: 9 }]
+    layout === 'long-read' ? [{ title: 'Pasting a story', start: at(2) }, { title: 'Blocks and parts', start: at(3) }, { title: 'Photos', start: at(6) }, { title: 'The rules', start: at(7) }]
+    : layout === 'timeline' ? [{ title: 'First', start: at(2) }, { title: 'Then', start: at(3) }, { title: 'Next', start: at(4) }, { title: 'After that', start: at(6) }, { title: 'Now', start: at(8) }]
+    : layout === 'list-guide' ? [{ title: 'Paste the story', start: at(2) }, { title: 'Add blocks', start: at(3) }, { title: 'Name the parts', start: at(4) }, { title: 'Upload one photo', start: at(6) }, { title: 'Check the rules', start: at(7) }, { title: 'Read it on a phone', start: at(9) }]
     : layout === 'visual-story' ? []
-    : layout === 'report-update' ? [{ title: 'What we did', from: 2 }, { title: 'What we learned', from: 5 }, { title: 'What is next', from: 8 }]
-    : layout === 'announcement' ? [{ title: 'Writers', from: 2 }, { title: 'Editors', from: 3 }, { title: 'Photographers', from: 6 }, { title: 'Readers', from: 9 }]
+    : layout === 'report-update' ? [{ title: 'What we did', start: at(2) }, { title: 'What we learned', start: at(5) }, { title: 'What is next', start: at(8) }]
+    : layout === 'announcement' ? [{ title: 'Writers', start: at(2) }, { title: 'Editors', start: at(3) }, { title: 'Photographers', start: at(6) }, { title: 'Readers', start: at(9) }]
     : [];
-  const partsEnd = layout === 'announcement' ? 9 : layout === 'list-guide' ? 9 : layout === 'timeline' ? 9 : layout === 'report-update' ? 9 : undefined;
+  const resume = ['announcement', 'list-guide', 'timeline', 'report-update'].includes(layout) ? at(10) : undefined;
   return {
     id: `sample-${layout}`,
     body,
@@ -72,7 +74,7 @@ export async function sampleArticle(layout: (typeof LAYOUTS)[number], withPhoto:
       dek: `Sample text for the ${info.name.toLowerCase()} layout. ${info.use}`,
       section: 'inside-iyp', layout, publishDate: new Date('2026-11-30T09:00:00+02:00'),
       byline: 'The Editor', authorType: 'staff', tags: [], teacherReviewed: layout === 'opinion',
-      dropCap: true, ornaments: true, parts, partsEnd,
+      dropCap: true, ornaments: true, parts, resume,
       qa: layout === 'qa' || layout === 'profile-interview' ? [{ q: QA[0], before: 3 }, { q: QA[1], before: 6 }] : [],
       keypoints: layout === 'explainer' ? ['Any story can use any layout.', 'Blocks are chosen from a menu, never typed.', 'One photo upload makes every shape.'] : [],
       facts: layout === 'profile-interview' ? [{ label: 'Layout', value: info.name }, { label: 'Best for', value: info.use }, { label: 'Needs', value: info.needs }] : [],

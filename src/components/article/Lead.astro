@@ -1,12 +1,10 @@
 ---
-// The article's lead visual: the credited cover photograph, or the typographic cover when there is none.
+// The article's lead visual: the credited cover photograph. With no photo there is no lead box at all:
+// the headline above already says what a typographic cover would, so the story starts straight after it.
 import Photo from '../Photo.astro';
-import Cover from '../Cover.astro';
 import type { Shape } from '../../lib/photos';
 interface Props { a: any; n?: number; sizes?: string; cls?: string; eager?: boolean; shape?: Shape; mobile?: Shape; }
-const { a, n, sizes = '(min-width: 1360px) 1280px, 100vw', cls = 'a-art', eager = true, shape = 'banner', mobile = 'hero' } = Astro.props;
+const { a, sizes = '(min-width: 1360px) 1280px, 100vw', cls = 'a-art', eager = true, shape = 'banner', mobile = 'hero' } = Astro.props;
 const d = a.data;
 ---
-{d.photo
-  ? <Photo pic={d.photo} {shape} {mobile} {sizes} {eager} class={cls} />
-  : <div class={cls}><Cover slug={a.id} n={n} section={d.section} layout={d.layout} /></div>}
+{d.photo && <Photo pic={d.photo} {shape} {mobile} {sizes} {eager} class={cls} />}

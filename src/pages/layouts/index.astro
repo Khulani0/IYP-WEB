@@ -22,7 +22,7 @@ blocks.forEach((b: any) => {
   <section class="wrap lib-grid" aria-label="Layouts">
     {LAYOUTS.map((l, i) => (
       <div class="lib-card">
-        <a class="lib-art" href={`/layouts/${l}/`} tabindex="-1" aria-hidden="true"><Cover slug={l} n={i + 1} section="inside-iyp" layout={l} /></a>
+        <a class="lib-art" href={`/layouts/${l}/`} tabindex="-1" aria-hidden="true"><Cover slug={l} n={i + 1} section="inside-iyp" layout={l} title={LAYOUT_INFO[l].name} /></a>
         <p class="cap credit">{String(i + 1).padStart(2, '0')}</p>
         <h2><a href={`/layouts/${l}/`}>{LAYOUT_INFO[l].name}</a></h2>
         <p>{LAYOUT_INFO[l].use}</p>

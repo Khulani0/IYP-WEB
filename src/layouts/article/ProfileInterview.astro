@@ -16,7 +16,7 @@ const flow = insertQuestions(items, d.qa);
 <header class="pf-head wrap">
   <div class="pf-face">
     {d.photo ? <Photo pic={d.photo} shape="tall" sizes="(min-width: 900px) 40vw, 100vw" eager class="pf-img" />
-      : <div class="pf-img"><Cover slug={a.id} n={n} section={d.section} design="plate" tone="navy" /></div>}
+      : <div class="pf-img"><Cover slug={a.id} n={n} section={d.section} design="frame" mode="lead" quote={d.pullquote ?? d.dek} /></div>}
   </div>
   <div class="pf-copy">
     <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{d.qa.length ? 'Interview' : 'Profile'}</span></p>

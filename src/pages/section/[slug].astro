@@ -27,7 +27,7 @@ const jsonLd = [{
   {lead ? (
     <div class="wrap">
       <a class="s-lead" href={`/articles/${lead.id}/`}>
-        <div class="frame">{lead.data.photo ? <Shot pic={lead.data.photo} shape="card" mobile="hero" sizes="(min-width: 900px) 50vw, 100vw" eager /> : <Cover slug={lead.id} n={nums.get(lead.id)} section={lead.data.section} layout={lead.data.layout} />}</div>
+        <div class="frame">{lead.data.photo ? <Shot pic={lead.data.photo} shape="card" mobile="hero" sizes="(min-width: 900px) 50vw, 100vw" eager /> : <Cover slug={lead.id} n={nums.get(lead.id)} section={lead.data.section} layout={lead.data.layout} title={lead.data.title} />}</div>
         <div>
           <p class="cap kicker" style="margin:0">Latest in {s.name} · No. {nums.get(lead.id)}</p>
           <h2>{lead.data.title}</h2>

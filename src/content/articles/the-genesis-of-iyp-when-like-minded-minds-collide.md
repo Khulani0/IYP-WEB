@@ -19,14 +19,14 @@ coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 coverCaption: "A planning workshop in KwaZulu-Natal."
 coverFocus: "centre"
 parts:
-  - { title: "One conversation", from: 1 }
-  - { title: "The idea takes shape", from: 4 }
-  - { title: "An engineer joins", from: 7 }
-  - { title: "Three people, three roles", from: 9 }
-  - { title: "Starting at home", from: 10 }
-  - { title: "More than journalism", from: 12 }
-  - { title: "Only the beginning", from: 14 }
-partsEnd: 15
+  - { title: "One conversation", start: "Every project begins with a conversation." }
+  - { title: "The idea takes shape", start: "When Michela pitched the idea to" }
+  - { title: "An engineer joins", start: "At that stage, IYP was still" }
+  - { title: "Three people, three roles", start: "Michela became the creative mentor, keeping" }
+  - { title: "Starting at home", start: "All three live in the Southern" }
+  - { title: "More than journalism", start: "As the idea developed further, it" }
+  - { title: "Only the beginning", start: "But at its heart, the origin" }
+resume: "Contact us on hello@independentyouthpress.org.za."
 blocks:
   - type: sources
     title: "Sources"

@@ -20,7 +20,7 @@ const tones = ['light', 'grey', 'navy'];
 ---
 <header class="vs-title dark">
   <div class="vs-bg" aria-hidden="true">
-    {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} n={n} section={d.section} design="word" tone="navy" />}
+    {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} n={n} section={d.section} mode="bare" />}
   </div>
   <div class="vs-title-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Visual story</span></p>

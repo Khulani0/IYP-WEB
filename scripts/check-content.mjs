@@ -18,6 +18,7 @@ const PHOTOS = 'photos';
 const MIN_WIDTH = 1600;
 const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain'];
 const FOCUS = ['centre', 'top', 'bottom', 'left', 'right'];
+const norm = (t) => String(t).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 const stories = readdirSync(DIR).filter((f) => f.endsWith('.md')).map((f) => {
   const text = readFileSync(join(DIR, f), 'utf8');
@@ -106,7 +107,17 @@ for (const s of stories) {
     if (b.type === 'numbers') for (const n of b.items ?? []) if (!n.source || String(n.source).trim().length < 2) say(s, where, `the number "${n.value}" needs its source. Never publish a number without one.`);
   }
   for (const f of Array.isArray(d.figures) ? d.figures : []) if (!f.source || String(f.source).trim().length < 2) say(s, 'big numbers', `the number "${f.value}" needs its source. Never publish a number without one.`);
-  for (const pt of Array.isArray(d.parts) ? d.parts : []) if (pt.from > paras) say(s, 'parts', `part "${pt.title}" starts at paragraph ${pt.from}, but the story has ${paras} paragraphs.`);
+  // Parts start at an anchor: the first words of a paragraph, copied from the story. Each must match exactly one paragraph.
+  const plainParas = s.body.split(/\n\s*\n/).map((x) => x.trim()).filter((x) => x && !/^(#|:::|::)/.test(x))
+    .map((x) => norm(x.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '')));
+  const anchor = (words, what) => {
+    if (!words || norm(String(words)).split(' ').length < 3) return say(s, 'parts', `${what} needs at least three words: copy the first six words of the paragraph from the story.`);
+    const hits = plainParas.filter((x) => x.startsWith(norm(String(words)))).length;
+    if (hits === 0) say(s, 'parts', `${what}: no paragraph starts with "${words}". Copy the first six words of the paragraph exactly as they are in the story.`);
+    if (hits > 1) say(s, 'parts', `${what}: "${words}" is the start of ${hits} paragraphs. Add a few more words so it matches only one.`);
+  };
+  for (const pt of Array.isArray(d.parts) ? d.parts : []) anchor(pt.start, `Part "${pt.title}"`);
+  if (d.resume) anchor(d.resume, 'Back to normal text from');
   if (d.cta?.url && !/^(https:\/\/|mailto:|\/)/.test(String(d.cta.url ?? ''))) say(s, 'call to action', 'the button link must start with https://, mailto: or / (a page on this site).');
 
   if (d.authorType === 'learner' && d.draft === false && d.parentConsent !== true)

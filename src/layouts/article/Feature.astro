@@ -15,14 +15,14 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
   <div class="f-media">
     {d.photo
       ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
-      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} tone="navy" design="numeral" />}
+      : <Cover slug={a.id} n={n} section={d.section} mode="bare" />}
   </div>
-  <div class="f-copy wrap">
+  <div class="f-band"><div class="f-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
     <h1>{d.title}</h1>
     <p class="dek">{d.dek}</p>
     <Byline d={d} mins={mins} />
-  </div>
+  </div></div>
 </header>
 {d.photo && (
   <p class="wrap f-credit"><Credit pic={d.photo} /></p>

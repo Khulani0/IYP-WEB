@@ -11,7 +11,7 @@ const { items } = buildFlow(a, { autoPull: false, ornaments: false });
 const { intro, parts, outro } = splitParts(items, d);
 const cta = d.cta;
 ---
-<header class={`an-hero dark ${d.photo ? 'an-hero--photo' : ''}`}>
+<header class={`an-hero dark ${d.photo ? 'an-hero--photo' : parts.length ? 'an-hero--glance' : ''}`}>
   <div class="wrap an-grid">
     <div class="an-copy">
       <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Announcement</span></p>
@@ -20,7 +20,14 @@ const cta = d.cta;
       {cta && <a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a>}
       <Byline d={d} mins={mins} />
     </div>
-    {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 45vw, 100vw" eager class="an-img" />}
+    {d.photo ? <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 45vw, 100vw" eager class="an-img" />
+      : parts.length > 0 && (
+        <aside class="an-glance" aria-label="What we need, at a glance">
+          <p class="an-glance-n" aria-hidden="true">{parts.length}</p>
+          <p class="an-glance-l">{parts.length === 1 ? 'Thing we need' : 'Things we need'}</p>
+          <ol>{parts.map((p: any, i: number) => <li><a href={`#${p.id}`}><span aria-hidden="true">{i + 1}</span>{p.title}</a></li>)}</ol>
+        </aside>
+      )}
   </div>
 </header>
 <div class="wrap an-wrap" data-pagefind-body>

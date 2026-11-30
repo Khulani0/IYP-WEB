@@ -53,12 +53,11 @@ if (b.type === 'related') {
     <div class="blk-gal-track" tabindex={b.style === 'slider' ? 0 : undefined}>
       {b.pics.map((p: any, i: number) => (
         <figure class="blk-gal-fig">
-          <div class="photo-frame"><Shot pic={p} shape={b.style === 'mosaic' ? 'square' : 'card'} sizes={b.style === 'slider' ? '(min-width: 900px) 520px, 86vw' : '(min-width: 1100px) 300px, 50vw'} /></div>
-          {b.style !== 'mosaic' && <figcaption class="photo-cap"><Credit pic={p} /></figcaption>}
+          <div class="photo-frame"><Shot pic={p} shape={b.style === 'mosaic' ? (i === 0 ? 'banner' : 'square') : 'card'} sizes={b.style === 'slider' ? '(min-width: 900px) 520px, 86vw' : '(min-width: 1100px) 300px, 50vw'} /></div>
+          <figcaption class="photo-cap"><Credit pic={p} /></figcaption>
         </figure>
       ))}
     </div>
-    {b.style === 'mosaic' && <p class="blk-gal-credits">Photos, in order: {b.pics.map((p: any) => <span><Credit pic={p} caption={false} /></span>)}</p>}
   </section>
 )}
 {b.type === 'compare' && (

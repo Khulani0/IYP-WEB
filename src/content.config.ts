@@ -92,12 +92,13 @@ const articles = defineCollection({
     // Story rhythm: a drop cap on the first paragraph, and an ornament break every few paragraphs when the story has no subheads.
     dropCap: z.boolean().default(true),
     ornaments: z.boolean().default(true),
-    // Parts: name the sections of a story without retyping it. Each part starts at a paragraph number.
-    // Long read: chapters. List guide: numbered cards. Timeline: stops. Visual story: screens. Report update and
-    // announcement: sections and need cards. Paragraphs after "partsEnd" return to normal text.
+    // Parts: name the sections of a story without retyping it. Each part starts at the paragraph whose first words
+    // match "start" (copy the first six words of that paragraph from the story). Long read: chapters. List guide: cards.
+    // Timeline: stops. Visual story: screens. Report update and announcement: sections and need cards.
+    // "resume" (optional): the first words of the paragraph where normal text starts again after the parts.
     // If no parts are set, the story's own subheads (from Google Docs) are used.
-    parts: z.array(z.object({ title: z.string().min(1), from: z.number().int().min(1) })).default([]),
-    partsEnd: z.number().int().min(1).optional(),
+    parts: z.array(z.object({ title: z.string().min(1), start: z.string().min(3) })).default([]),
+    resume: z.string().optional(),
     // Profile and interview: a facts box.
     facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     // By the numbers: large figures. Each needs its source. Never invent a number.

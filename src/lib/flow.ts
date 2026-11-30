@@ -22,6 +22,8 @@ export interface FlowOptions {
 
 const decode = (s: string) => s.replace(/&quot;|&#x22;|&#34;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const text = (html: string) => decode(html.replace(/<[^>]+>/g, '')).trim();
+/** Compare words only: lower case, straight quotes, no punctuation, single spaces. */
+export const norm = (s: string) => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function buildFlow(a: any, opts: FlowOptions = {}) {
   const d = a.data;
@@ -96,12 +98,20 @@ export function splitParts(items: Item[], d: any, opts: { level?: number } = {})
   const clean = items.filter((x) => x.kind !== 'orn');
   const intro: Item[] = [], outro: Item[] = [], parts: Part[] = [];
   if (d.parts?.length) {
-    const starts = [...d.parts].sort((x: any, y: any) => x.from - y.from);
-    let cur: Part | null = null, done = false;
+    // Each part starts at the paragraph that begins with its "start" words (checked for a unique match by scripts/check-content.mjs).
+    const paras = clean.filter((x) => x.kind === 'html' && x.p) as any[];
+    const find = (words: string, what: string) => {
+      const hits = paras.filter((x) => norm(text(x.html)).startsWith(norm(words)));
+      if (hits.length !== 1) throw new Error(`${what} "${words}" ${hits.length ? `matches ${hits.length} paragraphs; add more words` : 'is not the start of any paragraph'} in "${d.title}".`);
+      return hits[0].p as number;
+    };
+    const starts = d.parts.map((x: any) => ({ ...x, p: find(x.start, `Part "${x.title}" start`) })).sort((x: any, y: any) => x.p - y.p);
+    const end = d.resume ? find(d.resume, 'Resume') : Infinity;
+    let cur: Part | null = null;
     for (const it of clean) {
       const p = it.kind === 'html' ? it.p : undefined;
-      if (p && d.partsEnd && p > d.partsEnd) done = true;
-      const s = p && !done ? starts.find((x: any) => x.from === p) : undefined;
+      const done = (p ?? 0) >= end || (!p && outro.length > 0);
+      const s = p && !done ? starts.find((x: any) => x.p === p) : undefined;
       if (s) { cur = { title: s.title, id: slug(s.title), items: [] }; parts.push(cur); }
       if (done) outro.push(it); else if (cur) cur.items.push(it); else intro.push(it);
     }

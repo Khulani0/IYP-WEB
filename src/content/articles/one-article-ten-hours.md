@@ -16,12 +16,12 @@ keypoints:
   - "Every piece must pass five checks before it is published."
   - "A tutor guides, but the story and the writing belong to the learner."
 parts:
-  - { title: "Sessions 1 and 2: choose a real story", from: 3 }
-  - { title: "Sessions 3 to 6: test it, find sources, open it, build it", from: 4 }
-  - { title: "Session 7: the right of reply", from: 5 }
-  - { title: "Sessions 8 and 9: five checks, then edit", from: 6 }
-  - { title: "Session 10: write the whole article", from: 7 }
-partsEnd: 7
+  - { title: "Sessions 1 and 2: choose a real story", start: "The first session asks what journalism" }
+  - { title: "Sessions 3 to 6: test it, find sources, open it, build it", start: "In the third session she tests" }
+  - { title: "Session 7: the right of reply", start: "The seventh session turns to the" }
+  - { title: "Sessions 8 and 9: five checks, then edit", start: "The eighth session introduces the five" }
+  - { title: "Session 10: write the whole article", start: "Then comes the tenth hour. For" }
+resume: "Finishing the course does not guarantee"
 blocks:
   - type: numbers
     after: 2

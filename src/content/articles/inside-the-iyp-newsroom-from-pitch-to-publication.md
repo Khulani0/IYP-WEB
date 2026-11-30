@@ -15,11 +15,11 @@ keypoints:
   - "An IYP editor reads and checks every draft. A teacher may review it too, if they wish."
   - "There is no direct posting: only an IYP editor publishes, and a learner cannot publish a story herself."
 parts:
-  - { title: "The pitch", from: 3 }
-  - { title: "Reporting", from: 4 }
-  - { title: "The first draft", from: 5 }
-  - { title: "The editor, then publication", from: 6 }
-partsEnd: 6
+  - { title: "The pitch", start: "A learner might notice something worth" }
+  - { title: "Reporting", start: "They might speak to someone involved," }
+  - { title: "The first draft", start: "Once the learner has written a" }
+  - { title: "The editor, then publication", start: "The editor checks the facts, reviews" }
+resume: "This step-by-step process is there for"
 ---
 How does IYP actually work? It is a fair question. When people hear that school learners are involved in reporting stories, they want to know what the process looks like and how everything is managed. There is a clear structure behind every story that appears on the platform. Nothing is rushed, and nothing goes straight online without being checked.
 

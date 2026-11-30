@@ -19,10 +19,10 @@ coverLicenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 coverCaption: "An unfinished community skills development centre in South Africa."
 coverFocus: "centre"
 parts:
-  - { title: "What happened", from: 4 }
-  - { title: "What it taught us", from: 6 }
-  - { title: "What changes next", from: 12 }
-partsEnd: 15
+  - { title: "What happened", start: "At one branch, one of the" }
+  - { title: "What it taught us", start: "For a young organisation, it would" }
+  - { title: "What changes next", start: "We have designed a national writing" }
+resume: "Sometimes the first thing a pilot"
 summary:
   did: "Trained four tutors across two partner branches. Then the timetable we had planned began to change."
   learned: "A programme can be well designed and still depend on things outside the design."

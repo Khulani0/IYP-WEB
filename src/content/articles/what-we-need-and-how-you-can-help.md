@@ -10,13 +10,13 @@ tags: ["volunteers", "support", "writing competition"]
 pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
 draft: false
 parts:
-  - { title: "People who know the law", from: 4 }
-  - { title: "Judges", from: 5 }
-  - { title: "People to spread the word", from: 6 }
-  - { title: "Patrons", from: 7 }
-  - { title: "Places and tutors for the course", from: 8 }
-  - { title: "Money for running costs", from: 9 }
-partsEnd: 9
+  - { title: "People who know the law", start: "We need people who know the" }
+  - { title: "Judges", start: "We need judges. Entries will be" }
+  - { title: "People to spread the word", start: "We need people to tell learners" }
+  - { title: "Patrons", start: "We need patrons: journalists, editors and" }
+  - { title: "Places and tutors for the course", start: "We need places and people for" }
+  - { title: "Money for running costs", start: "And we need money for running" }
+resume: "A yes does not have to"
 cta: { label: "Tell us how you can help", url: "mailto:hello@independentyouthpress.org.za" }
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.

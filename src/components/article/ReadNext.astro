@@ -1,0 +1,25 @@
+---
+// "Read next": a quiet row at the end of every story. Up to 3 stories: the newest from the same section first,
+// then the newest from anywhere. Text only, so it never competes with the story above it.
+import { sectionBySlug } from '../../data/site';
+import { fmtShort } from '../../lib/articles';
+interface Props { a: any; all: any[]; }
+const { a, all } = Astro.props;
+const same = all.filter((x) => x.id !== a.id && x.data.section === a.data.section);
+const rest = all.filter((x) => x.id !== a.id && !same.includes(x));
+const next = [...same, ...rest].slice(0, 3);
+---
+{next.length > 0 && (
+  <nav class="rn wrap" aria-labelledby="rn-h">
+    <h2 id="rn-h" class="cap credit">Read next</h2>
+    <ol>
+      {next.map((x) => (
+        <li><a href={`/articles/${x.id}/`}>
+          <span class="cap kicker">{sectionBySlug(x.data.section).name}</span>
+          <span class="rn-t">{x.data.title}</span>
+          <span class="cap credit">{fmtShort(x.data.publishDate)}</span>
+        </a></li>
+      ))}
+    </ol>
+  </nav>
+)}

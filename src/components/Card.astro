@@ -11,7 +11,7 @@ const d = a.data;
   <div class="frame">
     {d.photo
       ? <Shot pic={d.photo} shape="tall" sizes="(min-width: 1200px) 300px, (min-width: 560px) 42vw, 72vw" />
-      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} />}
+      : <Cover slug={a.id} n={n} section={d.section} layout={d.layout} title={d.title} />}
   </div>
   <div class="meta cap credit"><span>{sectionBySlug(d.section).name}</span>{n !== undefined && <span>No. {n}</span>}</div>
   <h3><span class="ul">{d.title}</span></h3>

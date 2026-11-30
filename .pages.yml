@@ -168,11 +168,11 @@ content:
         list:
           max: 20
           collapsible: { collapsed: true, summary: '{fields.title}' }
-        description: 'Name the sections of the story without retyping it. Each part starts at a paragraph number (count the paragraphs in the story, starting at 1). Used by: long read (chapters), list or guide (cards), timeline (stops: put the date or stage as the title), visual story (screens), report or update, announcement (one card per need). Leave empty to use the subheads from the story.'
+        description: 'Name the sections of the story without retyping it. For each part, copy the first six words of the paragraph where it starts, exactly as they are in the story. Used by: long read (chapters), list or guide (cards), timeline (stops: put the date or stage as the title), visual story (screens), report or update, announcement (one card per need). Leave empty to use the subheads from the story.'
         fields:
           - { name: title, label: Part title, type: string, required: true, options: { maxlength: 90 } }
-          - { name: from, label: Starts at paragraph number, type: number, required: true, options: { min: 1 } }
-      - { name: partsEnd, label: Last paragraph of the parts (optional), type: number, options: { min: 1 }, description: 'Paragraphs after this one go back to normal text, for example a closing line or a contact line.' }
+          - { name: start, label: 'Starts at (first six words of the paragraph)', type: string, required: true }
+      - { name: resume, label: 'Back to normal text from (optional, first six words of the paragraph)', type: string, description: 'For a closing line or a contact line after the parts: copy the first six words of the first paragraph that is not part of any section.' }
       - name: facts
         label: Facts box (profile or interview layout)
         type: object
