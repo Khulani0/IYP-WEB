@@ -4,12 +4,12 @@
 import Photo from '../../components/Photo.astro';
 import Cover from '../../components/Cover.astro';
 import Byline from '../../components/article/Byline.astro';
-import { topBlocks } from '../../lib/blocks';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
 import Credit from '../../components/Credit.astro';
-const { a, n, sec, mins, Content } = Astro.props;
+const { a, n, sec, mins } = Astro.props;
 const d = a.data;
-const blocks = topBlocks(a.rendered?.html);
-const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
 ---
 <header class="f-hero dark">
   <div class="f-media">
@@ -28,11 +28,5 @@ const at = blocks ? Math.max(2, Math.round(blocks.length * 0.45)) : 0;
   <p class="wrap f-credit"><Credit pic={d.photo} /></p>
 )}
 <div class="wrap">
-  <div class="a-body f-body" data-pagefind-body>
-    {blocks ? (<>
-      <Fragment set:html={blocks.slice(0, at).join('\n')} />
-      {d.pullquote && <figure class="pq pq--drop"><blockquote>{d.pullquote}</blockquote></figure>}
-      <Fragment set:html={blocks.slice(at).join('\n')} />
-    </>) : <Content />}
-  </div>
+  <Flow {items} {a} class="f-body roomy" />
 </div>

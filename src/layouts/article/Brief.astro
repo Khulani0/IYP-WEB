@@ -2,8 +2,11 @@
 // brief: compact short-form story with a tight header, for news in short.
 import Photo from '../../components/Photo.astro';
 import { fmtDate } from '../../lib/articles';
-const { a, sec, mins, Content } = Astro.props;
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
 const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
 ---
 <article class="b-card wrap">
   <header class="b-head">
@@ -13,5 +16,5 @@ const d = a.data;
     <p class="cap credit">By <b>{d.byline}</b>{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
   </header>
   {d.photo && <Photo pic={d.photo} shape="hero" sizes="(min-width: 900px) 760px, 100vw" eager class="b-img" />}
-  <div class="a-body b-body" data-pagefind-body><Content /></div>
+  <Flow {items} {a} class="b-body" />
 </article>

@@ -1,7 +1,7 @@
 ---
 title: "Overcoming the Data Barrier: Designing for Township Realities"
 dek: "Data is expensive and connections are unreliable for many families. IYP was planned from the start to stay light, simple and fair for every learner."
-layout: photo-essay
+layout: "explainer"
 section: tech-media
 publishDate: 2026-08-14T10:00:00+02:00
 originalPublishDate: 2026-02-24T19:57:13+02:00
@@ -18,6 +18,11 @@ coverLicence: "CC BY-SA"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 coverCaption: "A small internet cafe in rural KwaZulu-Natal."
 coverFocus: "centre"
+keypoints:
+  - "For some families data is expensive, and connections can be slow or unreliable."
+  - "Learners can draft offline, in a notebook or on a phone, and upload when they have access."
+  - "The website is designed to be easy to load on basic smartphones."
+  - "The focus stays on the story, not on the technology."
 ---
 In many parts of South Africa, access to the internet is not always easy. For some families, data is expensive. For others, connection can be slow or unreliable. This is a reality that affects how people learn, work, and stay informed.
 

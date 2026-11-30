@@ -1,0 +1,38 @@
+---
+// The pattern library: every layout and every block, with sample text. noindex, not in the sitemap or search.
+import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
+import Cover from '../../components/Cover.astro';
+import { LAYOUTS } from '../../content.config';
+import { LAYOUT_INFO, sampleBlocks } from '../../lib/samples';
+import type { Item } from '../../lib/flow';
+const blocks = await sampleBlocks();
+const labels: Record<string, string> = { pullquote: 'Pull quote', keypoints: 'Key points', callout: 'Callout', figure: 'Photo', gallery: 'Gallery', compare: 'Two-column compare', numbers: 'Numbers strip', factbox: 'Fact box', quote: 'Quote with portrait', definition: 'Definition box', sources: 'Sources list', divider: 'Divider ornament', related: 'Related stories row' };
+const items: Item[] = [];
+blocks.forEach((b: any) => {
+  const style = b.style ?? b.size;
+  items.push({ kind: 'html', html: `<h3 class="lib-label">${labels[b.type]}${style ? `: ${String(style).replace('-', ' ')}` : ''}</h3>` });
+  items.push({ kind: 'block', b });
+  if (b.type === 'figure' && b.size === 'side') items.push({ kind: 'html', html: '<p>A photo beside the text lets the paragraphs flow around it on a wide screen. On a phone it sits in the column like any other photo, with its credit under it, so nothing is lost on a small screen.</p>' });
+  if (b.type === 'pullquote' && b.style === 'side') items.push({ kind: 'html', html: '<p>A pull quote in the margin sits beside the paragraphs on a wide screen. On a phone it becomes a quote with a red rule, in the flow of the text.</p>' });
+});
+---
+<Base title="Layouts and blocks" description="Every article layout and every block, with sample text." path="/layouts/" noindex>
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">For editors</p><h1>Layouts and blocks</h1><p class="blurb">Every layout works with text only and with a photo. Open each one both ways. The blocks below can be placed anywhere in any story.</p></header>
+  <section class="wrap lib-grid" aria-label="Layouts">
+    {LAYOUTS.map((l, i) => (
+      <div class="lib-card">
+        <a class="lib-art" href={`/layouts/${l}/`} tabindex="-1" aria-hidden="true"><Cover slug={l} n={i + 1} section="inside-iyp" layout={l} /></a>
+        <p class="cap credit">{String(i + 1).padStart(2, '0')}</p>
+        <h2><a href={`/layouts/${l}/`}>{LAYOUT_INFO[l].name}</a></h2>
+        <p>{LAYOUT_INFO[l].use}</p>
+        <p class="credit lib-needs">Needs: {LAYOUT_INFO[l].needs}</p>
+        <p class="cap lib-links"><a href={`/layouts/${l}/`}>Text only</a><a href={`/layouts/${l}-photo/`}>With a photo</a></p>
+      </div>
+    ))}
+  </section>
+  <section class="wrap" aria-labelledby="blocks-h">
+    <header class="lib-blocks-head"><p class="cap kicker">Blocks</p><h2 id="blocks-h">Thirteen blocks, placed from a menu</h2></header>
+    <div class="a-grid"><Flow {items} index={false} class="roomy" /></div>
+  </section>
+</Base>

@@ -2,14 +2,16 @@
 // qa: an intro panel, then question headings taken word for word from the story above the paragraphs that answer them.
 import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
-import { topBlocks, isParagraph } from '../../lib/blocks';
-const { a, n, sec, mins, Content } = Astro.props;
+import Flow from '../../components/Flow.astro';
+import { buildFlow, insertQuestions } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
 const d = a.data;
 for (const x of d.qa) if (!(a.body ?? '').includes(x.q)) throw new Error(`Q&A question "${x.q}" in "${a.id}" is not in the story word for word.`);
-const blocks = topBlocks(a.rendered?.html);
-const first = d.qa.length ? Math.min(...d.qa.map((x: any) => x.before)) : 0;
-let p = 0;
-const items = (blocks ?? []).map((b) => { const idx = isParagraph(b) ? ++p : -1; return { b, idx, q: d.qa.find((x: any) => x.before === idx)?.q }; });
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side', ornaments: false });
+const first = d.qa.length ? Math.min(...d.qa.map((x: any) => x.before)) : Infinity;
+const cut = items.findIndex((x: any) => x.kind === 'html' && x.p >= first);
+const intro = cut > 0 ? items.slice(0, cut) : [];
+const rest = insertQuestions(cut > 0 ? items.slice(cut) : items, d.qa);
 ---
 <header class="a-head wrap">
   <p class="runhead cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit" aria-hidden="true">·</span><span class="credit">Questions and answers</span></p>
@@ -18,10 +20,6 @@ const items = (blocks ?? []).map((b) => { const idx = isParagraph(b) ? ++p : -1;
 </header>
 <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>
 <div class="wrap qa" data-pagefind-body>
-  {blocks && d.qa.length ? (<>
-    <div class="qa-intro"><p class="cap kicker">In short</p><p class="qa-dek">{d.dek}</p><Fragment set:html={items.filter((x) => x.idx > 0 && x.idx < first).map((x) => x.b).join('\n')} /></div>
-    <div class="a-body">
-      {items.filter((x) => !(x.idx > 0 && x.idx < first)).map((x) => (<>{x.q && <h2 class="q"><span aria-hidden="true">Q</span>{x.q}</h2>}<Fragment set:html={x.b} /></>))}
-    </div>
-  </>) : <div class="a-body"><Content /></div>}
+  {intro.length > 0 && <div class="qa-intro"><p class="cap kicker">In short</p><p class="qa-dek">{d.dek}</p><Flow items={intro} index={false} {a} class="qa-intro-body" /></div>}
+  <Flow items={rest} index={false} {a} />
 </div>

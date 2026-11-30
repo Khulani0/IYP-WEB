@@ -2,7 +2,10 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const sections = ['society','education','tech-media','culture','voices','science','sport','inside-iyp'] as const;
-export const LAYOUTS = ['standard', 'feature', 'opinion', 'explainer', 'photo-essay', 'qa', 'brief'] as const;
+export const LAYOUTS = [
+  'standard', 'feature', 'opinion', 'explainer', 'photo-essay', 'qa', 'brief',
+  'long-read', 'profile-interview', 'timeline', 'by-the-numbers', 'editors-letter', 'list-guide', 'visual-story', 'report-update', 'announcement',
+] as const;
 
 // Photo fields. The full rules (size, landscape, alt text, credit, consent) are checked in plain English
 // by scripts/check-content.mjs before every build. These types only make sure the values are the right kind.
@@ -23,9 +26,37 @@ const photo = {
   caption: z.string().optional(),
 };
 
+const photoObj = z.object({ src: z.string(), ...photo });
+// Pages CMS may save an untouched optional field as null or an empty string. Treat both as "not set".
+const clean = (v: any): any => Array.isArray(v) ? v.map(clean)
+  : v && typeof v === 'object' && !(v instanceof Date) ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null && x !== '').map(([k, x]) => [k, clean(x)]))
+  : v;
+const sourced = z.object({ value: z.string().min(1), label: z.string().min(1), source: z.string().min(2, 'Every number needs its source.'), sourceUrl: z.string().url().optional() });
+
+// Blocks the editor can place anywhere in a story, chosen from a menu in Pages CMS (a "block" field,
+// stored with the key "type"). "after" is the paragraph number the block follows: 0 puts it before the
+// first paragraph, empty puts it at the end. Full rules are checked by scripts/check-content.mjs.
+const after = { after: z.number().int().min(0).optional() };
+const BLOCK = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('pullquote'), ...after, text: z.string().min(1), cite: z.string().optional(), style: z.enum(['classic', 'big', 'side']).default('classic') }),
+  z.object({ type: z.literal('keypoints'), ...after, title: z.string().optional(), points: z.array(z.string()).min(1) }),
+  z.object({ type: z.literal('callout'), ...after, style: z.enum(['note', 'did-you-know', 'warning']).default('note'), title: z.string().optional(), text: z.string().min(1) }),
+  z.object({ type: z.literal('figure'), ...after, size: z.enum(['inline', 'wide', 'full', 'side']).default('inline'), src: z.string(), ...photo }),
+  z.object({ type: z.literal('gallery'), ...after, style: z.enum(['grid', 'mosaic', 'slider']).default('grid'), photos: z.array(photoObj) }),
+  z.object({ type: z.literal('compare'), ...after, title: z.string().optional(), leftTitle: z.string(), left: z.string(), rightTitle: z.string(), right: z.string() }),
+  z.object({ type: z.literal('numbers'), ...after, title: z.string().optional(), items: z.array(sourced).min(1) }),
+  z.object({ type: z.literal('factbox'), ...after, title: z.string().default('Fact box'), facts: z.array(z.object({ label: z.string(), value: z.string() })).min(1) }),
+  z.object({ type: z.literal('quote'), ...after, text: z.string().min(1), name: z.string().min(1), role: z.string().optional(), portrait: z.object({ src: z.string().optional(), ...photo }).optional(), adult: z.boolean().default(false) }),
+  z.object({ type: z.literal('definition'), ...after, term: z.string().min(1), text: z.string().min(1) }),
+  z.object({ type: z.literal('sources'), ...after, title: z.string().default('Sources'), items: z.array(z.object({ title: z.string(), url: z.string().url().optional(), note: z.string().optional() })).min(1) }),
+  z.object({ type: z.literal('divider'), ...after, style: z.enum(['asterism', 'rule', 'dots']).default('asterism') }),
+  z.object({ type: z.literal('related'), ...after, title: z.string().default('Read next'), stories: z.array(z.string()).default([]) }),
+]);
+export type BlockData = z.infer<typeof BLOCK>;
+
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
-  schema: z.object({
+  schema: z.preprocess(clean, z.object({
     title: z.string().max(110),
     dek: z.string().min(40).max(220),
     section: z.enum(sections),
@@ -58,6 +89,28 @@ const articles = defineCollection({
     keypoints: z.array(z.string().max(200)).default([]),
     // Q&A layout: questions taken word for word from the story, shown as headings before paragraph number "before".
     qa: z.array(z.object({ q: z.string(), before: z.number().int().min(1) })).default([]),
+    // Story rhythm: a drop cap on the first paragraph, and an ornament break every few paragraphs when the story has no subheads.
+    dropCap: z.boolean().default(true),
+    ornaments: z.boolean().default(true),
+    // Parts: name the sections of a story without retyping it. Each part starts at a paragraph number.
+    // Long read: chapters. List guide: numbered cards. Timeline: stops. Visual story: screens. Report update and
+    // announcement: sections and need cards. Paragraphs after "partsEnd" return to normal text.
+    // If no parts are set, the story's own subheads (from Google Docs) are used.
+    parts: z.array(z.object({ title: z.string().min(1), from: z.number().int().min(1) })).default([]),
+    partsEnd: z.number().int().min(1).optional(),
+    // Profile and interview: a facts box.
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    // By the numbers: large figures. Each needs its source. Never invent a number.
+    figures: z.array(sourced).default([]),
+    // Editor's letter: the sign-off under the letter (defaults to the byline).
+    signature: z.string().optional(),
+    signatureRole: z.string().optional(),
+    // Report update: one sentence each, restating the story.
+    summary: z.object({ did: z.string().optional(), learned: z.string().optional(), next: z.string().optional() }).default({}),
+    // Announcement: the call to action.
+    cta: z.object({ label: z.string(), url: z.string() }).optional(),
+    // Blocks placed in the story (see BLOCK above).
+    blocks: z.array(BLOCK).default([]),
     // The editor's chosen cover story for the front page. If none is ticked, the newest story leads.
     coverStory: z.boolean().default(false),
     // A sentence copied word for word from the story, used as an oversized quote. The build fails if it is not in the text.
@@ -79,7 +132,7 @@ const articles = defineCollection({
     if (d.authorType === 'learner' && d.byline.trim() === '') {
       ctx.addIssue({ code: 'custom', path: ['byline'], message: 'Learner stories need the consented byline.' });
     }
-  }),
+  })),
 });
 
 const pages = defineCollection({

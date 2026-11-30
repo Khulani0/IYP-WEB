@@ -1,7 +1,7 @@
 ---
 title: "The Genesis of IYP: When Like-Minded Minds Collide"
 dek: "The Independent Youth Press began as a conversation about local problems and young voices that go unheard. This is how that idea grew into a student newsroom."
-layout: feature
+layout: "long-read"
 section: inside-iyp
 publishDate: 2026-02-24T10:00:00+02:00
 originalPublishDate: 2026-02-24T11:52:06+02:00
@@ -18,6 +18,15 @@ coverLicence: "CC BY-SA"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 coverCaption: "A planning workshop in KwaZulu-Natal."
 coverFocus: "centre"
+parts:
+  - { title: "One conversation", from: 1 }
+  - { title: "The idea takes shape", from: 4 }
+  - { title: "An engineer joins", from: 7 }
+  - { title: "Three people, three roles", from: 9 }
+  - { title: "Starting at home", from: 10 }
+  - { title: "More than journalism", from: 12 }
+  - { title: "Only the beginning", from: 14 }
+partsEnd: 15
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.
 

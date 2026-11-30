@@ -8,7 +8,8 @@ export default defineConfig({
   site: 'https://www.independentyouthpress.org.za',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  // The /layouts/ pattern library is for editors only: noindex and left out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/layouts/') })],
   // Show text exactly as written: no automatic curly quotes, and no turning -- into a dash.
   markdown: { smartypants: false, remarkPlugins: [remarkDirective, remarkIyp] },
   // Photos inside story text get several sizes (srcset), capped at the reading width.

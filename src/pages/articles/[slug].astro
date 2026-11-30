@@ -2,13 +2,7 @@
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Standard from '../../layouts/article/Standard.astro';
-import Feature from '../../layouts/article/Feature.astro';
-import Opinion from '../../layouts/article/Opinion.astro';
-import Explainer from '../../layouts/article/Explainer.astro';
-import PhotoEssay from '../../layouts/article/PhotoEssay.astro';
-import Qa from '../../layouts/article/Qa.astro';
-import Brief from '../../layouts/article/Brief.astro';
+import { LAYOUT_COMPONENTS } from '../../layouts/article';
 import Share from '../../components/article/Share.astro';
 import Gallery from '../../components/article/Gallery.astro';
 import Related from '../../components/article/Related.astro';
@@ -54,12 +48,12 @@ const jsonLd = [
     ],
   },
 ];
-const L = { standard: Standard, feature: Feature, opinion: Opinion, explainer: Explainer, 'photo-essay': PhotoEssay, qa: Qa, brief: Brief }[d.layout];
+const L = LAYOUT_COMPONENTS[d.layout as keyof typeof LAYOUT_COMPONENTS];
 ---
 <Base title={title} description={desc} path={`/articles/${a.id}/`} type="article" {image} publishDate={d.publishDate} updatedDate={d.updatedDate} section={sec.name} {jsonLd} progress>
   <article data-article class={`layout-${d.layout}`}>
     <L {a} {n} {sec} {mins} {Content} {headings} />
-    {d.layout !== 'photo-essay' && <Gallery d={d} />}
+    {!['photo-essay', 'visual-story'].includes(d.layout) && <Gallery d={d} />}
     <Share title={d.title} {url} />
   </article>
   <Related {related} {nums} />

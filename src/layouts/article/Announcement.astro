@@ -1,0 +1,48 @@
+---
+// announcement: a call to action. A navy band with the headline and a button, the needs as cards,
+// and the button again at the end. Needs come from "parts" (one card each) or the story's subheads.
+import Photo from '../../components/Photo.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
+const { intro, parts, outro } = splitParts(items, d);
+const cta = d.cta;
+---
+<header class={`an-hero dark ${d.photo ? 'an-hero--photo' : ''}`}>
+  <div class="wrap an-grid">
+    <div class="an-copy">
+      <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Announcement</span></p>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      {cta && <a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a>}
+      <Byline d={d} mins={mins} />
+    </div>
+    {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 45vw, 100vw" eager class="an-img" />}
+  </div>
+</header>
+<div class="wrap an-wrap" data-pagefind-body>
+  {intro.length > 0 && <Flow items={intro} index={false} {a} class="an-intro" />}
+  {parts.length > 0 && (
+    <section class="an-needs" aria-label="What we need">
+      <p class="cap kicker">What we need</p>
+      <ol class="an-cards">
+        {parts.map((p: any, i: number) => (
+          <li class="an-card reveal" id={p.id} style={`--i:${i % 3}`}>
+            <span class="an-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{p.title}</h2>
+            <Flow items={p.items} index={false} {a} class="an-text" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+  {outro.length > 0 && <Flow items={outro} index={false} {a} class="an-outro" />}
+</div>
+{cta && (
+  <section class="an-cta" aria-label="Take part">
+    <div class="wrap"><p class="an-cta-t">Can you help?</p><a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a></div>
+  </section>
+)}

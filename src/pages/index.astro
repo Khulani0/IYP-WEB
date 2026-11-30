@@ -95,7 +95,7 @@ const ld = lead?.data;
 
   {drift.length > 0 && (
     <section class="drift" id="drift" aria-labelledby="drift-title">
-      <span class="giant" aria-hidden="true">Stories</span>
+      <span class="giant" data-word="Stories" aria-hidden="true"></span>
       <div class="wrap drift-head">
         <div><p class="cap kicker" style="margin:0 0 10px">From the archive</p><h2 id="drift-title">More stories</h2></div>
         <button class="btn-text cap drift-pause" type="button" data-pause="drift" aria-pressed="false" aria-label="Pause the moving stories"><span set:html={pauseIcons} /><span class="drift-state" aria-hidden="true">Pause</span></button>
@@ -111,7 +111,7 @@ const ld = lead?.data;
 
   {quoted && (
     <figure class="quote wrap">
-      <span class="giant giant--quote" aria-hidden="true">&ldquo;</span>
+      <span class="giant giant--quote" data-word="&#8220;" aria-hidden="true"></span>
       <blockquote class="reveal">{quoted.data.pullquote}</blockquote>
       <figcaption class="cap credit">{quoted.data.byline} · <a href={`/articles/${quoted.id}/`}>{quoted.data.title}</a></figcaption>
     </figure>

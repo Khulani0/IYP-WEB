@@ -1,0 +1,51 @@
+---
+// visual-story: one idea per screen. A full-screen title, then each part (or each paragraph) on its own
+// full-bleed screen, alternating white, light grey and navy. Gallery photos fill every other screen.
+import Shot from '../../components/Shot.astro';
+import Cover from '../../components/Cover.astro';
+import Credit from '../../components/Credit.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false, lede: false });
+let { intro, parts, outro } = splitParts(items, d);
+if (!parts.length) {
+  parts = items.filter((x: any) => x.kind !== 'orn').map((x: any, i: number) => ({ title: '', id: `screen-${i + 1}`, items: [x] }));
+  intro = []; outro = [];
+}
+const pics = d.pics ?? [];
+const tones = ['light', 'grey', 'navy'];
+---
+<header class="vs-title dark">
+  <div class="vs-bg" aria-hidden="true">
+    {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} n={n} section={d.section} design="word" tone="navy" />}
+  </div>
+  <div class="vs-title-copy wrap">
+    <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Visual story</span></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+  </div>
+  <p class="vs-cue cap" aria-hidden="true">Scroll</p>
+</header>
+{d.photo && <p class="wrap vs-credit"><Credit pic={d.photo} /></p>}
+<div class="vs-screens" data-pagefind-body>
+  {intro.length > 0 && <section class="vs-screen vs--light"><div class="vs-copy"><Flow items={intro} index={false} {a} /></div></section>}
+  {parts.map((p: any, i: number) => {
+    const pic = i % 2 === 1 ? pics[Math.floor(i / 2)] : undefined;
+    return (
+      <section class={`vs-screen vs--${pic ? 'photo' : tones[i % 3]}`} id={p.id}>
+        {pic && <div class="vs-bg" aria-hidden="true"><Shot pic={pic} alt="" shape="hero" mobile="tall" sizes="100vw" /></div>}
+        <div class="vs-copy reveal">
+          <span class="vs-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {p.title && <h2>{p.title}</h2>}
+          <Flow items={p.items} index={false} {a} />
+        </div>
+        {pic && <p class="vs-pcredit"><Credit pic={pic} caption={false} /></p>}
+      </section>
+    );
+  })}
+  {outro.length > 0 && <section class="vs-screen vs--grey"><div class="vs-copy"><Flow items={outro} index={false} {a} /></div></section>}
+</div>

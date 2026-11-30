@@ -1,7 +1,7 @@
 ---
 title: "What We Will Measure, and What We Will Not Promise"
 dek: "Why we have set no numerical targets, what we will count and track, and the outcomes we will not claim to measure in our first two years."
-layout: opinion
+layout: "by-the-numbers"
 section: inside-iyp
 publishDate: 2026-11-19T10:00:00+02:00
 byline: "The Editor"
@@ -9,6 +9,11 @@ authorType: staff
 tags: ["evaluation", "impact", "misinformation"]
 pullquote: "We would rather publish a modest finding we can defend than a large one we cannot."
 draft: false
+figures:
+  - { value: "73%", label: "of respondents in the African markets surveyed were concerned about telling true from false news online.", source: "Reuters Institute, Digital News Report 2025" }
+  - { value: "7%", label: "of 4,609 stories monitored across 11 South African news outlets, April to August 2024, were about children.", source: "Moxii Africa, formerly Media Monitoring Africa" }
+  - { value: "A third", label: "of the population is children, roughly, as the same report estimated.", source: "Moxii Africa, formerly Media Monitoring Africa" }
+  - { value: "0", label: "numerical targets set. A target set before the pilot would be a guess.", source: "Independent Youth Press, in this story" }
 ---
 Two findings help explain why we started. The Reuters Institute's 2025 Digital News Report found that 73% of respondents in the African markets surveyed were concerned about telling true from false news online. Surveys like this reach people who use news online, so they describe part of a country, not all of it. And Moxii Africa, formerly Media Monitoring Africa, found that just 7% of the 4,609 stories it monitored across 11 South African news outlets between April and August 2024 were about children. The same report estimated that children make up roughly a third of the population.
 

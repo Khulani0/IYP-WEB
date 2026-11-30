@@ -1,0 +1,33 @@
+---
+// profile-interview: a portrait beside the headline and a facts box, then the interview with each
+// question (copied word for word from the story) set as the interviewer's voice.
+// No portraits of minors: with no photo, a typographic plate stands in.
+import Byline from '../../components/article/Byline.astro';
+import Photo from '../../components/Photo.astro';
+import Cover from '../../components/Cover.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, insertQuestions } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+for (const x of d.qa) if (!(a.body ?? '').includes(x.q)) throw new Error(`Interview question "${x.q}" in "${a.id}" is not in the story word for word.`);
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side', ornaments: false });
+const flow = insertQuestions(items, d.qa);
+---
+<header class="pf-head wrap">
+  <div class="pf-face">
+    {d.photo ? <Photo pic={d.photo} shape="tall" sizes="(min-width: 900px) 40vw, 100vw" eager class="pf-img" />
+      : <div class="pf-img"><Cover slug={a.id} n={n} section={d.section} design="plate" tone="navy" /></div>}
+  </div>
+  <div class="pf-copy">
+    <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{d.qa.length ? 'Interview' : 'Profile'}</span></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+    {d.facts.length > 0 && (
+      <aside class="pf-facts" aria-label="Facts">
+        <dl>{d.facts.map((f: any) => <div><dt class="cap credit">{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+      </aside>
+    )}
+  </div>
+</header>
+<div class="wrap pf-body"><Flow items={flow} {a} class="pf-flow roomy" /></div>

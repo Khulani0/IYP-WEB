@@ -1,0 +1,33 @@
+---
+// by-the-numbers: the story's key figures set very large, each with its source, before the text.
+// Every figure must come from a named source; the build fails without one. Never invent a number.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
+---
+<header class="bn-head dark">
+  <div class="wrap">
+    <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">By the numbers</span></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+  </div>
+</header>
+{d.figures.length > 0 && (
+  <section class="bn-figs dark" aria-label="The numbers">
+    <dl class="wrap bn-grid">
+      {d.figures.map((f: any, i: number) => (
+        <div class="bn-fig reveal" style={`--i:${i}`}>
+          <dt class={`bn-v ${f.value.length > 4 ? 'bn-v--long' : ''}`}>{f.value}</dt>
+          <dd><span class="bn-l">{f.label}</span><span class="cap bn-s">Source: {f.sourceUrl ? <a href={f.sourceUrl} rel="noopener">{f.source}</a> : f.source}</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
+<div class="wrap bn-body"><Flow {items} {a} class="roomy" /></div>

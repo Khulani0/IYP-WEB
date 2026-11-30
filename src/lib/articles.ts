@@ -5,6 +5,13 @@ type Entry = CollectionEntry<'articles'>;
 /** A published story, with its photos resolved: data.photo is the cover (or undefined), data.pics the gallery. */
 export type Article = Entry & { data: Entry['data'] & { photo?: Pic; pics: Pic[] } };
 
+/** Resolve the photos inside blocks: figure -> pic, gallery -> pics, quote portrait -> pic. */
+export function resolveBlocks(blocks: any[]) {
+  return blocks.map((b) => b.type === 'figure' ? { ...b, pic: toPic(b) }
+    : b.type === 'gallery' ? { ...b, pics: b.photos.map((x: any) => toPic(x)) }
+    : b.type === 'quote' && b.portrait ? { ...b, pic: toPic(b.portrait) } : b);
+}
+
 let cache: Promise<Article[]> | undefined;
 export function allArticles(): Promise<Article[]> {
   if (import.meta.env.DEV) cache = undefined; // always fresh while editing
@@ -15,7 +22,7 @@ export function allArticles(): Promise<Article[]> {
         const d = a.data;
         const photo = toPic({ src: d.cover, alt: d.coverAlt, focus: d.coverFocus, imageSource: d.coverImageSource, credit: d.coverCredit, source: d.coverSource, licence: d.coverLicence, licenceUrl: d.coverLicenceUrl, caption: d.coverCaption });
         const pics = d.gallery.map((g) => toPic(g)!).filter(Boolean);
-        return { ...a, data: { ...d, photo, pics } } as Article;
+        return { ...a, data: { ...d, photo, pics, blocks: resolveBlocks(d.blocks) } } as Article;
       })
       .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
   })();

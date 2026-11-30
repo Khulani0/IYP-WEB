@@ -43,16 +43,25 @@ content:
         label: Layout (how the story looks)
         type: select
         default: standard
-        description: 'Standard for most stories. Feature needs a strong landscape photo. Opinion for first-person pieces. Explainer adds a key points panel. Photo essay needs gallery photos. Q&A needs questions. Brief for short news.'
+        description: 'See "Which layout for which kind of story" in the editor guide. Every layout works with or without a photo.'
         options:
           values:
-            - { value: standard, label: Standard }
-            - { value: feature, label: Feature (big photo with headline on it) }
-            - { value: opinion, label: Opinion }
+            - { value: standard, label: Standard (most stories) }
+            - { value: feature, label: Feature (big photo with the headline on it) }
+            - { value: opinion, label: Opinion (first-person view) }
             - { value: explainer, label: Explainer (key points panel) }
-            - { value: photo-essay, label: Photo essay }
+            - { value: photo-essay, label: Photo essay (needs gallery photos) }
             - { value: qa, label: Questions and answers }
             - { value: brief, label: In brief (short news) }
+            - { value: long-read, label: Long read (chapters and contents) }
+            - { value: profile-interview, label: Profile or interview (portrait, facts, questions) }
+            - { value: timeline, label: Timeline (the story so far) }
+            - { value: by-the-numbers, label: By the numbers (big sourced figures) }
+            - { value: editors-letter, label: Editor's letter (centred, signed) }
+            - { value: list-guide, label: List or guide (numbered cards) }
+            - { value: visual-story, label: Visual story (one idea per screen) }
+            - { value: report-update, label: Report or update (did, learned, next) }
+            - { value: announcement, label: Announcement (call to action with a button) }
       - name: authorType
         label: Who wrote it
         type: select
@@ -151,6 +160,213 @@ content:
         fields:
           - { name: q, label: Question, type: string, required: true }
           - { name: before, label: Before paragraph number, type: number, required: true }
+      - { name: dropCap, label: Large first letter (drop cap), type: boolean, default: true }
+      - { name: ornaments, label: Ornament break every few paragraphs, type: boolean, default: true, description: 'Breaks up long stories that have no subheads. Untick for very short stories.' }
+      - name: parts
+        label: Parts (chapters, cards, timeline stops, screens, needs)
+        type: object
+        list:
+          max: 20
+          collapsible: { collapsed: true, summary: '{fields.title}' }
+        description: 'Name the sections of the story without retyping it. Each part starts at a paragraph number (count the paragraphs in the story, starting at 1). Used by: long read (chapters), list or guide (cards), timeline (stops: put the date or stage as the title), visual story (screens), report or update, announcement (one card per need). Leave empty to use the subheads from the story.'
+        fields:
+          - { name: title, label: Part title, type: string, required: true, options: { maxlength: 90 } }
+          - { name: from, label: Starts at paragraph number, type: number, required: true, options: { min: 1 } }
+      - { name: partsEnd, label: Last paragraph of the parts (optional), type: number, options: { min: 1 }, description: 'Paragraphs after this one go back to normal text, for example a closing line or a contact line.' }
+      - name: facts
+        label: Facts box (profile or interview layout)
+        type: object
+        list: { max: 10 }
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: value, label: Fact, type: string, required: true }
+      - name: figures
+        label: Big numbers (by the numbers layout)
+        type: object
+        list: { max: 6 }
+        description: 'Only numbers that appear in the story, each with its source. Never invent or round a number.'
+        fields:
+          - { name: value, label: Number as shown (for example 73%), type: string, required: true }
+          - { name: label, label: What it means, type: string, required: true }
+          - { name: source, label: Source (who published it), type: string, required: true }
+          - { name: sourceUrl, label: Source web address (optional), type: string }
+      - { name: signature, label: "Editor's letter: signed by (optional)", type: string, description: 'Defaults to the byline.' }
+      - { name: signatureRole, label: "Editor's letter: role under the signature (optional)", type: string }
+      - name: summary
+        label: Report or update summary (one sentence each, only restating the story)
+        type: object
+        fields:
+          - { name: did, label: What we did, type: text }
+          - { name: learned, label: What we learned, type: text }
+          - { name: next, label: What is next, type: text }
+      - name: cta
+        label: Announcement button (optional)
+        type: object
+        fields:
+          - { name: label, label: Button text, type: string, description: 'For example "Tell us how you can help".' }
+          - { name: url, label: Button link, type: string, description: 'https://..., mailto:someone@..., or a page on this site such as /contact/' }
+      - name: blocks
+        label: Blocks in the story (pull quotes, photos, fact boxes and more)
+        type: block
+        list: true
+        blockKey: type
+        description: 'Add a block, choose its kind, fill in the fields, and set "After paragraph number" (0 puts it at the top, empty puts it at the end). You never need to type any codes.'
+        blocks:
+          - name: pullquote
+            label: Pull quote
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: text, label: Quote (copied word for word from the story), type: text, required: true }
+              - { name: cite, label: Who said it (optional), type: string }
+              - name: style
+                label: Style
+                type: select
+                default: classic
+                options: { values: [ { value: classic, label: Classic }, { value: big, label: Big (wider than the text) }, { value: side, label: In the margin } ] }
+          - name: keypoints
+            label: Key points
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title (optional), type: string }
+              - { name: points, label: Points (only restate the story), type: string, list: { min: 1, max: 6 } }
+          - name: callout
+            label: Callout box
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - name: style
+                label: Kind
+                type: select
+                default: note
+                options: { values: [ { value: note, label: Note }, { value: did-you-know, label: Did you know? }, { value: warning, label: Take care (warning) } ] }
+              - { name: title, label: Title (optional), type: string }
+              - { name: text, label: Text, type: text, required: true }
+          - name: figure
+            label: Photo
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - name: size
+                label: Size
+                type: select
+                default: inline
+                options: { values: [ { value: inline, label: Same width as the text }, { value: wide, label: Wider than the text }, { value: full, label: Full width of the screen }, { value: side, label: Beside the text } ] }
+              - { name: src, label: Photo, type: image, required: true, description: 'Landscape JPG, at least 1600 pixels wide, no text on it.' }
+              - { name: alt, label: Photo description (alt text), type: string, required: true }
+              - { name: focus, label: Most important part, type: select, default: centre, options: { values: [centre, top, bottom, left, right] } }
+              - { name: imageSource, label: Where the photo comes from, type: select, default: own, options: { values: [ { value: own, label: IYP own photo }, { value: licensed, label: Free licensed photo } ] } }
+              - { name: credit, label: Photographer, type: string, required: true }
+              - { name: consent, label: 'IYP own photo: everyone identifiable in this photo, or their parent or guardian, agreed', type: boolean, default: false }
+              - { name: source, label: 'Free licensed photo: source web address', type: string }
+              - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+              - { name: licenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string }
+              - { name: caption, label: Caption (optional), type: string }
+          - name: gallery
+            label: Photo gallery
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - name: style
+                label: Style
+                type: select
+                default: grid
+                options: { values: [ { value: grid, label: Grid }, { value: mosaic, label: Mosaic (one big, the rest small) }, { value: slider, label: Slider (swipe sideways) } ] }
+              - name: photos
+                label: Photos (2 to 12)
+                type: object
+                list: { min: 2, max: 12 }
+                fields:
+                  - { name: src, label: Photo, type: image, required: true }
+                  - { name: alt, label: Photo description (alt text), type: string, required: true }
+                  - { name: focus, label: Most important part, type: select, default: centre, options: { values: [centre, top, bottom, left, right] } }
+                  - { name: imageSource, label: Where the photo comes from, type: select, default: own, options: { values: [ { value: own, label: IYP own photo }, { value: licensed, label: Free licensed photo } ] } }
+                  - { name: credit, label: Photographer, type: string, required: true }
+                  - { name: consent, label: 'IYP own photo: everyone identifiable agreed', type: boolean, default: false }
+                  - { name: source, label: 'Free licensed photo: source web address', type: string }
+                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+                  - { name: licenceUrl, label: 'Licence web address (optional)', type: string }
+                  - { name: caption, label: Caption (optional), type: string }
+          - name: compare
+            label: Two-column compare
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title (optional), type: string }
+              - { name: leftTitle, label: Left column title, type: string, required: true }
+              - { name: left, label: Left column (one point per line), type: text, required: true }
+              - { name: rightTitle, label: Right column title, type: string, required: true }
+              - { name: right, label: Right column (one point per line), type: text, required: true }
+          - name: numbers
+            label: Numbers strip
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title (optional), type: string }
+              - name: items
+                label: Numbers (each needs its source)
+                type: object
+                list: { min: 1, max: 4 }
+                fields:
+                  - { name: value, label: Number, type: string, required: true }
+                  - { name: label, label: What it means, type: string, required: true }
+                  - { name: source, label: Source, type: string, required: true }
+                  - { name: sourceUrl, label: Source web address (optional), type: string }
+          - name: factbox
+            label: Fact box
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title, type: string, default: Fact box }
+              - name: facts
+                label: Facts
+                type: object
+                list: { min: 1, max: 10 }
+                fields:
+                  - { name: label, label: Label, type: string, required: true }
+                  - { name: value, label: Fact, type: string, required: true }
+          - name: quote
+            label: Quote with portrait
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: text, label: Quote (as said, from the story), type: text, required: true }
+              - { name: name, label: Name (as agreed), type: string, required: true }
+              - { name: role, label: Role (optional), type: string }
+              - { name: adult, label: This person is 18 or older (needed for a portrait), type: boolean, default: false, description: 'Never show a portrait of a learner under 18. Without a portrait, their initials are shown.' }
+              - name: portrait
+                label: Portrait (optional, adults only)
+                type: object
+                fields:
+                  - { name: src, label: Photo, type: image }
+                  - { name: alt, label: Photo description (alt text), type: string }
+                  - { name: imageSource, label: Where the photo comes from, type: select, default: own, options: { values: [ { value: own, label: IYP own photo }, { value: licensed, label: Free licensed photo } ] } }
+                  - { name: credit, label: Photographer, type: string }
+                  - { name: consent, label: 'IYP own photo: the person agreed', type: boolean, default: false }
+                  - { name: source, label: 'Free licensed photo: source web address', type: string }
+                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+          - name: definition
+            label: Definition box
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: term, label: Word or phrase, type: string, required: true }
+              - { name: text, label: What it means, type: text, required: true }
+          - name: sources
+            label: Sources list
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title, type: string, default: Sources }
+              - name: items
+                label: Sources
+                type: object
+                list: { min: 1, max: 20 }
+                fields:
+                  - { name: title, label: Source, type: string, required: true }
+                  - { name: url, label: Web address (optional), type: string }
+                  - { name: note, label: Note (optional), type: string }
+          - name: divider
+            label: Divider ornament
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: style, label: Style, type: select, default: asterism, options: { values: [ { value: asterism, label: Three diamonds }, { value: rule, label: Line with a diamond }, { value: dots, label: Three dots } ] } }
+          - name: related
+            label: Related stories row
+            fields:
+              - { name: after, label: After paragraph number, type: number, options: { min: 0 } }
+              - { name: title, label: Title, type: string, default: Read next }
+              - { name: stories, label: Stories (leave empty to choose automatically), type: reference, list: { max: 3 }, options: { collection: articles } }
       - { name: coverStory, label: Make this the front-page cover story, type: boolean, default: false, description: 'Tick for one story only. If no story is ticked, the newest story leads the front page.' }
       - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. The website will not build if the sentence is not in the story exactly.' }
       - { name: parentConsent, label: A parent or guardian agreed to this story being published, type: boolean, default: false, description: 'Learner stories only. Tick only when you have the consent in writing. The website will not publish a learner story without this tick.' }

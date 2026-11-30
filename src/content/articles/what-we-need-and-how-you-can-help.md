@@ -1,7 +1,7 @@
 ---
 title: "What We Need, and How You Can Help"
 dek: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues, people to spread the word and money for running costs."
-layout: standard
+layout: "announcement"
 section: inside-iyp
 publishDate: 2026-11-26T10:00:00+02:00
 byline: "The Editor"
@@ -9,6 +9,15 @@ authorType: staff
 tags: ["volunteers", "support", "writing competition"]
 pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
 draft: false
+parts:
+  - { title: "People who know the law", from: 4 }
+  - { title: "Judges", from: 5 }
+  - { title: "People to spread the word", from: 6 }
+  - { title: "Patrons", from: 7 }
+  - { title: "Places and tutors for the course", from: 8 }
+  - { title: "Money for running costs", from: 9 }
+partsEnd: 9
+cta: { label: "Tell us how you can help", url: "mailto:hello@independentyouthpress.org.za" }
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.
 

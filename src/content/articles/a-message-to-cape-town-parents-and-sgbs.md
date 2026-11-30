@@ -13,6 +13,7 @@ qa:
   - { q: "What will learners be doing?", before: 3 }
   - { q: "Who is involved?", before: 4 }
   - { q: "Is it safe?", before: 5 }
+pullquote: "The Independent Youth Press understands that trust is earned, not assumed."
 ---
 When something new is introduced into a school environment, it is natural for parents and School Governing Bodies to ask questions. Who is involved? What will learners be doing? Is it safe? These are responsible questions, and they deserve clear and honest answers.
 

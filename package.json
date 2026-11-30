@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-content.mjs && astro build && pagefind --site dist && node scripts/check-content.mjs --report",
+    "build": "node scripts/check-content.mjs && astro build && node scripts/postbuild.mjs && pagefind --site dist && node scripts/check-content.mjs --report",
     "preview": "astro preview",
     "check": "astro check",
     "check:content": "node scripts/check-content.mjs"

@@ -1,7 +1,7 @@
 ---
 title: "When the Plan Met Reality"
 dek: "After we trained four tutors at two partner branches, one tutor started studying and one centre was being renovated. What the delay has taught us about how a programme can break."
-layout: feature
+layout: "report-update"
 section: inside-iyp
 publishDate: 2026-10-16T10:00:00+02:00
 byline: "The Editor"
@@ -18,6 +18,15 @@ coverLicence: "CC0"
 coverLicenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 coverCaption: "An unfinished community skills development centre in South Africa."
 coverFocus: "centre"
+parts:
+  - { title: "What happened", from: 4 }
+  - { title: "What it taught us", from: 6 }
+  - { title: "What changes next", from: 12 }
+partsEnd: 15
+summary:
+  did: "Trained four tutors across two partner branches. Then the timetable we had planned began to change."
+  learned: "A programme can be well designed and still depend on things outside the design."
+  next: "A backup tutor at every branch, a competition learners can enter directly, and a self-paced online course."
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 

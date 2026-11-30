@@ -9,6 +9,11 @@ byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["safeguarding", "child safety"]
 draft: false
+blocks:
+  - type: definition
+    after: 3
+    term: "Proximity reporting"
+    text: "Learners report on what is around them and what they can safely observe."
 ---
 Whenever young people are involved in something public, safety must come first. This has been a central part of the thinking behind the Independent Youth Press from the very beginning. The goal is to give learners a chance to learn and take part, but never at the cost of their well-being.
 

@@ -9,6 +9,7 @@ byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["misinformation", "trust", "media literacy"]
 draft: false
+pullquote: "The answer is not to tell them what to believe. The answer is to help them learn how to check."
 ---
 Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.
 

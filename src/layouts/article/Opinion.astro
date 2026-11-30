@@ -3,8 +3,11 @@
 // and a byline block. Never shows portraits of minors.
 import Photo from '../../components/Photo.astro';
 import { fmtDate } from '../../lib/articles';
-const { a, sec, mins, Content } = Astro.props;
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
 const d = a.data;
+const { items } = buildFlow(a, { autoPull: false });
 ---
 <header class="o-head wrap">
   <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Comment</span></p>
@@ -22,6 +25,6 @@ const d = a.data;
   <div class="o-col">
     {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
     {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 620px, 100vw" eager class="o-img" />}
-    <div class="a-body o-body" data-pagefind-body><Content /></div>
+    <Flow {items} {a} class="o-body" />
   </div>
 </div>

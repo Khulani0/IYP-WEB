@@ -1,0 +1,21 @@
+---
+// One sample page per layout, text only and with a photo. noindex, left out of the sitemap and of search.
+import Base from '../../layouts/Base.astro';
+import { LAYOUT_COMPONENTS } from '../../layouts/article';
+import { LAYOUTS } from '../../content.config';
+import { sampleArticle, LAYOUT_INFO } from '../../lib/samples';
+import { sectionBySlug } from '../../data/site';
+export function getStaticPaths() {
+  return LAYOUTS.flatMap((l) => [{ params: { name: l }, props: { l, photo: false } }, { params: { name: `${l}-photo` }, props: { l, photo: true } }]);
+}
+const { l, photo } = Astro.props;
+const a = await sampleArticle(l, photo);
+const L = LAYOUT_COMPONENTS[l];
+const sec = sectionBySlug('inside-iyp');
+---
+<Base title={`${LAYOUT_INFO[l].name} layout sample`} description={`How the ${LAYOUT_INFO[l].name} layout looks${photo ? ' with a photo' : ' with text only'}.`} path={`/layouts/${l}${photo ? '-photo' : ''}/`} noindex progress>
+  <p class="sample-bar cap wrap"><a href="/layouts/">All layouts</a><span>Sample: {LAYOUT_INFO[l].name}, {photo ? 'with a photo' : 'text only'}</span><a href={`/layouts/${l}${photo ? '' : '-photo'}/`}>{photo ? 'See it with text only' : 'See it with a photo'} →</a></p>
+  <article data-article class={`layout-${l}`}>
+    <L {a} n={7} {sec} mins={3} />
+  </article>
+</Base>

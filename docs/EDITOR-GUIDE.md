@@ -35,14 +35,42 @@ There is one gate: an IYP editor publishes. Learners never have a login, so they
 6. Tick **A teacher also reviewed this story** only if step 2 happened.
 
 ## 5. Choose a layout (Pages CMS, same screen)
-Pick one in **Layout**:
-- **Standard**: most stories.
-- **Feature**: a big photo with the headline on it. Use only with a strong landscape photo.
-- **Opinion**: first-person writing. Add a **Pull quote**.
-- **Explainer**: fill in **Key points** (3 to 5 short points that only restate the story).
-- **Photo essay**: add photos under **Photo essay photos**.
-- **Questions and answers**: add **Questions** copied word for word from the story, with the number of the paragraph that answers each one.
-- **In brief**: short news.
+Pick one in **Layout**. Every layout works with or without a photo. To see each one with sample text, open **/layouts/** on the website (it is hidden from search engines).
+
+### Which layout for which kind of story
+
+| Kind of story | Layout | What to fill in |
+|---|---|---|
+| Most news and reports | Standard | Nothing extra. A **Pull quote** helps. |
+| A big story with a strong landscape photo | Feature | A photo. Without one, a designed cover fills the top. |
+| One person's view or argument, in the first person | Opinion | A **Pull quote**. It is shown large at the top. |
+| How something works, or why | Explainer | **Key points**: 3 to 5 short points that only restate the story. |
+| Questions people ask, answered | Questions and answers | **Questions**, copied word for word, with the paragraph number that answers each. |
+| Short news, under about 300 words | In brief | Nothing extra. |
+| A story told mainly in photos | Photo essay | **Gallery**: 2 to 12 photos. |
+| A long story, 800 words or more | Long read | **Parts**: one chapter title per part. Or use subheads in Google Docs. |
+| One person, in their own words | Profile or interview | **Questions**, a **Facts box**, and a portrait only of an adult who agreed. Never a learner under 18. |
+| What happened, step by step or date by date | Timeline | **Parts**: put the date or stage as each title. |
+| A story built on a few important figures | By the numbers | **Big numbers**: only numbers from the story, each with its source. |
+| A personal message from the editors | Editor's letter | **Signed by** (optional; the byline is used otherwise). |
+| Steps, tips or a numbered list | List or guide | **Parts**: one card per step. |
+| A short, strong story, read one idea at a time | Visual story | Short paragraphs. Gallery photos fill every other screen. |
+| Progress: what we did, learned and will do next | Report or update | **Report or update summary** (three sentences that restate the story) and **Parts**. |
+| Asking readers to help, sign up or enter | Announcement | **Announcement button** (text and link) and **Parts**: one card per need. |
+
+### Parts: naming sections without retyping the story
+Some layouts show a story in sections: chapters, cards, timeline stops, screens or need cards. You make these with **Parts**.
+1. Count the paragraphs in the story, starting at 1. A paragraph is a block of text with an empty line before it.
+2. Under **Parts**, add one part for each section. Give it a short **Part title** and the paragraph number it **starts at**.
+3. If the story ends with a closing line or a contact line that is not part of any section, put the last section's final paragraph number in **Last paragraph of the parts**.
+4. If you leave Parts empty, the layout uses the subheads that came with the story from Google Docs. With no subheads either, it still works: each paragraph becomes a card, stop or screen.
+
+### What the website does to every story by itself
+- The first paragraph is set larger, with a large first letter (untick **Large first letter** to turn this off).
+- Subheads from Google Docs are styled.
+- In long stories with no subheads, a small ornament breaks the text every few paragraphs (untick **Ornament break** to turn this off).
+- The **Pull quote** is placed part-way through the story in most layouts.
+- A closing line in italics, such as a contact line, is set quietly at the end.
 
 ## 6. Add a photo (Pages CMS)
 **The rule in one line: a landscape photo, at least 1600 pixels wide, JPG, no text on it.**
@@ -97,7 +125,27 @@ Pages CMS shows that the build failed. The build log starts with "The website wa
 3. At the end of the story, add a line: "Correction, [date]: [what was wrong and what is right]."
 4. If the problem could harm someone, tick **Draft** first to take the story down, then fix it.
 
-## Short codes you can type in a story
+## Blocks: pull quotes, photos, boxes and more (Pages CMS)
+You never type codes. In the story's screen, go to **Blocks in the story**, click **Add**, and choose a kind of block. Fill in its fields and set **After paragraph number**: the block appears after that paragraph. 0 puts it at the very top. Leave it empty to put the block at the end.
+
+| Block | Use it for | Rules |
+|---|---|---|
+| Pull quote (classic, big, in the margin) | One strong sentence | Copied word for word from the story, or the website will not build. |
+| Key points | A summary for readers in a hurry | Only restate the story. |
+| Callout box (note, did you know, take care) | Context, one interesting fact, or safety information | Nothing that is not in the story or checked. |
+| Photo (same width as text, wider, full screen width, beside the text) | A photo in the middle of the story | The photo rules in section 6. |
+| Photo gallery (grid, mosaic, slider) | 2 to 12 photos together | The photo rules for each photo. |
+| Two-column compare | Before and after, for and against | One point per line. |
+| Numbers strip | Up to four numbers in a row | Each number needs its source. Never invent or round one. |
+| Fact box | Short facts: who, what, where, when | Only facts from the story. |
+| Quote with portrait | A quote from a named person | A portrait only of an adult (18 or older) who agreed. Otherwise their initials are shown. |
+| Definition box | A word readers may not know | Plain words. |
+| Sources list | Where the facts came from | Add the web address if there is one. |
+| Divider ornament | A pause between two parts of a story | |
+| Related stories row | Up to three stories to read next | Leave empty and the website chooses. |
+
+## Short codes (older stories only)
+You do not need these any more: use **Blocks** instead. They still work in older stories.
 Type these on their own lines in the **Story** field. Each block starts with three colons and the name, and ends with three colons. The website turns them into designed boxes.
 
 **Pull quote** (words copied from the story):

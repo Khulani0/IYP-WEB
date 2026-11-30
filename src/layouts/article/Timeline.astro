@@ -1,0 +1,36 @@
+---
+// timeline: the story so far, as a vertical line of stops. Each stop is a part (its title is the date
+// or stage). With no parts or subheads, every paragraph after the first becomes a numbered stop.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
+let { intro, parts, outro } = splitParts(items, d);
+if (!parts.length) {
+  const cut = items.findIndex((x: any) => x.kind === 'html' && x.p === 2);
+  intro = cut > 0 ? items.slice(0, cut) : [];
+  parts = (cut > 0 ? items.slice(cut) : items).filter((x: any) => x.kind !== 'orn').map((x: any, i: number) => ({ title: '', id: `stop-${i + 1}`, items: [x] }));
+}
+---
+<header class="tl-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">The story so far</span></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
+<div class="wrap tl-wrap" data-pagefind-body>
+  {intro.length > 0 && <Flow items={intro} index={false} {a} class="tl-intro" />}
+  <ol class="tl">
+    {parts.map((p: any, i: number) => (
+      <li class="tl-stop reveal" id={p.id}>
+        <p class="tl-when">{p.title ? <span>{p.title}</span> : <span class="tl-n">{i + 1}</span>}</p>
+        <Flow items={p.items} index={false} {a} class="tl-text" />
+      </li>
+    ))}
+  </ol>
+  {outro.length > 0 && <Flow items={outro} index={false} {a} />}
+</div>

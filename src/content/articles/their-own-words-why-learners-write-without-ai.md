@@ -8,6 +8,7 @@ byline: "The Editor"
 authorType: staff
 tags: ["AI", "writing competition", "originality"]
 draft: false
+pullquote: "We want every learner who enters to finish knowing that she did the work herself."
 ---
 When a learner enters our competition, she will be asked to declare that the work is her own and that she used no AI tools to write it.
 

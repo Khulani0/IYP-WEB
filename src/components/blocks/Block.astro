@@ -1,0 +1,119 @@
+---
+// Every block an editor can place in a story. Chosen in Pages CMS from a menu; never typed by hand.
+// See docs/EDITOR-GUIDE.md for when to use each one.
+import Photo from '../Photo.astro';
+import Shot from '../Shot.astro';
+import Card from '../Card.astro';
+import Credit from '../Credit.astro';
+import { allArticles, storyNumbers } from '../../lib/articles';
+interface Props { b: any; a?: any; }
+const { b, a } = Astro.props;
+const lines = (s = '') => s.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+const initials = (s = '') => s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const CALL = { note: 'Note', 'did-you-know': 'Did you know?', warning: 'Take care' } as Record<string, string>;
+let related: any[] = [];
+let nums: Map<string, number> | undefined;
+if (b.type === 'related') {
+  const all = await allArticles();
+  nums = await storyNumbers();
+  const want = (b.stories ?? []).map((s: string) => s.split('/').pop()!.replace(/\.md$/, ''));
+  related = want.length
+    ? want.map((id: string) => all.find((x) => x.id === id)).filter(Boolean)
+    : [...all.filter((x) => x.id !== a?.id && x.data.section === a?.data.section), ...all.filter((x) => x.id !== a?.id && x.data.section !== a?.data.section)];
+  related = related.slice(0, 3);
+}
+---
+{b.type === 'pullquote' && (
+  <figure class={`pq pq--${b.style ?? 'classic'}`}>
+    <blockquote><p>{b.text}</p></blockquote>
+    {b.cite && <figcaption class="cap credit">{b.cite}</figcaption>}
+  </figure>
+)}
+{b.type === 'keypoints' && (
+  <aside class="blk blk-kp" aria-label={b.title ?? 'Key points'}>
+    <p class="cap kicker">{b.title ?? 'Key points'}</p>
+    <ol>{b.points.map((x: string) => <li>{x}</li>)}</ol>
+  </aside>
+)}
+{b.type === 'callout' && (
+  <aside class={`blk callout callout--${b.style ?? 'note'}`} aria-label={CALL[b.style ?? 'note']}>
+    <p class="cap callout-k">{CALL[b.style ?? 'note']}</p>
+    {b.title && <p class="callout-t">{b.title}</p>}
+    {lines(b.text).map((x) => <p>{x}</p>)}
+  </aside>
+)}
+{b.type === 'figure' && b.pic && (
+  <Photo pic={b.pic}
+    shape={b.size === 'full' || b.size === 'wide' ? 'banner' : 'card'} mobile={b.size === 'full' || b.size === 'wide' ? 'hero' : undefined}
+    sizes={b.size === 'full' ? '100vw' : b.size === 'wide' ? '(min-width: 1100px) 900px, 100vw' : b.size === 'side' ? '(min-width: 1100px) 320px, 100vw' : '(min-width: 700px) 625px, 100vw'}
+    figClass={`blk blk-fig blk-fig--${b.size ?? 'inline'}`} />
+)}
+{b.type === 'gallery' && b.pics?.length >= 2 && (
+  <section class={`blk blk-gal blk-gal--${b.style ?? 'grid'}`} aria-label="Photographs">
+    <div class="blk-gal-track" tabindex={b.style === 'slider' ? 0 : undefined}>
+      {b.pics.map((p: any, i: number) => (
+        <figure class="blk-gal-fig">
+          <div class="photo-frame"><Shot pic={p} shape={b.style === 'mosaic' ? 'square' : 'card'} sizes={b.style === 'slider' ? '(min-width: 900px) 520px, 86vw' : '(min-width: 1100px) 300px, 50vw'} /></div>
+          {b.style !== 'mosaic' && <figcaption class="photo-cap"><Credit pic={p} /></figcaption>}
+        </figure>
+      ))}
+    </div>
+    {b.style === 'mosaic' && <p class="blk-gal-credits">Photos, in order: {b.pics.map((p: any) => <span><Credit pic={p} caption={false} /></span>)}</p>}
+  </section>
+)}
+{b.type === 'compare' && (
+  <section class="blk blk-cmp" aria-label={b.title ?? `${b.leftTitle} and ${b.rightTitle}`}>
+    {b.title && <p class="cap kicker">{b.title}</p>}
+    <div class="blk-cmp-cols">
+      <div><p class="blk-cmp-h">{b.leftTitle}</p><ul>{lines(b.left).map((x) => <li>{x}</li>)}</ul></div>
+      <div><p class="blk-cmp-h">{b.rightTitle}</p><ul>{lines(b.right).map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+)}
+{b.type === 'numbers' && (
+  <section class="blk blk-num" aria-label={b.title ?? 'In numbers'}>
+    {b.title && <p class="cap kicker">{b.title}</p>}
+    <dl class="blk-num-row">
+      {b.items.map((n: any) => (
+        <div><dt class="blk-num-v">{n.value}</dt><dd><span class="blk-num-l">{n.label}</span><span class="cap credit blk-num-s">Source: {n.sourceUrl ? <a href={n.sourceUrl} rel="noopener">{n.source}</a> : n.source}</span></dd></div>
+      ))}
+    </dl>
+  </section>
+)}
+{b.type === 'factbox' && (
+  <aside class="blk blk-facts" aria-label={b.title}>
+    <p class="cap kicker">{b.title}</p>
+    <dl>{b.facts.map((f: any) => <><dt class="cap credit">{f.label}</dt><dd>{f.value}</dd></>)}</dl>
+  </aside>
+)}
+{b.type === 'quote' && (
+  <figure class="blk blk-quote">
+    <div class="blk-quote-face" aria-hidden={b.pic ? undefined : 'true'}>
+      {b.pic && b.adult ? <Shot pic={b.pic} shape="square" sizes="96px" /> : <span>{initials(b.name)}</span>}
+    </div>
+    <div>
+      <blockquote><p>{b.text}</p></blockquote>
+      <figcaption><b>{b.name}</b>{b.role && <span class="credit">, {b.role}</span>}</figcaption>
+    </div>
+  </figure>
+)}
+{b.type === 'definition' && (
+  <aside class="blk blk-def" aria-label={`Definition: ${b.term}`}>
+    <p class="cap kicker">Definition</p>
+    <p><dfn>{b.term}</dfn></p>
+    <p>{b.text}</p>
+  </aside>
+)}
+{b.type === 'sources' && (
+  <section class="blk blk-src" aria-label={b.title}>
+    <p class="cap kicker">{b.title}</p>
+    <ol>{b.items.map((s: any) => <li>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}{s.note && <span class="credit">. {s.note}</span>}</li>)}</ol>
+  </section>
+)}
+{b.type === 'divider' && <p class={`orn orn--${b.style ?? 'asterism'}`} aria-hidden="true"><span></span><span></span><span></span></p>}
+{b.type === 'related' && related.length > 0 && (
+  <section class="blk blk-rel" aria-label={b.title}>
+    <p class="cap kicker">{b.title}</p>
+    <div class="blk-rel-row">{related.map((r) => <Card a={r} n={nums?.get(r.id)} />)}</div>
+  </section>
+)}

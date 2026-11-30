@@ -1,7 +1,7 @@
 ---
 title: "We Wrote the Rules Before We Opened the Doors"
 dek: "A learner can enter our writing competition without her school's permission, but not without her parent's. How the law on children's information shaped our rules."
-layout: standard
+layout: "explainer"
 section: inside-iyp
 publishDate: 2026-10-23T10:00:00+02:00
 byline: "The Editor"
@@ -17,6 +17,18 @@ coverLicence: "CC BY"
 coverLicenceUrl: "https://creativecommons.org/licenses/by/2.0"
 coverCaption: "The entrance of the Constitutional Court, Johannesburg."
 coverFocus: "centre"
+pullquote: "The word that changed our plans was \"prior\"."
+keypoints:
+  - "A learner can enter without her school's permission, but not without her parent's."
+  - "Consent has to come before a child's information is collected, not after."
+  - "Only the first of five permissions is needed to enter. The other four are separate choices."
+  - "A law firm's pro bono team will review the approach before the competition opens to the public."
+blocks:
+  - type: sources
+    title: "The two Acts this story relies on"
+    items:
+      - { title: "Protection of Personal Information Act" }
+      - { title: "Children's Act" }
 ---
 There is one sentence at the centre of our national writing competition: a learner can enter without her school's permission, but not without her parent's.
 

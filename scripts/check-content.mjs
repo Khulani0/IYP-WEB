@@ -86,6 +86,29 @@ for (const s of stories) {
     if (!a.src) { say(s, where, 'the photo has no src="/photos/file-name.jpg".'); continue; }
     await checkPhoto(s, where, { ...a, consent: a.consent === 'yes' });
   }
+  // Blocks placed by the editor.
+  const flat = s.body.replace(/\s+/g, ' ');
+  const paras = s.body.split(/\n\s*\n/).map((x) => x.trim()).filter((x) => x && !/^(#|:::|::)/.test(x)).length;
+  for (const [i, b] of (Array.isArray(d.blocks) ? d.blocks : []).entries()) {
+    const where = `block ${i + 1} (${b.type})`;
+    if (b.after !== undefined && b.after > paras) say(s, where, `"after paragraph" is ${b.after}, but the story has ${paras} paragraphs. Use a smaller number, or leave it empty to put the block at the end.`);
+    if (b.type === 'pullquote' && b.text && !flat.includes(String(b.text).replace(/\s+/g, ' ').trim())) say(s, where, 'the pull quote must be copied word for word from the story. Copy and paste the sentence from the text.');
+    if (b.type === 'figure') await checkPhoto(s, where, b);
+    if (b.type === 'gallery') {
+      const ph = Array.isArray(b.photos) ? b.photos : [];
+      if (ph.length < 2 || ph.length > 12) say(s, where, `a gallery needs between 2 and 12 photos. It has ${ph.length}.`);
+      for (const [j, x] of ph.entries()) await checkPhoto(s, `${where}, photo ${j + 1}`, x);
+    }
+    if (b.type === 'quote' && b.portrait?.src) {
+      if (b.adult !== true) say(s, where, 'a portrait can only be shown for a person aged 18 or older. Tick "This person is 18 or older", or remove the portrait. Never show a portrait of a learner under 18.');
+      await checkPhoto(s, `${where}, portrait`, b.portrait);
+    }
+    if (b.type === 'numbers') for (const n of b.items ?? []) if (!n.source || String(n.source).trim().length < 2) say(s, where, `the number "${n.value}" needs its source. Never publish a number without one.`);
+  }
+  for (const f of Array.isArray(d.figures) ? d.figures : []) if (!f.source || String(f.source).trim().length < 2) say(s, 'big numbers', `the number "${f.value}" needs its source. Never publish a number without one.`);
+  for (const pt of Array.isArray(d.parts) ? d.parts : []) if (pt.from > paras) say(s, 'parts', `part "${pt.title}" starts at paragraph ${pt.from}, but the story has ${paras} paragraphs.`);
+  if (d.cta?.url && !/^(https:\/\/|mailto:|\/)/.test(String(d.cta.url ?? ''))) say(s, 'call to action', 'the button link must start with https://, mailto: or / (a page on this site).');
+
   if (d.authorType === 'learner' && d.draft === false && d.parentConsent !== true)
     say(s, 'publishing', 'this learner story cannot be published yet. Tick "A parent or guardian agreed to this story being published", or keep it as a draft.');
 }

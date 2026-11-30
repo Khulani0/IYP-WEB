@@ -2,9 +2,12 @@
 // explainer: sticky key points panel and in-page contents, numbered sections, definition callouts.
 import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
-const { a, n, sec, mins, Content, headings } = Astro.props;
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
 const d = a.data;
-const toc = (headings ?? []).filter((h: any) => h.depth === 2);
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side' });
+const toc = items.filter((x: any) => x.kind === 'html' && x.h?.level === 2 && x.h.id).map((x: any) => ({ slug: x.h.id, text: x.h.text }));
 ---
 <header class="e-head wrap">
   <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Explainer</span></p>
@@ -28,5 +31,5 @@ const toc = (headings ?? []).filter((h: any) => h.depth === 2);
       </nav>
     )}
   </aside>
-  <div class="a-body e-body" data-pagefind-body><Content /></div>
+  <Flow {items} {a} class="e-body" />
 </div>

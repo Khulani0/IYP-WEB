@@ -1,0 +1,36 @@
+---
+// report-update: a progress report. A status board up top (what we did, what we learned, what is next),
+// then the full story in numbered sections. Board sentences only restate the story.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { fmtDate } from '../../lib/articles';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: true });
+const { intro, parts, outro } = splitParts(items, d);
+const board = [['What we did', d.summary?.did], ['What we learned', d.summary?.learned], ['What is next', d.summary?.next]].filter((x) => x[1]);
+---
+<header class="ru-head wrap">
+  <p class="cap ru-run"><span class="ru-tag">Update</span><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><time class="credit" datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+{board.length > 0 && (
+  <section class="wrap ru-board" aria-label="This update in brief">
+    {board.map(([k, v], i) => <div class="ru-cell reveal" style={`--i:${i}`}><p class="cap kicker"><span class="ru-dot" aria-hidden="true"></span>{k}</p><p>{v}</p></div>)}
+  </section>
+)}
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
+<div class="wrap ru-wrap" data-pagefind-body>
+  {intro.length > 0 && <Flow items={intro} index={false} {a} />}
+  {parts.map((p: any, i: number) => (
+    <section class="ru-sec" id={p.id} aria-labelledby={`${p.id}-h`}>
+      <h2 id={`${p.id}-h`}><span class="ru-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p.title}</h2>
+      <Flow items={p.items} index={false} {a} class="roomy" />
+    </section>
+  ))}
+  {outro.length > 0 && <Flow items={outro} index={false} {a} />}
+</div>

@@ -1,0 +1,37 @@
+---
+// list-guide: a short introduction, then numbered cards, one per step or item, then any closing text.
+// Cards come from "parts" or the story's own subheads; with neither, each paragraph after the first is a card.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
+let { intro, parts, outro } = splitParts(items, d);
+if (!parts.length) {
+  const cut = items.findIndex((x: any) => x.kind === 'html' && x.p === 2);
+  intro = cut > 0 ? items.slice(0, cut) : [];
+  parts = (cut > 0 ? items.slice(cut) : items).filter((x: any) => x.kind === 'html' && x.p).map((x: any, i: number) => ({ title: '', id: `item-${i + 1}`, items: [x] }));
+}
+---
+<header class="lg-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Guide</span>{parts.length > 0 && <span class="credit"> · {parts.length} steps</span>}</p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
+<div class="wrap lg-wrap" data-pagefind-body>
+  {intro.length > 0 && <Flow items={intro} index={false} {a} class="lg-intro" />}
+  <ol class="lg-cards">
+    {parts.map((p: any, i: number) => (
+      <li class="lg-card reveal" id={p.id} style={`--i:${i % 4}`}>
+        <span class="lg-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        {p.title && <h2>{p.title}</h2>}
+        <Flow items={p.items} index={false} {a} class="lg-text" />
+      </li>
+    ))}
+  </ol>
+  {outro.length > 0 && <Flow items={outro} index={false} {a} class="lg-outro" />}
+</div>

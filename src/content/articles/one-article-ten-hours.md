@@ -1,7 +1,7 @@
 ---
 title: "One Article, Ten Hours"
 dek: "Ten one-hour sessions over five weeks. Each learner carries one real story from her own community to a full article of at least 300 words, written in the tenth hour."
-layout: explainer
+layout: "list-guide"
 section: inside-iyp
 publishDate: 2026-10-30T10:00:00+02:00
 byline: "The Editor"
@@ -15,6 +15,21 @@ keypoints:
   - "The full article, at least 300 words, is written in the tenth hour."
   - "Every piece must pass five checks before it is published."
   - "A tutor guides, but the story and the writing belong to the learner."
+parts:
+  - { title: "Sessions 1 and 2: choose a real story", from: 3 }
+  - { title: "Sessions 3 to 6: test it, find sources, open it, build it", from: 4 }
+  - { title: "Session 7: the right of reply", from: 5 }
+  - { title: "Sessions 8 and 9: five checks, then edit", from: 6 }
+  - { title: "Session 10: write the whole article", from: 7 }
+partsEnd: 7
+blocks:
+  - type: numbers
+    after: 2
+    title: "The course in numbers"
+    items:
+      - { value: "10", label: "one-hour sessions", source: "IYP course outline, as set out in this story" }
+      - { value: "5", label: "weeks, at two sessions a week", source: "IYP course outline, as set out in this story" }
+      - { value: "300", label: "words at least, written in the tenth hour", source: "IYP course outline, as set out in this story" }
 ---
 In our ten-hour course, a learner writes her full article in the tenth hour, and not before.
 

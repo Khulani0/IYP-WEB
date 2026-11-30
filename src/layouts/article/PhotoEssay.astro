@@ -1,15 +1,19 @@
 ---
-// photo-essay: image-led. Full-width and half-width credited figures alternate with short text blocks.
-import Photo from '../../components/Photo.astro';
+// photo-essay: image-led. Gallery photos are spread through the text, alternating full-bleed and offset figures.
 import Byline from '../../components/article/Byline.astro';
 import Lead from '../../components/article/Lead.astro';
-import { topBlocks } from '../../lib/blocks';
-const { a, n, sec, mins, Content } = Astro.props;
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, n, sec, mins } = Astro.props;
 const d = a.data;
-const blocks = topBlocks(a.rendered?.html);
-const pics = d.pics;
-const groups: string[][] = [];
-if (blocks) { const per = Math.max(1, Math.ceil(blocks.length / (pics.length + 1))); for (let i = 0; i < blocks.length; i += per) groups.push(blocks.slice(i, i + per)); }
+const { items, paras } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: false });
+const pics = d.pics ?? [];
+const at = pics.map((_: any, i: number) => Math.max(1, Math.round((paras * (i + 1)) / (pics.length + 1))));
+const flow: any[] = [];
+for (const it of items) {
+  flow.push(it);
+  if (it.kind === 'html' && it.p) at.forEach((p: number, i: number) => { if (p === it.p) flow.push({ kind: 'block', b: { type: 'figure', pic: pics[i], size: d.gallery[i]?.wide || i % 3 === 0 ? 'full' : i % 3 === 1 ? 'wide' : 'side' } }); });
+}
 ---
 <header class="pe-head wrap">
   <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Photo essay</span></p>
@@ -18,9 +22,4 @@ if (blocks) { const per = Math.max(1, Math.ceil(blocks.length / (pics.length + 1
   <Byline d={d} mins={mins} />
 </header>
 <div class="pe-lead"><Lead a={a} n={n} cls="pe-hero" sizes="100vw" shape="banner" mobile="hero" /></div>
-<div class="wrap pe-flow" data-pagefind-body>
-  {blocks ? groups.map((g, i) => (<>
-    <div class="a-body pe-text"><Fragment set:html={g.join('\n')} /></div>
-    {pics[i] && <Photo pic={pics[i]} shape={d.gallery[i].wide ? 'banner' : 'card'} mobile={d.gallery[i].wide ? 'hero' : undefined} sizes={d.gallery[i].wide ? '100vw' : '(min-width: 900px) 62vw, 100vw'} figClass={d.gallery[i].wide ? 'pe-fig pe-fig--wide' : `pe-fig pe-fig--half ${i % 2 ? 'pe-r' : 'pe-l'}`} class="pe-frame" />}
-  </>)) : <div class="a-body"><Content /></div>}
-</div>
+<div class="wrap pe-flow"><Flow items={flow} {a} class="roomy" /></div>

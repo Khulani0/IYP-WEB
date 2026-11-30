@@ -1,0 +1,12 @@
+---
+// Renders a story flow (see src/lib/flow.ts): text, editor blocks and ornament breaks, in order.
+import Block from './blocks/Block.astro';
+import type { Item } from '../lib/flow';
+interface Props { items: Item[]; class?: string; index?: boolean; a?: any; }
+const { items, class: cls = '', index = true, a } = Astro.props;
+---
+<div class={`a-body ${cls}`} data-pagefind-body={index ? '' : undefined}>
+  {items.map((x) => x.kind === 'html' ? <Fragment set:html={x.html} />
+    : x.kind === 'orn' ? <p class="orn" aria-hidden="true"><span></span><span></span><span></span></p>
+    : <Block b={x.b} {a} />)}
+</div>

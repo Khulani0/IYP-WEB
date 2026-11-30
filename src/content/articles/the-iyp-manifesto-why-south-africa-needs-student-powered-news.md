@@ -1,7 +1,7 @@
 ---
 title: "The IYP Manifesto: Why South Africa Needs Student-Powered News"
 dek: "Many local newspapers have closed, and young people rarely get a safe space to be heard. Why IYP believes student-powered news can help."
-layout: feature
+layout: "editors-letter"
 section: inside-iyp
 publishDate: 2026-03-20T10:00:00+02:00
 originalPublishDate: 2026-02-24T12:18:58+02:00
@@ -10,6 +10,7 @@ authorType: staff
 tags: ["manifesto", "student journalism", "South Africa"]
 draft: false
 coverStory: true
+pullquote: "Young people have voices, opinions, and ideas. But they are rarely given a structured, safe space where those voices can be heard in a meaningful way."
 ---
 There comes a point where you stop asking, “Why is this a problem?” and start asking, “What can we do about it?” That question sits at the heart of the Independent Youth Press. IYP was not started because of a trend. It was not started to copy anything that already exists. It grew out of a simple concern shared by three people who live in the same part of Cape Town and care deeply about what happens in the communities around them.
 

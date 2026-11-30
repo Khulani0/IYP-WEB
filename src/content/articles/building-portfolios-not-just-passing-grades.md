@@ -18,6 +18,7 @@ coverLicence: "CC BY-SA"
 coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
 coverCaption: "A matric leaver's jacket, Cape Town, 2013."
 coverFocus: "centre"
+pullquote: "It shows growth. It shows commitment. It shows learning in action."
 ---
 For many young people, school is about passing subjects, writing exams, and moving from one grade to the next. Marks matter. Reports matter. But when school ends, another question often follows; “What experience do you have?”
 
