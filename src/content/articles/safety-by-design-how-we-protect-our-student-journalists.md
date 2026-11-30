@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T19:52:19+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["safeguarding", "child safety"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 ---
 Whenever young people are involved in something public, safety must come first. This has been a central part of the thinking behind the Independent Youth Press from the very beginning. The goal is to give learners a chance to learn and take part, but never at the cost of their well-being.

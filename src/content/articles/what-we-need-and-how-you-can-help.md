@@ -8,8 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["volunteers", "support", "writing competition"]
 pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.

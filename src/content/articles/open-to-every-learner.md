@@ -8,8 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["writing competition", "access", "parental consent"]
 pullquote: "A school's approval is not consent. A parent's is."
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 keypoints:
   - "There is no school sign-up form for the competition."

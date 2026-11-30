@@ -10,7 +10,7 @@ const d = a.data;
     <p class="cap"><span class="b-tag">In brief</span> <a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{fmtDate(d.publishDate)} · {mins} min</span></p>
     <h1>{d.title}</h1>
     <p class="dek">{d.dek}</p>
-    <p class="cap credit">By <b>{d.byline}</b></p>
+    <p class="cap credit">By <b>{d.byline}</b>{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
   </header>
   {d.cover && <Photo src={d.cover} alt={d.coverAlt} credit={d.coverCredit} source={d.coverSource} licence={d.coverLicence} licenceUrl={d.coverLicenceUrl} caption={d.coverCaption} focus={d.coverFocus} sizes="(min-width: 900px) 760px, 100vw" widths={[480, 800, 1520]} eager class="b-img" />}
   <div class="a-body b-body" data-pagefind-body><Content /></div>

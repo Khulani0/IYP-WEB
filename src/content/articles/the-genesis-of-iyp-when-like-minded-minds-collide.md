@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T11:52:06+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["IYP", "origin story"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/kzn-workshop-table.jpg"
 coverAlt: "Six adults talk around a table covered with papers, notes and name cards during a workshop."

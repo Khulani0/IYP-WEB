@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T12:18:58+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["manifesto", "student journalism", "South Africa"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 coverStory: true
 ---

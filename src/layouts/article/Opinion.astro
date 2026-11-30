@@ -17,6 +17,7 @@ const d = a.data;
     <p class="o-name">{d.byline}</p>
     {d.school && <p class="credit">{d.school}</p>}
     <p class="cap credit" style="margin-top:14px">{fmtDate(d.publishDate)} · {mins} min read</p>
+    {d.teacherReviewed && <p class="cap credit" style="margin-top:10px"><span class="badge-tr">Teacher reviewed</span></p>}
   </aside>
   <div class="o-col">
     {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}

@@ -2,21 +2,23 @@
 
 This guide is for IYP editors. It explains how a story goes from a learner's draft to the website. Learners never log in to the website system. Only editors do.
 
+## How publishing works
+There is one gate: an IYP editor publishes. Learners never have a login, so they can never publish on their own. A teacher may also read a story, but that is optional.
+
 ## 1. The learner writes the story (Google Docs)
 1. The learner writes the story in Google Docs, in their own words. No AI writing tools.
-2. The learner shares the document with their Teacher Champion.
-3. The learner lists who they spoke to at the end of the document.
+2. The learner lists who they spoke to at the end of the document.
+3. The learner shares the document with the IYP editor. If a teacher is helping, they can share it through the teacher.
 
-## 2. Teacher sign-off (Google Docs)
-1. The Teacher Champion reads the story in Google Docs.
-2. The teacher checks that it is respectful, safe and follows the student agreement.
-3. The teacher writes "Approved by [teacher name], [date]" at the top of the document, then shares it with the IYP editor.
+## 2. Optional: a teacher reviews it (Google Docs)
+1. If a teacher reads the story, they check that it is respectful, safe and follows the student agreement.
+2. The teacher writes "Reviewed by [teacher name], [date]" at the top of the document.
+3. This step is not required. When it happens, the story shows a small "Teacher reviewed" mark.
 
-## 3. Editor verification (Google Docs)
+## 3. The editor checks it (Google Docs)
 1. The IYP editor checks every fact, name, number and quote.
-2. The editor confirms that the learner and a parent agreed to the byline (first name and surname initial) and, if used, the school name.
-3. Corrections go back to the learner through the teacher. Only the learner changes the wording.
-4. When everything is right, the editor writes "Verified by [editor name], [date]" at the top of the document.
+2. The editor checks that a parent or guardian agreed, in writing, to the story being published and to the byline (first name and surname initial) and, if used, the school name.
+3. Corrections go back to the learner. Only the learner changes the wording.
 
 ## 4. Enter the story in the CMS (web browser, Pages CMS)
 1. Open https://app.pagescms.org in your web browser and sign in.
@@ -28,8 +30,9 @@ This guide is for IYP editors. It explains how a story goes from a learner's dra
    - **Byline**: exactly the consented name.
    - **Publish date and time**.
    - **Tags**: 2 to 5.
-4. Copy the approved text from Google Docs and paste it into **Story**.
-5. Tick **Teacher signed off and editor verified** only if both sign-offs from steps 2 and 3 are done. The website will refuse to publish a learner story without this tick.
+4. Copy the checked text from Google Docs and paste it into **Story**.
+5. Tick **A parent or guardian agreed to this story being published** only when you have that consent in writing. The website will refuse to publish a learner story without this tick.
+6. Tick **A teacher also reviewed this story** only if step 2 happened.
 
 ## 5. Choose a layout (Pages CMS, same screen)
 Pick one in **Layout**:

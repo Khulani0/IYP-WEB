@@ -77,7 +77,7 @@ Every article gets a relevant, real, South African-context photograph, from free
 - Apply the same to the hero, section pages and the 10 migrated articles (their old 600px images were rejected; one of them, a real student photo on "Building Portfolios", is in the old uploads and can be reused only if its licence can be confirmed, otherwise replace it).
 
 ## 5. Multiple professional article layouts and a CMS that supports them (Phase C)
-Add `layout` to the article schema (default `standard`) and build these distinct, polished templates under `src/layouts/article/`, all sharing the same SEO, byline, verification badge, share bar, related stories and structured data:
+Add `layout` to the article schema (default `standard`) and build these distinct, polished templates under `src/layouts/article/`, all sharing the same SEO, byline, optional "Teacher reviewed" badge, share bar, related stories and structured data:
 1. `standard`: current centred headline, cover, single column.
 2. `feature`: full-bleed hero photo with headline over a dark gradient (KIN/Vogue), wide first image, optional drop-in pull quotes, generous type.
 3. `opinion` (for Voices): large first-person headline, narrow column, big pull quote, no hero crop, byline block with school (no portraits of minors).
@@ -88,8 +88,8 @@ Add `layout` to the article schema (default `standard`) and build these distinct
 Authors pick the layout in the CMS. Provide Markdown/MDX components editors can use inside a story: `pullquote`, `keypoints`, `figure` (with caption and credit), `callout`, `timeline`. Implement them so Pages CMS rich-text or Markdown can use them reliably (if Pages CMS cannot insert components, document the exact Markdown syntax in `docs/EDITOR-GUIDE.md` with examples). Assign layouts deliberately across all 18 articles so the site visibly shows variety.
 
 ## 6. CMS (Phase C)
-- Keep Pages CMS (free, git-based, no GitHub login for readers). Update `.pages.yml` for every new field, `layout`, credit fields, `draft` default true, `verified` default false, and clear field descriptions in plain English.
-- Safeguarding in the CMS and build: build must fail if an article is not draft and `verified` is false, if `byline` is empty, or if a photo lacks credit data. Add a short `docs/EDITOR-GUIDE.md` (plain language, step by step, which window to use at each step, Arial 12 style, no decorative design) covering: write in Google Docs, teacher sign-off, editor verification, enter in the CMS, choose layout, add photo and credit, preview, publish, correct a mistake.
+- Keep Pages CMS (free, git-based, no GitHub login for readers). Update `.pages.yml` for every new field, `layout`, credit fields, `draft` default true, `parentConsent` and `teacherReviewed` default false, and clear field descriptions in plain English.
+- Safeguarding in the CMS and build: build must fail if a learner article is not draft and `parentConsent` is false, if `byline` is empty, or if a photo lacks credit data. Add a short `docs/EDITOR-GUIDE.md` (plain language, step by step, which window to use at each step, Arial 12 style, no decorative design) covering: write in Google Docs, optional teacher review, editor check, enter in the CMS, choose layout, add photo and credit, preview, publish, correct a mistake.
 - Students never get CMS logins.
 
 ## 7. SEO, speed, accessibility (Phase D)
@@ -108,3 +108,10 @@ Do not touch hosting, DNS or the domain move. Cloudflare Pages connection and ba
 
 ## 10. Definition of done (each phase)
 `npm run build` passes; screenshots at 390, 768 and 1440 px of home, one article per layout, a section page, the menu open; Lighthouse numbers; a plain-English report listing what changed, what you could not do, and anything the owner must decide. Commit with a clear message and push to `main`. Never claim something works without running it.
+
+## Owner decision, 30 November 2026: one publishing gate
+This replaces every earlier mention in this brief of teacher sign-off plus editor verification as a requirement.
+- One gate only: an IYP editor publishes (`draft: false`). No learner will ever have a CMS login, so learners still never publish on their own.
+- The `verified` and `editor` fields, the "Verified by IYP editors" badge and the build rule for unverified stories are gone.
+- `teacherReviewed` (optional, default no) shows a small plain "Teacher reviewed" badge when yes.
+- Kept: `authorType`, consented bylines, no author pages for minors, and one build rule: a learner story cannot be published unless `parentConsent` is yes ("A parent or guardian agreed to this story being published").

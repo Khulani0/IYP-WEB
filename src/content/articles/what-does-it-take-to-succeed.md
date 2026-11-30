@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-26T20:02:10+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["success", "critical thinking"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 ---
 Success rarely begins with perfection. It begins with a simple but powerful decision: to try your best.  

@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["data costs", "access", "townships"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/kzn-internet-cafe.jpg"
 coverAlt: "A small corrugated-iron internet cafe with a hand-painted sign offering internet, typing and faxing, with plastic chairs outside."

@@ -8,8 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["journalism course", "curriculum", "five checks"]
 pullquote: "We would rather a learner do the real thing once than hear about it many times."
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 keypoints:
   - "Ten sessions of an hour each, two a week for five weeks."

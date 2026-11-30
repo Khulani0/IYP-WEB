@@ -5,7 +5,7 @@ The full build plan, phases and acceptance checks are in `BRIEF.md`. Read it fir
 Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Pages CMS (`.pages.yml`).
 
 ## Rules that must never break
-- Learners never publish on their own. Every story needs teacher sign-off and editor verification (`verified: true`).
+- Learners never publish on their own and never get a CMS login. One gate: an IYP editor publishes (`draft: false`). A learner story (`authorType: learner`) cannot be published unless `parentConsent: true`; the build fails otherwise. `teacherReviewed` is optional and only shows a small "Teacher reviewed" badge.
 - No anonymous content. Bylines use consented names only. No author profile pages for minors.
 - No outside company or organisation names in copy unless they have agreed to be named.
 - No em-dashes in site copy. Plain, human English. No invented statistics or quotes.

@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T12:38:51+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["portfolios", "skills", "learners"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/matric-jacket.jpg"
 coverAlt: "A school-leaver seen from behind wearing a blue and yellow jacket embroidered 'Matric 13'."

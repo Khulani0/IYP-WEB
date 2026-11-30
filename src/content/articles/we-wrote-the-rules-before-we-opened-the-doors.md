@@ -7,8 +7,6 @@ publishDate: 2026-10-23T10:00:00+02:00
 byline: "The Editor"
 authorType: staff
 tags: ["parental consent", "child safeguarding", "data privacy", "writing competition"]
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/constitutional-court-entrance.jpg"
 coverAlt: "The words 'Constitutional Court' written in colourful letters in South Africa's official languages above the court entrance."

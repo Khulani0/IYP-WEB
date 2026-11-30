@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T19:39:41+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["youth unemployment", "skills development"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 ---
 For many young people, finishing school is meant to be the start of something new. But for some, the path forward is not clear. They leave with certificates and results, but not always with the experience that helps them take the next step. This can be frustrating. A learner may have worked hard for years, only to find that when opportunities come up, they are asked for skills they have not yet had the chance to practise.

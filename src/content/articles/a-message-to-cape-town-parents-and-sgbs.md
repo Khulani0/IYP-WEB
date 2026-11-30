@@ -8,8 +8,6 @@ originalPublishDate: 2026-03-10T17:53:53+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["parents", "school governing bodies", "Western Cape"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 qa:
   - { q: "What will learners be doing?", before: 3 }

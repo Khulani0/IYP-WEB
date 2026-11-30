@@ -7,8 +7,6 @@ publishDate: 2026-10-09T10:00:00+02:00
 byline: "The Editor"
 authorType: staff
 tags: ["tutor training", "curriculum", "pilot"]
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/johannesburg-library-training.jpg"
 coverAlt: "Adults working on laptops at long tables while a facilitator walks between them in a library training room."

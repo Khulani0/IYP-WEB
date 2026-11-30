@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T14:06:49+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["misinformation", "trust", "media literacy"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 ---
 Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.

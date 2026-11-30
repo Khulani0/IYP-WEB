@@ -24,11 +24,10 @@ const openers = live.map((s) => {
 const seen = new Set<string>();
 const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
-  ['Pitch', 'A learner proposes a story and a teacher champion approves the idea.'],
+  ['Pitch', 'A learner proposes a story idea.'],
   ['Report', 'Research and interviews follow the safety rules in the student agreement.'],
-  ['Write', 'The draft is written in the learner’s own words, without AI doing the writing.'],
-  ['Sign off', 'The teacher champion reads and approves the story.'],
-  ['Verify', 'An IYP editor checks every fact before anything goes live.'],
+  ['Write', 'The learner writes the story in their own words, without AI doing the writing.'],
+  ['Publish', 'An IYP editor reads it, checks the facts and the consent, and publishes it.'],
 ];
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
 const pauseIcons = '<svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg><svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>';
@@ -148,8 +147,9 @@ const ld = lead?.data;
     <div class="wrap">
       <p class="cap" style="color:var(--mist);margin:0 0 14px">How a story reaches you</p>
       <h2 id="proc" class="reveal">Written by learners. <em>Checked by editors.</em></h2>
-      <p class="lede">Learners never publish on their own. Every learner's story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
+      <p class="lede">Learners never publish on their own. Every story takes four steps before a single reader sees it, and only an IYP editor can press publish.</p>
       <ol class="steps">{steps.map(([t, dsc], i) => <li class="reveal" style={`--i:${i}`}><b>{t}</b><span>{dsc}</span></li>)}</ol>
+      <p class="steps-note">A teacher may also review a story before it reaches us. When they do, the story carries a small “Teacher reviewed” mark.</p>
     </div>
   </section>
 

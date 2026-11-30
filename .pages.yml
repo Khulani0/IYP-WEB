@@ -1,6 +1,6 @@
 # Pages CMS (https://app.pagescms.org) configuration for the IYP website.
-# Editors write and publish here. Learners never log in: they submit drafts to their
-# Teacher Champion, then an IYP editor enters the checked story below.
+# Only IYP editors have a login. Learners never log in and never publish on their own:
+# an IYP editor enters the story, checks it and publishes it.
 # Step-by-step instructions for editors: docs/EDITOR-GUIDE.md
 media:
   # Photos are stored outside src/ and optimised by the website (AVIF and WebP, several sizes).
@@ -55,7 +55,7 @@ content:
         label: Who wrote it
         type: select
         default: learner
-        description: 'Learner: a story by a learner. It can only be published after teacher sign-off and editor verification. Staff: a piece written by IYP itself.'
+        description: 'Learner: a story by a learner. It can only be published once a parent or guardian has agreed. Staff: a piece written by IYP itself.'
         options:
           values:
             - { value: learner, label: A learner }
@@ -98,8 +98,8 @@ content:
           - { name: before, label: Before paragraph number, type: number, required: true }
       - { name: coverStory, label: Make this the front-page cover story, type: boolean, default: false, description: 'Tick for one story only. If no story is ticked, the newest story leads the front page.' }
       - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. The website will not build if the sentence is not in the story exactly.' }
-      - { name: verified, label: Teacher signed off and editor verified, type: boolean, default: false, description: 'Learner stories only. Tick only when both sign-offs are done. A learner story cannot be published without this.' }
-      - { name: editor, label: Verifying editor, type: string, default: 'IYP Editorial Desk' }
+      - { name: parentConsent, label: A parent or guardian agreed to this story being published, type: boolean, default: false, description: 'Learner stories only. Tick only when you have the consent in writing. The website will not publish a learner story without this tick.' }
+      - { name: teacherReviewed, label: A teacher also reviewed this story (optional), type: boolean, default: false, description: 'Optional. Tick if a teacher read the story too. The story then shows a small "Teacher reviewed" mark. It is not needed to publish.' }
       - { name: seoTitle, label: Search title (optional, 70 characters max), type: string }
       - { name: seoDescription, label: Search description (optional, 165 characters max), type: text }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true, description: 'Untick only when the story is ready to go live.' }

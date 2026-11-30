@@ -8,8 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["evaluation", "impact", "misinformation"]
 pullquote: "We would rather publish a modest finding we can defend than a large one we cannot."
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 ---
 Two findings help explain why we started. The Reuters Institute's 2025 Digital News Report found that 73% of respondents in the African markets surveyed were concerned about telling true from false news online. Surveys like this reach people who use news online, so they describe part of a country, not all of it. And Moxii Africa, formerly Media Monitoring Africa, found that just 7% of the 4,609 stories it monitored across 11 South African news outlets between April and August 2024 were about children. The same report estimated that children make up roughly a third of the population.

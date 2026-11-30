@@ -7,8 +7,6 @@ publishDate: 2026-11-05T10:00:00+02:00
 byline: "The Editor"
 authorType: staff
 tags: ["AI", "writing competition", "originality"]
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 ---
 When a learner enters our competition, she will be asked to declare that the work is her own and that she used no AI tools to write it.

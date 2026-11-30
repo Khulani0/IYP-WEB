@@ -8,8 +8,6 @@ originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["newsroom", "editorial process"]
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
 keypoints:
   - "A story starts as an idea a learner brings to the group."

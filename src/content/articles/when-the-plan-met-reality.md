@@ -8,8 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["pilot", "tutors", "access"]
 pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
 cover: "../../../photos/community-skills-centre-unfinished.jpg"
 coverAlt: "An unfinished community skills centre behind green construction netting, with a brick building under a steel roof frame."

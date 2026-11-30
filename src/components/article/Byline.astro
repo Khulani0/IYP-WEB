@@ -3,4 +3,4 @@ import { fmtDate } from '../../lib/articles';
 interface Props { d: any; mins: number; }
 const { d, mins } = Astro.props;
 ---
-<p class="credit cap byline">By <b>{d.byline}</b>{d.school && <> · {d.school}</>} · <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time> · {mins} min read</p>
+<p class="credit cap byline">By <b>{d.byline}</b>{d.school && <> · {d.school}</>} · <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time> · {mins} min read{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
