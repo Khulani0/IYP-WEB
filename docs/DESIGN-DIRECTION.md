@@ -51,3 +51,7 @@ Only real photographs taken in South Africa, from Wikimedia Commons (CC0, CC BY,
 
 ## Deliberately rejected
 Flags, beadwork, "rainbow nation" palettes and faux traditional patterns. Stock photos of smiling children. Gradients, glassmorphism and blob illustrations. The busy circles cover art from the first draft. Gold and orange. Anything that moves without a reason. Motion is limited to page cross-fades (View Transitions), scroll-linked reveals (pure CSS) and a pausable headline ticker, and all of it switches off for reduced-motion users.
+
+## Reading type (30 November 2026)
+- Story and policy text: Newsreader 400, 19px on phones rising to 21px on desktop, line-height 1.65, near-black `#12161C`, measure 625px (measured at 66 to 72 characters a line at 21px).
+- Fonts are Latin only, woff2, 143 KB in total (was 306 KB): Fraunces roman and italic narrowed to weights 300 to 600 with the optical size fixed, Newsreader roman 400 to 700, Newsreader italic 400 only, Archivo 600 only. Preloaded: Fraunces roman, Newsreader roman and Archivo, the three used above the fold.
