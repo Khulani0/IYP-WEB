@@ -31,7 +31,7 @@ News spreads quickly, but not always carefully. Learning how to check facts, con
 
 On one side, some young people need practical opportunities to grow. On the other side, some communities need trusted local information. The idea is not to replace professional media. It is not to compete with established newsrooms. It is simply to create a space where young people can contribute in a structured and responsible way.
 
-And it must be done carefully. That is why the IYP model is built around guidance and support. Learners do not publish directly to the public. Stories are reviewed by a teacher and then checked by an editor before anything goes live. This helps protect the learners, the schools, and the communities involved.
+And it must be done carefully. That is why the IYP model is built around guidance and support. Learners do not publish directly to the public. An IYP editor reads and checks every story before anything goes live. This helps protect the learners, the schools, and the communities involved.
 
 The focus is always on safety first. The stories that come from this kind of work are often the ones that matter most. A school event. A community clean-up. A local challenge that people are trying to fix. Small stories that show what life really looks like in a place.
 

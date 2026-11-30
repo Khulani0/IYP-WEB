@@ -22,7 +22,7 @@ The Independent Youth Press understands that trust is earned, not assumed. That 
 At its heart, IYP is a learning activity. Learners who take part are not sent out to chase big stories or to put themselves in difficult situations. The focus stays close to school life and community life. The aim is to help them learn how to observe, write, and share information in a responsible way, under guidance.  
 Safety is always the first priority.
 
-Every part of the process is supervised. A learner does not work alone. Each story begins as an idea that is discussed within the school group. A Teacher Champion is involved from the start, helping to guide the topic and make sure it is suitable. Once a story is written, it is checked by the teacher before it is sent to an editor for a final review.
+Every part of the process is supervised. A learner does not work alone. Each story begins as an idea that is discussed within the school group. A Teacher Champion is involved from the start, helping to guide the topic and make sure it is suitable. Once a story is written, an IYP editor reads and checks it, and only the editor can publish it.
 
 Nothing is published without adult oversight. This system was created to protect everyone involved, the learners, the schools, and the people who may appear in the stories. It also helps prevent misunderstandings and ensures that the content stays respectful and appropriate.
 

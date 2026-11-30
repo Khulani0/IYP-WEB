@@ -1,6 +1,6 @@
 ---
 title: "Inside the IYP Newsroom; From Pitch to Publication"
-dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to teacher review, editor verification and publication."
+dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to an IYP editor's checks and publication."
 layout: "timeline"
 section: inside-iyp
 publishDate: 2026-06-26T10:00:00+02:00
@@ -11,9 +11,9 @@ tags: ["newsroom", "editorial process"]
 draft: false
 keypoints:
   - "A story starts as an idea a learner brings to the group."
-  - "The Teacher Champion decides if the idea is suitable and safe."
-  - "The teacher reviews the first draft, then an IYP editor checks it."
-  - "There is no direct posting: every story goes learner, teacher, then editor."
+  - "A Teacher Champion may help the learner choose an idea that is suitable and safe."
+  - "An IYP editor reads and checks every draft. A teacher may review it too, if they wish."
+  - "There is no direct posting: only an IYP editor publishes, and a learner cannot publish a story herself."
 parts:
   - { title: "The pitch", from: 3 }
   - { title: "Reporting", from: 4 }
@@ -30,7 +30,7 @@ If the idea is approved, the learner begins working on it.
 
 They might speak to someone involved, take notes, or gather details about what is happening. This is done carefully and within clear boundaries. Learners are not sent into risky situations. The focus is on everyday stories that are close to home and safe to report on.
 
-Once the learner has written a first draft, the teacher reviews it. This stage is important. The teacher checks that the story makes sense, that it is respectful, and that it follows the basic rules of responsible reporting. Sometimes the learner is asked to make changes. Sometimes they are asked to add more detail.  
+Once the learner has written a first draft, a teacher may review it if they wish. This stage can help. A teacher can point out where the story does not make sense, is not respectful, or does not follow the basic rules of responsible reporting. Sometimes the learner is asked to make changes. Sometimes they are asked to add more detail.  
 After that, the story moves to the IYP editor.
 
 The editor checks the facts, reviews the writing, and makes sure everything meets the project’s standards. If something is unclear, it is sent back for correction. If it is ready, it moves to the final stage.  
@@ -38,7 +38,7 @@ Only then can it be published.
 
 This step-by-step process is there for a reason. It protects the learners. It protects the schools. And it helps maintain trust with the public. It also gives learners the chance to improve their work through guidance and feedback.
 
-There is no direct posting. A learner cannot upload something straight to the website. Every story passes through the same path: learner, teacher, then editor. This keeps the system steady and safe, and it helps everyone involved feel more comfortable.
+There is no direct posting. A learner cannot upload something straight to the website. Every story passes through the same path: the learner writes it, and an IYP editor reads, checks and publishes it. This keeps the system steady and safe, and it helps everyone involved feel more comfortable.
 
 Over time, learners begin to understand how stories grow from an idea into something complete. They learn patience. They learn how to accept feedback. They learn that good work often takes a few tries before it is ready.
 

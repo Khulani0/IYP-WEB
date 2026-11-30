@@ -35,13 +35,13 @@ This is where IYP tries to make a difference.
 
 Instead of focusing only on theory, the project gives learners a chance to practise real skills. They learn how to observe what is happening around them. They learn how to ask questions. They learn how to listen carefully. They learn how to write clearly so that others can understand what they are saying.
 
-These may sound like simple things, but they are important life skills. Over time, learners begin to collect their work. One story becomes two. Two stories become five. Each one is reviewed, corrected, and improved with guidance from teachers and editors. Slowly, a body of work begins to form.
+These may sound like simple things, but they are important life skills. Over time, learners begin to collect their work. One story becomes two. Two stories become five. Each one is checked by an IYP editor, corrected, and improved, often with a teacher mentoring along the way. Slowly, a body of work begins to form.
 
 That body of work becomes a portfolio. It shows growth. It shows commitment. It shows learning in action. And it belongs to the learner. This is not about turning every student into a journalist. That is not the goal. Some learners may go on to study media. Others may not. The skills they gain can be used in many different paths.
 
 Writing clearly helps in almost any career. Knowing how to speak to people helps in almost any workplace. Learning how to check facts helps in everyday life. IYP simply creates a space where these skills can grow naturally. Another important part of this approach is mentorship. Learners are not left alone to figure things out.
 
-Each story moves through a process. A learner drafts it. A teacher reviews it. An editor checks it before anything is shared publicly. This helps maintain quality, but it also helps learners improve step by step.
+Each story moves through a process. A learner drafts it. A teacher may review it if they wish. An IYP editor checks it and publishes it, because a learner cannot publish a story on their own. This helps maintain quality, but it also helps learners improve step by step.
 
 They learn by doing, and by being guided. This kind of support matters, especially for learners who may not always have access to extra opportunities outside school. A structured space where they can practise skills, receive feedback, and build confidence can make a real difference over time.
 

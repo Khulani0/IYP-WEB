@@ -21,7 +21,7 @@ This is where the thinking behind the Independent Youth Press began to connect w
 
 At IYP, learners are encouraged to take part in something practical. They work on stories that come from their own surroundings. These are not big national headlines. They are often about everyday things, a school event, a community initiative, or an issue people are talking about locally. Through this process, learners begin to learn how to observe, how to ask questions, and how to put their thoughts into words that others can understand.
 
-What makes this different from a normal school assignment is that the work has a purpose beyond the classroom. Stories are guided by teachers and checked by editors before they are published. This means learners are not just practising. They are taking part in something real, with responsibility and support at the same time.
+What makes this different from a normal school assignment is that the work has a purpose beyond the classroom. Every story is read and checked by an IYP editor before it is published, and a learner cannot publish a story on their own. This means learners are not just practising. They are taking part in something real, with responsibility and support at the same time.
 
 Over time, this helps build confidence. A learner who once felt unsure about speaking to people might begin to feel more comfortable. Another who struggled with writing might improve through feedback and practice. Slowly, the work they produce begins to form a record. That record becomes a portfolio, a collection of real pieces they can look back on and be proud of.
 

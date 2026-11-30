@@ -24,7 +24,7 @@ This is sometimes described as proximity reporting. In simple terms, it means le
 Because many of the learners are minors, there are strict rules about what can and cannot be shared. Personal details are handled with care. No one is identified without proper permission. If a story involves sensitive information, it is reviewed very carefully before any decision is made to publish it.  
 The process itself also helps protect learners.
 
-Every story moves through three stages before it is made public. First, the learner works on the draft. Then the teacher reviews it. After that, the editor checks it again. This means there are always adults guiding the process and watching for anything that could cause harm or misunderstanding.
+Every story moves through clear stages before it is made public. First, the learner works on the draft, and a teacher may review it if they wish. Then an IYP editor reads and checks it. Only the editor can publish it. This means there are always adults guiding the process and watching for anything that could cause harm or misunderstanding.
 
 There is also a clear understanding that if a problem ever appears, the story can be removed quickly. Having this kind of response in place helps schools and parents feel more comfortable about their children taking part.
 

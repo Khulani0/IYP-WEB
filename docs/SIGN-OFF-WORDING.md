@@ -1,5 +1,7 @@
 # Article and page text that still describes the old double check
 
+> Superseded on 30 November 2026: every sentence below was rewritten. See docs/SIGN-OFF-CHANGES.md.
+
 On 30 November 2026 the owner removed the rule that every story needs teacher sign-off plus editor verification. Now there is one gate: an IYP editor publishes, and a learner story needs parent or guardian consent. A teacher review is optional.
 
 The article and page text was not edited. These sentences still describe the old rule as required, and need the owner's rewording.

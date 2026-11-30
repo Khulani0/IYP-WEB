@@ -19,7 +19,7 @@ We train learners to report on local community stories under professional superv
 ## What we promise
 
 - **No direct publishing.** Learners never post content publicly on their own.
-- **Dual verification.** Every story needs a teacher's sign-off and a professional editor's verification before it is published.
+- **Editor verification.** An IYP editor reads, checks and publishes every story, and a learner cannot publish a story herself. A teacher may review a story if they wish.
 - **Transparency.** We require parental consent for all participants, and we do not allow anonymous content.
 
 Read the full process on [How we publish](/how-it-works/), and our standards in the [Editorial Ethics Policy](/editorial-ethics-policy/).

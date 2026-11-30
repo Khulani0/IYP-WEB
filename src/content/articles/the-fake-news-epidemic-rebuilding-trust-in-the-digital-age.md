@@ -27,7 +27,7 @@ The answer is not to tell them what to believe. The answer is to help them learn
 
 Over time, learners begin to see how responsible reporting works. They learn that one story can have many sides. They learn that accuracy matters. They learn that words can affect real people. This kind of learning does not happen through lectures alone. It happens through practice.
 
-When a learner works on a story, they are guided by a teacher. Then the story is reviewed by an editor. It is checked again before it is shared publicly. This process is not there to make things difficult. It is there to teach care and responsibility. And slowly, habits begin to form.
+When a learner works on a story, a teacher may mentor them. Then an IYP editor reads the story and checks it. Only the editor can share it publicly. This process is not there to make things difficult. It is there to teach care and responsibility. And slowly, habits begin to form.
 
 Learners become more careful about what they write. They become more aware of what they share. They begin to question information instead of accepting it quickly. These habits stay with them, even outside the project. In a time when so much information moves so quickly, these skills matter. They help young people become thoughtful users of media, not just consumers of it. They also help build respect for truth and fairness.
 
