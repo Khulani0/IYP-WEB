@@ -10,12 +10,22 @@ tags: ["evaluation", "impact", "misinformation"]
 pullquote: "We would rather publish a modest finding we can defend than a large one we cannot."
 draft: false
 figures:
-  - { value: "73%", label: "of respondents in the African markets surveyed were concerned about telling true from false news online.", source: "Reuters Institute, Digital News Report 2025" }
-  - { value: "7%", label: "of 4,609 stories monitored across 11 South African news outlets, April to August 2024, were about children.", source: "Moxii Africa, formerly Media Monitoring Africa" }
-  - { value: "A third", label: "of the population is children, roughly, as the same report estimated.", source: "Moxii Africa, formerly Media Monitoring Africa" }
+  - { value: "73%", label: "of respondents in the African markets surveyed were concerned about telling true from false news online.", source: "Reuters Institute, Digital News Report 2025", sourceUrl: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary" }
+  - { value: "6%", label: "of the stories monitored were about children.", source: "Moxii Africa, formerly Media Monitoring Africa, Portrayal of Children in News (2024)", sourceUrl: "https://cdn.prod.website-files.com/695bc796e78563d3fd181d9b/6ae369cfcad685c9af64bc49_00af33d99840-Portrayal-of-Children-in-News-2024.pdf" }
+  - { value: "18,794", label: "stories monitored across 17 online media, April to August 2023.", source: "Moxii Africa, formerly Media Monitoring Africa, Portrayal of Children in News (2024)", sourceUrl: "https://cdn.prod.website-files.com/695bc796e78563d3fd181d9b/6ae369cfcad685c9af64bc49_00af33d99840-Portrayal-of-Children-in-News-2024.pdf" }
+  - { value: "36%", label: "of South Africa's population are children, the same report noted, citing Statistics South Africa.", source: "Moxii Africa, formerly Media Monitoring Africa, Portrayal of Children in News (2024)", sourceUrl: "https://cdn.prod.website-files.com/695bc796e78563d3fd181d9b/6ae369cfcad685c9af64bc49_00af33d99840-Portrayal-of-Children-in-News-2024.pdf" }
   - { value: "0", label: "numerical targets set. A target set before the pilot would be a guess.", source: "Independent Youth Press, in this story" }
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Reuters Institute, Digital News Report 2025, executive summary", url: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary" }
+      - { title: "Moxii Africa (formerly Media Monitoring Africa), Portrayal of Children in News: 20 Years of Monitoring (2024)", url: "https://cdn.prod.website-files.com/695bc796e78563d3fd181d9b/6ae369cfcad685c9af64bc49_00af33d99840-Portrayal-of-Children-in-News-2024.pdf" }
+      - { title: "Guess and others (2020), A digital media literacy intervention increases discernment between mainstream and false news in the United States and India, PNAS", url: "https://doi.org/10.1073/pnas.1920498117" }
+      - { title: "Badrinathan (2021), Educative Interventions to Combat Misinformation: Evidence from a Field Experiment in India, American Political Science Review", url: "https://doi.org/10.1017/S0003055421000459" }
+      - { title: "Amar, Badrinathan, Chauchard and Sichart (2025), Countering Misinformation Early: Evidence from a Classroom-Based Field Experiment in India, American Political Science Review", url: "https://doi.org/10.1017/S0003055425101184" }
 ---
-Two findings help explain why we started. The Reuters Institute's 2025 Digital News Report found that 73% of respondents in the African markets surveyed were concerned about telling true from false news online. Surveys like this reach people who use news online, so they describe part of a country, not all of it. And Moxii Africa, formerly Media Monitoring Africa, found that just 7% of the 4,609 stories it monitored across 11 South African news outlets between April and August 2024 were about children. The same report estimated that children make up roughly a third of the population.
+Two findings help explain why we started. The Reuters Institute's 2025 Digital News Report found that 73% of respondents in the African markets surveyed were concerned about telling true from false news online. Surveys like this reach people who use news online, so they describe part of a country, not all of it. And Moxii Africa, formerly Media Monitoring Africa, found that children made up 6% of the 18,794 stories it monitored across 17 online media from April to August 2023. The same report noted that children make up about 36% of the population, citing Statistics South Africa.
 
 Neither finding measures what we do. They describe the gap we are trying to work in.
 

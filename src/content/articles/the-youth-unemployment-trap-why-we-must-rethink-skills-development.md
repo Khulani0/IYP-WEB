@@ -10,10 +10,15 @@ authorType: staff
 tags: ["youth unemployment", "skills development"]
 draft: false
 pullquote: "Sometimes, what a young person needs most is a chance to try, to learn, and to feel capable."
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Statistics South Africa, Quarterly Labour Force Survey, second quarter 2026 (media release)", url: "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q2%202026.pdf" }
 ---
 For many young people, finishing school is meant to be the start of something new. But for some, the path forward is not clear. They leave with certificates and results, but not always with the experience that helps them take the next step. This can be frustrating. A learner may have worked hard for years, only to find that when opportunities come up, they are asked for skills they have not yet had the chance to practise.
 
-This is not a small problem. Youth unemployment in South Africa has remained high for a long time, especially for those between the ages of 15 and 34. It is something that has been studied and spoken about widely, and it affects communities in different ways.
+This is not a small problem. Statistics South Africa counts young people as those aged 15 to 34. Its Quarterly Labour Force Survey for the second quarter of 2026 put unemployment in that group at 47.4%, against 33.6% for the whole country. It is something that has been studied and spoken about widely, and it affects communities in different ways.
 
 At the same time, schools are doing what they are meant to do. They teach subjects. They prepare learners for exams. They help young people build knowledge and discipline. But school life does not always leave enough space for hands-on experience. A learner might be good at writing but has never written for a real audience. Another might enjoy speaking but has never had to interview someone or present something important. These small gaps begin to matter later.
 

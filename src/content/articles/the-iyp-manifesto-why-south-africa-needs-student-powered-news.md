@@ -1,6 +1,6 @@
 ---
 title: "The IYP Manifesto: Why South Africa Needs Student-Powered News"
-dek: "Many local newspapers have closed, and young people rarely get a safe space to be heard. Why IYP believes student-powered news can help."
+dek: "Local news is under strain, and young people rarely get a safe space to be heard. Why IYP believes student-powered news can help."
 layout: "editors-letter"
 section: inside-iyp
 publishDate: 2026-03-20T10:00:00+02:00
@@ -11,10 +11,15 @@ tags: ["manifesto", "student journalism", "South Africa"]
 draft: false
 coverStory: true
 pullquote: "Young people have voices, opinions, and ideas. But they are rarely given a structured, safe space where those voices can be heard in a meaningful way."
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Competition Commission, Final Report of the Media and Digital Platforms Market Inquiry, Government Gazette 53673, 14 November 2025", url: "https://www.gov.za/sites/default/files/gcis_document/202511/53673gon6844.pdf" }
 ---
 There comes a point where you stop asking, “Why is this a problem?” and start asking, “What can we do about it?” That question sits at the heart of the Independent Youth Press. IYP was not started because of a trend. It was not started to copy anything that already exists. It grew out of a simple concern shared by three people who live in the same part of Cape Town and care deeply about what happens in the communities around them.
 
-Over time, one thing became very clear. Young people have voices, opinions, and ideas. But they are rarely given a structured, safe space where those voices can be heard in a meaningful way. At the same time, something else has been happening quietly in South Africa. Many local newspapers have closed over the years. Some towns and communities no longer have regular coverage of the things that affect daily life.
+Over time, one thing became very clear. Young people have voices, opinions, and ideas. But they are rarely given a structured, safe space where those voices can be heard in a meaningful way. At the same time, something else has been happening quietly in South Africa. Local news is under strain. In November 2025 the Competition Commission published the final report of its inquiry into how digital platforms affect the viability of South Africa's news media. Where local news weakens, towns and communities can lose regular coverage of the things that affect daily life.
 
 When that happens, people rely more on rumours, word of mouth, and social media. Sometimes the information is true. Sometimes it is not. This is the space where IYP found its purpose. The belief behind IYP is simple. High school learners are not just students preparing for the future. They are already part of their communities. They see what is happening around them every day. They notice the changes, the problems, the events, and the small victories that often go unreported.
 

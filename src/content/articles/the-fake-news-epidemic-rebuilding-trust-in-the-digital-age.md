@@ -10,6 +10,11 @@ authorType: staff
 tags: ["misinformation", "trust", "media literacy"]
 draft: false
 pullquote: "The answer is not to tell them what to believe. The answer is to help them learn how to check."
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Reuters Institute, Digital News Report 2025: South Africa", url: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/south-africa" }
 ---
 Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.
 
@@ -17,7 +22,7 @@ Today, things are different. News spreads fast. Messages are shared in seconds. 
 
 This is what many people now call the fake news problem. It is not always easy to tell what is real and what is not. Some posts look convincing. Some messages sound urgent. People often share things because they want to help others stay informed. But without checking, false information can travel just as quickly as real news. This has slowly affected how people see the media.
 
-In recent years, studies have shown that public trust in the media is not as strong as it once was. In South Africa, only about 46 percent of people say they trust the media. That does not mean people have stopped caring about news. It means many people are unsure about what to believe.
+The Reuters Institute's 2025 Digital News Report found that 55% of South African respondents said they trust news overall. The survey reaches people who use news online, so it describes part of the country, not all of it. That does not mean people have stopped caring about news. It means many people are unsure about what to believe.
 
 This uncertainty can create tension. One person believes a story. Another says it is false. A third person is not sure. Conversations become arguments. Confusion grows. In the middle of all this, young people are growing up surrounded by constant information. They see news on their phones every day. They see videos, posts, and opinions from all over the world. But not all of it is checked. Not all of it is balanced.
 
