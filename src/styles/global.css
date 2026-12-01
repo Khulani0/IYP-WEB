@@ -450,6 +450,11 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0e224033 0%, #0e224000 30%, #0e2240cc 70%, #0e2240f2 100%); }
 .hero-copy { padding-block: 120px clamp(24px, 4vw, 44px); width: 100%; }
+/* Photo cover: a navy shade behind the words, the full width of the photo, so white text stays readable
+   (WCAG AA) on any photo, even a white one. It fades in above the words and is dark from the kicker down. */
+.hero:not(.hero--type) .hero-copy { position: relative; }
+.hero:not(.hero--type) .hero-copy::before { content: ''; position: absolute; inset: 0 -100vw -200px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #0e224000 0, #0e2240d6 100px, #0e2240e6 150px, #0e2240f0 100%); }
 .hero-kicker { display: flex; align-items: center; gap: 14px; color: var(--mist); }
 .hero-tag { background: var(--red); color: var(--white); padding: 6px 10px; }
 .hero h2 { font-size: var(--step-5); font-weight: 600; line-height: .92; letter-spacing: -.03em; max-width: 14ch; margin: 18px 0 0; color: var(--white); }
@@ -463,7 +468,7 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .hero--type h2 { font-size: clamp(2.9rem, 1.2rem + 6.4vw, 8.4rem); max-width: 16ch; }
 .hero-no { margin-left: auto; color: var(--mist); }
 .hero-credit { position: relative; padding-bottom: 16px; font-family: var(--label); font-size: .72rem; color: var(--mist); }
-.hero-credit a { color: inherit; }
+.hero-credit a, .hero-credit .photo-credit { color: inherit; }
 .hero-credit .cap { color: var(--white); font-size: .68rem; }
 
 /* ---------- Home: stories that drift ---------- */
@@ -965,15 +970,12 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 /* Announcement */
 .an-hero { padding-block: clamp(36px, 7vw, 110px); }
 .an-grid { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; }
-@media (min-width: 900px) { .an-hero--photo .an-grid { grid-template-columns: 7fr 5fr; } }
 .an-copy > .cap:first-child { color: var(--mist); display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
 .an-copy .byline { color: var(--mist); }
 .an-copy h1 { font-size: var(--step-5); font-weight: 600; line-height: .92; letter-spacing: -.03em; max-width: 15ch; margin-top: 8px; color: var(--white); }
 .an-copy .dek { font-style: italic; font-size: var(--step-2); line-height: 1.3; color: var(--white); max-width: 36ch; margin: 22px 0 26px; }
 .an-btn { min-height: 52px; padding-inline: 24px; font-size: .82rem; margin-bottom: 24px; }
-.an-img .photo-frame { aspect-ratio: 3 / 2; }
-.an-hero .photo-cap, .an-hero .photo-credit { color: var(--mist); }
-.an-hero .photo-cap a { color: var(--white); }
+.an-lead { padding-top: clamp(20px, 3vw, 36px); }
 .an-wrap { padding-top: clamp(32px, 5vw, 64px); }
 .an-needs { margin: clamp(32px, 5vw, 64px) auto 0; max-width: 1200px; }
 .an-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
