@@ -16,6 +16,15 @@ keypoints:
   - "Entries are text, not heavy files, because data costs money."
   - "Someone from IYP phones the parent before any entry is published."
 seoDescription: "There is no school sign-up form for our writing competition. A learner needs a story worth telling and a parent who says yes."
+cover: /photos/pexels-doan-thanh-binh-36834057.jpg
+coverAlt: An empty lecture hall with rows of blue seats and long wooden desks.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Doan Thanh Binh
+coverConsent: false
+coverSource: https://www.pexels.com/photo/modern-empty-lecture-hall-with-blue-seats-36834057/
+coverLicence: Pexels licence
+coverCaption: An empty lecture hall.
 ---
 There is no school sign-up form for our writing competition. A learner does not need her principal's signature, and her school does not need to have heard of us.
 

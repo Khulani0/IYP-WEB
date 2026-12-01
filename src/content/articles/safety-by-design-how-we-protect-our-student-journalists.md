@@ -14,6 +14,15 @@ blocks:
     after: 3
     term: "Proximity reporting"
     text: "Learners report on what is around them and what they can safely observe."
+cover: /photos/pexels-mart-production-7641426.jpg
+coverAlt: A person in a grey shirt holding a black smartphone in both hands, seen close up from the side.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: MART PRODUCTION
+coverConsent: false
+coverSource: https://www.pexels.com/photo/person-in-gray-shirt-holding-black-smartphone-7641426/
+coverLicence: Pexels licence
+coverCaption: A person holding a smartphone.
 ---
 Whenever young people are involved in something public, safety must come first. This has been a central part of the thinking behind the Independent Youth Press from the very beginning. The goal is to give learners a chance to learn and take part, but never at the cost of their well-being.
 

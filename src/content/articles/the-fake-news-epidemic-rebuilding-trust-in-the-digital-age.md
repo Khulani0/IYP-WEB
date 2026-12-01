@@ -15,6 +15,15 @@ blocks:
     title: "Sources"
     items:
       - { title: "Reuters Institute, Digital News Report 2025: South Africa", url: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/south-africa" }
+cover: /photos/pexels-suzy-hazelwood-3866816.jpg
+coverAlt: A stack of folded newspapers on a wooden table.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Suzy Hazelwood
+coverConsent: false
+coverSource: https://www.pexels.com/photo/stack-of-newspapers-3866816/
+coverLicence: Pexels licence
+coverCaption: A stack of folded newspapers.
 ---
 Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.
 

@@ -20,6 +20,15 @@ parts:
   - { title: "The first draft", start: "Once the learner has written a" }
   - { title: "The editor, then publication", start: "The editor checks the facts, reviews" }
 resume: "This step-by-step process is there for"
+cover: /photos/unsplash-ian-dooley-DJ7bWa-Gwks.jpg
+coverAlt: A wooden desk seen from above with an open laptop, a notebook, two pens, a cup of black coffee and a magnifying glass.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Ian Dooley
+coverConsent: false
+coverSource: https://unsplash.com/photos/cup-of-coffee-near-macbook-pro-DJ7bWa-Gwks
+coverLicence: Unsplash licence
+coverCaption: A desk with a laptop, notebook and coffee.
 ---
 How does IYP actually work? It is a fair question. When people hear that school learners are involved in reporting stories, they want to know what the process looks like and how everything is managed. There is a clear structure behind every story that appears on the platform. Nothing is rushed, and nothing goes straight online without being checked.
 

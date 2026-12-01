@@ -13,17 +13,15 @@ tags:
   - volunteers
   - support
   - writing competition
-cover: /photos/pexels-katerina-holmes-5905455.jpg
-coverAlt: >-
-  A woman in a dark jacket, seen from behind, writing on a whiteboard in a
-  classroom.
+cover: /photos/pexels-carsten-ruthemann-30398459.jpg
+coverAlt: Rows of empty chairs with metal legs in a meeting room, in black and white.
 coverFocus: centre
 coverImageSource: licensed
-coverCredit: Katerina Holmes
+coverCredit: Carsten Ruthemann
 coverConsent: false
-coverSource: https://www.pexels.com/photo/black-faceless-teacher-writing-on-whiteboard-in-classroom-5905455/
+coverSource: https://www.pexels.com/photo/monochrome-empty-conference-room-chairs-30398459/
 coverLicence: Pexels licence
-coverCaption: A woman writing on a classroom whiteboard.
+coverCaption: Empty chairs in a meeting room.
 galleryStyle: grid
 dropCap: true
 ornaments: true

@@ -110,7 +110,9 @@ You upload one photo. The website makes every shape it needs from it: the big to
 5. **Photo caption**: optional. Licensed photos are labelled "Illustration" automatically.
 
 ### Where the cover photo appears
-A photo is optional. When a story has one, it is always shown large: the full width of the page or edge to edge, with the caption and credit underneath. In the **Announcement** layout it sits directly under the navy headline band. If the story is the **cover story** on the home page, the photo fills the top of the home page with the headline in white over a navy shade at the bottom. The words cover the lower part of the photo there, so a photo with its main subject in the upper half works best. If that subject is near the top edge, choose **Top** in **Most important part of the photo**, and check the home page after the build.
+A photo is optional. When a story has one, the page changes a little: the headline, standfirst and byline are set closer together and slightly smaller, and the photo follows straight after them, large and the full width of the page, with the caption and credit underneath. That way the photo is seen without scrolling, on a phone too. A story without a photo looks exactly as before. If the story is the **cover story** on the home page, the photo fills the top of the home page. On a computer the words sit at the bottom left on a navy shade, and the rest of the photo stays clear, so a photo with its main subject on the right or in the middle works best there. On a phone the words run across the bottom of the photo.
+
+Before you choose any photo, check it once more: no readable brand or company names, no school names (on a sign, a gate, a uniform or a bag) and no child who can be recognised.
 
 ### A story without a photo
 That is fine. The website gives it a designed cover instead, in one of five designs. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.

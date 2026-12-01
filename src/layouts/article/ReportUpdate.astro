@@ -18,12 +18,12 @@ const board = [['What we did', d.summary?.did], ['What we learned', d.summary?.l
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
 {board.length > 0 && (
   <section class="wrap ru-board" aria-label="This update in brief">
     {board.map(([k, v], i) => <div class="ru-cell reveal" style={`--i:${i}`}><p class="cap kicker"><span class="ru-dot" aria-hidden="true"></span>{k}</p><p>{v}</p></div>)}
   </section>
 )}
-{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
 <div class="wrap ru-wrap" data-pagefind-body>
   {intro.length > 0 && <Flow items={intro} index={false} {a} />}
   {parts.map((p: any, i: number) => (
