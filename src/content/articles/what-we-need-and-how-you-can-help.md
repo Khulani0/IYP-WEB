@@ -18,7 +18,7 @@ coverAlt: >-
   A woman in a dark jacket, seen from behind, writing on a whiteboard in a
   classroom.
 coverFocus: centre
-coverImageSource: own
+coverImageSource: licensed
 coverCredit: Katerina Holmes
 coverConsent: false
 coverSource: https://www.pexels.com/photo/black-faceless-teacher-writing-on-whiteboard-in-classroom-5905455/
