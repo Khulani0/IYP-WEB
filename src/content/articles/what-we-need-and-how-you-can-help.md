@@ -1,24 +1,59 @@
 ---
-title: "What We Need, and How You Can Help"
-dek: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues, people to spread the word and money for running costs."
-layout: "announcement"
+title: What We Need, and How You Can Help
+dek: >-
+  IYP has no regular income and its founders are not paid. We need legal
+  reviewers, judges, patrons, tutors, venues, people to spread the word and
+  money for running costs.
 section: inside-iyp
-publishDate: 2026-11-26T10:00:00+02:00
-byline: "The Editor"
+layout: announcement
 authorType: staff
-tags: ["volunteers", "support", "writing competition"]
-pullquote: "We will tell you what your help achieved, and we will tell you what it did not."
-draft: false
+byline: The Editor
+publishDate: 2026-11-26T10:00:00+02:00
+tags:
+  - volunteers
+  - support
+  - writing competition
+cover: /photos/pexels-katerina-holmes-5905455.jpg
+coverAlt: >-
+  A woman in a dark jacket, seen from behind, writing on a whiteboard in a
+  classroom.
+coverFocus: centre
+coverImageSource: own
+coverCredit: Katerina Holmes
+coverConsent: false
+coverSource: https://www.pexels.com/photo/black-faceless-teacher-writing-on-whiteboard-in-classroom-5905455/
+coverLicence: Pexels licence
+coverCaption: A woman writing on a classroom whiteboard.
+galleryStyle: grid
+dropCap: true
+ornaments: true
 parts:
-  - { title: "People who know the law", start: "We need people who know the" }
-  - { title: "Judges", start: "We need judges. Entries will be" }
-  - { title: "People to spread the word", start: "We need people to tell learners" }
-  - { title: "Patrons", start: "We need patrons: journalists, editors and" }
-  - { title: "Places and tutors for the course", start: "We need places and people for" }
-  - { title: "Money for running costs", start: "And we need money for running" }
-resume: "A yes does not have to"
-cta: { label: "Tell us how you can help", url: "mailto:khulani@independentyouthpress.org.za" }
-seoDescription: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues and money for running costs."
+  - title: People who know the law
+    start: We need people who know the
+  - title: Judges
+    start: We need judges. Entries will be
+  - title: People to spread the word
+    start: We need people to tell learners
+  - title: Patrons
+    start: "We need patrons: journalists, editors and"
+  - title: Places and tutors for the course
+    start: We need places and people for
+  - title: Money for running costs
+    start: And we need money for running
+resume: A yes does not have to
+cta:
+  label: Tell us how you can help
+  url: mailto:khulani@independentyouthpress.org.za
+coverStory: false
+pullquote: >-
+  We will tell you what your help achieved, and we will tell you what it did
+  not.
+parentConsent: false
+teacherReviewed: false
+seoDescription: >-
+  IYP has no regular income and its founders are not paid. We need legal
+  reviewers, judges, patrons, tutors, venues and money for running costs.
+draft: false
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.
 
