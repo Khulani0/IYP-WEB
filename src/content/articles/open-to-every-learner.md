@@ -35,4 +35,4 @@ None of this makes schools unwelcome. Schools, libraries, youth groups and commu
 
 What it makes possible is easy to describe. A learner whose school has no newspaper, no media club and no teacher with time to spare can still enter, as long as she has a story worth telling and a parent who says yes.
 
-_If you run a school, library, youth group or community organisation and would like to help a learner find us, write to hello@independentyouthpress.org.za and we will send you a short note and a message you can share._
+_If you run a school, library, youth group or community organisation and would like to help a learner find us, write to khulani@independentyouthpress.org.za and we will send you a short note and a message you can share._

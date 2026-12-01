@@ -17,7 +17,7 @@ parts:
   - { title: "Places and tutors for the course", start: "We need places and people for" }
   - { title: "Money for running costs", start: "And we need money for running" }
 resume: "A yes does not have to"
-cta: { label: "Tell us how you can help", url: "mailto:hello@independentyouthpress.org.za" }
+cta: { label: "Tell us how you can help", url: "mailto:khulani@independentyouthpress.org.za" }
 seoDescription: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues and money for running costs."
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.
@@ -42,4 +42,4 @@ A yes does not have to be large. Reading one note, passing on one message or int
 
 In return we can offer something simple. We will tell you what your help achieved, and we will tell you what it did not.
 
-_If one of these is something you could do, write to hello@independentyouthpress.org.za and tell us which. One line is enough._
+_If one of these is something you could do, write to khulani@independentyouthpress.org.za and tell us which. One line is enough._

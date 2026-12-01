@@ -26,7 +26,7 @@ parts:
   - { title: "Starting at home", start: "All three live in the Southern" }
   - { title: "More than journalism", start: "As the idea developed further, it" }
   - { title: "Only the beginning", start: "But at its heart, the origin" }
-resume: "Contact us on hello@independentyouthpress.org.za."
+resume: "Contact us on khulani@independentyouthpress.org.za."
 blocks:
   - type: sources
     title: "Sources"
@@ -65,4 +65,4 @@ But at its heart, the origin of IYP is simple. It began with a conversation. An 
 
 This is the story of how IYP began, not as a finished product, but as a response to what three people saw around them and felt could be done better. And this is only the beginning.
 
-Contact us on hello@independentyouthpress.org.za.
+Contact us on khulani@independentyouthpress.org.za.

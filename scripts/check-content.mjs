@@ -16,7 +16,7 @@ import sharp from 'sharp';
 const DIR = 'src/content/articles';
 const PHOTOS = 'photos';
 const MIN_WIDTH = 1600;
-const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain'];
+const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain', 'Pexels licence', 'Unsplash licence', 'Pixabay licence'];
 const FOCUS = ['centre', 'top', 'bottom', 'left', 'right'];
 const norm = (t) => String(t).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -68,7 +68,7 @@ async function checkPhoto(story, where, p) {
       : 'this is an IYP photo, so tick "Everyone identifiable in this photo, or their parent or guardian, agreed". If they did not agree, do not use the photo.');
   } else if (source === 'licensed') {
     if (!p.source || !/^https:\/\//.test(String(p.source))) say(story, where, 'add the full web address of the page the photo came from, starting with https://');
-    if (!LICENCES.includes(p.licence)) say(story, where, `choose the licence: ${LICENCES.join(', ')}. Photos with NC or ND licences are not allowed.`);
+    if (!LICENCES.includes(p.licence)) say(story, where, `choose the licence: ${LICENCES.join(', ')}. Never use a Creative Commons licence with NC or ND.`);
   } else say(story, where, 'choose where the photo comes from: "IYP own photo" or "Free licensed photo".');
 }
 

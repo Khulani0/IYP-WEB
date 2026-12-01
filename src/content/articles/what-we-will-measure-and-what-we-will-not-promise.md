@@ -41,4 +41,4 @@ Some things we will not claim to measure. Whether a learner becomes a journalist
 
 We will review our progress at the end of the pilot, after our first competition round and after our first full season, and write down what changed and why, including the results that disappoint us. We would rather publish a modest finding we can defend than a large one we cannot.
 
-_If you evaluate programmes like ours and would be willing to help us measure this honestly, write to hello@independentyouthpress.org.za._
+_If you evaluate programmes like ours and would be willing to help us measure this honestly, write to khulani@independentyouthpress.org.za._

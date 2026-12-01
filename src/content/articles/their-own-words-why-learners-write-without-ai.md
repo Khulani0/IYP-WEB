@@ -28,4 +28,4 @@ We will sometimes get it wrong. Honest writing can read as polished, and a rushe
 
 What we want is simple. We want every learner who enters to finish knowing that she did the work herself.
 
-_If you are a teacher or a parent and have a view on how we should handle this, I would like to hear it. Write to hello@independentyouthpress.org.za._
+_If you are a teacher or a parent and have a view on how we should handle this, I would like to hear it. Write to khulani@independentyouthpress.org.za._

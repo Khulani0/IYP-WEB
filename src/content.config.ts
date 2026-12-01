@@ -10,7 +10,7 @@ export const LAYOUTS = [
 // Photo fields. The full rules (size, landscape, alt text, credit, consent) are checked in plain English
 // by scripts/check-content.mjs before every build. These types only make sure the values are the right kind.
 const FOCUS = ['centre', 'top', 'bottom', 'left', 'right'] as const;
-const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain'] as const;
+const LICENCES = ['CC0', 'CC BY', 'CC BY-SA', 'Public domain', 'Pexels licence', 'Unsplash licence', 'Pixabay licence'] as const;
 const photo = {
   alt: z.string().optional(),
   focus: z.enum(FOCUS).default('centre'),

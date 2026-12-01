@@ -50,4 +50,4 @@ Finishing the course does not guarantee publication. The piece goes out only if 
 
 Ten hours is short, and I will not pretend it turns anyone into a journalist. What it gives a learner is one complete, supervised attempt, from the first idea to the last proofread, with the standards of publication present from the first session. We would rather a learner do the real thing once than hear about it many times.
 
-_If you teach, tutor or run a youth group and would like to see how the sessions are laid out, write to us at hello@independentyouthpress.org.za._
+_If you teach, tutor or run a youth group and would like to see how the sessions are laid out, write to us at khulani@independentyouthpress.org.za._

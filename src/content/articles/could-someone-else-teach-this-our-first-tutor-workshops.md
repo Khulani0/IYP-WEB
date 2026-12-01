@@ -37,4 +37,4 @@ I will be honest about what those two workshops were. They were a first test, no
 
 What happened next was not as smooth as we had hoped, and I will tell that story in the next article. For now, this is what the workshops taught me: a curriculum is not finished when it makes sense to the person who wrote it. It is finished when someone else can use it.
 
-_If you work with young people and would like to know more about how the course is built, write to us at hello@independentyouthpress.org.za._
+_If you work with young people and would like to know more about how the course is built, write to us at khulani@independentyouthpress.org.za._

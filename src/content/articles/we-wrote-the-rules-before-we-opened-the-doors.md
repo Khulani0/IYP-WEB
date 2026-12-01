@@ -49,4 +49,4 @@ We also had to face something uncomfortable. A competition that invites children
 
 None of this is finished until a lawyer has looked at it. We have asked a law firm's pro bono team to review our approach, and we do not want to open the competition to the public before that review is done.
 
-_If you work in child protection, data privacy or education law, and would be willing to read a five-page note on our approach and tell us what we have missed, write to hello@independentyouthpress.org.za._
+_If you work in child protection, data privacy or education law, and would be willing to read a five-page note on our approach and tell us what we have missed, write to khulani@independentyouthpress.org.za._

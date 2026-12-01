@@ -51,4 +51,4 @@ This is what the IYP manifesto stands for. It is not loud. It is not dramatic. I
 It says that young people can contribute. It says that local stories deserve to be told. And it says that with the right support, students can become careful, thoughtful storytellers in their own communities.  
 This is not about chasing headlines. It is about building something honest, one story at a time.
 
-Contact us on hello@independentyouthpress.org.za.
+Contact us on khulani@independentyouthpress.org.za.

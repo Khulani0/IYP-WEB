@@ -61,4 +61,4 @@ The pilot is still early. We have no learner results to report yet, and I do not
 
 Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on.
 
-_If you work with a school, library or youth organisation and would like to help us test these routes, write to us at hello@independentyouthpress.org.za._
+_If you work with a school, library or youth organisation and would like to help us test these routes, write to us at khulani@independentyouthpress.org.za._

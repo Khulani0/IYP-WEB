@@ -99,8 +99,8 @@ You upload one photo. The website makes every shape it needs from it: the big to
    - **Free licensed photo**: a photo from Wikimedia Commons, Unsplash, Pexels or Pixabay.
      - **Photographer**: copied exactly from the photo's page.
      - **Source web address**: the full address of the photo's page, starting with https://
-     - **Licence**: CC0, CC BY, CC BY-SA or Public domain, as the photo's page says. Never use NC or ND licences.
-     - **Licence web address**: optional. Copy it from the photo's page if there is one.
+     - **Licence**: CC0, CC BY, CC BY-SA or Public domain, as the photo's page says. For a photo from Pexels, Unsplash or Pixabay, choose **Pexels licence**, **Unsplash licence** or **Pixabay licence**. Never use a Creative Commons licence with NC or ND.
+     - **Licence web address**: optional. Copy it from the photo's page if there is one. For Pexels, Unsplash and Pixabay you can leave it empty: the website links their licence page itself.
      - The photo must really be from South Africa and must show what the story is about. It must never look like IYP learners, tutors, schools or events.
 5. **Photo caption**: optional. Licensed photos are labelled "Illustration" automatically.
 

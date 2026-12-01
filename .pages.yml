@@ -105,10 +105,10 @@ content:
       - name: coverLicence
         label: 'Free licensed photo: licence'
         type: select
-        description: 'Copied from the source page. Never use photos with NC or ND licences.'
+        description: 'Copied from the source page. For Pexels, Unsplash or Pixabay choose that site''s own licence. Never use a Creative Commons licence with NC or ND.'
         options:
-          values: [CC0, CC BY, CC BY-SA, Public domain]
-      - { name: coverLicenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string, description: 'For example https://creativecommons.org/licenses/by-sa/4.0/' }
+          values: [CC0, CC BY, CC BY-SA, Public domain, Pexels licence, Unsplash licence, Pixabay licence]
+      - { name: coverLicenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string, description: 'For example https://creativecommons.org/licenses/by-sa/4.0/ . Leave empty for Pexels, Unsplash or Pixabay: the website links their licence page itself.' }
       - { name: coverCaption, label: Photo caption (optional), type: string, description: 'For a free licensed photo it is shown after the word "Illustration". Never say or suggest it shows IYP learners, tutors, schools or events.' }
       - name: gallery
         label: Gallery (optional, 2 to 12 photos)
@@ -139,7 +139,7 @@ content:
           - name: licence
             label: 'Free licensed photo: licence'
             type: select
-            options: { values: [CC0, CC BY, CC BY-SA, Public domain] }
+            options: { values: [CC0, CC BY, CC BY-SA, Public domain, Pexels licence, Unsplash licence, Pixabay licence] }
           - { name: licenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string }
           - { name: caption, label: Caption (optional), type: string }
           - { name: wide, label: Show full width (grid only), type: boolean, default: false }
@@ -256,7 +256,7 @@ content:
               - { name: credit, label: Photographer, type: string, required: true }
               - { name: consent, label: 'IYP own photo: everyone identifiable in this photo, or their parent or guardian, agreed', type: boolean, default: false }
               - { name: source, label: 'Free licensed photo: source web address', type: string }
-              - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+              - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain, Pexels licence, Unsplash licence, Pixabay licence] } }
               - { name: licenceUrl, label: 'Free licensed photo: licence web address (optional)', type: string }
               - { name: caption, label: Caption (optional), type: string }
           - name: gallery
@@ -280,7 +280,7 @@ content:
                   - { name: credit, label: Photographer, type: string, required: true }
                   - { name: consent, label: 'IYP own photo: everyone identifiable agreed', type: boolean, default: false }
                   - { name: source, label: 'Free licensed photo: source web address', type: string }
-                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain, Pexels licence, Unsplash licence, Pixabay licence] } }
                   - { name: licenceUrl, label: 'Licence web address (optional)', type: string }
                   - { name: caption, label: Caption (optional), type: string }
           - name: compare
@@ -336,7 +336,7 @@ content:
                   - { name: credit, label: Photographer, type: string }
                   - { name: consent, label: 'IYP own photo: the person agreed', type: boolean, default: false }
                   - { name: source, label: 'Free licensed photo: source web address', type: string }
-                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain] } }
+                  - { name: licence, label: 'Free licensed photo: licence', type: select, options: { values: [CC0, CC BY, CC BY-SA, Public domain, Pexels licence, Unsplash licence, Pixabay licence] } }
           - name: definition
             label: Definition box
             fields:
