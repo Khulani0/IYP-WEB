@@ -28,8 +28,13 @@ There is one gate: an IYP editor publishes. Learners never have a login, so they
    - **Section**.
    - **Who wrote it**: choose **A learner** for learner stories.
    - **Byline**: exactly the consented name.
-   - **Publish date and time**.
+   - **Publish date and time**: type it as text (see "How to type a date" below).
    - **Tags**: 2 to 5.
+   - **How to type a date.** Dates are plain text. Type one of these:
+     - `2026-11-26T10:00:00+02:00`: date, time and the South African offset (+02:00). This is the full form.
+     - `2026-11-26T10:00`: date and time. The website reads it as South African time.
+     - `2026-11-26`: a day only, read as midnight South African time.
+     Year, month and day always come first, with dashes, and the letter T before the time. Leave **Updated date** and **Original date on the old website** empty unless you need them: the form does not fill them in for you. If a date is typed wrongly, the website will not build and the message names the story and the date to fix.
 4. Copy the checked text from Google Docs and paste it into **Story**.
 5. Tick **A parent or guardian agreed to this story being published** only when you have that consent in writing. The website will refuse to publish a learner story without this tick.
 6. Tick **A teacher also reviewed this story** only if step 2 happened.
@@ -124,7 +129,7 @@ Pages CMS shows that the build failed. The build log starts with "The website wa
 
 ## 9. Correct a mistake (Pages CMS)
 1. Open the story in Pages CMS and make the correction.
-2. Set **Updated date** to now.
+2. Set **Updated date** to today, for example `2026-11-27` (see "How to type a date").
 3. At the end of the story, add a line: "Correction, [date]: [what was wrong and what is right]."
 4. If the problem could harm someone, tick **Draft** first to take the story down, then fix it.
 

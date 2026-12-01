@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { readDate } from './lib/dates.mjs';
 
 const sections = ['society','education','tech-media','culture','voices','science','sport','inside-iyp'] as const;
 export const LAYOUTS = [
@@ -25,6 +26,16 @@ const photo = {
   licenceUrl: z.string().url().optional(),
   caption: z.string().optional(),
 };
+
+// Dates are plain text in Pages CMS. See src/lib/dates.mjs for the formats. An empty value counts as not set.
+const dateField = (label: string, required = false) => z.any().transform((v, ctx): Date | undefined => {
+  let d: Date | undefined;
+  try { d = readDate(v); }
+  catch (e) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${label}: ${(e as Error).message}` }); return z.NEVER; }
+  if (required && !d) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${label} is empty. Every story needs one.` }); return z.NEVER; }
+  return d;
+});
+const requiredDate = (label: string) => dateField(label, true) as unknown as z.ZodType<Date>;
 
 const photoObj = z.object({ src: z.string(), ...photo });
 // Pages CMS may save an untouched optional field as null or an empty string. Treat both as "not set".
@@ -61,10 +72,10 @@ const articles = defineCollection({
     dek: z.string().min(40).max(220),
     section: z.enum(sections),
     layout: z.enum(LAYOUTS).default('standard'),
-    publishDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+    publishDate: requiredDate('Publish date'),
+    updatedDate: dateField('Updated date').optional(),
     // Real first publication date on the old WordPress site. Kept for the record, never shown to readers.
-    originalPublishDate: z.coerce.date().optional(),
+    originalPublishDate: dateField('Original date on the old website').optional(),
     byline: z.string().trim().min(1, 'Byline must not be empty.'),
     // "learner": a story by a learner, entered and published by an IYP editor. "staff": a piece written by IYP itself.
     authorType: z.enum(['learner', 'staff']).default('learner'),
@@ -141,7 +152,7 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(165),
-    updatedDate: z.coerce.date().optional(),
+    updatedDate: dateField('Last updated').optional(),
   }),
 });
 

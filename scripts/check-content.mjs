@@ -4,6 +4,7 @@
 //   - alt text, photographer, or (for IYP's own photos) the consent tick is missing
 //   - a free licensed photo has no source web address or no allowed licence
 //   - a gallery has fewer than 2 or more than 12 photos
+//   - a date (publish, updated, original) is missing or not in a format the website can read (src/lib/dates.mjs)
 // The same rules apply to the cover photo, every gallery photo and every ::figure photo inside a story.
 //
 //   node scripts/check-content.mjs            check, and stop the build on any problem
@@ -12,6 +13,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import yaml from 'js-yaml';
 import sharp from 'sharp';
+import { readDate, checkDateText } from '../src/lib/dates.mjs';
 
 const DIR = 'src/content/articles';
 const PHOTOS = 'photos';
@@ -23,11 +25,12 @@ const norm = (t) => String(t).toLowerCase().replace(/[\u2018\u2019]/g, "'").repl
 const stories = readdirSync(DIR).filter((f) => f.endsWith('.md')).map((f) => {
   const text = readFileSync(join(DIR, f), 'utf8');
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  return { f, data: m ? yaml.load(m[1]) ?? {} : {}, body: m ? m[2] : text, bodyStart: m ? m[1].split('\n').length + 3 : 1 };
+  // raw: the same front matter with dates left exactly as typed, for the date check.
+  return { f, data: m ? yaml.load(m[1]) ?? {} : {}, raw: m ? yaml.load(m[1], { schema: yaml.CORE_SCHEMA }) ?? {} : {}, body: m ? m[2] : text, bodyStart: m ? m[1].split('\n').length + 3 : 1 };
 });
 
 if (process.argv.includes('--report')) {
-  const live = stories.filter((s) => s.data.draft === false && new Date(s.data.publishDate) <= new Date());
+  const live = stories.filter((s) => s.data.draft === false && readDate(s.data.publishDate) <= new Date());
   const without = live.filter((s) => !s.data.cover);
   if (without.length) {
     console.warn(`\nWarning (the website was still built): ${without.length} of ${live.length} published stories have no photograph and use a designed cover.`);
@@ -72,8 +75,15 @@ async function checkPhoto(story, where, p) {
   } else say(story, where, 'choose where the photo comes from: "IYP own photo" or "Free licensed photo".');
 }
 
+const DATES = { publishDate: 'publish date', updatedDate: 'updated date', originalPublishDate: 'original date on the old website' };
 for (const s of stories) {
   const d = s.data;
+  for (const [k, label] of Object.entries(DATES)) {
+    const v = s.raw[k];
+    if (v === undefined || v === null || String(v).trim() === '') { if (k === 'publishDate') say(s, label, 'it is empty. Every story needs a publish date.'); continue; }
+    const why = checkDateText(v);
+    if (why) say(s, label, why);
+  }
   await checkPhoto(s, 'cover photo', { src: d.cover, alt: d.coverAlt, focus: d.coverFocus, imageSource: d.coverImageSource, credit: d.coverCredit, consent: d.coverConsent, source: d.coverSource, licence: d.coverLicence });
   const g = Array.isArray(d.gallery) ? d.gallery : [];
   if (g.length === 1 || g.length > 12) say(s, 'gallery', `it has ${g.length} photo${g.length === 1 ? '' : 's'}. A gallery needs between 2 and 12 photos.`);
@@ -127,7 +137,7 @@ for (const s of stories) {
 if (problems.length) {
   console.error(`\nThe website was not built. Please fix ${problems.length === 1 ? 'this' : `these ${problems.length} things`} in Pages CMS, then save again:\n`);
   for (const p of problems) console.error('  - ' + p);
-  console.error('\nPhoto rules: one landscape JPG, at least 1600 pixels wide, no text on it, with alt text and the photographer.\nIYP photos need the consent tick. Free licensed photos need the source web address and the licence.\n');
+  console.error('\nPhoto rules: one landscape JPG, at least 1600 pixels wide, no text on it, with alt text and the photographer.\nIYP photos need the consent tick. Free licensed photos need the source web address and the licence.\nDates: type them like 2026-11-26, 2026-11-26T10:00 or 2026-11-26T10:00:00+02:00.\n');
   process.exit(1);
 }
 console.log(`Content check passed: ${stories.length} stories, every photo meets the rules.`);

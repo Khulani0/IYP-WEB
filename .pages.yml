@@ -73,9 +73,9 @@ content:
             - { value: staff, label: IYP staff }
       - { name: byline, label: Byline, type: string, required: true, default: 'IYP Editorial Desk', description: 'For learners: the first name and surname initial that the learner and parent agreed to. Never publish anonymously. For staff pieces: "IYP Editorial Desk" or "The Editor".' }
       - { name: school, label: School (optional, learners only), type: string, description: 'Only if the learner and parent agreed to name the school.' }
-      - { name: publishDate, label: Publish date and time, type: date, options: { time: true }, required: true, description: 'Set the real date. Stories dated in the future stay hidden until that moment (after the next build).' }
-      - { name: updatedDate, label: Updated date (only after a correction), type: date, options: { time: true } }
-      - { name: originalPublishDate, label: Original date on the old website (do not change), type: date, options: { time: true }, description: 'Only for stories moved from the old WordPress site. Not shown to readers. Leave empty for new stories.' }
+      - { name: publishDate, label: Publish date and time, type: string, required: true, description: 'Format: 2026-11-26T10:00:00+02:00. You can also type 2026-11-26T10:00 or just 2026-11-26 (South African time). Stories dated in the future stay hidden until that moment (after the next build).' }
+      - { name: updatedDate, label: Updated date (only after a correction), type: string, description: 'Format: 2026-11-26T10:00:00+02:00, or just 2026-11-26. Leave empty unless you corrected the story.' }
+      - { name: originalPublishDate, label: Original date on the old website (do not change), type: string, description: 'Format: 2026-11-26T10:00:00+02:00. Only for stories moved from the old WordPress site. Not shown to readers. Leave empty for new stories.' }
       - { name: tags, label: Tags, type: string, list: true, description: '2 to 5 specific tags.' }
       - { name: cover, label: Cover photo, type: image, description: 'One landscape photo, at least 1600 pixels wide, JPG, no text on it. The website cuts every shape it needs from it. Leave empty to use a designed cover. If you add a photo, fill in the photo fields below or the website will not build.' }
       - { name: coverAlt, label: Photo description for blind readers (alt text), type: string, description: 'Required with a photo. Describe what is in the photo in one sentence. Only name a place if you know it.' }
@@ -384,5 +384,5 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: description, label: Summary for search (max 165 characters), type: text, required: true }
-      - { name: updatedDate, label: Last updated, type: date }
+      - { name: updatedDate, label: Last updated, type: string, description: 'Format: 2026-11-26. Leave empty unless the page changed.' }
       - { name: body, label: Content, type: rich-text }
