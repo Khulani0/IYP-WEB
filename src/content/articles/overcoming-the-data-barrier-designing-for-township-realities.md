@@ -5,20 +5,20 @@ layout: "explainer"
 section: tech-media
 publishDate: 2026-08-14T10:00:00+02:00
 updatedDate: "2026-12-25"
+cover: /photos/pexels-mart-production-7641426.jpg
+coverAlt: A person in a grey shirt holding a black smartphone in both hands, seen close up from the side.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: MART PRODUCTION
+coverConsent: false
+coverSource: https://www.pexels.com/photo/person-in-gray-shirt-holding-black-smartphone-7641426/
+coverLicence: Pexels licence
+coverCaption: A person holding a smartphone.
 originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["data costs", "access", "townships"]
 draft: false
-cover: "/photos/kzn-internet-cafe.jpg"
-coverAlt: "A small corrugated-iron internet cafe with a hand-painted sign offering internet, typing and faxing, with plastic chairs outside."
-coverCredit: "Ossewa"
-coverSource: "https://commons.wikimedia.org/wiki/File:Internet_Caf%C3%A9,_KZN.jpg"
-coverImageSource: "licensed"
-coverLicence: "CC BY-SA"
-coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-coverCaption: "A small internet cafe in rural KwaZulu-Natal."
-coverFocus: "centre"
 keypoints:
   - "For some families data is expensive, and connections can be slow or unreliable."
   - "Learners can draft offline, in a notebook or on a phone, and upload when they have access."

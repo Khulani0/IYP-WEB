@@ -4,20 +4,19 @@ dek: "After we trained four tutors at two partner branches, one tutor started st
 layout: "report-update"
 section: inside-iyp
 publishDate: 2026-10-16T10:00:00+02:00
+cover: "/photos/pexels-elizabeth-lizzie-11618563.jpg"
+coverAlt: "Empty classroom desks with metal chairs turned upside down on top of them, on a bare concrete floor."
+coverFocus: "centre"
+coverImageSource: "licensed"
+coverCredit: "Elizabeth Lizzie"
+coverSource: "https://www.pexels.com/photo/11618563/"
+coverLicence: "Pexels licence"
+coverCaption: "A classroom with chairs stacked on the desks, Zimbabwe."
 byline: "The Editor"
 authorType: staff
 tags: ["pilot", "tutors", "access"]
 pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
 draft: false
-cover: "/photos/community-skills-centre-unfinished.jpg"
-coverAlt: "An unfinished community skills centre behind green construction netting, with a brick building under a steel roof frame."
-coverCredit: "Pereng051"
-coverSource: "https://commons.wikimedia.org/wiki/File:Unfinished_Tjheseho_Community_Skills_Developmental_Centre_01.jpg"
-coverImageSource: "licensed"
-coverLicence: "CC0"
-coverLicenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
-coverCaption: "An unfinished community skills development centre in South Africa."
-coverFocus: "centre"
 parts:
   - { title: "What happened", start: "At one branch, one of the" }
   - { title: "What it taught us", start: "For a young organisation, it would" }

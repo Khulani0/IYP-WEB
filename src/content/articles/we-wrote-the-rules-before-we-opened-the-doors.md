@@ -8,15 +8,6 @@ byline: "The Editor"
 authorType: staff
 tags: ["parental consent", "child safeguarding", "data privacy", "writing competition"]
 draft: false
-cover: "/photos/constitutional-court-entrance.jpg"
-coverAlt: "The words 'Constitutional Court' written in colourful letters in South Africa's official languages above the court entrance."
-coverCredit: "André-Pierre from Stellenbosch, South Africa."
-coverSource: "https://commons.wikimedia.org/wiki/File:ConstitutionalCourtofSouthAfrica-entrance-20070622.jpg"
-coverImageSource: "licensed"
-coverLicence: "CC BY"
-coverLicenceUrl: "https://creativecommons.org/licenses/by/2.0"
-coverCaption: "The entrance of the Constitutional Court, Johannesburg."
-coverFocus: "centre"
 pullquote: "The word that changed our plans was \"prior\"."
 keypoints:
   - "A learner can enter without her school's permission, but not without her parent's."

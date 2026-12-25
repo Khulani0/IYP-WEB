@@ -5,20 +5,19 @@ layout: standard
 section: education
 publishDate: 2026-04-14T10:00:00+02:00
 updatedDate: "2026-12-25"
+cover: "/photos/pexels-andrea-piacquadio-3760072.jpg"
+coverAlt: "One person hands a few sheets of paper across a table to another person, seen from the elbows down, in front of a bright window."
+coverFocus: "centre"
+coverImageSource: "licensed"
+coverCredit: "Andrea Piacquadio"
+coverSource: "https://www.pexels.com/photo/3760072/"
+coverLicence: "Pexels licence"
+coverCaption: "Two people passing a set of papers between them."
 originalPublishDate: 2026-02-24T12:38:51+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["portfolios", "skills", "learners"]
 draft: false
-cover: "/photos/matric-jacket.jpg"
-coverAlt: "A school-leaver seen from behind wearing a blue and yellow jacket embroidered 'Matric 13'."
-coverCredit: "Sydellewillowsmith"
-coverSource: "https://commons.wikimedia.org/wiki/File:Sinenjongo_graduation_matric_2013-10-12_0342.jpg"
-coverImageSource: "licensed"
-coverLicence: "CC BY-SA"
-coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
-coverCaption: "A matric leaver's jacket, Cape Town, 2013."
-coverFocus: "centre"
 pullquote: "It shows effort and care, and it belongs to the learner."
 ---
 For many young people, school is about passing subjects, writing exams, and moving from one grade to the next. Marks matter. Reports matter. But when school ends, another question often follows; “What experience do you have?”

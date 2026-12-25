@@ -10,15 +10,6 @@ byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["IYP", "origin story"]
 draft: false
-cover: "/photos/kzn-workshop-table.jpg"
-coverAlt: "Six adults talk around a table covered with papers, notes and name cards during a workshop."
-coverCredit: "Bianca Lawrence53"
-coverSource: "https://commons.wikimedia.org/wiki/File:Workshopping_transfer_of_information_for_rural_development.jpg"
-coverImageSource: "licensed"
-coverLicence: "CC BY-SA"
-coverLicenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-coverCaption: "A planning workshop in KwaZulu-Natal."
-coverFocus: "centre"
 parts:
   - { title: "One conversation", start: "Every project begins with a conversation." }
   - { title: "The idea takes shape", start: "When Michela pitched the idea to" }

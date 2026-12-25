@@ -8,6 +8,23 @@ Format: verdict, file or page, reason.
 
 ---
 
+## In use (25 December 2026)
+Only these photos are in `photos/` and used on the site. Archived photos are in `photos-archive/` with their records.
+- Building Portfolios, Not Just Passing Grades: pexels-andrea-piacquadio-3760072.jpg (Andrea Piacquadio, Pexels licence). No crop.
+- When the Plan Met Reality: pexels-elizabeth-lizzie-11618563.jpg (Elizabeth Lizzie, Pexels licence; Pexels gives the place as Bulawayo, Zimbabwe). Cropped to the desks below the chalkboard, so no writing is readable.
+- Overcoming the Data Barrier: pexels-mart-production-7641426.jpg (MART PRODUCTION, Pexels licence), moved from Safety by Design.
+- Could Someone Else Teach This?: johannesburg-library-training.jpg (Slippery slope302, CC BY 4.0).
+- Open to Every Learner: pexels-doan-thanh-binh-36834057.jpg.
+- The Fake News Epidemic: pexels-suzy-hazelwood-3866816.jpg.
+- Other stories with photos keep the files already listed in their story settings.
+- Safety by Design, The Genesis of IYP and We Wrote the Rules use the designed cover.
+
+Refused 25 December 2026 (from ~/Downloads/im):
+- pexels-ron-lach-9870155.jpg: the hands rest on a printed form whose words are readable in every landscape crop.
+- nick-morrison-FHnnjk1Yj7Y-unsplash.jpg: with the laptop cut out, the notebook still shows readable handwriting and the pen's printed label is readable.
+
+---
+
 ## 1. The IYP Manifesto
 1. REJECT. Commons "Saturday morning's news (Johannesburg CBD, 2015)". A newspaper seller, but The Star masthead and street posters advertising abortion services are visible.
 2. REJECT. Flickr Paul Keller "BREAD PRICE TO RISE AGAIN". A Johannesburg newspaper poster (good subject, Johannesburg in the description), but The Star masthead is the main subject: a brand name.
@@ -19,7 +36,7 @@ Format: verdict, file or page, reason.
 **Result: Needs our own photograph.**
 
 ## 2. The Genesis of IYP
-1. ACCEPT. Commons "Workshopping transfer of information for rural development" (Bianca Lawrence53, CC BY-SA 4.0). Subject: adults talking around a table with notes and name cards. South Africa: GPS in KwaZulu-Natal, categories "Education in South Africa" and "People at work in South Africa".
+1. ARCHIVED 25 December 2026 (was ACCEPT; no longer used, file moved to photos-archive/). Commons "Workshopping transfer of information for rural development" (Bianca Lawrence53, CC BY-SA 4.0). Subject: adults talking around a table with notes and name cards. South Africa: GPS in KwaZulu-Natal, categories "Education in South Africa" and "People at work in South Africa".
 2. REJECT. Flickr PWRDF "IMGP7371". A workshop in an Eastern Cape village, but a lecture to a seated group, not a conversation around a table.
 3. REJECT. Flickr Marc_Smith "Walter Pike at Mastering Social Media, Cape Town". A named person presenting to a room.
 4. REJECT. Flickr jthetzel "Sabi Sands". People at dinner on safari: wrong subject.
@@ -27,7 +44,7 @@ Format: verdict, file or page, reason.
 6. REJECT. Flickr "NRC Signs Agreement with South Africa". A government signing with flags, not a community conversation.
 
 ## 3. When the Plan Met Reality
-1. ACCEPT. Commons "Unfinished Tjheseho Community Skills Developmental Centre 01" (Pereng051, CC0). Subject: an unfinished community skills centre behind construction netting. South Africa: category "Unidentified locations in South Africa"; description in Sesotho; a companion photo shows the project board.
+1. ARCHIVED 25 December 2026 (was ACCEPT; no longer used, file moved to photos-archive/). Commons "Unfinished Tjheseho Community Skills Developmental Centre 01" (Pereng051, CC0). Subject: an unfinished community skills centre behind construction netting. South Africa: category "Unidentified locations in South Africa"; description in Sesotho; a companion photo shows the project board.
 2. REJECT. Commons "Chancellor House before renovations". A building before renovation, but a heritage site linked to named political figures.
 3. REJECT. Commons "Steinkopf community centre". A finished community centre: no renovation visible.
 4. REJECT. Flickr "AMISOM Hands Over Projects Rehabilitated". Renovated buildings in Somalia: not South Africa.
@@ -62,7 +79,7 @@ Format: verdict, file or page, reason.
 **Result: Needs our own photograph.**
 
 ## 7. Overcoming the Data Barrier
-1. ACCEPT. Commons "Internet Café, KZN" (Ossewa, CC BY-SA 4.0). Subject: a small paid internet cafe with a hand-painted "Internet, typing, faxing" sign: paying to get online. South Africa: description "rural KwaZulu-Natal, South Africa", category "Internet cafés in South Africa". One adult is seated far off and is not identifiable.
+1. ARCHIVED 25 December 2026 (was ACCEPT; no longer used, file moved to photos-archive/). Commons "Internet Café, KZN" (Ossewa, CC BY-SA 4.0). Subject: a small paid internet cafe with a hand-painted "Internet, typing, faxing" sign: paying to get online. South Africa: description "rural KwaZulu-Natal, South Africa", category "Internet cafés in South Africa". One adult is seated far off and is not identifiable.
 2. REJECT. Commons "Spaza shop in Joe Slovo Park". A spaza shop, but network-company logos are the main feature.
 3. REJECT. Commons "Container Shop in Joe Slovo Park". A large network-company brand on the container.
 4. REJECT. Commons "Desalinated Water and Wi-Fi signs". A Wi-Fi sign, but a shopping-centre Wi-Fi brand handle, not a township.
@@ -113,7 +130,7 @@ Format: verdict, file or page, reason.
 **Result: Needs our own photograph.**
 
 ## 13. We Wrote the Rules Before We Opened the Doors
-1. ACCEPT. Commons "ConstitutionalCourtofSouthAfrica-entrance-20070622" (André-Pierre from Stellenbosch, CC BY 2.0). Subject: the Constitutional Court entrance with the court's name in the official languages; the story is about following South African law. South Africa: GPS Braamfontein, Johannesburg, category "Constitutional Court of South Africa".
+1. ARCHIVED 25 December 2026 (was ACCEPT; no longer used, file moved to photos-archive/). Commons "ConstitutionalCourtofSouthAfrica-entrance-20070622" (André-Pierre from Stellenbosch, CC BY 2.0). Subject: the Constitutional Court entrance with the court's name in the official languages; the story is about following South African law. South Africa: GPS Braamfontein, Johannesburg, category "Constitutional Court of South Africa".
 2. REJECT. Commons "Constitutional Court (outside) of South Africa". A distant view; the court is hard to read as a court.
 3. REJECT. Commons "The doors of the constitutional court". Carved doors, but a person stands in the frame.
 4. REJECT. Commons "Constitutional Court of South Africa - Foyer". An empty foyer: weaker subject.
@@ -121,7 +138,7 @@ Format: verdict, file or page, reason.
 6. REJECT. Searched "consent form signing", "signing form South Africa": no South African result.
 
 ## 14. Building Portfolios, Not Just Passing Grades
-1. ACCEPT. Commons "Sinenjongo graduation matric 2013-10-12 0342" (Sydellewillowsmith, CC BY-SA 3.0). Subject: a school-leaver seen from behind in a "Matric '13" jacket, the moment of leaving school that the story is about. South Africa: "matric" is the South African school-leaving year; part of a Cape Town school's matric graduation set. No face; the school's name is in the file name only, not visible in the photo.
+1. ARCHIVED 25 December 2026 (was ACCEPT; no longer used, file moved to photos-archive/). Commons "Sinenjongo graduation matric 2013-10-12 0342" (Sydellewillowsmith, CC BY-SA 3.0). Subject: a school-leaver seen from behind in a "Matric '13" jacket, the moment of leaving school that the story is about. South Africa: "matric" is the South African school-leaving year; part of a Cape Town school's matric graduation set. No face; the school's name is in the file name only, not visible in the photo.
 2. REJECT. Commons "Curriculum Vitae (Jürgen Goertz)". An artwork in Germany.
 3. REJECT. Commons other Sinenjongo graduation photos. Learners' faces.
 4. REJECT. Commons "Graduation Joy". A clear face.
