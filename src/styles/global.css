@@ -1143,3 +1143,6 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 .hero:not(.hero--type) { min-height: min(82svh, 860px); }
 @media (max-width: 599px) { .hero:not(.hero--type) h2 { font-size: 2.35rem; line-height: .96; } .hero:not(.hero--type) .hero-copy { padding-top: 100px; } }
 .feed-url { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; background: var(--panel); padding: .3em .55em; color: var(--navy); }
+/* Visual story: only the story screens snap. A snap point on the title pulled the page down on load
+   and hid the masthead (and its Contents button) above the screen. */
+.vs-title { scroll-snap-align: none; }
