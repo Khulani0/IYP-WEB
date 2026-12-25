@@ -1,0 +1,25 @@
+---
+// /feeds/: a plain-English page about the RSS feed. The feed itself stays a plain machine file at /rss.xml.
+import Base from '../layouts/Base.astro';
+import { SOCIALS } from '../data/site';
+const feed = new URL('/rss.xml', Astro.site).href;
+const whatsapp = SOCIALS.find((s) => s.short === 'WhatsApp')!;
+---
+<Base title="Follow new stories: RSS feed" description="How to follow Independent Youth Press with a feed reader, the address of our RSS feed, and our WhatsApp channel." path="/feeds/">
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Independent Youth Press</p><h1>Feeds</h1><p class="blurb">Follow every new story without social media or an email list.</p></header>
+  <div class="prose wrap">
+    <h2>What RSS is</h2>
+    <p>RSS is a simple, free way to follow a website. A feed reader app checks our feed for you and shows each new story as soon as it is published. You do not need an account with us, and we do not see who follows.</p>
+    <h2>Our feed address</h2>
+    <p><code class="feed-url">{feed}</code></p>
+    <p>If you open this address in a browser you will see a page of code. That is normal: the file is made for feed reader apps, not for reading directly.</p>
+    <h2>How to subscribe</h2>
+    <ol>
+      <li>Open a feed reader. Many are free, on phones and on computers. Search your app store for "RSS reader".</li>
+      <li>Find the button to add a feed. It is often called "Add", "Follow" or a plus sign.</li>
+      <li>Paste our feed address and save. New stories will appear in the reader from now on.</li>
+    </ol>
+    <h2>Prefer WhatsApp?</h2>
+    <p>We also share new stories on our <a href={whatsapp.href} rel="noopener">WhatsApp channel</a>.</p>
+  </div>
+</Base>

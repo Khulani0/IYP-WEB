@@ -1,0 +1,31 @@
+---
+// /sitemap/: a human sitemap built from the content collections. Search engines use /sitemap-index.xml.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { allArticles, liveSections, fmtDate } from '../lib/articles';
+import { sectionBySlug } from '../data/site';
+const stories = await allArticles();
+const sections = await liveSections();
+const pages = (await getCollection('pages')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const more = [
+  { href: '/', title: 'Home' },
+  { href: '/search/', title: 'Search' },
+  { href: '/photo-credits/', title: 'Photo credits' },
+  { href: '/feeds/', title: 'Feeds' },
+];
+---
+<Base title="Sitemap" description="Every section, story and page on Independent Youth Press in one plain list, with each story's section and the date it was published." path="/sitemap/">
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Independent Youth Press</p><h1>Sitemap</h1><p class="blurb">Every section, story and page on this website.</p></header>
+  <div class="prose wrap">
+    <h2>Sections</h2>
+    <ul>{sections.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul>
+    <h2>Stories</h2>
+    <p>Newest first. {stories.length} stories.</p>
+    <ul>{stories.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>)}</ul>
+    <h2>Pages</h2>
+    <ul>
+      {more.map((p) => <li><a href={p.href}>{p.title}</a></li>)}
+      {pages.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+    </ul>
+  </div>
+</Base>
