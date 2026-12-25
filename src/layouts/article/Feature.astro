@@ -1,4 +1,5 @@
 ---
+import Title from '../../components/Title.astro';
 // feature: full-bleed hero photograph with the headline over a navy gradient, slow zoom and parallax,
 // generous type, and the story's pull quote dropped in part-way through.
 import Photo from '../../components/Photo.astro';
@@ -11,7 +12,7 @@ const { a, n, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
 ---
-<header class="f-hero dark">
+<header class={`f-hero dark${d.photo ? '' : ' navy-compact'}`}>
   <div class="f-media">
     {d.photo
       ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
@@ -19,7 +20,7 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
   </div>
   <div class="f-band"><div class="f-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
-    <h1>{d.title}</h1>
+    <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
     <p class="dek">{d.dek}</p>
     <Byline d={d} mins={mins} />
   </div></div>

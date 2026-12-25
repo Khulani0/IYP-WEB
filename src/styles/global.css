@@ -328,17 +328,17 @@ body.menu-open { overflow: hidden; }
 .arrow svg { width: 18px; height: 18px; }
 
 /* ---------- How a story reaches you ---------- */
-.process { padding-block: clamp(56px, 9vw, 120px); }
-.process h2 { font-size: var(--step-4); font-weight: 300; line-height: 1; max-width: 16ch; }
-.process h2 em { color: var(--white); font-weight: 560; }
-.process .lede { color: var(--mist); max-width: 52ch; margin: 22px 0 48px; font-size: var(--step-1); }
+.process { padding-block: clamp(36px, 6vw, 88px); background: var(--panel); color: var(--navy); }
+.process h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); font-weight: 300; line-height: 1.02; max-width: 22ch; }
+.process h2 em { color: var(--navy); font-weight: 560; }
+.process .lede { color: var(--ink); max-width: 60ch; margin: 14px 0 24px; font-size: var(--step-0); line-height: 1.5; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: s; }
-.steps li { align-content: start; counter-increment: s; padding: 18px 0 24px; border-top: 1px solid #ffffff33; display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 14px; }
-.steps li::before { content: counter(s); grid-row: span 2; font-family: var(--display); font-style: italic; font-weight: 300; font-size: var(--step-3); line-height: .9; }
-.steps b { font-family: var(--display); font-weight: 520; font-size: var(--step-1); }
-.steps span { color: var(--mist); }
-.steps-note { color: var(--mist); max-width: 60ch; margin: 28px 0 0; font-style: italic; }
-@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); column-gap: 26px; } .steps li { grid-template-columns: 1fr; } .steps li::before { margin-bottom: 14px; } }
+.steps li { align-content: start; counter-increment: s; padding: 10px 0 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 12px; }
+.steps li::before { content: counter(s); grid-row: span 2; font-family: var(--display); font-style: italic; font-weight: 300; font-size: var(--step-2); line-height: .95; color: var(--navy); }
+.steps b { font-family: var(--display); font-weight: 520; font-size: var(--step-1); line-height: 1.2; }
+.steps span { color: var(--grey); line-height: 1.45; }
+.steps-note { color: var(--grey); max-width: 60ch; margin: 18px 0 0; font-style: italic; }
+@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); column-gap: 26px; } .steps li { grid-template-columns: 1fr; padding: 16px 0 18px; } .steps li::before { margin-bottom: 10px; font-size: var(--step-3); } }
 
 /* ---------- Get involved ---------- */
 .involve { display: grid; border-block: 1px solid var(--navy); }
@@ -513,13 +513,15 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .doors { padding-block: clamp(40px, 7vw, 96px); border-top: 1px solid var(--line); }
 .doors-grid { display: grid; gap: 22px; }
 @media (min-width: 900px) { .doors-grid { grid-template-columns: repeat(2, 1fr); } }
-.door { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: clamp(300px, 34vw, 460px); text-decoration: none; border: 1px solid var(--navy); }
-.door-media { position: absolute; inset: 0; z-index: -1; }
-.door-media .duo { position: absolute; inset: 0; }
-.door-media .duo img { height: 100%; transition: transform 1.4s var(--ease); }
-.door:hover .door-media .duo img { transform: scale(1.05); }
+.door { position: relative; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; border: 1px solid var(--navy); background: var(--white); }
+/* The photo is a clean 16:9 strip on top; the words sit below it on white. No text over the photo. */
+.door-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); }
+.door-shot { position: absolute; inset: 0; display: block; }
+.door-shot picture { display: block; width: 100%; height: 100%; }
+.door-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.door:hover .door-shot img { transform: scale(1.04); }
 .door-plain { position: absolute; inset: 0; background: var(--panel) radial-gradient(circle, #0e224026 1.1px, transparent 1.5px) 0 0 / 9px 9px; }
-.door-copy { display: grid; gap: 8px; padding: clamp(20px, 3vw, 34px); background: linear-gradient(180deg, transparent, var(--white) 38%); padding-top: 70px; }
+.door-copy { display: grid; gap: 8px; padding: clamp(18px, 2.6vw, 30px); background: var(--white); flex: 1; align-content: start; }
 .door-name { font-family: var(--display); font-style: italic; font-weight: 300; font-size: var(--step-4); line-height: .92; letter-spacing: -.03em; }
 .door-blurb { color: var(--grey); max-width: 36ch; }
 .door .read-link { justify-self: start; }
@@ -890,21 +892,22 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 }
 
 /* By the numbers */
-.bn-head, .bn-figs { background: var(--navy); color: var(--white); }
+.bn-head { background: var(--navy); color: var(--white); }
+.bn-figs { background: var(--panel); color: var(--navy); }
 .bn-head { padding-block: clamp(32px, 6vw, 96px) clamp(20px, 3vw, 40px); }
 .bn-head .kicker { color: var(--white); }
 .bn-head .credit { color: var(--mist); }
 .bn-head .credit b { color: var(--white); }
 .bn-head h1 { font-size: var(--step-5); font-weight: 560; line-height: .95; letter-spacing: -.03em; max-width: 16ch; margin-top: 8px; }
 .bn-head .dek { font-style: italic; font-size: var(--step-2); line-height: 1.3; color: var(--mist); max-width: 40ch; margin: 22px 0 18px; }
-.bn-figs { padding-block: 0 clamp(40px, 6vw, 88px); }
+.bn-figs { padding-block: clamp(4px, 1vw, 12px) clamp(32px, 5vw, 64px); }
 .bn-grid { display: grid; gap: 0 clamp(20px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin: 0 auto; }
-.bn-fig { border-top: 1px solid #ffffff40; padding-top: 18px; margin-top: 18px; }
+.bn-fig { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
 .bn-v { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(4.2rem, 2.6rem + 6vw, 9rem); line-height: .85; letter-spacing: -.04em; }
 .bn-fig dd { margin: 12px 0 0; display: grid; gap: 10px; }
 .bn-l { font-size: 1.12rem; line-height: 1.4; max-width: 30ch; }
-.bn-s { color: var(--mist); font-size: .68rem; }
-.bn-s a { color: var(--white); }
+.bn-s { color: var(--grey); font-size: .68rem; }
+.bn-s a { color: var(--navy); }
 .bn-body { padding-top: clamp(32px, 5vw, 64px); }
 
 /* Editor's letter */
@@ -1088,3 +1091,54 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 :where(article:has(.an-lead picture)) .an-hero .an-grid { grid-template-columns: 1fr; }
 /* Report or update with a photo: the photo comes straight after the head, then the three-part summary. */
 :where(article:has(.lead-wrap picture)) .ru-board { padding-top: clamp(24px, 3.5vw, 44px); }
+
+/* =====================================================================
+   COMPACT NAVY (December 2026). Navy stays only on the compact home hero, article headers without a
+   photo, the footer bar and the call to action. Headlines with ": " split into a big main line and a
+   smaller italic subtitle (src/components/Title.astro). No navy block is taller than 85% of the screen.
+   ===================================================================== */
+.split .t-main { display: block; }
+.split .t-colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.split .t-sub { display: block; font-style: italic; font-weight: 400; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem); line-height: 1.15; letter-spacing: -.01em; margin-top: .3em; max-width: 34ch; }
+/* Home cover story without a photo */
+.hero--type { min-height: 0; }
+.hero--type .hero-copy { padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 40px); }
+.hero--type h2 { font-size: clamp(2.5rem, 1.2rem + 4vw, 5.25rem); line-height: .95; max-width: 20ch; margin-top: 14px; }
+.hero--type .dek { font-size: var(--step-1); line-height: 1.35; max-width: 62ch; margin: 16px 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* Article headers with a navy band and no photo */
+.navy-compact.bn-head, .navy-compact.an-hero { padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 40px); }
+.vs-title.navy-compact { min-height: 0; }
+.vs-title.navy-compact .vs-title-copy { padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 40px); }
+.vs-title.navy-compact .vs-cue { display: none; }
+.f-hero.navy-compact { min-height: 0; }
+.f-hero.navy-compact .f-media { inset: 0; }
+.f-hero.navy-compact .f-band { padding-top: clamp(28px, 4vw, 56px); background: none; }
+.f-hero.navy-compact .f-copy { padding-bottom: clamp(24px, 3vw, 40px); }
+.navy-compact h1 { font-size: clamp(2.5rem, 1.2rem + 4vw, 5.25rem); line-height: .95; max-width: 20ch; }
+.navy-compact .dek { font-size: var(--step-1); line-height: 1.35; margin-top: 14px; margin-bottom: 14px; }
+.navy-compact .an-glance-n { font-size: clamp(3rem, 2rem + 3vw, 5rem); }
+/* Photo-led headers keep their look but stay under 85% of the screen */
+.f-hero:not(.navy-compact) { min-height: min(82svh, 920px); }
+.vs-title:not(.navy-compact) { min-height: 82svh; }
+/* Section cards: three across on wide screens, so each photo strip stays short. */
+@media (min-width: 700px) { .doors-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); } }
+.door-name { font-size: var(--step-3); }
+/* Phones: the four steps as a compact numbered list. */
+@media (max-width: 599px) {
+  .process { padding-block: 32px; }
+  .process .lede { margin: 12px 0 18px; }
+  .steps li { padding: 8px 0 10px; }
+  .steps-note { margin-top: 14px; }
+  /* Announcement without a photo: the same needs follow as cards, so the "at a glance" list is left out. */
+  .navy-compact .an-glance { display: none; }
+}
+@media (min-width: 600px) and (max-width: 959px) { .steps { grid-template-columns: repeat(2, 1fr); column-gap: 26px; } }
+.f-hero:not(.navy-compact) .f-band { padding-top: 96px; }
+.f-hero:not(.navy-compact) .f-copy h1 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 6rem); }
+/* Compact headers without a photo: the designed cover behind keeps only its dot pattern; its section
+   label and big story number would sit on top of the headline in a short band. */
+.navy-compact .tc--bare .tc-sec, .navy-compact .tc--bare .tc-bare-no { display: none; }
+/* Home photo cover: same look, kept under 85% of the screen. */
+.hero:not(.hero--type) { min-height: min(82svh, 860px); }
+@media (max-width: 599px) { .hero:not(.hero--type) h2 { font-size: 2.35rem; line-height: .96; } .hero:not(.hero--type) .hero-copy { padding-top: 100px; } }

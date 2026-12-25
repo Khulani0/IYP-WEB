@@ -1,0 +1,12 @@
+---
+// A headline split at its first ": " into a main line and a subtitle. The colon stays in the text
+// (screen readers, search and copied text read "Main: Subtitle"); it is only hidden when the parent
+// heading has the class "split", which also sets the subtitle on its own smaller italic line.
+// Titles without ": " render as they are.
+interface Props { text: string }
+const { text } = Astro.props;
+const i = text.indexOf(': ');
+const main = i > 0 ? text.slice(0, i) : text;
+const sub = i > 0 ? text.slice(i + 2) : '';
+---
+{sub ? <><span class="t-main">{main}<span class="t-colon">:</span></span>{' '}<span class="t-sub">{sub}</span></> : text}

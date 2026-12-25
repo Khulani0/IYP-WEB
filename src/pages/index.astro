@@ -1,4 +1,5 @@
 ---
+import Title from '../components/Title.astro';
 import Shot from '../components/Shot.astro';
 import Credit from '../components/Credit.astro';
 import Base from '../layouts/Base.astro';
@@ -66,7 +67,7 @@ const ld = lead?.data;
     <section class="hero hero--type dark" aria-labelledby="cover-title">
       <div class="hero-copy wrap">
         <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}{nums.get(lead.id) !== undefined && <span class="hero-no">No. {nums.get(lead.id)}</span>}</p>
-        <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
+        <h2 id="cover-title" class="split"><a href={`/articles/${lead.id}/`}><Title text={ld.title} /></a></h2>
         <p class="dek">{ld.dek}</p>
         <div class="cover-foot">
           <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
@@ -123,7 +124,7 @@ const ld = lead?.data;
             <a class="door reveal" href={`/section/${s.slug}/`} style={`--i:${i}`}>
               <span class="door-media" aria-hidden="true">
                 {photo?.data.photo
-                  ? <span class="duo"><Shot pic={photo.data.photo} alt="" shape="card" sizes="(min-width: 900px) 50vw, 100vw" /></span>
+                  ? <span class="door-shot"><Shot pic={photo.data.photo} alt="" shape="card" sizes="(min-width: 900px) 50vw, 100vw" /></span>
                   : <span class="door-plain"></span>}
               </span>
               <span class="door-copy">
@@ -139,9 +140,9 @@ const ld = lead?.data;
     </section>
   )}
 
-  <section class="process dark" aria-labelledby="proc">
+  <section class="process" aria-labelledby="proc">
     <div class="wrap">
-      <p class="cap" style="color:var(--mist);margin:0 0 14px">How a story reaches you</p>
+      <p class="cap kicker" style="margin:0 0 14px">How a story reaches you</p>
       <h2 id="proc" class="reveal">Written by learners. <em>Published by editors.</em></h2>
       <p class="lede">Learners never publish on their own. Every story takes four steps before a single reader sees it, and only an IYP editor can press publish.</p>
       <ol class="steps">{steps.map(([t, dsc], i) => <li class="reveal" style={`--i:${i}`}><b>{t}</b><span>{dsc}</span></li>)}</ol>

@@ -1,6 +1,7 @@
 ---
+import Title from '../../components/Title.astro';
 // visual-story: one idea per screen. A full-screen title, then each part (or each paragraph) on its own
-// full-bleed screen, alternating white, light grey and navy. Gallery photos fill every other screen.
+// full-bleed screen, alternating white and light grey. Gallery photos fill every other screen.
 import Shot from '../../components/Shot.astro';
 import Cover from '../../components/Cover.astro';
 import Credit from '../../components/Credit.astro';
@@ -16,15 +17,15 @@ if (!parts.length) {
   intro = []; outro = [];
 }
 const pics = d.pics ?? [];
-const tones = ['light', 'grey', 'navy'];
+const tones = ['light', 'grey']; // navy is kept for the compact headers, the footer and one call to action
 ---
-<header class="vs-title dark">
+<header class={`vs-title dark${d.photo ? '' : ' navy-compact'}`}>
   <div class="vs-bg" aria-hidden="true">
     {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} n={n} section={d.section} mode="bare" />}
   </div>
   <div class="vs-title-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Visual story</span></p>
-    <h1>{d.title}</h1>
+    <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
     <p class="dek">{d.dek}</p>
     <Byline d={d} mins={mins} />
   </div>
@@ -36,7 +37,7 @@ const tones = ['light', 'grey', 'navy'];
   {parts.map((p: any, i: number) => {
     const pic = i % 2 === 1 ? pics[Math.floor(i / 2)] : undefined;
     return (
-      <section class={`vs-screen vs--${pic ? 'photo' : tones[i % 3]}`} id={p.id}>
+      <section class={`vs-screen vs--${pic ? 'photo' : tones[i % tones.length]}`} id={p.id}>
         {pic && <div class="vs-bg" aria-hidden="true"><Shot pic={pic} alt="" shape="hero" mobile="tall" sizes="100vw" /></div>}
         <div class="vs-copy reveal">
           <span class="vs-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

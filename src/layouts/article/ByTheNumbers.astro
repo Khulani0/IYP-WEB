@@ -1,4 +1,5 @@
 ---
+import Title from '../../components/Title.astro';
 // by-the-numbers: the story's key figures set very large, each with its source, before the text.
 // Every figure must come from a named source; the build fails without one. Never invent a number.
 import Lead from '../../components/article/Lead.astro';
@@ -9,16 +10,16 @@ const { a, n, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
 ---
-<header class="bn-head dark">
+<header class={`bn-head dark${d.photo ? '' : ' navy-compact'}`}>
   <div class="wrap">
     <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">By the numbers</span></p>
-    <h1>{d.title}</h1>
+    <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
     <p class="dek">{d.dek}</p>
     <Byline d={d} mins={mins} />
   </div>
 </header>
 {d.figures.length > 0 && (
-  <section class="bn-figs dark" aria-label="The numbers">
+  <section class="bn-figs" aria-label="The numbers">
     <dl class="wrap bn-grid">
       {d.figures.map((f: any, i: number) => (
         <div class="bn-fig reveal" style={`--i:${i}`}>

@@ -1,4 +1,5 @@
 ---
+import Title from '../../components/Title.astro';
 // announcement: a call to action. A navy band with the headline and a button, the needs as cards,
 // and the button again at the end. Needs come from "parts" (one card each) or the story's subheads.
 // With a cover photo, the photo runs large under the navy band, full content width (wide on desktop,
@@ -13,11 +14,11 @@ const { items } = buildFlow(a, { autoPull: false, ornaments: false });
 const { intro, parts, outro } = splitParts(items, d);
 const cta = d.cta;
 ---
-<header class={`an-hero dark ${parts.length ? 'an-hero--glance' : ''}`}>
+<header class={`an-hero dark ${parts.length ? 'an-hero--glance' : ''}${d.photo ? '' : ' navy-compact'}`}>
   <div class="wrap an-grid">
     <div class="an-copy">
       <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Announcement</span></p>
-      <h1>{d.title}</h1>
+      <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
       <p class="dek">{d.dek}</p>
       {cta && <a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a>}
       <Byline d={d} mins={mins} />
