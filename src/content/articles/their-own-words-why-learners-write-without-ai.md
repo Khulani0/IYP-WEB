@@ -14,7 +14,7 @@ When a learner enters our competition, she will be asked to declare that the wor
 
 AI tools do useful things, and the learners who enter will meet them for the rest of their working lives. The rule is about something narrower: what this particular exercise is for.
 
-An entry is a record of what the learner did. She chose a story in her own community, worked out who knew about it, checked what she was told, and then wrote it down. The writing is the last and smallest part of that work. Most of the learning is in the checking. A tool can produce a smooth paragraph in seconds. It cannot knock on a door, sit with a neighbour, or find out whether what someone said is true. If it does the writing, the learner has skipped the part that matters.
+An entry is a record of what the learner did. She chose a story in her own community, worked out who knew about it, checked what she was told, and then wrote it down. The writing is the last and smallest part of that work. Most of the learning is in the checking. A tool can produce a smooth paragraph in seconds. It cannot talk to the people who know the story, or find out whether what someone said is true. If it does the writing, the learner has skipped the part that matters.
 
 There is also a question of fairness. A learner who spends a week finding out what is really happening in her street should not be competing with text that never left a screen.
 

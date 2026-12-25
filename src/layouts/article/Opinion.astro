@@ -1,4 +1,5 @@
 ---
+import Updated from '../../components/article/Updated.astro';
 // opinion: large first-person headline, narrow column, the big pull quote up front, no hero crop,
 // and a byline block. Never shows portraits of minors.
 import Photo from '../../components/Photo.astro';
@@ -19,7 +20,7 @@ const { items } = buildFlow(a, { autoPull: false });
     <p class="cap credit">Written by</p>
     <p class="o-name">{d.byline}</p>
     {d.school && <p class="credit">{d.school}</p>}
-    <p class="cap credit" style="margin-top:14px">{fmtDate(d.publishDate)} · {mins} min read</p>
+    <p class="cap credit" style="margin-top:14px"><span class="nw">{fmtDate(d.publishDate)}</span><Updated d={d} />{'\u00a0· '}{mins} min read</p>
     {d.teacherReviewed && <p class="cap credit" style="margin-top:10px"><span class="badge-tr">Teacher reviewed</span></p>}
   </aside>
   <div class="o-col">

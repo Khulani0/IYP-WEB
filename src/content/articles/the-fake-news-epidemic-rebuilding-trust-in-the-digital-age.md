@@ -25,7 +25,7 @@ coverSource: https://www.pexels.com/photo/stack-of-newspapers-3866816/
 coverLicence: Pexels licence
 coverCaption: A stack of folded newspapers.
 ---
-Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.
+Not long ago, many people trusted what they read in a newspaper or heard on a well-known radio station. Information moved more slowly, but it often felt more certain.
 
 Today, things are different. News spreads fast. Messages are shared in seconds. A story can move across WhatsApp groups, Facebook pages, and community chats before anyone has had the chance to check if it is true. Sometimes the information is correct. Other times it is not. And once it has spread, it can be very hard to pull back.
 
@@ -43,7 +43,7 @@ Over time, learners begin to see how responsible reporting works. They learn tha
 
 When a learner works on a story, a teacher may mentor them. Then an IYP editor reads the story and checks it. Only the editor can share it publicly. This process is not there to make things difficult. It is there to teach care and responsibility. And slowly, habits begin to form.
 
-Learners become more careful about what they write. They become more aware of what they share. They begin to question information instead of accepting it quickly. These habits stay with them, even outside the project. In a time when so much information moves so quickly, these skills matter. They help young people become thoughtful users of media, not just consumers of it. They also help build respect for truth and fairness.
+We hope learners become more careful about what they write and more aware of what they share, and that they begin to question information instead of accepting it quickly. The hope is that these habits stay with them, even outside the project. In a time when so much information moves so quickly, these skills matter. They help young people become thoughtful users of media, not just consumers of it. They also help build respect for truth and fairness.
 
 This does not mean mistakes will never happen. Mistakes are part of learning. But the goal is to create a culture where checking facts becomes normal, not something done only by professionals. Rebuilding trust is not something that happens overnight. It takes time. It takes consistency. It takes small, careful steps. IYP is only one small effort in that direction.
 

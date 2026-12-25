@@ -5,6 +5,7 @@ layout: standard
 section: education
 publishDate: 2026-06-02T10:00:00+02:00
 originalPublishDate: 2026-02-24T19:39:41+02:00
+updatedDate: "2026-12-25"
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["youth unemployment", "skills development"]
@@ -46,3 +47,5 @@ Sometimes, what a young person needs most is a chance to try, to learn, and to f
 When that chance is given in a safe and supportive space, it can leave a lasting impact. It can help shape how they think about themselves and what they believe is possible.
 
 That is the thinking behind this part of IYP’s work. Not big promises. Not quick fixes. Just a steady effort to help young people build something real while they are still finding their way.
+
+_Update, December 2026: the unemployment figures in this story have been updated to Statistics South Africa's second-quarter 2026 release, published on 11 August 2026._

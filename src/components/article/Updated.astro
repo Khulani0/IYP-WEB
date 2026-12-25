@@ -1,0 +1,7 @@
+---
+// "Updated 25 Dec 2026" next to the published date, only when a story has updatedDate.
+import { fmtShort } from '../../lib/articles';
+interface Props { d: any; }
+const { d } = Astro.props;
+---
+{d.updatedDate && <>{'\u00a0· '}<span class="nw">Updated <time datetime={d.updatedDate.toISOString()}>{fmtShort(d.updatedDate)}</time></span></>}

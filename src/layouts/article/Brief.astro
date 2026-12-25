@@ -1,4 +1,5 @@
 ---
+import Updated from '../../components/article/Updated.astro';
 // brief: compact short-form story with a tight header, for news in short.
 import Photo from '../../components/Photo.astro';
 import { fmtDate } from '../../lib/articles';
@@ -10,7 +11,7 @@ const { items } = buildFlow(a, { autoPull: false, ornaments: false });
 ---
 <article class="b-card wrap">
   <header class="b-head">
-    <p class="cap"><span class="b-tag">In brief</span> <a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{fmtDate(d.publishDate)} · {mins} min</span></p>
+    <p class="cap"><span class="b-tag">In brief</span> <a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit"><span class="nw">{fmtDate(d.publishDate)}</span><Updated d={d} />{'\u00a0· '}{mins} min</span></p>
     <h1>{d.title}</h1>
     <p class="dek">{d.dek}</p>
     <p class="cap credit">By <b>{d.byline}</b>{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>

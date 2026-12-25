@@ -1,6 +1,7 @@
 ---
 import { fmtDate } from '../../lib/articles';
+import Updated from './Updated.astro';
 interface Props { d: any; mins: number; }
 const { d, mins } = Astro.props;
 ---
-<p class="credit cap byline">By <b>{d.byline}</b>{d.school && <> · {d.school}</>} · <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time> · {mins} min read{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
+<p class="credit cap byline">By <b>{d.byline}</b>{d.school && <> · {d.school}</>} · <time class="nw" datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time><Updated d={d} />{'\u00a0· '}{mins} min read{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
