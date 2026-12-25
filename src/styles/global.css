@@ -708,6 +708,9 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .a-body h2:not(.q)::before { content: ''; display: block; width: 44px; height: 3px; background: var(--red); margin-bottom: .55em; }
 .a-body h3 { font-family: var(--label); font-size: .78em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .a-body .coda { margin-top: 2.4em; padding-top: 1.1em; border-top: 1px solid var(--line); font-size: .9em; color: var(--grey); }
+.a-body .update-note { margin-top: 2.4em; padding: .9em 1.1em; background: var(--panel); border-left: 3px solid var(--navy); font-size: .9em; line-height: 1.55; color: var(--ink); }
+.a-body .coda + .update-note { margin-top: 1.4em; }
+.a-body .update-note a { color: var(--navy); }
 .a-body hr, .orn { border: 0; display: flex; justify-content: center; align-items: center; gap: 16px; margin: 2.2em 0; height: 1em; }
 .a-body hr::before { content: ''; width: 7px; height: 7px; background: var(--navy); transform: rotate(45deg); box-shadow: 23px -23px 0 var(--navy), -23px 23px 0 var(--navy); }
 .orn span { width: 7px; height: 7px; background: var(--navy); transform: rotate(45deg); }

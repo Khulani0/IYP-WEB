@@ -46,7 +46,10 @@ export function buildFlow(a: any, opts: FlowOptions = {}) {
   // Rhythm: lede and coda.
   const first = items.find((x) => x.kind === 'html' && x.p === 1) as any;
   if (first && lede) first.html = first.html.replace(/^<p/, `<p class="lede${d.dropCap !== false ? ' dropcap' : ''}"`);
-  const last = [...items].reverse().find((x) => x.kind === 'html' && x.p) as any;
+  // A dated update note ("Update, December 2026: ...") is a plain note, never the coda or contact line.
+  const isUpdate = (x: any) => /^<p><em>Update, [A-Z][a-z]+ \d{4}:/.test(x.html.trim());
+  for (const x of items as any[]) if (x.kind === 'html' && x.p && isUpdate(x)) x.html = x.html.replace(/^<p>/, '<p class="update-note">');
+  const last = [...items].reverse().find((x: any) => x.kind === 'html' && x.p && !/^<p class="update-note"/.test(x.html)) as any;
   if (last && last.p > 1 && /^<p><em>[\s\S]*<\/em><\/p>$/.test(last.html.trim())) last.html = last.html.replace(/^<p>/, '<p class="coda">');
 
   // Editor blocks, after the paragraph they chose.

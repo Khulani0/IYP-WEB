@@ -4,6 +4,7 @@ dek: "Data is expensive and connections are unreliable for many families. IYP wa
 layout: "explainer"
 section: tech-media
 publishDate: 2026-08-14T10:00:00+02:00
+updatedDate: "2026-12-25"
 originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -46,3 +47,5 @@ Learners do not need expensive devices or constant internet access to take part.
 In the end, good ideas should be accessible. They should not depend on perfect conditions. Designing with township realities in mind is simply about being honest about how people live and making sure the system fits those realities.
 
 That way, more young people have a chance to take part.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._

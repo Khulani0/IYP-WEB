@@ -4,6 +4,7 @@ dek: "Parents and School Governing Bodies deserve clear answers. Here is what le
 layout: qa
 section: inside-iyp
 publishDate: 2026-10-02T10:00:00+02:00
+updatedDate: "2026-12-25"
 originalPublishDate: 2026-03-10T17:53:53+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -42,3 +43,5 @@ This article is not just information. It is an invitation to understand what the
 To create a safe place where learners can grow. To give them a chance to practise real skills. To help them take part in something meaningful while still being guided and protected.
 
 With the support of parents and SGBs, this kind of initiative can grow in a healthy and responsible way. And most importantly, it can remain a space where young people feel safe, supported, and proud of what they are learning to do.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._

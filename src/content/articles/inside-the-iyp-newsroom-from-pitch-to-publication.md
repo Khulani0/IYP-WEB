@@ -1,9 +1,10 @@
 ---
-title: "Inside the IYP Newsroom; From Pitch to Publication"
+title: "Inside the IYP Newsroom: From Pitch to Publication"
 dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to an IYP editor's checks and publication."
 layout: "timeline"
 section: inside-iyp
 publishDate: 2026-06-26T10:00:00+02:00
+updatedDate: "2026-12-25"
 originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -53,3 +54,5 @@ Over time, learners begin to understand how stories grow from an idea into somet
 
 The newsroom is not about speed. It is about learning how to do things properly.  
 And that is what makes the process meaningful.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._

@@ -30,7 +30,7 @@ export const NAV_PAGES = [{ href: '/about/', label: 'About' }];
 
 // A section appears in nav, menu, home rows and footer only once it has this many published stories.
 // Its page at /section/<slug>/ keeps working either way.
-export const MIN_SECTION_STORIES = 3;
+export const MIN_SECTION_STORIES = 2;
 
 // Official IYP social channels, restored from the old WordPress site. Add no others without the owner's say-so.
 export const SOCIALS = [

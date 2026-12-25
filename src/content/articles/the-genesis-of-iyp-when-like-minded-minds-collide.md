@@ -4,6 +4,7 @@ dek: "The Independent Youth Press began as a conversation about local problems a
 layout: "long-read"
 section: inside-iyp
 publishDate: 2026-02-24T10:00:00+02:00
+updatedDate: "2026-12-25"
 originalPublishDate: 2026-02-24T11:52:06+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -66,3 +67,5 @@ But at its heart, the origin of IYP is simple. It began with a conversation. An 
 This is the story of how IYP began, not as a finished product, but as a response to what three people saw around them and felt could be done better. And this is only the beginning.
 
 Contact us on khulani@independentyouthpress.org.za.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._

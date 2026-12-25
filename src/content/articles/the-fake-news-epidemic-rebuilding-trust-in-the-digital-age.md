@@ -1,5 +1,5 @@
 ---
-title: "The Fake News Epidemic, Rebuilding Trust in the Digital Age"
+title: "The Fake News Epidemic: Rebuilding Trust in the Digital Age"
 dek: "False information can cross WhatsApp groups and Facebook pages in seconds. Why trust in the media has slipped, and how careful checking can rebuild it."
 layout: opinion
 section: tech-media
