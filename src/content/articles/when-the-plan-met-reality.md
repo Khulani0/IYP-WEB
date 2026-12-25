@@ -4,14 +4,6 @@ dek: "After we trained four tutors at two partner branches, one tutor started st
 layout: "report-update"
 section: inside-iyp
 publishDate: 2026-10-16T10:00:00+02:00
-cover: "/photos/pexels-elizabeth-lizzie-11618563.jpg"
-coverAlt: "Empty classroom desks with metal chairs turned upside down on top of them, on a bare concrete floor."
-coverFocus: "centre"
-coverImageSource: "licensed"
-coverCredit: "Elizabeth Lizzie"
-coverSource: "https://www.pexels.com/photo/11618563/"
-coverLicence: "Pexels licence"
-coverCaption: "A classroom with chairs stacked on the desks, Zimbabwe."
 byline: "The Editor"
 authorType: staff
 tags: ["pilot", "tutors", "access"]

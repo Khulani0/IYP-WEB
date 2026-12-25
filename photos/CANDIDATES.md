@@ -11,17 +11,22 @@ Format: verdict, file or page, reason.
 ## In use (25 December 2026)
 Only these photos are in `photos/` and used on the site. Archived photos are in `photos-archive/` with their records.
 - Building Portfolios, Not Just Passing Grades: pexels-andrea-piacquadio-3760072.jpg (Andrea Piacquadio, Pexels licence). No crop.
-- When the Plan Met Reality: pexels-elizabeth-lizzie-11618563.jpg (Elizabeth Lizzie, Pexels licence; Pexels gives the place as Bulawayo, Zimbabwe). Cropped to the desks below the chalkboard, so no writing is readable.
 - Overcoming the Data Barrier: pexels-mart-production-7641426.jpg (MART PRODUCTION, Pexels licence), moved from Safety by Design.
 - Could Someone Else Teach This?: johannesburg-library-training.jpg (Slippery slope302, CC BY 4.0).
 - Open to Every Learner: pexels-doan-thanh-binh-36834057.jpg.
-- The Fake News Epidemic: pexels-suzy-hazelwood-3866816.jpg.
+- The Fake News Epidemic: unsplash-emmanuel-ikwuegbu-EUNqD4vHOy4.jpg (Emmanuel Ikwuegbu, Unsplash licence). No crop.
 - Other stories with photos keep the files already listed in their story settings.
-- Safety by Design, The Genesis of IYP and We Wrote the Rules use the designed cover.
+- Safety by Design, The Genesis of IYP, We Wrote the Rules, When the Plan Met Reality and Their Own Words use the designed cover.
+- Archived 25 December 2026: pexels-elizabeth-lizzie-11618563.jpg (a Zimbabwe classroom, wrong for a Cape Town story) and pexels-suzy-hazelwood-3866816.jpg (replaced).
 
 Refused 25 December 2026 (from ~/Downloads/im):
 - pexels-ron-lach-9870155.jpg: the hands rest on a printed form whose words are readable in every landscape crop.
 - nick-morrison-FHnnjk1Yj7Y-unsplash.jpg: with the laptop cut out, the notebook still shows readable handwriting and the pen's printed label is readable.
+
+Refused 25 December 2026 (from ~/Downloads):
+- pexels-davdkuko-17794504.jpg (David Kwewum): no clean landscape crop. The handwriting sits next to the pen tip, and any frame that shows the phone also shows its readable keyboard.
+- ilias-chebbi-2gpfqhEFVZ8-unsplash.jpg: visible brand logo and an identifiable face.
+- pexels-rdne-6260105.jpg: readable screen text.
 
 ---
 

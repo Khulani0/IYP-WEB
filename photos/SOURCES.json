@@ -43,21 +43,21 @@
     "crop": "none",
     "checked": "2026-12-01, source page screenshot"
   },
-  "pexels-elizabeth-lizzie-11618563": {
-    "artist": "Elizabeth Lizzie",
-    "source": "Pexels",
-    "page": "https://www.pexels.com/photo/11618563/",
-    "licence": "Pexels licence",
-    "description": "A vacant classroom in a Zimbabwean rural school with desks and blackboard (Pexels page description). Location on the page: Bulawayo, Bulawayo Province, Zimbabwe.",
+  "unsplash-emmanuel-ikwuegbu-EUNqD4vHOy4": {
+    "artist": "Emmanuel Ikwuegbu",
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/EUNqD4vHOy4",
+    "licence": "Unsplash licence",
+    "description": "Over the shoulder, close-up photo of a man holding a phone with a white blank screen (Unsplash page description). Location on the page: Nigeria.",
     "original": [
-      8350,
-      5567
+      3000,
+      2003
     ],
     "size": [
       2400,
-      1356
+      1602
     ],
-    "crop": "lower part only (x 2195 to 6262, y 3268 to 5567 of the original), to cut out the chalkboard writing and a desk with writing on it",
-    "checked": "2026-12-01, source page screenshot"
+    "crop": "none",
+    "checked": "2026-12-25, source page screenshot (name) and the Unsplash page (\"Free to use under the Unsplash License\")"
   }
 }

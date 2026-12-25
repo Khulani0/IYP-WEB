@@ -15,15 +15,15 @@ blocks:
     title: "Sources"
     items:
       - { title: "Reuters Institute, Digital News Report 2025: South Africa", url: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/south-africa" }
-cover: /photos/pexels-suzy-hazelwood-3866816.jpg
-coverAlt: A stack of folded newspapers on a wooden table.
+cover: /photos/unsplash-emmanuel-ikwuegbu-EUNqD4vHOy4.jpg
+coverAlt: Seen from behind, a person holds a phone with a blank white screen in both hands, next to a pair of orange glasses on a white shelf.
 coverFocus: centre
 coverImageSource: licensed
-coverCredit: Suzy Hazelwood
+coverCredit: Emmanuel Ikwuegbu
 coverConsent: false
-coverSource: https://www.pexels.com/photo/stack-of-newspapers-3866816/
-coverLicence: Pexels licence
-coverCaption: A stack of folded newspapers.
+coverSource: https://unsplash.com/photos/EUNqD4vHOy4
+coverLicence: Unsplash licence
+coverCaption: A person holding a phone with a blank screen.
 ---
 Not long ago, many people trusted what they read in a newspaper or heard on a well-known radio station. Information moved more slowly, but it often felt more certain.
 

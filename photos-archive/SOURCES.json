@@ -128,5 +128,30 @@
       3264,
       2448
     ]
+  },
+  "pexels-elizabeth-lizzie-11618563": {
+    "artist": "Elizabeth Lizzie",
+    "source": "Pexels",
+    "page": "https://www.pexels.com/photo/11618563/",
+    "licence": "Pexels licence",
+    "description": "A vacant classroom in a Zimbabwean rural school with desks and blackboard (Pexels page description). Location on the page: Bulawayo, Bulawayo Province, Zimbabwe.",
+    "original": [
+      8350,
+      5567
+    ],
+    "size": [
+      2400,
+      1356
+    ],
+    "crop": "lower part only (x 2195 to 6262, y 3268 to 5567 of the original), to cut out the chalkboard writing and a desk with writing on it",
+    "checked": "2026-12-01, source page screenshot",
+    "archived": "2026-12-25, wrong place for a Cape Town story"
+  },
+  "pexels-suzy-hazelwood-3866816": {
+    "artist": "Suzy Hazelwood",
+    "source": "Pexels",
+    "page": "https://www.pexels.com/photo/stack-of-newspapers-3866816/",
+    "licence": "Pexels licence",
+    "archived": "2026-12-25, replaced on The Fake News Epidemic"
   }
 }
