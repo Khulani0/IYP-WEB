@@ -20,3 +20,22 @@ for (const f of files.filter((x) => x.startsWith(join('dist', '_astro')) && /\.(
   if (!text.includes(name)) { bytes += statSync(f).size; unlinkSync(f); gone++; }
 }
 console.log(`Removed ${gone} unused image files (${(bytes / 1048576).toFixed(1)} MB).`);
+
+// Content-Security-Policy: allow exactly the inline scripts the build produced, by hash. The hashes in
+// public/_headers are rewritten in dist/_headers on every build, so a changed inline script never breaks.
+// JSON-LD blocks are data, not scripts, and need no hash.
+import { createHash } from 'node:crypto';
+const hashes = new Set();
+for (const f of files.filter((x) => x.endsWith('.html'))) {
+  for (const m of readFileSync(f, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/\bsrc=/.test(m[1]) || /application\/ld\+json/.test(m[1])) continue;
+    hashes.add(`'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+  }
+}
+const hp = join('dist', '_headers');
+const h = readFileSync(hp, 'utf8');
+const h2 = h.replace(/(Content-Security-Policy(?:-Report-Only)?: [^\n]*?script-src 'self' 'wasm-unsafe-eval' https:\/\/static\.cloudflareinsights\.com)[^;]*;/,
+  (_, pre) => `${pre}${[...hashes].sort().map((x) => ' ' + x).join('')};`);
+if (h2 === h && !h.includes([...hashes][0] ?? '')) { console.error('Could not write the script hashes into dist/_headers.'); process.exit(1); }
+writeFileSync(hp, h2);
+console.log(`Content-Security-Policy: ${hashes.size} inline script hashes.`);

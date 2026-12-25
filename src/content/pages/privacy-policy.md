@@ -1,14 +1,16 @@
 ---
 title: "Privacy Policy"
 description: "How Independent Youth Press handles personal information on this website, in line with the Protection of Personal Information Act (POPIA)."
-updatedDate: 2026-11-27
+updatedDate: 2026-12-25
 ---
 
 Independent Youth Press NPC ("IYP", "we") respects your privacy and the privacy of every learner who takes part in our programme. This notice explains what this website does with personal information.
 
 ## What this website collects
 
-This website does not have user accounts, comment sections or sign-up forms, and it does not ask readers for personal information. It does not use advertising trackers.
+This website does not have user accounts, comment sections or sign-up forms, and it does not ask readers for personal information. It does not use advertising or social media trackers. The one tool we use to count visits is described below.
+
+We use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies and does not build profiles of visitors.
 
 Our hosting provider, Cloudflare, processes technical data such as IP addresses and browser details to deliver the site and protect it from attacks. We use this only to keep the website running securely.
 
