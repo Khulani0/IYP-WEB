@@ -1,6 +1,6 @@
 Everything in this pack is invented for the course. Tinderwood does not exist, and none of these figures describes a real place. Use the pack to practise. Never quote it as real news.
 
-## Document 1: Tinderwood Water Services Report 2025/26 (excerpt)
+## Document 1: Tinderwood Water Services Report 2025/26 (part of it)
 
 *Published by: Tinderwood Local Municipality, Water Services Department. Published: July 2026. Each year runs from 1 July to 30 June.*
 
@@ -32,7 +32,7 @@ Table 2. Water lost and days with a water cut
 
 *Note on method: water is lost through leaks, burst pipes and broken meters. Until 2022/23, a "day with a water cut" was any day with a cut longer than 12 hours. From 2023/24, it is any day with a cut longer than 24 hours.*
 
-**Section 4. Spending on pipe repairs**
+**Section 4. Budget for pipe repairs**
 
 Table 3. Budget for repairing water pipes
 
@@ -46,7 +46,7 @@ Table 3. Budget for repairing water pipes
 
 *Note on method: amounts are in the rand of each year. They are not adjusted for rising prices.*
 
-## Document 2: Tinderwood Council Water Plan (adopted in 2024), Section 1
+## Document 2: Tinderwood Council Water Plan (agreed by the council in 2024), Section 1
 
 *Published by: Tinderwood Local Municipality, Office of the Council.*
 

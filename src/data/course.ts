@@ -22,7 +22,7 @@ export const moduleByN = (n: number) => MODULES.find((m) => m.n === n)!;
 // IYP's judging guide (100 marks), in plain words. From the competition rules (Draft 2, 27 October 2026).
 export const RUBRIC = [
   { key: 'question', marks: 15, name: 'A clear question that matters to the public', ask: 'Could a stranger say in one sentence what your article set out to answer, and why it matters to people?' },
-  { key: 'research', marks: 15, name: 'Your own research choices and findings', ask: 'Did you choose the documents yourself and find something in them on your own?' },
+  { key: 'research', marks: 15, name: 'Your own research choices and findings', ask: 'For practice: did you choose which parts of the pack to use, and find something in them on your own?' },
   { key: 'evidence', marks: 20, name: 'Quality of evidence', ask: 'Do your main points rest on strong, original documents, not on someone repeating them?' },
   { key: 'accuracy', marks: 20, name: 'Accuracy, context and reasoning', ask: 'Does every number match its source, with its date, and do your conclusions follow from the evidence?' },
   { key: 'fairness', marks: 10, name: 'Fairness and responsible reporting', ask: 'Did you report what the documents show, including the parts that do not suit your point, and follow every safety rule?' },
