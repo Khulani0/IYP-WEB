@@ -355,6 +355,7 @@ body.menu-open { overflow: hidden; }
 .involve .inv-links { display: flex; flex-wrap: wrap; gap: 14px 28px; max-width: none; margin: 8px 0 0; }
 .involve .inv a { display: inline-flex; padding: 0; color: var(--navy); }
 .involve .inv a:hover { background: none; color: var(--red); }
+.involve .inv a + a { border-top: 0; border-left: 0; }
 
 /* ---------- Back page (footer) ---------- */
 .back { background: var(--panel); border-top: 1px solid var(--navy); padding-top: clamp(40px, 6vw, 80px); }
@@ -1310,6 +1311,7 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 .c-cta { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
 .c-cta .btn-red { min-height: 52px; padding: 0 26px; }
 .c-ring-wrap { position: relative; width: 170px; height: 170px; justify-self: start; }
+.no-js .c-ring-wrap { visibility: hidden; }
 @media (min-width: 800px) { .c-ring-wrap { justify-self: end; } }
 .c-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
 .c-ring circle { fill: none; stroke-width: 10; }

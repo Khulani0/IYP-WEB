@@ -47,7 +47,7 @@ const nextModule = MODULES.find((m) => m.n === p.module.n + 1);
         {d.pack && (
           <details class="c-pack" open={d.tool === 'writing' ? true : undefined}>
             <summary class="cap">The Practice Pack <span class="c-made cap">Made up for practice</span></summary>
-            <div class="c-pack-body"><Pack /></div>
+            <div class="c-pack-body" tabindex="0" role="region" aria-label="The Practice Pack documents"><Pack /></div>
           </details>
         )}
 
