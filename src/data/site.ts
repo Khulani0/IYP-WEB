@@ -26,7 +26,7 @@ export type SectionSlug = (typeof SECTIONS)[number]['slug'];
 export const sectionBySlug = (s: string) => SECTIONS.find((x) => x.slug === s)!;
 
 // Pages that always sit in the main nav after the live sections.
-export const NAV_PAGES = [{ href: '/about/', label: 'About' }];
+export const NAV_PAGES = [{ href: '/course/', label: 'Course' }, { href: '/about/', label: 'About' }];
 
 // A section appears in nav, menu, home rows and footer only once it has this many published stories.
 // Its page at /section/<slug>/ keeps working either way.

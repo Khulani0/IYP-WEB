@@ -4,6 +4,9 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { allArticles, liveSections, fmtDate } from '../lib/articles';
 import { sectionBySlug } from '../data/site';
+import { coursePages } from '../lib/course';
+import { COURSE, MODULES } from '../data/course';
+const course = await coursePages();
 const stories = await allArticles();
 const sections = await liveSections();
 const pages = (await getCollection('pages')).sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -22,6 +25,12 @@ const more = [
     <h2>Stories</h2>
     <p>Newest first. {stories.length} stories.</p>
     <ul>{stories.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>)}</ul>
+    <h2>Free course: {COURSE.name}</h2>
+    <ul>
+      <li><a href="/course/">Course home</a></li>
+      <li><a href="/course/practice-pack/">The Practice Pack</a></li>
+      {MODULES.map((m) => <li>Module {m.n}: {m.title}<ul>{course.filter((c) => c.module.n === m.n).map((c) => <li><a href={c.url}>{c.e.data.title}</a></li>)}</ul></li>)}
+    </ul>
     <h2>Pages</h2>
     <ul>
       {more.map((p) => <li><a href={p.href}>{p.title}</a></li>)}

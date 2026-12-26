@@ -1,0 +1,28 @@
+---
+// Gathers the learner's notes from this device, in order. Filled in by src/scripts/course.ts.
+// Print uses the print styles in global.css: no navigation, just her work.
+import { PACK } from '../../data/course';
+---
+<div class="sp" data-storypack>
+  <p class="sp-nojs">The Story Pack needs JavaScript to gather your notes from this device. Turn JavaScript on, or copy each answer from its own page.</p>
+  <div class="sp-actions" data-sp-actions hidden>
+    <button type="button" class="btn-red cap" data-sp-copy>Copy all</button>
+    <button type="button" class="read-link cap" data-sp-print>Print</button>
+    <span class="sp-clear">
+      <button type="button" class="read-link cap" data-clear="notes">Clear my notes</button>
+    </span>
+    <p class="sp-status" data-sp-status aria-live="polite"></p>
+  </div>
+  {PACK.map((s) => (
+    <section class="sp-sec">
+      <h2>{s.title}</h2>
+      {s.items.map((it) => (
+        <div class="sp-item">
+          <h3 class="cap credit">{it.label}</h3>
+          <div class="sp-text" data-pack-show={it.key} data-check={it.check ? '1' : undefined}><span class="sp-empty">Nothing saved yet.</span></div>
+        </div>
+      ))}
+    </section>
+  ))}
+  <p class="sp-score" data-sp-score></p>
+</div>

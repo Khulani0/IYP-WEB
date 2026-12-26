@@ -1,0 +1,39 @@
+---
+// Five questions. Without JavaScript every question shows, with its answer and an explanation for every option
+// inside "Show the answer". With JavaScript (src/scripts/course.ts) it becomes one question at a time with
+// instant feedback, a friendly score and as many tries as the learner wants.
+interface Props { id: string; questions: { q: string; options: { text: string; correct: boolean; why: string }[] }[] }
+const { id, questions } = Astro.props;
+---
+<div class="quiz" data-quiz={id}>
+  <p class="q-count cap credit" data-q-count hidden></p>
+  <ol class="q-list">
+    {questions.map((q, qi) => {
+      const right = q.options.find((o) => o.correct)!;
+      return (
+        <li class="qz" data-q={qi}>
+          <fieldset>
+            <legend>{q.q}</legend>
+            {q.options.map((o, oi) => (
+              <label class="q-opt">
+                <input type="radio" name={`${id}-q${qi}`} value={oi} data-correct={o.correct ? '1' : undefined} data-why={o.why} data-text={o.text} />
+                <span>{o.text}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div class="q-actions" data-q-actions hidden>
+            <button type="button" class="btn-red cap" data-check>Check my answer</button>
+            <button type="button" class="read-link cap" data-next hidden>{qi === questions.length - 1 ? 'See how I did' : 'Next question'}</button>
+          </div>
+          <div class="q-feedback" data-feedback aria-live="polite"></div>
+          <details class="q-answer">
+            <summary class="cap">Show the answer</summary>
+            <p><b>The answer:</b> {right.text}</p>
+            <ul>{q.options.map((o) => <li><b>{o.correct ? 'Right' : 'Not this one'}:</b> {o.text}<br />{o.why}</li>)}</ul>
+          </details>
+        </li>
+      );
+    })}
+  </ol>
+  <div class="q-end" data-q-end tabindex="-1" hidden></div>
+</div>

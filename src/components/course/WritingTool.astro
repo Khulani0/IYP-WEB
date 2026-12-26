@@ -1,0 +1,25 @@
+---
+// Module 5: the practice article. Headline, article with a live word count, and the sources she used.
+// Nothing is sent anywhere. src/scripts/course.ts saves it on this device and counts the words.
+---
+<div class="ex-list wt">
+  <div class="ex">
+    <label class="ex-label" for="n-headline">Your headline</label>
+    <p class="ex-hint" id="h-headline">One line. Say what you found, and no more than you found.</p>
+    <input id="n-headline" type="text" data-note="headline" aria-describedby="h-headline" autocomplete="off" />
+    <p class="ex-saved cap credit" data-saved-for="headline" aria-live="polite"></p>
+  </div>
+  <div class="ex">
+    <label class="ex-label" for="n-article">Your practice article</label>
+    <p class="ex-hint" id="h-article">Write from the Practice Pack only. Aim for 350 to 500 words. Your own words, every one of them.</p>
+    <textarea id="n-article" rows="20" data-note="article" data-count aria-describedby="h-article n-article-count" spellcheck="true"></textarea>
+    <p class="wc cap" id="n-article-count" data-count-for="article" data-min="350" data-max="500">Word count appears here as you type.</p>
+    <p class="ex-saved cap credit" data-saved-for="article" aria-live="polite"></p>
+  </div>
+  <div class="ex">
+    <label class="ex-label" for="n-sources-list">The sources you used</label>
+    <p class="ex-hint" id="h-sources-list">One line for each document: who published it, its title and its date.</p>
+    <textarea id="n-sources-list" rows="5" data-note="sources-list" aria-describedby="h-sources-list" spellcheck="true"></textarea>
+    <p class="ex-saved cap credit" data-saved-for="sources-list" aria-live="polite"></p>
+  </div>
+</div>

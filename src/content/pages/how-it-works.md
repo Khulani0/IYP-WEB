@@ -14,6 +14,8 @@ There is a clear structure behind every story on this site. Nothing is rushed, a
 4. **Editor review.** An IYP editor reads the story, checks the facts, reviews the writing and makes sure the story meets our standards. If something is unclear, it goes back for correction.
 5. **Publication.** Only an IYP editor can publish the story. A learner cannot publish a story herself.
 
+Learners can prepare with our free self-study course, [Write Your First Story](/course/).
+
 ## What this protects
 
 The process protects the learners, the schools and the public's trust. It also gives learners guidance and feedback, so they can improve their work.

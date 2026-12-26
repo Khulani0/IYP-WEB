@@ -11,7 +11,10 @@
 //
 // The full photo rules are checked by scripts/check-content.mjs before the build.
 
-const NAMES = new Set(['pullquote', 'keypoints', 'callout', 'timeline', 'figure']);
+const NAMES = new Set(['pullquote', 'keypoints', 'callout', 'timeline', 'figure', 'example', 'tryit', 'watchout', 'keyidea']);
+// Course boxes (src/content/course): :::example, :::tryit, :::watchout, :::keyidea. Every example is labelled
+// "Made up for practice", because no example in the course is real news.
+const COURSE_BOX = { example: 'Example', tryit: 'Try it', watchout: 'Watch out', keyidea: 'Key idea' };
 
 const text = (value) => ({ type: 'text', value });
 export const sourceName = (url) => {
@@ -47,6 +50,11 @@ export default function remarkIyp() {
       } else if (node.name === 'callout') {
         node.data = { hName: 'aside', hProperties: { className: ['callout'] } };
         node.children = [...(a.title ? [el('p', { className: ['callout-t'] }, [text(a.title)])] : []), ...node.children];
+      } else if (COURSE_BOX[node.name]) {
+        node.data = { hName: 'aside', hProperties: { className: ['c-box', 'c-' + node.name] } };
+        const head = [el('span', { className: ['c-box-t', 'cap'] }, [text(a.title ? `${COURSE_BOX[node.name]}: ${a.title}` : COURSE_BOX[node.name])])];
+        if (node.name === 'example') head.push(el('span', { className: ['c-made', 'cap'] }, [text('Made up for practice')]));
+        node.children = [el('p', { className: ['c-box-head'] }, head), ...node.children];
       } else if (node.name === 'timeline') {
         node.data = { hName: 'div', hProperties: { className: ['timeline'] } };
       } else if (node.name === 'figure') {

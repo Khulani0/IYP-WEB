@@ -156,4 +156,35 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { articles, pages };
+// "Write Your First Story", the free self-study course. See src/data/course.ts and src/pages/course/.
+const option = z.object({ text: z.string(), correct: z.boolean().default(false), why: z.string() });
+const course = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/course' }),
+  schema: z.object({
+    module: z.number().int().min(1).max(6),
+    order: z.number().int().min(1),
+    kind: z.enum(['lesson', 'exercise', 'quiz', 'summary', 'storypack']),
+    title: z.string().max(52),
+    page: z.string().regex(/^[a-z0-9-]+$/), // the last part of the URL (not "slug": the loader would use it as the id)
+    minutes: z.number().int().min(1).max(20),
+    description: z.string().min(110).max(155),
+    // Quiz: five questions, each with exactly one right option and an explanation for every option.
+    questions: z.array(z.object({ q: z.string(), options: z.array(option).min(2).max(4) })).optional(),
+    // Exercise: boxes the learner types into. Each id is the key her note is saved under on her device.
+    prompts: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), hint: z.string().optional(), rows: z.number().int().default(4), model: z.string().optional() })).optional(),
+    // Special tools: the Module 5 writing page and the Module 6 checking page.
+    tool: z.enum(['writing', 'check']).optional(),
+    pack: z.boolean().default(false), // show the Practice Pack one tap away
+    // Summary: "What you can do now", three plain sentences.
+    cando: z.array(z.string()).length(3).optional(),
+  }).superRefine((d, ctx) => {
+    if (d.kind === 'quiz') {
+      if (!d.questions || d.questions.length !== 5) ctx.addIssue({ code: 'custom', path: ['questions'], message: 'A quiz needs exactly five questions.' });
+      d.questions?.forEach((q, i) => { if (q.options.filter((o) => o.correct).length !== 1) ctx.addIssue({ code: 'custom', path: ['questions', i], message: 'Each question needs exactly one right answer.' }); });
+    }
+    if (d.kind === 'summary' && !d.cando) ctx.addIssue({ code: 'custom', path: ['cando'], message: 'A summary needs three "What you can do now" sentences.' });
+    if (d.kind === 'exercise' && !d.prompts?.length && !d.tool) ctx.addIssue({ code: 'custom', path: ['prompts'], message: 'An exercise needs at least one box to type in.' });
+  }),
+});
+
+export const collections = { articles, pages, course };

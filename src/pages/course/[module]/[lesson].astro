@@ -1,0 +1,100 @@
+---
+// Every page of "Write Your First Story": lessons, practice, quizzes, summaries and the Story Pack.
+// Progress and notes are saved only on the learner's device by src/scripts/course.ts.
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Contents from '../../../components/course/Contents.astro';
+import Quiz from '../../../components/course/Quiz.astro';
+import Exercise from '../../../components/course/Exercise.astro';
+import WritingTool from '../../../components/course/WritingTool.astro';
+import CheckTools from '../../../components/course/CheckTools.astro';
+import StoryPack from '../../../components/course/StoryPack.astro';
+import { Content as Pack } from '../../../course/practice-pack.md';
+import { coursePages, kindLabel, type CoursePage } from '../../../lib/course';
+import { COURSE, MODULES } from '../../../data/course';
+
+export async function getStaticPaths() {
+  const pages = await coursePages();
+  return pages.map((p) => ({ params: { module: p.module.slug, lesson: p.e.data.page }, props: { p, pages } }));
+}
+interface Props { p: CoursePage; pages: CoursePage[] }
+const { p, pages } = Astro.props;
+const d = p.e.data;
+const { Content } = await render(p.e);
+const prev = pages[p.i - 1];
+const next = pages[p.i + 1];
+const pct = Math.round(((p.i + 1) / pages.length) * 100);
+const moduleIds = pages.filter((x) => x.module.n === p.module.n).map((x) => x.id);
+const nextModule = MODULES.find((m) => m.n === p.module.n + 1);
+---
+<Base title={d.title} description={d.description} path={p.url}>
+  <div class="course" data-course-page data-id={p.id} data-kind={d.kind} data-module-ids={moduleIds.join(' ')}>
+    <header class="c-top wrap">
+      <p class="cap c-crumb"><a class="kicker" href="/course/">{COURSE.name}</a> <span class="credit">· Free course</span></p>
+      <p class="c-where cap">Module {p.module.n} of {MODULES.length}, {kindLabel(p)}</p>
+      <div class="c-bar" aria-hidden="true"><span style={`width:${pct}%`}></span></div>
+      <h1>{d.title}</h1>
+      <p class="c-meta credit">{p.module.title} · about {d.minutes} min</p>
+      <p class="c-storage" data-storage-note hidden>This browser is not letting the course save anything, so your progress and notes will be lost when you close this page. You can still do the whole course. Before you leave a page, copy anything you want to keep.</p>
+    </header>
+
+    <div class="c-layout wrap">
+      <aside class="c-side" aria-label="Course contents"><Contents pages={pages} current={p.id} /></aside>
+
+      <article class="c-body" data-pagefind-body>
+        <div class="c-text"><Content /></div>
+
+        {d.pack && (
+          <details class="c-pack" open={d.tool === 'writing' ? true : undefined}>
+            <summary class="cap">The Practice Pack <span class="c-made cap">Made up for practice</span></summary>
+            <div class="c-pack-body"><Pack /></div>
+          </details>
+        )}
+
+        {d.kind === 'exercise' && d.prompts && <Exercise prompts={d.prompts} />}
+        {d.tool === 'writing' && (
+          <>
+            <WritingTool />
+            <p class="c-limits credit">For a real entry the limits are: Grades 8 and 9, 350 to 600 words; Grades 10 to 12, 500 to 850 words. Your list of sources does not count.</p>
+          </>
+        )}
+        {d.tool === 'check' && <CheckTools />}
+        {d.kind === 'quiz' && d.questions && <Quiz id={p.id} questions={d.questions} />}
+
+        {d.kind === 'summary' && d.cando && (
+          <section class="c-done" aria-labelledby="cando">
+            <p class="c-done-badge cap" data-module-complete hidden><span class="c-tick on" aria-hidden="true"></span> Module {p.module.n} complete</p>
+            <h2 id="cando">What you can do now</h2>
+            <ul>{d.cando.map((c) => <li>{c}</li>)}</ul>
+            <p class="c-missing credit" data-module-missing hidden></p>
+          </section>
+        )}
+
+        {d.kind === 'storypack' && (
+          <>
+            <StoryPack />
+            <section class="c-next" aria-labelledby="real">
+              <h2 id="real">For a real entry</h2>
+              <ol>
+                <li>Choose a category and write one question you can answer from documents.</li>
+                <li>Send a topic proposal through the IYP website, and wait for approval before you research.</li>
+                <li>Your parent or guardian registers you and gives permission.</li>
+              </ol>
+              <p>Entries are not open yet. See the <a href="/writing-competition/">writing competition page</a> for dates, rules and categories.</p>
+              <p class="c-guarantee"><b>Finishing the course does not guarantee anything. Entries are judged anonymously, IYP checks every article before it could be published, and a learner needs a parent's or guardian's permission to enter.</b></p>
+              <p><button type="button" class="read-link cap" data-clear="all">Clear everything on this device</button></p>
+            </section>
+          </>
+        )}
+      </article>
+    </div>
+
+    <nav class="c-pn wrap" aria-label="Previous and next page">
+      {prev ? <a class="c-prev read-link cap" href={prev.url} rel="prev">← Previous<span class="sr">: {prev.e.data.title}</span></a> : <a class="c-prev read-link cap" href="/course/">← Course home</a>}
+      {next
+        ? <a class="c-next-btn btn-red cap" href={next.url} rel="next" data-next-page>{next.module.n !== p.module.n ? `Start Module ${nextModule?.n}` : 'Next'}<span class="sr">: {next.e.data.title}</span></a>
+        : <a class="c-next-btn btn-red cap" href="/course/" data-next-page>Back to the course home</a>}
+    </nav>
+  </div>
+  <script>import '../../../scripts/course.ts';</script>
+</Base>

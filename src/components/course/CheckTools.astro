@@ -1,0 +1,48 @@
+---
+// Module 6: score yourself like a judge, the "Are you sure?" checklist and the research record.
+// Everything stays on this device. The total is worked out by src/scripts/course.ts.
+import { RUBRIC, CHECKLIST, RECORD } from '../../data/course';
+---
+<section class="ct" aria-labelledby="ct-score">
+  <h2 id="ct-score">1. Score your practice article</h2>
+  <p>Read your practice article from Module 5 again. For each part of the judging guide, choose the answer that is honest.</p>
+  <div class="rub">
+    {RUBRIC.map((r) => (
+      <fieldset class="rub-row" data-rubric={r.key} data-marks={r.marks}>
+        <legend><b>{r.name}</b> <span class="cap credit nw">{r.marks} marks</span></legend>
+        <p class="ex-hint">{r.ask}</p>
+        <div class="rub-opts">
+          <label><input type="radio" name={`rub-${r.key}`} value="0" data-note={`rub-${r.key}`} /> Not yet</label>
+          <label><input type="radio" name={`rub-${r.key}`} value="0.5" data-note={`rub-${r.key}`} /> Partly</label>
+          <label><input type="radio" name={`rub-${r.key}`} value="1" data-note={`rub-${r.key}`} /> Yes</label>
+        </div>
+      </fieldset>
+    ))}
+  </div>
+  <p class="rub-total" data-rubric-total aria-live="polite">Choose an answer for each part to see your rough score out of 100.</p>
+  <p class="credit">This is only a rough guide for you. Real judges read your article with fresh eyes.</p>
+</section>
+
+<section class="ct" aria-labelledby="ct-check">
+  <h2 id="ct-check">2. The "Are you sure?" checklist</h2>
+  <p>For a real entry, every box must be true before you submit. For now, tick the ones that are true of your practice work.</p>
+  <ul class="chk">
+    {CHECKLIST.map((c, i) => (
+      <li><label><input type="checkbox" data-note={`check-${i + 1}`} /> <span>{c}</span></label></li>
+    ))}
+  </ul>
+</section>
+
+<section class="ct" aria-labelledby="ct-record">
+  <h2 id="ct-record">3. Your research record</h2>
+  <p>Fill this in for your practice article. For a real entry you fill it in as you go, and you hand it in with your article.</p>
+  <div class="ex-list">
+    {RECORD.map((r) => (
+      <div class="ex">
+        <label class="ex-label" for={`n-${r.key}`}>{r.label}</label>
+        <textarea id={`n-${r.key}`} rows="3" data-note={r.key} spellcheck="true"></textarea>
+        <p class="ex-saved cap credit" data-saved-for={r.key} aria-live="polite"></p>
+      </div>
+    ))}
+  </div>
+</section>

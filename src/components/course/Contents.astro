@@ -1,0 +1,31 @@
+---
+// "Course contents": every page of the course, grouped by module, with a tick for the ones done on this device.
+// As a drawer it is a plain <details>, so it opens and closes without JavaScript. Ticks come from src/scripts/course.ts.
+import { MODULES } from '../../data/course';
+import type { CoursePage } from '../../lib/course';
+interface Props { pages: CoursePage[]; current?: string; open?: boolean; drawer?: boolean }
+const { pages, current, open = false, drawer = true } = Astro.props;
+const Tag = drawer ? 'details' : 'div';
+---
+<Tag class={drawer ? 'c-drawer' : 'c-toc-wrap'} open={drawer && open ? true : undefined}>
+  {drawer && <summary class="cap">Course contents</summary>}
+  <ol class="c-toc">
+    {MODULES.map((m) => (
+      <li class="c-toc-m">
+        <p class="c-toc-mt"><span class="cap credit">Module {m.n} · {m.minutes} min</span> {m.title}</p>
+        <ol>
+          {pages.filter((p) => p.module.n === m.n).map((p) => (
+            <li>
+              <a href={p.url} aria-current={p.id === current ? 'page' : undefined} data-tick={p.id}>
+                <span class="c-tick" aria-hidden="true"></span>
+                <span class="c-toc-t">{p.e.data.title}</span>
+                <span class="sr" data-tick-label={p.id}></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))}
+    <li class="c-toc-m"><p class="c-toc-mt"><span class="cap credit">Open any time</span> <a href="/course/practice-pack/">The Practice Pack</a></p></li>
+  </ol>
+</Tag>

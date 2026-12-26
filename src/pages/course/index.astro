@@ -1,0 +1,86 @@
+---
+// Landing page for "Write Your First Story", IYP's free self-study course.
+import Base from '../../layouts/Base.astro';
+import Contents from '../../components/course/Contents.astro';
+import { coursePages } from '../../lib/course';
+import { COURSE, MODULES } from '../../data/course';
+import { SITE } from '../../data/site';
+const pages = await coursePages();
+const first = pages[0];
+const desc = 'A free self-study course for learners in Grades 8 to 12: choose a question, find and check sources, read numbers fairly and write your first story.';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Course',
+  name: COURSE.name, description: desc, url: SITE.url + '/course/', inLanguage: 'en-ZA',
+  provider: { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url },
+  isAccessibleForFree: true, educationalLevel: COURSE.grades, timeRequired: 'PT2H30M',
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT2H30M' },
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'ZAR', category: 'Free' },
+}];
+---
+<Base title={`${COURSE.name}: a free course`} description={desc} path="/course/" {jsonLd}>
+  <div class="course course-home" data-course-home data-total={pages.length}>
+    <header class="c-hero">
+      <div class="wrap c-hero-in">
+        <div>
+          <p class="cap kicker">Free course · {COURSE.grades}</p>
+          <h1>{COURSE.name}</h1>
+          <p class="c-lede">Learn how to choose a question, find documents you can trust, read numbers fairly and write a clear news article. It gets you ready for IYP's Youth Reporting Competition.</p>
+          <div class="c-cta">
+            <a class="btn-red cap" href={first.url} data-start>Start the course</a>
+            <a class="read-link cap" href={first.url} data-continue hidden>Continue where you stopped</a>
+          </div>
+        </div>
+        <div class="c-ring-wrap" data-ring hidden>
+          <svg class="c-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="c-ring-bg" cx="60" cy="60" r="52" /><circle class="c-ring-fg" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" /></svg>
+          <p class="c-ring-t"><b data-ring-pct>0%</b><span class="cap credit" data-ring-label>done</span></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap c-home">
+      <section class="c-facts" aria-label="About this course">
+        <ul>
+          <li><b>About 2 hours 30 minutes.</b> Go at your own pace. Stop and come back any time.</li>
+          <li><b>Free, with no account.</b> You do not sign up or log in.</li>
+          <li><b>Your work stays on this device.</b> Your progress and notes are saved only in this browser. IYP cannot see them, and nothing is sent anywhere.</li>
+          <li><b>You do it alone.</b> Six short modules, each with lessons, practice, a quiz and a summary.</li>
+        </ul>
+      </section>
+
+      <section class="c-safe" aria-labelledby="safe">
+        <h2 id="safe">The safety rules, in four lines</h2>
+        <ul>
+          <li>You research only from published documents.</li>
+          <li>You never interview or contact anyone, go anywhere to collect information, or take photographs.</li>
+          <li>You never investigate a person or write about your own school's problems.</li>
+          <li>If anything feels wrong, stop and tell your parent, guardian or IYP. You are never in trouble for stopping.</li>
+        </ul>
+      </section>
+
+      <section class="c-learn" aria-labelledby="learn">
+        <h2 id="learn">What you will learn</h2>
+        <ol class="c-mods">
+          {MODULES.map((m) => {
+            const firstOf = pages.find((x) => x.module.n === m.n)!;
+            return <li><a href={firstOf.url}><span class="cap credit">Module {m.n} · {m.minutes} min</span><b>{m.title}</b></a></li>;
+          })}
+        </ol>
+      </section>
+
+      <aside class="c-open" aria-labelledby="open">
+        <h2 id="open">Entries are not open yet</h2>
+        <p>The competition has not opened. This course gets you ready in the meantime. For dates, rules and categories, see the <a href="/writing-competition/">writing competition page</a>.</p>
+      </aside>
+
+      <section class="c-all" aria-labelledby="all">
+        <h2 id="all">Course contents</h2>
+        <Contents pages={pages} drawer={false} />
+        <p><a href="/course/practice-pack/">The Practice Pack</a> is the made-up material you practise with. You can open it any time.</p>
+      </section>
+
+      <p class="c-clear"><button type="button" class="read-link cap" data-clear="all">Clear everything on this device</button> <span class="credit" data-sp-status aria-live="polite"></span></p>
+      <p class="c-storage" data-storage-note hidden>This browser is not letting the course save anything, so your progress and notes will not be kept. You can still do the whole course.</p>
+    </div>
+  </div>
+  <script>import '../../scripts/course.ts';</script>
+</Base>

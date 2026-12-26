@@ -1,0 +1,23 @@
+---
+// Boxes the learner types into. src/scripts/course.ts saves each one on this device as she types.
+// The model answer sits in a <details>, so it works with or without JavaScript.
+import { plainToHtml } from '../../lib/course';
+interface Props { prompts: { id: string; label: string; hint?: string; rows: number; model?: string }[] }
+const { prompts } = Astro.props;
+---
+<div class="ex-list">
+  {prompts.map((p) => (
+    <div class="ex">
+      <label class="ex-label" for={`n-${p.id}`}>{p.label}</label>
+      {p.hint && <p class="ex-hint" id={`h-${p.id}`}>{p.hint}</p>}
+      <textarea id={`n-${p.id}`} rows={p.rows} data-note={p.id} aria-describedby={p.hint ? `h-${p.id}` : undefined} spellcheck="true"></textarea>
+      <p class="ex-saved cap credit" data-saved-for={p.id} aria-live="polite"></p>
+      {p.model && (
+        <details class="ex-model">
+          <summary class="cap">Show a model answer</summary>
+          <div set:html={plainToHtml(p.model)} />
+        </details>
+      )}
+    </div>
+  ))}
+</div>
