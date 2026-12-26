@@ -1,10 +1,10 @@
 ---
 title: "About IYP"
-description: "Independent Youth Press is a student-powered, editor-verified local journalism initiative that partners with schools to develop responsible young voices."
-updatedDate: 2026-11-27
+description: "Independent Youth Press is a student-powered, editor-verified local journalism initiative that helps South African learners develop responsible voices."
+updatedDate: 2026-12-26
 ---
 
-Independent Youth Press (IYP) is a student-powered, editor-verified local journalism initiative. We partner directly with schools to develop responsible student voices through a structured educational programme.
+Independent Youth Press (IYP) is a student-powered, editor-verified local journalism initiative. Learners enter directly, through our [writing competition](/writing-competition/), with a parent's or guardian's permission. Schools do not need to sign up.
 
 Our mission is to bridge the gap between young people's daily realities and trusted news sources, by giving them a safe, professional platform for their stories.
 
