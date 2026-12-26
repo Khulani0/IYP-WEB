@@ -10,7 +10,7 @@ Our mission is to bridge the gap between young people's daily realities and trus
 
 ## What we do
 
-We train learners to report on local community stories under professional supervision. Unlike unmoderated digital spaces, IYP works like a school press club held to professional journalistic standards.
+We train learners to report on local community stories under professional supervision. Unlike unmoderated digital spaces, every IYP story is held to professional journalistic standards.
 
 - **Skill development.** Learners gain basic journalism skills, including interviewing and pitch development.
 - **Mentorship.** Students write short reports and receive direct feedback from professional editors.
@@ -26,13 +26,13 @@ Read the full process on [How we publish](/how-it-works/), and our standards in 
 
 ## What schools gain
 
-IYP supports key educational outcomes while enhancing a school's reputation in its community. The programme is designed to fit the Curriculum and Assessment Policy Statement (CAPS).
+IYP supports key educational outcomes while enhancing a school's reputation in its community.
 
 - **Academic growth.** Better writing, communication and media literacy.
 - **Civic responsibility.** Ethical reasoning and responsible digital behaviour.
-- **Low administrative burden.** Teachers act as Champions and mentors, not technical managers or publishers.
+- **Low administrative burden.** Schools do not need to sign up. A teacher, if one is helping a learner, is a mentor, not a technical manager or publisher.
 
-[Register your school](/register-your-school/)
+[For schools](/register-your-school/)
 
 ## Contact
 
