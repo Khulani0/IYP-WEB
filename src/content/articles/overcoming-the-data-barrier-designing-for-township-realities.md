@@ -4,7 +4,7 @@ dek: "Data is expensive and connections are unreliable for many families. IYP wa
 layout: "explainer"
 section: tech-media
 publishDate: 2026-08-14T10:00:00+02:00
-updatedDate: "2026-12-25"
+updatedDate: "2026-12-26"
 cover: /photos/pexels-mart-production-7641426.jpg
 coverAlt: A person in a grey shirt holding a black smartphone in both hands, seen close up from the side.
 coverFocus: centre
@@ -35,7 +35,7 @@ The idea behind the IYP system is to keep things simple and light. Learners can 
 
 This approach helps reduce pressure. It means a learner does not have to worry about being online for hours. It means they can work at their own pace and upload when they are able. For many learners, especially in township areas, this makes participation more realistic.
 
-The website itself is also designed to be easy to load on basic smartphones. Pages are kept simple. Heavy files and large images are avoided where possible. The aim is to make sure that someone can read a story without using too much data. This may seem like a small detail, but it makes a big difference.
+The website itself is also designed to be easy to load on basic smartphones. Pages are kept simple. Heavy files and large images are avoided where possible. At the time of writing, the home page loads in about 220 KB. The aim is to make sure that someone can read a story without using too much data. This may seem like a small detail, but it makes a big difference.
 
 If a platform uses too much data, people stop using it. If it is simple and quick to open, more people can access it. This helps learners share their work with their own communities, not just with people who have strong internet connections. It also supports inclusion.
 
