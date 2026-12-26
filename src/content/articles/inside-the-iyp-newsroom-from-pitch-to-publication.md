@@ -4,20 +4,20 @@ dek: "Nothing goes online without being checked. A look inside the supervised sc
 layout: "timeline"
 section: inside-iyp
 publishDate: 2026-06-26T10:00:00+02:00
-updatedDate: "2026-12-25"
+updatedDate: "2026-12-26"
 originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["newsroom", "editorial process"]
 draft: false
 keypoints:
-  - "A story starts as an idea a learner brings to the group."
-  - "A Teacher Champion may help the learner choose an idea that is suitable and safe."
+  - "A story starts as a question a learner proposes, one that published documents can answer."
+  - "A parent or guardian knows about it, and a teacher may help if one is helping her."
   - "An IYP editor reads and checks every draft. A teacher may review it too, if they wish."
   - "There is no direct posting: only an IYP editor publishes, and a learner cannot publish a story herself."
 parts:
-  - { title: "The pitch", start: "A learner might notice something worth" }
-  - { title: "Reporting", start: "They might speak to someone involved," }
+  - { title: "The pitch", start: "A learner might notice a question worth" }
+  - { title: "Reporting", start: "She reads and checks published documents," }
   - { title: "The first draft", start: "Once the learner has written a" }
   - { title: "The editor, then publication", start: "The editor checks the facts, reviews" }
 resume: "This step-by-step process is there for"
@@ -35,10 +35,10 @@ How does IYP actually work? It is a fair question. When people hear that school 
 
 At the centre of the project is the idea of a supervised school newsroom. This is not a physical newsroom with desks and cameras. It is more of a working routine that happens inside schools, guided by teachers and supported by the central IYP team. It usually starts with a simple idea.
 
-A learner might notice something worth sharing. It could be a school event, a community activity, or an issue people are talking about locally. They bring the idea to their group during a session, much like pitching a story. The Teacher Champion listens and helps decide if the idea is suitable and safe to work on.  
-If the idea is approved, the learner begins working on it.
+A learner might notice a question worth asking, about something that affects people where she lives. She proposes a question that published documents can answer, much like pitching a story. A parent or guardian knows about it, and a teacher may help her if one is helping her. IYP checks that the question is suitable and safe to work on.  
+If the question is approved, the learner begins working on it.
 
-They might speak to someone involved, take notes, or gather details about what is happening. This is done carefully and within clear boundaries. Learners are not sent into risky situations. The focus is on everyday stories that are close to home and safe to report on.
+She reads and checks published documents, such as reports, budgets and official figures, and takes notes. This is done carefully and within clear boundaries. Learners never contact anyone or go anywhere to collect information. The focus is on everyday stories that are close to home and safe to report on.
 
 Once the learner has written a first draft, a teacher may review it if they wish. This stage can help. A teacher can point out where the story does not make sense, is not respectful, or does not follow the basic rules of responsible reporting. Sometimes the learner is asked to make changes. Sometimes they are asked to add more detail.  
 After that, the story moves to the IYP editor.
