@@ -10,9 +10,9 @@ Our mission is to bridge the gap between young people's daily realities and trus
 
 ## What we do
 
-We train learners to report on local community stories under professional supervision. Unlike unmoderated digital spaces, every IYP story is held to professional journalistic standards.
+We help learners report on questions that matter to the public, using published documents, under professional supervision. Unlike unmoderated digital spaces, every IYP story is held to professional journalistic standards.
 
-- **Skill development.** Learners gain basic journalism skills, including interviewing and pitch development.
+- **Skill development.** Learners gain basic journalism skills, including choosing a clear question, finding and checking sources, and writing from evidence.
 - **Mentorship.** Students write short reports and receive direct feedback from professional editors.
 - **Verified portfolios.** Participants leave the programme with a verified portfolio of published work.
 

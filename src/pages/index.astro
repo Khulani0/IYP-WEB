@@ -24,8 +24,8 @@ const openers = live.map((s) => {
 const seen = new Set<string>();
 const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
-  ['Pitch', 'A learner proposes a story idea.'],
-  ['Report', 'Research and interviews follow the safety rules in the student agreement.'],
+  ['Pitch', 'A learner proposes a question that published documents can answer.'],
+  ['Report', 'Research comes only from published documents. Learners never interview or contact anyone.'],
   ['Write', 'The learner writes the story in their own words, without AI doing the writing.'],
   ['Publish', 'An IYP editor reads it, checks the facts and the consent, and publishes it.'],
 ];

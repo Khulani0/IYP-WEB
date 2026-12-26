@@ -1,6 +1,6 @@
 ---
 title: "Student Agreement"
-description: "The commitments every IYP student journalist makes about behaviour, safety and data, from respecting privacy to never meeting an interviewee alone."
+description: "The commitments every IYP student journalist makes about behaviour, safety and data, from respecting privacy to never contacting anyone for a story."
 updatedDate: 2026-12-26
 ---
 
@@ -20,8 +20,8 @@ Our student journalists agree to the following and understand that:
 
 I agree that:
 
-- I will not conduct interviews without approval.
-- I will not meet interviewees alone. A parent, guardian or teacher must be present.
+- I will research only from published documents.
+- I will not interview or contact anyone for my article, and I will not go anywhere to collect information.
 - I will not share personal information of others without consent.
 - I will report any safety concern immediately.
 - I will not misuse equipment provided for the programme.

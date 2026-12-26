@@ -8,8 +8,8 @@ There is a clear structure behind every story on this site. Nothing is rushed, a
 
 ## The path every story takes
 
-1. **Pitch.** A learner brings a story idea from her own community. A parent or guardian knows about it, and a teacher may help her choose an idea that is suitable and safe to work on.
-2. **Report.** The learner gathers details, speaks to people involved and takes notes, within clear boundaries. Interviews need approval first, and a learner never meets an interviewee alone. Learners are not sent into risky situations. Stories stay close to school and community life.
+1. **Pitch.** A learner chooses one question that published documents can answer and sends it to IYP as a topic proposal. A parent or guardian knows about it, and a teacher may help her choose a question that is suitable and safe to work on. She waits for IYP to approve the question before she starts researching.
+2. **Research.** The learner works only from published documents, such as official reports, statistics, budgets, laws, policies and research papers. She does not interview or contact anyone, and she does not go anywhere to collect information. She keeps a research record as she goes.
 3. **Write.** The learner writes the first draft in their own words. A teacher may review the draft if they wish, and sometimes the learner is asked to make changes.
 4. **Editor review.** An IYP editor reads the story, checks the facts, reviews the writing and makes sure the story meets our standards. If something is unclear, it goes back for correction.
 5. **Publication.** Only an IYP editor can publish the story. A learner cannot publish a story herself.
