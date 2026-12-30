@@ -20,6 +20,13 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 - `src/data/site.ts` site name, the five sections (with the competition categories each covers), nav. Add or rename sections there AND in `.pages.yml` AND the schema enum. All five always show in the header, strip, menu and footer; a section with no stories shows an empty state and stays noindex and out of the sitemap until its first story.
 - `src/styles/global.css` the whole design system. `public/_redirects` old WordPress URLs (301). `public/_headers` security headers.
 - SEO: `src/components/Seo.astro` (meta, Open Graph, JSON-LD), sitemap and RSS are generated at build.
+- The installable app (PWA):
+  - `public/site.webmanifest`, `public/icons/` and `public/apple-touch-icon.png` (drawn from `public/favicon.svg` by `node scripts/make-icons.mjs`, run by hand, not part of the build), `public/app/` (the two manifest screenshots; retake them if the front page changes).
+  - `public/sw.js` is the hand-written service worker, no libraries. HTML is network first with the saved copy as fallback (offline, or no answer in 6 s), then `/offline/`. The whole course and every story opened are saved. Hashed CSS, JS and fonts are cache first; images are capped at 60, pages at 80, oldest removed first. It never touches `/admin` or CMS addresses, non-GET requests or anything cross-origin. No push, no background sync, no tracking.
+  - `scripts/postbuild.mjs` stamps `__BUILD__` in `dist/sw.js` from the worker and the files that keep their names, so a deploy that only adds stories leaves the worker unchanged. Do not hand-edit the stamp.
+  - `src/scripts/app.ts` registers the worker and runs the install card (`src/components/InstallCard.astro`, the "Install the app" item in the Contents menu). The rules for when the card appears are in the comment at the top of that file. It stores only `iyp-app-v1` keys in localStorage and sessionStorage.
+  - `src/pages/offline.astro` and `src/scripts/offline.ts` are the offline page (noindex), which lists what is saved on the device.
+  - `astro.config.mjs` keeps scripts as external files (`assetsInlineLimit`), so the CSP needs no extra inline script hashes. `public/_headers` allows `worker-src 'self'` and nothing external.
 
 ## Commands
 `npm install`, `npm run dev`, `npm run build` (also builds the Pagefind search index), `npm run preview`.

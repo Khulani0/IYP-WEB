@@ -15,4 +15,7 @@ export default defineConfig({
   // Every photo is cut by src/components/Shot.astro, which asks only for the sizes it uses. No automatic extra widths.
   image: { responsiveStyles: false },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  // Keep every script a file of its own (cached for a year, named by its content) instead of pasting small ones into each page.
+  // Pasted scripts make every page heavier and each needs its own entry in the Content-Security-Policy. Images and styles keep Vite's default.
+  vite: { build: { assetsInlineLimit: (file) => (/\.js$/.test(file) ? false : undefined) } },
 });

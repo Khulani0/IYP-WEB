@@ -1,1 +1,40 @@
-{"name": "Independent Youth Press", "short_name": "IYP", "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0e2240", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/logo-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "id": "/",
+  "name": "Independent Youth Press",
+  "short_name": "IYP",
+  "description": "A student-powered magazine for South African learners, with a free course on writing your first story.",
+  "lang": "en-ZA",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["news", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/app/screenshot-phone.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "The IYP front page on a phone" },
+    { "src": "/app/screenshot-desktop.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "The IYP front page on a computer" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Free course: Write Your First Story",
+      "short_name": "Free course",
+      "description": "Start the free course or carry on where you stopped",
+      "url": "/course/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Writing competition",
+      "short_name": "Competition",
+      "description": "What to expect and the rules every entry follows",
+      "url": "/writing-competition/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

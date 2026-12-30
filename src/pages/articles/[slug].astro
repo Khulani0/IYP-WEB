@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { LAYOUT_COMPONENTS } from '../../layouts/article';
 import Share from '../../components/article/Share.astro';
+import WhatsAppLine from '../../components/article/WhatsAppLine.astro';
 import Gallery from '../../components/article/Gallery.astro';
 import ReadNext from '../../components/article/ReadNext.astro';
 import { allArticles, readMinutes } from '../../lib/articles';
@@ -50,7 +51,10 @@ const L = LAYOUT_COMPONENTS[d.layout as keyof typeof LAYOUT_COMPONENTS];
   <article data-article class={`layout-${d.layout}`}>
     <L {a} {sec} {mins} {Content} {headings} />
     {!['photo-essay', 'visual-story'].includes(d.layout) && <Gallery d={d} />}
-    <Share title={d.title} {url} />
+    <div class="a-end" data-article-end>
+      <WhatsAppLine />
+      <Share title={d.title} {url} />
+    </div>
   </article>
   <ReadNext {a} {all} />
 </Base>

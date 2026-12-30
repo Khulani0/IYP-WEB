@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InstallCard from '../components/InstallCard.astro';
 // Preload only the two fonts the first screen uses: the serif (headlines, story text) and the sans (kickers, navigation).
 // The italic and the accented-letter files load only on pages that need them.
 import serif from '../fonts/source-serif-4-roman-latin.woff2?url';
@@ -25,6 +26,9 @@ const { progress = false, home = false, strip = false, ...seo } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="IYP" />
     <script is:inline>document.documentElement.className = 'js';</script>
     <Seo {...seo} />
   </head>
@@ -33,7 +37,9 @@ const { progress = false, home = false, strip = false, ...seo } = Astro.props;
     {progress && <div class="progress" id="progress" aria-hidden="true"></div>}
     <Header path={seo.path} home={home} strip={strip} />
     <main id="main"><slot /></main>
+    <InstallCard />
     <Footer />
     <script is:inline src="/scripts/site.js" defer></script>
+    <script>import '../scripts/app.ts';</script>
   </body>
 </html>

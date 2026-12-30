@@ -197,8 +197,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ov-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--navy); font: italic 400 var(--step-2) var(--display); padding: 10px 0; outline: none; }
 .ov-search input::placeholder { color: var(--grey); }
 .ov-search:focus-within { border-bottom-color: var(--red); }
-.links a { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; font-family: var(--display); font-size: var(--step-1); }
-.links a:hover { color: var(--red); font-style: italic; }
+.links a, .links button { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; font-family: var(--display); font-size: var(--step-1); }
+.links button { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.links a:hover, .links button:hover { color: var(--red); font-style: italic; }
 .links + h2 { margin-top: 32px !important; }
 .latest-links a { padding-block: 6px; line-height: 1.2; }
 body.menu-open { overflow: hidden; }
@@ -208,6 +209,45 @@ body.menu-open { overflow: hidden; }
 .social a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); text-decoration: none; }
 .social a:hover { color: var(--red); }
 .social svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- The install card (src/components/InstallCard.astro, src/scripts/app.ts) ----------
+   Sits just above the bottom bar on a phone, so it never covers the bar, and in the bottom corner on a larger screen.
+   It never opens in the first 20 seconds of a visit and never in the middle of a story: see app.ts for every rule. */
+.app-card { position: fixed; z-index: 120; left: 12px; right: 12px; bottom: calc(var(--thumb-h) + 12px); max-width: 440px; margin-inline: auto; padding: 16px 16px 4px; background: var(--white); color: var(--ink); border: 1px solid var(--navy); box-shadow: 0 14px 34px #0e224038; opacity: 0; transform: translateY(14px); }
+.app-card[hidden], .app-card [hidden] { display: none !important; }   /* the script shows the steps or the Install button with the hidden attribute, which a display rule would otherwise override */
+.app-card.is-open { opacity: 1; transform: none; }
+.app-card:focus { outline: none; }
+@media (min-width: 760px) { .app-card { left: auto; right: 20px; bottom: 20px; width: 400px; margin: 0; } }
+@media (prefers-reduced-motion: no-preference) { .app-card { transition: opacity .25s var(--ease), transform .25s var(--ease); } }
+.app-card-head { display: flex; gap: 14px; align-items: center; }
+.app-card-icon { width: 48px; height: 48px; flex: none; border-radius: 10px; }
+.app-card-t { margin: 0 0 3px; font-family: var(--display); font-weight: var(--w-head); font-size: var(--step-1); line-height: 1.15; letter-spacing: -.012em; color: var(--navy); }
+.app-card-d { margin: 0; font-size: 1rem; line-height: 1.4; }
+.app-steps { list-style: none; counter-reset: step; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.app-steps li { counter-increment: step; display: flex; align-items: center; gap: 10px; font-family: var(--label); font-size: .9375rem; line-height: 1.3; }
+.app-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--navy); border-radius: 50%; font-size: .75rem; font-weight: 600; }
+.app-steps svg { width: 24px; height: 24px; flex: none; color: var(--navy); }
+.app-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; }
+.app-install { min-height: var(--tap); padding: 0 24px; border: 0; background: var(--navy); color: var(--white); font: 600 .9375rem/1 var(--label); transition: background .2s; }
+.app-install:hover { background: var(--red); }
+.app-later { min-height: var(--tap); padding: 0 6px; border: 0; background: none; color: var(--navy); font: 600 .9375rem/1 var(--label); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.app-later:hover { color: var(--red); }
+.app-install[hidden] + .app-later { margin-left: -6px; }   /* alone (the iPhone guide): line up with the text above */
+.app-wa { margin: 6px 0 0; border-top: 1px solid var(--line); }
+.app-wa a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); color: var(--grey); font: 400 .875rem/1.3 var(--label); text-decoration-color: var(--line); }
+.app-wa a:hover { color: var(--red); text-decoration-color: currentColor; }
+.app-wa svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- The offline page (src/pages/offline.astro) ---------- */
+.offline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 clamp(20px, 4vw, 32px); }
+.offline h2 { font-size: var(--step-2); margin: 1.6em 0 .4em; padding-top: 12px; border-top: 2px solid var(--navy); }
+.offline-list { list-style: none; margin: 0; padding: 0 !important; }
+.offline-list li { margin: 0; border-top: 1px solid var(--line); }
+.offline-list a { display: flex; align-items: center; min-height: var(--tap); padding-block: 6px; font-family: var(--display); font-size: var(--step-1); line-height: 1.2; text-decoration: none; }
+.offline-list a:hover { color: var(--red); }
+.offline-forget { margin-top: 2.4em; }
+.offline-forget button { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.offline-forget button:hover { color: var(--red); }
 
 /* ---------- Typographic covers (src/components/Cover.astro): words set large and whole, never cropped ---------- */
 .tc { position: relative; overflow: hidden; container-type: size; width: 100%; height: 100%; isolation: isolate; background: var(--navy); color: var(--white); }
@@ -504,6 +544,12 @@ body.menu-open { overflow: hidden; }
 .a-body ul, .a-body ol { padding-left: 1.2em; } .a-body li { margin-bottom: .45em; }
 .a-body img { margin-block: 1.6em; }
 .badge-tr { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
+/* The end of a story: a quiet line about the WhatsApp channel, then the share links. */
+.wa-line { max-width: var(--measure); margin: 28px auto 0; color: var(--grey); }
+.wa-line a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); text-decoration-color: var(--line); }
+.wa-line a:hover { color: var(--red); text-decoration-color: currentColor; }
+.wa-line svg { width: 18px; height: 18px; flex: none; }
+.wa-line + .share { margin-top: 4px; }
 .share { max-width: var(--measure); margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .share > span { margin-right: 8px; }
 .share a, .share button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--navy); background: none; text-decoration: none; transition: background .2s, color .2s; }
@@ -686,7 +732,7 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print { .mast-top, .mast-nav, .strip, .bar, .thumb, .overlay, .share, .back, .progress { display: none; } }
+@media print { .mast-top, .mast-nav, .strip, .bar, .thumb, .overlay, .share, .wa-line, .app-card, .back, .progress { display: none; } }
 
 /* ---------- Gallery (2 to 12 photos) ---------- */
 .gallery { margin-block: clamp(40px, 6vw, 72px); }

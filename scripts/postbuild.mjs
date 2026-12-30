@@ -39,3 +39,19 @@ const h2 = h.replace(/(Content-Security-Policy(?:-Report-Only)?: [^\n]*?script-s
 if (h2 === h && !h.includes([...hashes][0] ?? '')) { console.error('Could not write the script hashes into dist/_headers.'); process.exit(1); }
 writeFileSync(hp, h2);
 console.log(`Content-Security-Policy: ${hashes.size} inline script hashes.`);
+
+// Service worker (public/sw.js): name its caches after a short code made from the files that keep their name between builds
+// (scripts, icons, logos, manifest) plus the worker's own text. A deploy that only adds or edits stories leaves the code, and so
+// sw.js and every reader's saved files, unchanged. Files with a hash in their name (/_astro) never need this.
+import { relative } from 'node:path';
+const swPath = join('dist', 'sw.js');
+const swText = readFileSync(swPath, 'utf8');
+if (!swText.includes("'__BUILD__'")) { console.error('dist/sw.js has no __BUILD__ placeholder to fill in.'); process.exit(1); }
+const fixed = files.map((f) => ({ f, r: relative('dist', f).replace(/\\/g, '/') }))
+  .filter(({ r }) => /^(scripts|icons)\//.test(r) || /^brand\/[^/]+\.svg$/.test(r) || /^(favicon\.|apple-touch-icon|site\.webmanifest|icon-192|logo-512)/.test(r))
+  .sort((a, b) => (a.r < b.r ? -1 : 1));
+const sum = createHash('sha256').update(swText);
+for (const { f, r } of fixed) sum.update(r).update(readFileSync(f));
+const build = sum.digest('hex').slice(0, 10);
+writeFileSync(swPath, swText.replace("'__BUILD__'", `'${build}'`));
+console.log(`Service worker version ${build} (from ${fixed.length} files that keep their name).`);
