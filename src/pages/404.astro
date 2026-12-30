@@ -3,9 +3,8 @@
 // followed an old link can carry on reading. noindex.
 import Base from '../layouts/Base.astro';
 import StoryCard from '../components/StoryCard.astro';
-import { allArticles, liveSections, storyNumbers } from '../lib/articles';
+import { allArticles, liveSections } from '../lib/articles';
 const latest = (await allArticles()).slice(0, 4);
-const nums = await storyNumbers();
 const live = await liveSections();
 ---
 <Base title="Page not found" description="This page could not be found. Try the newest stories, a section, or a search of the magazine." path="/404/" noindex strip>
@@ -14,7 +13,7 @@ const live = await liveSections();
     <p class="nf-actions"><a class="btn-red cap" href="/">Front page</a><a class="btn-line cap" href="/search/">Search the magazine</a></p>
     <h2 class="sec-title sec-title--small">The newest stories</h2>
     <div class="sp-grid nf-grid">
-      {latest.map((a) => <StoryCard a={a} n={nums.get(a.id)} variant="tile" date sizes="(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px" />)}
+      {latest.map((a) => <StoryCard a={a} variant="tile" date sizes="(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px" />)}
     </div>
     {live.length > 0 && (
       <>

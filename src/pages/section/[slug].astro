@@ -3,19 +3,18 @@
 // (picture, kicker, headline, standfirst, date and read time). Newest first. The same cards as the front page (StoryCard.astro).
 import Base from '../../layouts/Base.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import { allArticles, storyNumbers } from '../../lib/articles';
+import { allArticles } from '../../lib/articles';
 import { SECTIONS, SITE } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
   return SECTIONS.map((s) => ({ params: { slug: s.slug }, props: { s, items: all.filter((a) => a.data.section === s.slug) } }));
 }
 const { s, items } = Astro.props;
-const nums = await storyNumbers();
 const [lead, ...rest] = items;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
   inLanguage: 'en-ZA', isPartOf: { '@id': SITE.url + '/#website' }, publisher: { '@id': SITE.url + '/#org' },
-  mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) },
+  mainEntity: { '@type': 'ItemList', itemListElement: items.map((a) => ({ '@type': 'ListItem', url: `${SITE.url}/articles/${a.id}/` })) },
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
@@ -34,11 +33,11 @@ const jsonLd = [{
     {lead ? (
       <>
         <div class="sp-lead">
-          <StoryCard a={lead} n={nums.get(lead.id)} variant="large" level={2} date eager sizes="(min-width: 1000px) 58vw, 100vw" />
+          <StoryCard a={lead} variant="large" level={2} date eager sizes="(min-width: 1000px) 58vw, 100vw" />
         </div>
         {rest.length > 0 && (
           <div class="sp-grid">
-            {rest.map((a) => <StoryCard a={a} n={nums.get(a.id)} variant="tile" level={2} date sizes="(min-width: 1000px) 30vw, (min-width: 701px) 46vw, 112px" />)}
+            {rest.map((a) => <StoryCard a={a} variant="tile" level={2} date sizes="(min-width: 1000px) 30vw, (min-width: 701px) 46vw, 112px" />)}
           </div>
         )}
       </>

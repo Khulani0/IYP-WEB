@@ -184,8 +184,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ov-body ul { list-style: none; margin: 0; padding: 0; }
 .toc li { border-top: 1px solid var(--line); }
 .toc li:last-child { border-bottom: 1px solid var(--line); }
-.toc a { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: baseline; gap: 12px; padding: 14px 0; text-decoration: none; }
-.toc .no { font-size: var(--step-2); color: var(--grey); }
+.toc a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 14px 0; text-decoration: none; }
 .toc .t { min-width: 0; font-family: var(--display); font-size: var(--step-3); font-weight: 600; line-height: 1; }
 .toc a:hover .t { font-style: italic; color: var(--red); }
 .toc .c { color: var(--grey); }
@@ -196,8 +195,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links a { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; font-family: var(--display); font-size: var(--step-1); }
 .links a:hover { color: var(--red); font-style: italic; }
 .links + h2 { margin-top: 32px !important; }
-.latest-links a { gap: 14px; padding-block: 6px; line-height: 1.2; }
-.latest-links .no { flex: none; width: 2rem; color: var(--grey); }
+.latest-links a { padding-block: 6px; line-height: 1.2; }
 body.menu-open { overflow: hidden; }
 
 /* ---------- Social ---------- */
@@ -220,17 +218,15 @@ body.menu-open { overflow: hidden; }
 .tc--frame { background: var(--white); color: var(--navy); border: 1px solid var(--navy); outline: 1px solid var(--navy); outline-offset: -8px; text-align: center; }
 .tc--frame .tc-in { justify-content: center; }
 .tc--frame .tc-sec { justify-content: center; }
-.tc--frame .tc-sec i { flex: 0 0 18px; }
+.tc--frame .tc-sec i { display: none; }
 .tc--frame .tc-h { margin: 0; font-style: italic; font-weight: 400; }
-/* grey: light grey, thick navy top rule, headline at the top, the number whole at the foot */
+/* grey: light grey, thick navy top rule, headline at the top */
 .tc--grey { background: var(--panel); color: var(--navy); border-top: max(6px, 2.4cqh) solid var(--navy); }
 .tc--grey .tc-h { margin-top: 0; }
-.tc-n { margin-top: auto; align-self: flex-end; font-family: var(--display); font-style: italic; font-weight: 400; font-size: min(26cqh, 30cqw); line-height: .8; color: var(--navy); opacity: .9; }
-/* split: navy strip with the number, white panel with the headline */
+/* split: a navy strip down the left edge, a white panel with the headline */
 .tc--split { background: var(--white); color: var(--navy); border: 1px solid var(--line); }
 .tc--split .tc-in { padding-left: calc(24cqw + 6cqw); }
-.tc-strip { position: absolute; inset: 0 auto 0 0; width: 24cqw; background: var(--navy); color: var(--white); display: grid; place-items: end center; padding-bottom: 6cqh; }
-.tc-strip-no { font-family: var(--display); font-style: italic; font-weight: 400; font-size: min(18cqw, 22cqh); line-height: .8; }
+.tc-strip { position: absolute; inset: 0 auto 0 0; width: 24cqw; background: var(--navy); }
 /* quote: opinion pieces */
 .tc--quote .tc-mark { font-family: var(--display); font-weight: 600; font-size: min(40cqh, 34cqw); line-height: .7; color: var(--red); margin-top: 2cqh; }
 .tc--quote .tc-h { font-style: italic; font-weight: 400; }
@@ -241,30 +237,30 @@ body.menu-open { overflow: hidden; }
 /* lead mode: the pull quote, italic, inside the banner at the top of an article */
 .tc--lead .tc-h { font-style: italic; font-weight: 400; margin-block: auto; max-width: 30ch; font-size: clamp(1.1rem, 4.6cqw, 2.6rem); line-height: 1.15; }
 .tc--lead.tc--frame .tc-h { margin-inline: auto; }
-/* bare: only the number, behind a headline */
-.tc--bare { padding: 7cqh 7cqw; }
+/* bare: a plain dotted field behind a headline */
 .tc--bare::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .18; background: radial-gradient(circle, currentColor 1.1px, transparent 1.5px) 0 0 / 9px 9px; mask-image: linear-gradient(120deg, transparent 30%, #000 85%); }
-.tc-bare-no { position: absolute; right: 6cqw; top: 14cqh; font-family: var(--display); font-style: italic; font-weight: 400; font-size: min(60cqh, 50cqw); line-height: .9; opacity: .35; }
-/* Thumbnails: in a box under 170 px wide the words and the label step aside and the story number, big and whole, stands for the story. */
-.tc-tn { display: none; font-family: var(--display); font-style: italic; font-weight: 400; font-size: min(60cqh, calc(150cqw / var(--d, 2))); line-height: .8; letter-spacing: -.02em; }
-/* Quiet covers (story cards, where the headline is printed beside the picture): the label and a big story number, no words. */
-.tc--quiet .tc-n, .tc--quiet .tc-strip-no { display: none; }
-.tc--quiet .tc-tn { display: block; margin-top: auto; }
-.tc--quiet.tc--grey .tc-tn { align-self: flex-end; }
-.tc--quiet.tc--frame .tc-tn { margin-top: 0; }
+/* The IYP mark: the logo letters (public/brand/iyp-letters.svg) over the red bar. It stands in for the words on a quiet cover and for the whole picture on a thumbnail. */
+.tc-iyp { display: none; position: relative; flex: none; width: min(34cqw, 48cqh); aspect-ratio: 330 / 210; }
+.tc-iyp::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 67.6%; background: currentColor; -webkit-mask: url(/brand/iyp-letters.svg) 0 0 / 100% 100% no-repeat; mask: url(/brand/iyp-letters.svg) 0 0 / 100% 100% no-repeat; }
+.tc-iyp::after { content: ''; position: absolute; inset: auto 0 0 0; height: 16.2%; background: var(--red); }
+/* Quiet covers (story cards, where the headline is printed beside the picture): the section label and the IYP mark, no words. */
+.tc--quiet .tc-iyp { display: block; margin-top: auto; }
+.tc--quiet .tc-rule { display: none; }
+.tc--quiet.tc--grey .tc-iyp { align-self: flex-end; }
+.tc--quiet.tc--frame .tc-iyp { margin: 0; align-self: center; }
 .tc--quiet.tc--split .tc-in { padding-left: calc(24cqw + 8cqw); }
 .tc--quiet.tc--ledger .tc-in { padding-left: 22cqw; }
-.tc--quiet.tc--quote .tc-tn { display: none; }
 .tc--quiet.tc--quote .tc-mark { font-size: min(70cqh, 56cqw); margin-top: 0; }
+/* Thumbnails: in a box under 170 px wide the label steps aside and the IYP mark, whole, stands for the story. */
 @container (max-width: 170px) {
-  .tc-sec, .tc-h, .tc-n, .tc-strip-no { display: none; }
-  .tc-tn { display: block; margin-top: auto; }
+  .tc-sec, .tc-h { display: none; }
   .tc-in { padding: 9cqh 9cqw; }
-  .tc--grey .tc-tn { align-self: flex-end; }
-  .tc--frame .tc-tn { margin-top: 0; }
+  .tc-iyp { display: block; width: min(64cqw, 84cqh); margin-top: auto; }
+  .tc-rule { display: none; }
+  .tc--grey .tc-iyp { align-self: flex-end; }
+  .tc--frame .tc-iyp { margin: 0; align-self: center; }
   .tc--ledger .tc-in { padding-left: 22cqw; }
   .tc--split .tc-in { padding-left: calc(24cqw + 8cqw); }
-  .tc--quote .tc-tn { display: none; }
   .tc--quote .tc-mark { font-size: min(95cqh, 80cqw); margin: 0; }
 }
 
@@ -323,13 +319,16 @@ body.menu-open { overflow: hidden; }
 .sc-meta { margin: 10px 0 0; }
 .sc-credit { margin: 8px 0 0; }
 .sc-credit .photo-credit { font-size: var(--step--1); }
-/* tile: kicker, headline and read time on the left, a square picture on the right. From 701 px the picture goes on top. */
-.sc--tile { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: 'body media'; gap: 0 16px; align-items: start; padding-block: 16px; border-top: 1px solid var(--line); }
-.sc--tile .sc-media { grid-area: media; aspect-ratio: 1; }
-.sc--tile .sc-body { grid-area: body; }
-.sc--tile .sc-h { font-size: var(--step-1); line-height: 1.18; }
-.sc--tile .sc-dek { display: none; }
-.sc--tile .sc-meta { margin-top: 8px; }
+/* tile: kicker, headline and read time on the left, a square picture on the right. From 701 px the picture goes on top.
+   row: the same at every width with a smaller picture, and no rule of its own (the Editor's picks list draws the thin rules). */
+.sc--tile, .sc--row { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: 'body media'; gap: 0 16px; align-items: start; padding-block: 16px; }
+.sc--tile { border-top: 1px solid var(--line); }
+.sc--row { grid-template-columns: minmax(0, 1fr) 88px; }
+.sc--tile .sc-media, .sc--row .sc-media { grid-area: media; aspect-ratio: 1; }
+.sc--tile .sc-body, .sc--row .sc-body { grid-area: body; }
+.sc--tile .sc-h, .sc--row .sc-h { font-size: var(--step-1); line-height: 1.18; }
+.sc--tile .sc-dek, .sc--row .sc-dek { display: none; }
+.sc--tile .sc-meta, .sc--row .sc-meta { margin-top: 8px; }
 /* large: the first story of a section. On phones the picture runs edge to edge. */
 .sc--large { padding-bottom: 20px; }
 .sc--large .sc-media { aspect-ratio: 3 / 2; margin-inline: calc(var(--gutter) * -1); }
@@ -377,14 +376,9 @@ body.menu-open { overflow: hidden; }
 .sec-more { margin: 18px 0 0; }
 .sec-more .btn-line { width: 100%; gap: 10px; }
 .picks { padding-bottom: clamp(32px, 5vw, 64px); }
-.picks-list { list-style: none; margin: 0; padding: 0; counter-reset: pk; }
-.picks-list li { counter-increment: pk; border-top: 1px solid var(--line); }
+.picks-list { list-style: none; margin: 0; padding: 0; }
+.picks-list li { border-top: 1px solid var(--line); }
 .picks-list li:first-child { border-top: 0; }
-.picks-list a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 16px 0; text-decoration: none; }
-.pk-n::before { content: counter(pk); display: block; font-family: var(--display); font-weight: 700; font-size: 3.25rem; line-height: .86; letter-spacing: -.03em; color: var(--red); font-variant-numeric: lining-nums proportional-nums; }
-.pk-t { display: grid; gap: 5px; }
-.pk-h { font-family: var(--display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; letter-spacing: -.005em; }
-.picks-list a:hover .pk-h { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
 @media (min-width: 701px) {
   .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-top: 14px; }
   .sec-grid > .sc--large { grid-column: 1 / -1; }
@@ -414,11 +408,6 @@ body.menu-open { overflow: hidden; }
   .brief-list li { border-top: 0; padding-inline: 24px; border-left: 1px solid var(--line); }
   .brief-list li:first-child { padding-left: 0; border-left: 0; }
   .brief-list li:last-child { padding-right: 0; }
-  .picks-list { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
-  .picks-list li { border-top: 0; padding-inline: 24px; border-left: 1px solid var(--line); }
-  .picks-list li:first-child { padding-left: 0; border-left: 0; }
-  .picks-list li:last-child { padding-right: 0; }
-  .picks-list a { grid-template-columns: 1fr; gap: 12px 0; padding-block: 18px; }
 }
 
 /* ---------- Section page ---------- */
@@ -1123,9 +1112,6 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 @media (min-width: 600px) and (max-width: 959px) { .steps { grid-template-columns: repeat(2, 1fr); column-gap: 26px; } }
 .f-hero:not(.navy-compact) .f-band { padding-top: 96px; }
 .f-hero:not(.navy-compact) .f-copy h1 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 6rem); }
-/* Compact headers without a photo: the designed cover behind keeps only its dot pattern; its section
-   label and big story number would sit on top of the headline in a short band. */
-.navy-compact .tc--bare .tc-sec, .navy-compact .tc--bare .tc-bare-no { display: none; }
 .feed-url { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; background: var(--panel); padding: .3em .55em; color: var(--navy); }
 /* Visual story: only the story screens snap. A snap point on the title pulled the page down on load
    and hid the masthead (and its Contents button) above the screen. */

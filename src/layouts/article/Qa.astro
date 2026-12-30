@@ -4,7 +4,7 @@ import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow, insertQuestions } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 for (const x of d.qa) if (!(a.body ?? '').includes(x.q)) throw new Error(`Q&A question "${x.q}" in "${a.id}" is not in the story word for word.`);
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side', ornaments: false });
@@ -18,7 +18,7 @@ const rest = insertQuestions(cut > 0 ? items.slice(cut) : items, d.qa);
   <h1>{d.title}</h1>
   <Byline d={d} mins={mins} />
 </header>
-<div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>
+<div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>
 <div class="wrap qa" data-pagefind-body>
   {intro.length > 0 && <div class="qa-intro"><p class="cap kicker">In short</p><p class="qa-dek">{d.dek}</p><Flow items={intro} index={false} {a} class="qa-intro-body" /></div>}
   <Flow items={rest} index={false} {a} />

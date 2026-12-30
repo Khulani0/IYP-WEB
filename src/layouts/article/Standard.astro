@@ -5,7 +5,7 @@ import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import Margin from './Margin.astro';
 import { buildFlow } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
 ---
@@ -16,7 +16,7 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
   <Byline d={d} mins={mins} />
 </header>
 <div class="wrap">
-  <div class="lead-wrap"><Lead a={a} n={n} /></div>
+  <div class="lead-wrap"><Lead a={a} /></div>
   <div class="a-grid">
     <Margin d={d} sec={sec} mins={mins} />
     <Flow {items} {a} class="roomy" />

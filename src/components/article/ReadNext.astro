@@ -2,19 +2,17 @@
 // "Read next": up to 3 stories at the end of every story, shown as the same picture cards as the front page and the
 // section pages. The newest from the same section come first, then the newest from anywhere.
 import StoryCard from '../StoryCard.astro';
-import { storyNumbers } from '../../lib/articles';
 interface Props { a: any; all: any[]; }
 const { a, all } = Astro.props;
 const same = all.filter((x) => x.id !== a.id && x.data.section === a.data.section);
 const rest = all.filter((x) => x.id !== a.id && !same.includes(x));
 const next = [...same, ...rest].slice(0, 3);
-const nums = await storyNumbers();
 ---
 {next.length > 0 && (
   <section class="rn wrap" aria-labelledby="rn-h">
     <h2 id="rn-h" class="sec-title sec-title--small">Read next</h2>
     <div class="rn-grid">
-      {next.map((x) => <StoryCard a={x} n={nums.get(x.id)} variant="tile" date sizes="(min-width: 701px) 30vw, 112px" />)}
+      {next.map((x) => <StoryCard a={x} variant="tile" date sizes="(min-width: 701px) 30vw, 112px" />)}
     </div>
   </section>
 )}

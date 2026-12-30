@@ -9,6 +9,7 @@ const { path, home = false, strip = false } = Astro.props;
 const all = await allArticles();
 const live = await liveSections();
 const count = (slug: string) => all.filter((a) => a.data.section === slug).length;
+const stories = (slug: string) => `${count(slug)} ${count(slug) === 1 ? 'story' : 'stories'}`;
 const nav = [...live.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })), ...NAV_PAGES];
 const icon = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
@@ -76,11 +77,11 @@ const icon = {
       </form>
       <h2>Sections</h2>
       <ul class="toc">
-        {live.map((s, i) => <li><a href={`/section/${s.slug}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{s.name}</span><span class="c cap">{count(s.slug)} stories</span></a></li>)}
+        {live.map((s) => <li><a href={`/section/${s.slug}/`}><span class="t">{s.name}</span><span class="c cap">{stories(s.slug)}</span></a></li>)}
       </ul>
       <h2 style="margin-top:40px">Latest stories</h2>
       <ul class="links latest-links">
-        {all.slice(0, 5).map((x, i) => <li><a href={`/articles/${x.id}/`}><span class="no">{all.length - i}</span>{x.data.title}</a></li>)}
+        {all.slice(0, 5).map((x) => <li><a href={`/articles/${x.id}/`}>{x.data.title}</a></li>)}
       </ul>
     </div>
     <div>

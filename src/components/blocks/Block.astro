@@ -5,17 +5,15 @@ import Photo from '../Photo.astro';
 import Shot from '../Shot.astro';
 import StoryCard from '../StoryCard.astro';
 import Credit from '../Credit.astro';
-import { allArticles, storyNumbers } from '../../lib/articles';
+import { allArticles } from '../../lib/articles';
 interface Props { b: any; a?: any; }
 const { b, a } = Astro.props;
 const lines = (s = '') => s.split(/\n+/).map((x) => x.trim()).filter(Boolean);
 const initials = (s = '') => s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const CALL = { note: 'Note', 'did-you-know': 'Did you know?', warning: 'Take care' } as Record<string, string>;
 let related: any[] = [];
-let nums: Map<string, number> | undefined;
 if (b.type === 'related') {
   const all = await allArticles();
-  nums = await storyNumbers();
   const want = (b.stories ?? []).map((s: string) => s.split('/').pop()!.replace(/\.md$/, ''));
   related = want.length
     ? want.map((id: string) => all.find((x) => x.id === id)).filter(Boolean)
@@ -113,6 +111,6 @@ if (b.type === 'related') {
 {b.type === 'related' && related.length > 0 && (
   <section class="blk blk-rel" aria-label={b.title}>
     <p class="cap kicker">{b.title}</p>
-    <div class="blk-rel-row">{related.map((r) => <StoryCard a={r} n={nums?.get(r.id)} variant="tile" sizes="(min-width: 701px) 28vw, 112px" />)}</div>
+    <div class="blk-rel-row">{related.map((r) => <StoryCard a={r} variant="tile" sizes="(min-width: 701px) 28vw, 112px" />)}</div>
   </section>
 )}

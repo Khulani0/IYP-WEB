@@ -4,7 +4,7 @@ import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side' });
 const toc = items.filter((x: any) => x.kind === 'html' && x.h?.level === 2 && x.h.id).map((x: any) => ({ slug: x.h.id, text: x.h.text }));
@@ -15,7 +15,7 @@ const toc = items.filter((x: any) => x.kind === 'html' && x.h?.level === 2 && x.
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
-<div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>
+<div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>
 <div class="wrap e-grid">
   <aside class="e-side" aria-label="Key points">
     {d.keypoints.length > 0 && (

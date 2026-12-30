@@ -1,9 +1,9 @@
 # Design direction: The Magazine
 
 ## The concept
-Independent Youth Press should feel like a school magazine you could hold, not a news app. The website borrows the parts of a printed magazine that help a reader: a nameplate across the top, a cover story that is an event, picture cards for the latest stories, numbered stories, running heads and a back page. There are no issues or editions: the front page simply leads with the editor's chosen cover story (or the newest one) and the latest stories follow.
+Independent Youth Press should feel like a school magazine you could hold, not a news app. The website borrows the parts of a printed magazine that help a reader: a nameplate across the top, a cover story that is an event, picture cards for the latest stories, running heads and a back page. There are no issues or editions: the front page simply leads with the editor's chosen cover story (or the newest one) and the latest stories follow.
 
-It is built on typography and real South African photographs, never decoration. Stories without a suitable photograph get a typographic cover (the story number set large, the way a magazine sets a numeral on a section opener). Nothing is invented and nothing looks generated.
+It is built on typography and real South African photographs, never decoration. Stories without a suitable photograph get a typographic cover (the section label and the IYP mark, in one of six designs). Nothing is invented and nothing looks generated. Stories are never numbered: no "No. 7" labels, no counters, no numbered lists of stories. Stories are ordered by date and nothing else.
 
 ## Colour: three colours, used with intent
 | Role | Colour | Why |
@@ -31,7 +31,7 @@ The scale is fluid (`clamp`) and lives in the `--step-*`, `--h1`, `--dek` and `-
 - **Fallback:** the original PNG logo stays in `public/brand/` as a fallback.
 
 ## What I took from each reference (and did not copy)
-- **HBR:** grid discipline, serif headlines over a clean meta line, numbered "popular" lists. These became the contents page.
+- **HBR:** grid discipline, serif headlines over a clean meta line, plain "popular" lists. These became the contents page, without the numbers.
 - **Kinfolk:** pacing and whitespace, one idea per screen, a centred feature headline, and a full-screen menu with its own header.
 - **Rolling Stone:** the cover line as an event, headlines at poster scale, red kickers, density with order in the index.
 - **Vogue:** the typographic nameplate as identity, fine tracked credits, quiet black-and-white elegance.
@@ -50,12 +50,12 @@ The scale is fluid (`clamp`) and lives in the `--step-*`, `--h1`, `--dek` and `-
 - Everything that moves stops for readers who ask their device for reduced motion.
 
 ## The front page (Stage 1, December 2026)
-Built phone first, in this order: the masthead, a swipeable strip of section links (phones only; from 760 px the masthead has its own bar), the cover story with a large picture above a large serif headline, "In brief" (headlines only), one block of picture cards per live section, "Editor's picks" (numbered, large red numerals), how a story reaches you, and the calls to action. One card system (`StoryCard.astro`) serves the front page, the section pages and the list of all stories: a red kicker, a serif headline, a standfirst on larger cards, a read time, and a picture. A story without a photograph shows its designed cover (`Cover.astro`); in a box under 170 px wide the cover shows the story number instead of words. Card pictures are decorative (empty alt text) because the headline beside them names the story.
+Built phone first, in this order: the masthead, a swipeable strip of section links (phones only; from 760 px the masthead has its own bar), the cover story with a large picture above a large serif headline, "In brief" (headlines only), one block of picture cards per live section, "Editor's picks" (a plain list with a thin rule between items and a small picture), how a story reaches you, and the calls to action. One card system (`StoryCard.astro`) serves the front page, the section pages and the list of all stories: a red kicker, a serif headline, a standfirst on larger cards, a read time, and a picture. A story without a photograph shows its designed cover (`Cover.astro`); in a box under 170 px wide the cover shows the IYP mark instead of words. Card pictures are decorative (empty alt text) because the headline beside them names the story.
 
 ### Section pages and story lists (Stage 1, December 2026)
 A section page opens with the section name, a one-line description and a story count, then one large card for the newest story and a grid of picture cards for the rest (one column of small thumbnails on a phone, two columns from 701 px, three from 1000 px). The 404 page and the "Read next" row at the end of every story use the same cards, so there is no second style of story list. The site has no archive or tag page. The menu overlay's "Latest stories" and the HTML sitemap stay plain text lists on purpose: they are for finding a page fast, not for browsing.
 
-On a story card the designed cover (a story with no photograph) keeps its section label and its story number but prints no words, because the headline is already on the card. The cover story at the top of the front page is the one place a cover carries words: it shows the pull quote.
+On a story card the designed cover (a story with no photograph) keeps its section label and carries the IYP mark but prints no words, because the headline is already on the card. The cover story at the top of the front page is the one place a cover carries words: it shows the pull quote.
 
 ## Photographs
 Only real photographs taken in South Africa, from Wikimedia Commons (CC0, CC BY, CC BY-SA), each checked on its source page for place and licence, labelled "Illustration" and credited under the photo and on /photo-credits/. Never identifiable children, never anything that could look like IYP learners, tutors, schools or events, and no brand-led images. See photos/SOURCES.json for the record of every file.

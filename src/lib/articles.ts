@@ -42,16 +42,10 @@ export async function liveSections() {
   return SECTIONS.filter((s) => all.filter((a) => a.data.section === s.slug).length >= MIN_SECTION_STORIES);
 }
 
-/** Story numbers: each published story gets a permanent ordinal in publication order (oldest is No. 1). */
 /** The cover story: the newest story the editor ticked as cover story, otherwise the newest story. */
 export async function coverStory(): Promise<Article | undefined> {
   const all = await allArticles();
   return all.find((a) => a.data.coverStory) ?? all[0];
-}
-export async function storyNumbers(): Promise<Map<string, number>> {
-  const all = await allArticles();
-  const asc = [...all].reverse();
-  return new Map(asc.map((a, i) => [a.id, i + 1]));
 }
 export const fmtShort = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' });

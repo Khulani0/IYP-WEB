@@ -7,7 +7,7 @@ import Photo from '../../components/Photo.astro';
 import Cover from '../../components/Cover.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow, insertQuestions } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 for (const x of d.qa) if (!(a.body ?? '').includes(x.q)) throw new Error(`Interview question "${x.q}" in "${a.id}" is not in the story word for word.`);
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side', ornaments: false });
@@ -16,7 +16,7 @@ const flow = insertQuestions(items, d.qa);
 <header class="pf-head wrap">
   <div class="pf-face">
     {d.photo ? <Photo pic={d.photo} shape="tall" sizes="(min-width: 900px) 40vw, 100vw" eager class="pf-img" />
-      : <div class="pf-img"><Cover slug={a.id} n={n} section={d.section} design="frame" mode="lead" quote={d.pullquote ?? d.dek} /></div>}
+      : <div class="pf-img"><Cover slug={a.id} section={d.section} design="frame" mode="lead" quote={d.pullquote ?? d.dek} /></div>}
   </div>
   <div class="pf-copy">
     <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">{d.qa.length ? 'Interview' : 'Profile'}</span></p>

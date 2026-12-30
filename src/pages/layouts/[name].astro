@@ -16,6 +16,6 @@ const sec = sectionBySlug('inside-iyp');
 <Base title={`${LAYOUT_INFO[l].name} layout sample`} description={`How the ${LAYOUT_INFO[l].name} layout looks${photo ? ' with a photo' : ' with text only'}.`} path={`/layouts/${l}${photo ? '-photo' : ''}/`} noindex progress>
   <p class="sample-bar cap wrap"><a href="/layouts/">All layouts</a><span>Sample: {LAYOUT_INFO[l].name}, {photo ? 'with a photo' : 'text only'}</span><a href={`/layouts/${l}${photo ? '' : '-photo'}/`}>{photo ? 'See it with text only' : 'See it with a photo'} →</a></p>
   <article data-article class={`layout-${l}`}>
-    <L {a} n={7} {sec} mins={3} />
+    <L {a} {sec} mins={3} />
   </article>
 </Base>

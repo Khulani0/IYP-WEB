@@ -5,7 +5,7 @@ import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow, splitParts } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: false });
 const { intro, parts, outro } = splitParts(items, d);
@@ -16,7 +16,7 @@ const { intro, parts, outro } = splitParts(items, d);
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
-<div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} /></div></div>
+<div class="wrap"><div class="lead-wrap"><Lead a={a} /></div></div>
 <div class={`wrap lr-grid ${parts.length > 1 ? 'lr-grid--toc' : ''}`}>
   {parts.length > 1 && (
     <details class="lr-toc" id="lr-toc" open>

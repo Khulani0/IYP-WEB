@@ -5,7 +5,7 @@ import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow, splitParts } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: false, ornaments: false });
 let { intro, parts, outro } = splitParts(items, d);
@@ -21,7 +21,7 @@ if (!parts.length) {
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
-{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} n={n} cls="a-art a-art--short" /></div></div>}
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>}
 <div class="wrap lg-wrap" data-pagefind-body>
   {intro.length > 0 && <Flow items={intro} index={false} {a} class="lg-intro" />}
   <ol class="lg-cards">

@@ -8,7 +8,7 @@ import Credit from '../../components/Credit.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow, splitParts } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: false, ornaments: false, lede: false });
 let { intro, parts, outro } = splitParts(items, d);
@@ -21,7 +21,7 @@ const tones = ['light', 'grey']; // navy is kept for the compact headers, the fo
 ---
 <header class={`vs-title dark${d.photo ? '' : ' navy-compact'}`}>
   <div class="vs-bg" aria-hidden="true">
-    {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} n={n} section={d.section} mode="bare" />}
+    {d.photo ? <Shot pic={d.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager /> : <Cover slug={a.id} section={d.section} mode="bare" />}
   </div>
   <div class="vs-title-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Visual story</span></p>

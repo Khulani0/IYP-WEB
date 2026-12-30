@@ -4,7 +4,7 @@ import Byline from '../../components/article/Byline.astro';
 import Lead from '../../components/article/Lead.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow } from '../../lib/flow';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items, paras } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: false });
 const pics = d.pics ?? [];
@@ -21,5 +21,5 @@ for (const it of items) {
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
-<div class="pe-lead"><Lead a={a} n={n} cls="pe-hero" sizes="100vw" shape="banner" mobile="hero" /></div>
+<div class="pe-lead"><Lead a={a} cls="pe-hero" sizes="100vw" shape="banner" mobile="hero" /></div>
 <div class="wrap pe-flow"><Flow items={flow} {a} class="roomy" /></div>

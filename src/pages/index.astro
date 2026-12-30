@@ -3,11 +3,10 @@
 // how a story reaches you, and the calls to action. What shows where is decided in frontPage() (src/lib/articles.ts).
 import Base from '../layouts/Base.astro';
 import StoryCard from '../components/StoryCard.astro';
-import { frontPage, kickerFor, readLabel, storyNumbers } from '../lib/articles';
+import { frontPage } from '../lib/articles';
 import { SITE } from '../data/site';
 
 const { lead, brief, picks, blocks } = await frontPage();
-const nums = await storyNumbers();
 const steps = [
   ['Pitch', 'A learner proposes a question that published documents can answer.'],
   ['Report', 'Research comes only from published documents. Learners never interview or contact anyone.'],
@@ -22,7 +21,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   {lead && (
     <section class="top" aria-label="Top story">
       <div class="wrap">
-        <StoryCard a={lead} variant="lead" level={2} n={nums.get(lead.id)} eager />
+        <StoryCard a={lead} variant="lead" level={2} eager />
         <p class="top-note cap credit">So far every story is written by the IYP team. Learner stories begin with our writing competition.</p>
       </div>
     </section>
@@ -44,7 +43,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       <div class="wrap">
         <h2 class="sec-title" id={`sec-${s.slug}`}><a href={`/section/${s.slug}/`}>{s.name}<span class="sec-arrow" aria-hidden="true">→</span></a></h2>
         <div class="sec-grid" data-n={items.length}>
-          {items.map((a, i) => <StoryCard a={a} n={nums.get(a.id)} variant={i === 0 ? 'large' : 'tile'} />)}
+          {items.map((a, i) => <StoryCard a={a} variant={i === 0 ? 'large' : 'tile'} />)}
         </div>
         <p class="sec-more"><a class="btn-line cap" href={`/section/${s.slug}/`}><span>More stories in {s.name}</span><span aria-hidden="true">→</span></a></p>
       </div>
@@ -55,14 +54,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
     <section class="picks" aria-labelledby="picks-h">
       <div class="wrap">
         <h2 class="sec-title sec-title--small" id="picks-h">Editor’s picks</h2>
-        <ol class="picks-list">
-          {picks.map((a) => (
-            <li><a href={`/articles/${a.id}/`}>
-              <span class="pk-n" aria-hidden="true"></span>
-              <span class="pk-t"><span class="cap kicker">{kickerFor(a)}</span><span class="pk-h">{a.data.title}</span><span class="cap credit">{readLabel(a)}</span></span>
-            </a></li>
-          ))}
-        </ol>
+        <ul class="picks-list">
+          {picks.map((a) => <li><StoryCard a={a} variant="row" /></li>)}
+        </ul>
       </div>
     </section>
   )}

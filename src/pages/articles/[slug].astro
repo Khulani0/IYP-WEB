@@ -5,7 +5,7 @@ import { LAYOUT_COMPONENTS } from '../../layouts/article';
 import Share from '../../components/article/Share.astro';
 import Gallery from '../../components/article/Gallery.astro';
 import ReadNext from '../../components/article/ReadNext.astro';
-import { allArticles, readMinutes, storyNumbers } from '../../lib/articles';
+import { allArticles, readMinutes } from '../../lib/articles';
 import { SITE, sectionBySlug } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
@@ -18,8 +18,6 @@ if (d.pullquote && !(a.body ?? '').includes(d.pullquote)) throw new Error(`Pull 
 const { Content, headings } = await render(a);
 const sec = sectionBySlug(d.section);
 const all = await allArticles();
-const nums = await storyNumbers();
-const n = nums.get(a.id);
 const url = `${SITE.url}/articles/${a.id}/`;
 const title = d.seoTitle ?? d.title;
 const desc = d.seoDescription ?? d.dek;
@@ -50,7 +48,7 @@ const L = LAYOUT_COMPONENTS[d.layout as keyof typeof LAYOUT_COMPONENTS];
 ---
 <Base title={title} description={desc} path={`/articles/${a.id}/`} type="article" {image} publishDate={d.publishDate} updatedDate={d.updatedDate} section={sec.name} {jsonLd} progress>
   <article data-article class={`layout-${d.layout}`}>
-    <L {a} {n} {sec} {mins} {Content} {headings} />
+    <L {a} {sec} {mins} {Content} {headings} />
     {!['photo-essay', 'visual-story'].includes(d.layout) && <Gallery d={d} />}
     <Share title={d.title} {url} />
   </article>

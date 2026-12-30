@@ -20,10 +20,9 @@ blocks.forEach((b: any) => {
 <Base title="Layouts and blocks" description="Every article layout and every block, with sample text." path="/layouts/" noindex>
   <header class="s-open wrap"><p class="cap kicker" style="margin:0">For editors</p><h1>Layouts and blocks</h1><p class="blurb">Every layout works with text only and with a photo. Open each one both ways. The blocks below can be placed anywhere in any story.</p></header>
   <section class="wrap lib-grid" aria-label="Layouts">
-    {LAYOUTS.map((l, i) => (
+    {LAYOUTS.map((l) => (
       <div class="lib-card">
-        <a class="lib-art" href={`/layouts/${l}/`} tabindex="-1" aria-hidden="true"><Cover slug={l} n={i + 1} section="inside-iyp" layout={l} title={LAYOUT_INFO[l].name} /></a>
-        <p class="cap credit">{String(i + 1).padStart(2, '0')}</p>
+        <a class="lib-art" href={`/layouts/${l}/`} tabindex="-1" aria-hidden="true"><Cover slug={l} section="inside-iyp" layout={l} title={LAYOUT_INFO[l].name} /></a>
         <h2><a href={`/layouts/${l}/`}>{LAYOUT_INFO[l].name}</a></h2>
         <p>{LAYOUT_INFO[l].use}</p>
         <p class="credit lib-needs">Needs: {LAYOUT_INFO[l].needs}</p>

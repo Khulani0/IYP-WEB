@@ -8,7 +8,7 @@ import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
 import { buildFlow } from '../../lib/flow';
 import Credit from '../../components/Credit.astro';
-const { a, n, sec, mins } = Astro.props;
+const { a, sec, mins } = Astro.props;
 const d = a.data;
 const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
 ---
@@ -16,7 +16,7 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
   <div class="f-media">
     {d.photo
       ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
-      : <Cover slug={a.id} n={n} section={d.section} mode="bare" />}
+      : <Cover slug={a.id} section={d.section} mode="bare" />}
   </div>
   <div class="f-band"><div class="f-copy wrap">
     <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
