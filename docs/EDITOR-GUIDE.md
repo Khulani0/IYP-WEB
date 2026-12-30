@@ -115,8 +115,8 @@ A photo is optional. When a story has one, the page changes a little: the headli
 Before you choose any photo, check it once more: no readable brand or company names, no school names (on a sign, a gate, a uniform or a bag) and no child who can be recognised.
 
 ### A story without a photo
-That is fine. The website gives it a designed cover instead, in one of six designs. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.
-On a story card (front page, section pages, "Read next") that designed cover shows the section and the IYP mark, so the headline is not printed twice. Stories are not numbered anywhere on the site.
+That is fine. The website gives it a drawn cover instead, in one of twelve designs. No two stories without a photograph share a design until all twelve are in use, and adding a photograph later replaces the cover. The whole set is at /layouts/covers/. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.
+On a story card (front page, section pages, "Read next") that drawn cover has no words, so the headline is not printed twice. Stories are not numbered anywhere on the site.
 
 ### The front page picks its own stories
 Nothing is arranged by hand. From top to bottom the front page shows the **cover story** (tick "Make this the front-page cover story" on one story; with none ticked, the newest story leads), **In brief** (the next four newest stories, headlines only), a block of picture cards for each section, newest first, and **Editor's picks**. To choose the picks, tick "Show in Editor's picks on the front page" on up to four stories. With none ticked, the picks are the next newest stories. Every card shows the story's photo, or its designed cover if it has none.

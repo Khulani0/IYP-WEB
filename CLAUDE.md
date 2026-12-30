@@ -10,7 +10,7 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 - No outside company or organisation names in copy unless they have agreed to be named.
 - No story numbers anywhere: no "No. 7" labels, no counters, no numbered lists of stories. Stories are ordered by date only. Numbers that are content (steps, chapters, dates, read times, statistics) stay.
 - No em-dashes in site copy. Plain, human English. No invented statistics or quotes.
-- No AI-written learner stories. Real photographs where possible; the generative cover art (`src/components/Cover.astro`) is the fallback.
+- No AI-written learner stories. Real photographs where possible; a story without one gets a drawn cover (`src/components/Cover.astro`; the art is in `src/lib/cover-art.ts`, and `src/lib/covers.ts` gives every story its own design). Red is only ever a small accent on a cover.
 - Do not publish the PBO reference number until confirmed against a SARS letter.
 
 ## Structure

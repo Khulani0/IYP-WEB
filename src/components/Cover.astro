@@ -1,15 +1,13 @@
 ---
-// Typographic cover, used when a story has no photograph. Navy, white and light grey only. Stories are never numbered.
-// Every design sets words large and whole: nothing is cropped and no frame is left empty.
-//   mode "card"  the headline, for story cards (default)
+// The cover for a story that has no photograph. Navy, red, white and light grey only. Stories are never numbered.
+//   quiet        a story card, where the headline is printed right beside the picture: drawn art, no words (src/lib/cover-art.ts).
+//                Every story gets its own design, never one another story has (src/lib/covers.ts), drawn for a wide box and a square one.
+//   mode "card"  the headline set large and whole (the pattern library). Six designs: navy, frame, grey, split, quote, ledger.
 //   mode "lead"  the pull quote (or the standfirst) for the top of an article or the cover story, where the headline is already shown beside it
 //   mode "bare"  a plain dotted field, for behind a headline (feature and visual story without a photograph)
-//   quiet        for a story card, where the headline is printed right beside the picture: the cover keeps its section label
-//                and carries the IYP mark instead of words, so the headline is never read twice
-// In a small box (a thumbnail, under 170 px wide) the label steps aside and the IYP mark stands for the story.
-// Six card designs: navy, frame, grey, split, quote (opinion pieces) and ledger (explainers, Q&As, lists, timelines).
-// The layout picks first; other stories are spread across navy, frame, grey and split by story, so a story keeps its cover.
 import { sectionBySlug } from '../data/site';
+import { coverArt } from '../lib/covers';
+import CoverArt from './CoverArt.astro';
 type Design = 'navy' | 'frame' | 'grey' | 'split' | 'quote' | 'ledger';
 interface Props {
   slug: string; section: string; layout?: string; title?: string; quote?: string;
@@ -25,21 +23,23 @@ const byLayout: Record<string, Design> = {
 const spread: Design[] = ['navy', 'frame', 'grey', 'split'];
 const design: Design = Astro.props.design ?? byLayout[layout ?? ''] ?? spread[(h >>> 3) % spread.length];
 const name = sectionBySlug(section)?.name ?? '';
+const art = quiet && mode === 'card' ? await coverArt(slug, section) : undefined;
 // Size the words to the box: longer text gets a smaller size, so it always fits whole.
 const words = mode === 'lead' ? (quote ?? '') : title;
 const len = Math.max(12, words.length);
 const k = { navy: 1, frame: .8, grey: .95, split: .82, quote: .9, ledger: .9 }[design] * (mode === 'lead' ? .8 : 1);
 const fs = `min(${((86 * k) / Math.sqrt(len)).toFixed(2)}cqw, ${((64 * k) / Math.sqrt(len)).toFixed(2)}cqh)`;
 ---
-{mode === 'bare' ? (
+{art ? (
+  <CoverArt {art} />
+) : mode === 'bare' ? (
   <div class="tc tc--bare" aria-hidden="true"></div>
 ) : (
-  <div class={`tc tc--${design} tc--${mode}${quiet ? ' tc--quiet' : ''}`} aria-hidden="true"><div class="tc-in" style={`--fs:${fs}`}>
+  <div class={`tc tc--${design} tc--${mode}`} aria-hidden="true"><div class="tc-in" style={`--fs:${fs}`}>
     {design === 'split' && <span class="tc-strip"></span>}
     <span class="tc-sec"><span>{design === 'quote' ? 'Comment' : name}</span><i></i></span>
     {design === 'quote' && <span class="tc-mark">&ldquo;</span>}
-    {!quiet && <span class="tc-h">{words}</span>}
-    {quiet && design !== 'quote' && <span class="tc-iyp"></span>}
+    <span class="tc-h">{words}</span>
     {(accent || design === 'navy') && <span class="tc-rule"></span>}
   </div></div>
 )}

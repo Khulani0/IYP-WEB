@@ -244,30 +244,23 @@ body.menu-open { overflow: hidden; }
 .tc--lead.tc--frame .tc-h { margin-inline: auto; }
 /* bare: a plain dotted field behind a headline */
 .tc--bare::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .18; background: radial-gradient(circle, currentColor 1.1px, transparent 1.5px) 0 0 / 9px 9px; mask-image: linear-gradient(120deg, transparent 30%, #000 85%); }
-/* The IYP mark: the logo letters (public/brand/iyp-letters.svg) over the red bar. It stands in for the words on a quiet cover and for the whole picture on a thumbnail. */
-.tc-iyp { display: none; position: relative; flex: none; width: min(34cqw, 48cqh); aspect-ratio: 330 / 210; }
-.tc-iyp::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 67.6%; background: currentColor; -webkit-mask: url(/brand/iyp-letters.svg) 0 0 / 100% 100% no-repeat; mask: url(/brand/iyp-letters.svg) 0 0 / 100% 100% no-repeat; }
-.tc-iyp::after { content: ''; position: absolute; inset: auto 0 0 0; height: 16.2%; background: var(--red); }
-/* Quiet covers (story cards, where the headline is printed beside the picture): the section label and the IYP mark, no words. */
-.tc--quiet .tc-iyp { display: block; margin-top: auto; }
-.tc--quiet .tc-rule { display: none; }
-.tc--quiet.tc--grey .tc-iyp { align-self: flex-end; }
-.tc--quiet.tc--frame .tc-iyp { margin: 0; align-self: center; }
-.tc--quiet.tc--split .tc-in { padding-left: calc(24cqw + 8cqw); }
-.tc--quiet.tc--ledger .tc-in { padding-left: 22cqw; }
-.tc--quiet.tc--quote .tc-mark { font-size: min(70cqh, 56cqw); margin-top: 0; }
-/* Thumbnails: in a box under 170 px wide the label steps aside and the IYP mark, whole, stands for the story. */
-@container (max-width: 170px) {
-  .tc-sec, .tc-h { display: none; }
-  .tc-in { padding: 9cqh 9cqw; }
-  .tc-iyp { display: block; width: min(64cqw, 84cqh); margin-top: auto; }
-  .tc-rule { display: none; }
-  .tc--grey .tc-iyp { align-self: flex-end; }
-  .tc--frame .tc-iyp { margin: 0; align-self: center; }
-  .tc--ledger .tc-in { padding-left: 22cqw; }
-  .tc--split .tc-in { padding-left: calc(24cqw + 8cqw); }
-  .tc--quote .tc-mark { font-size: min(95cqh, 80cqw); margin: 0; }
-}
+/* Art covers (src/lib/cover-art.ts): plain geometry for a story without a photograph, drawn once for a wide box and once for a square one.
+   The box is a size container, so it shows the drawing that fits: a thumbnail or square card the square one, a 3:2 or 16:9 card the wide one.
+   Shapes carry a role (g ground, a main, b second, c accent) and each colouring ("recipe") says which colour a role is. Only the
+   site's own navy, red, white, light grey and mist (its cool light grey). No gradients, no words, no numbers. */
+.tc--art { background: var(--cg); }
+.tc--art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tc--art .cv-sq { display: none; }
+@container (max-aspect-ratio: 5 / 4) { .tc--art .cv-wd { display: none; } .tc--art .cv-sq { display: block; } }
+/* A hairline of stroke in each shape's own colour closes the seams that anti-aliasing leaves where two shapes meet. */
+.tc--art svg * { stroke-width: .3; }
+.tc--art .g { fill: var(--cg); stroke: var(--cg); } .tc--art .a { fill: var(--ca); stroke: var(--ca); }
+.tc--art .b { fill: var(--cb); stroke: var(--cb); } .tc--art .c { fill: var(--cc); stroke: var(--cc); }
+/* Red is only ever the small accent (role c), so no colouring leads with it. */
+.cv-n-wr  { --cg: var(--navy);  --ca: var(--white); --cb: var(--mist); --cc: var(--red); }
+.cv-n-mw  { --cg: var(--navy);  --ca: var(--mist);  --cb: var(--white); --cc: var(--red); }
+.cv-p-nr  { --cg: var(--panel); --ca: var(--navy);  --cb: var(--mist); --cc: var(--red); }
+.cv-w-nr  { --cg: var(--white); --ca: var(--navy);  --cb: var(--mist); --cc: var(--red); outline: 1px solid var(--line); outline-offset: -1px; }
 
 .nw { white-space: nowrap; }
 
@@ -1027,6 +1020,22 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 .lib-needs { font-size: .9rem; }
 .lib-links { display: flex; gap: 16px; }
 .lib-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* Cover art library (/layouts/covers/) */
+.cv-lib h2 { font-size: var(--step-2); margin: 36px 0 6px; padding-top: 14px; border-top: 2px solid var(--navy); }
+.cv-lib p { max-width: 62ch; color: var(--grey); }
+.cv-grid { display: grid; gap: 18px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 20px 28px; }
+@media (min-width: 701px) { .cv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; } }
+.cv-tile { display: block; text-decoration: none; }
+.cv-box { aspect-ratio: 3 / 2; }
+.cv-tile .cap { display: block; margin-top: 8px; }
+.cv-list { max-width: 620px; margin-block: 8px 28px; }
+.cv-designs { display: grid; gap: 22px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 20px 40px; }
+@media (min-width: 701px) { .cv-designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cv-fig { margin: 0; }
+.cv-pair { display: flex; align-items: flex-end; gap: 8px; }
+.cv-pair .cv-box { flex: 1; min-width: 0; }
+.cv-sqbox { flex: none; width: 24%; aspect-ratio: 1; }
+.cv-fig figcaption { margin-top: 6px; text-transform: capitalize; }
 .lib-blocks-head { border-top: 3px solid var(--navy); padding-top: 16px; margin-top: 24px; }
 .lib-blocks-head h2 { font-size: var(--step-4); font-style: italic; font-weight: 400; }
 .a-body .lib-label { margin-top: 3em; clear: both; }
