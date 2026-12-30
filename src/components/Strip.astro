@@ -1,5 +1,5 @@
 ---
-// A swipeable row of links under the masthead on phones: every section, then the free course and the writing competition.
+// A swipeable row of links under the masthead on phones: every section, then the games, the free course and the writing competition.
 // From 760 px up the masthead has its own navigation bar and this row is hidden. The row scrolls on its own, never the page,
 // and public/scripts/site.js fades its edges to show there is more (the same helper the photo rails use).
 import { SECTIONS } from '../data/site';
@@ -7,6 +7,7 @@ interface Props { path: string; }
 const { path } = Astro.props;
 const items = [
   ...SECTIONS.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })),
+  { href: '/games/', label: 'Games' },
   { href: '/course/', label: 'Free course' },
   { href: '/writing-competition/', label: 'Writing competition' },
 ];

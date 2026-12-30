@@ -1,0 +1,65 @@
+/* Games: the hub, the tiles, and the parts every game page shares. Uses only the site's palette plus one accent per game. */
+
+/* ---------- Tiles (hub and home strip) ---------- */
+.g-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(16px, 2.4vw, 28px); grid-template-columns: 1fr; }
+@media (min-width: 600px) { .g-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .g-grid { grid-template-columns: repeat(3, 1fr); } }
+.g-tile { display: block; border: 1px solid var(--navy); background: var(--white); }
+.g-tile-link { display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; color: var(--navy); }
+.g-art { background: var(--navy); display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 14px; position: relative; }
+.g-art::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; background: var(--accent); }
+.g-icon { width: auto; height: 100%; max-width: 100%; }
+.g-body { display: grid; gap: 6px; padding: 16px 18px 20px; align-content: start; }
+.g-kind { color: var(--grey); }
+.g-name { font-size: var(--step-3); font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin: 0; }
+.g-hook { font-size: var(--step-0); line-height: 1.4; color: var(--ink); }
+.g-status { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; color: var(--grey); }
+.g-status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; flex: none; }
+.g-status.is-ready { color: var(--navy); font-weight: 700; }
+.g-status.is-ready::before { background: var(--accent); }
+.g-status.is-done::before { background: var(--navy); border-color: var(--navy); }
+.g-tile-link:hover .g-name, .g-tile-link:focus-visible .g-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.g-tile-link:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .g-icon { transition: transform .4s var(--ease); } .g-tile-link:hover .g-icon { transform: scale(1.05) rotate(-1.5deg); } }
+
+/* The strip on the front page: three tiles in a row from tablet up, compact rows on a phone. */
+.g-strip .g-grid { gap: 0; border-top: 1px solid var(--navy); }
+@media (max-width: 599px) {
+  .g-strip .g-tile { border: 0; border-bottom: 1px solid var(--navy); }
+  .g-strip .g-tile-link { grid-template-columns: 96px 1fr; grid-template-rows: auto; align-items: stretch; }
+  .g-strip .g-art { aspect-ratio: auto; padding: 12px; }
+  .g-strip .g-art::after { inset: 0 auto 0 0; width: 5px; height: auto; }
+  .g-strip .g-body { padding: 12px 16px; gap: 3px; }
+  .g-strip .g-name { font-size: var(--step-2); }
+}
+@media (min-width: 600px) {
+  .g-strip .g-grid { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: clamp(14px, 2vw, 24px); }
+  .g-strip .g-name { font-size: var(--step-2); }
+  .g-strip .g-hook { font-size: var(--step-0); }
+}
+.g-strip { padding-block: clamp(28px, 5vw, 56px); }
+.g-strip .sec-title { margin-bottom: 16px; }
+
+/* ---------- Every game page ---------- */
+.g-head { padding-block: clamp(22px, 4vw, 48px) 18px; }
+.g-head h1 { font-size: var(--step-5); font-weight: 400; font-style: italic; line-height: 1.04; letter-spacing: -.018em; margin: 10px 0 0; padding-bottom: .08em; overflow-wrap: anywhere; }
+.g-head .g-hook { display: block; margin-top: 10px; font-size: var(--step-1); color: var(--grey); max-width: 44ch; }
+.g-rules { list-style: none; counter-reset: gr; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 62ch; }
+.g-rules li { counter-increment: gr; display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: var(--step-0); line-height: 1.45; }
+.g-rules li::before { content: counter(gr); width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font: 700 .875rem/26px var(--label); text-align: center; }
+.g-how { margin-top: 16px; border: 1px solid var(--navy); max-width: 62ch; }
+.g-how > summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); padding: 0 16px; font-family: var(--label); font-weight: 700; font-size: var(--step-0); list-style: none; }
+.g-how > summary::-webkit-details-marker { display: none; }
+.g-how > summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
+.g-how[open] > summary::after { content: '\2212'; }
+.g-how > summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.g-how-body { padding: 4px 16px 18px; font-size: var(--step-0); line-height: 1.5; }
+.g-how-body h3 { font-family: var(--label); font-size: var(--step-0); margin: 16px 0 4px; }
+.g-how-body p, .g-how-body ul { margin: 6px 0; }
+.g-how-body ul { padding-left: 1.2em; }
+.g-stage { margin-block: 22px clamp(48px, 8vw, 96px); }
+.g-nojs { border: 2px solid var(--navy); padding: 16px 18px; max-width: 62ch; background: var(--panel); }
+.g-nojs p { margin: 0; }
+.g-note { color: var(--grey); font-size: var(--step--1); margin-top: 24px; max-width: 62ch; }
+.hub-note { margin-top: 26px; max-width: 62ch; color: var(--grey); }
+.hub-list { padding-block: clamp(26px, 5vw, 56px) clamp(48px, 8vw, 96px); }

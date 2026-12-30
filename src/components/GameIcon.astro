@@ -1,0 +1,43 @@
+---
+// Original icons, drawn for IYP: white line work on navy with one bright accent per game.
+interface Props { slug: string; accent: string; }
+const { slug, accent } = Astro.props;
+---
+<svg class="g-icon" viewBox="0 0 120 120" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {slug === 'fivefold' && (
+    <>
+      <rect x="8" y="46" width="19" height="26" rx="2" />
+      <rect x="30" y="46" width="19" height="26" rx="2" fill={accent} stroke={accent} />
+      <rect x="52" y="46" width="19" height="26" rx="2" />
+      <rect x="74" y="46" width="19" height="26" rx="2" stroke-dasharray="3 5" />
+      <rect x="96" y="46" width="19" height="26" rx="2" />
+      <path d="M12 56 l5 8 l5 -8 M56 56 l5 8 l5 -8" stroke-width="2.5" />
+      <path d="M34 62 l4 4 l8 -9" stroke="#0e2240" stroke-width="3.5" />
+      <path d="M12 90h96M12 100h60" opacity=".45" />
+      <circle cx="96" cy="26" r="5" fill={accent} stroke="none" />
+    </>
+  )}
+  {slug === 'morabaraba' && (
+    <>
+      <rect x="12" y="12" width="96" height="96" />
+      <rect x="32" y="32" width="56" height="56" />
+      <rect x="50" y="50" width="20" height="20" />
+      <path d="M60 12v38M60 70v38M12 60h38M70 60h38M12 12l38 38M108 12 70 50M12 108l38-38M108 108 70 70" stroke-width="2.4" />
+      <circle cx="12" cy="12" r="6.5" fill={accent} stroke={accent} />
+      <circle cx="60" cy="12" r="6.5" fill={accent} stroke={accent} />
+      <circle cx="108" cy="12" r="6.5" fill={accent} stroke={accent} />
+      <circle cx="32" cy="88" r="6.5" fill="#0e2240" />
+      <circle cx="88" cy="88" r="6.5" fill="#0e2240" />
+      <circle cx="60" cy="108" r="6.5" fill="#ffffff" stroke="#ffffff" />
+    </>
+  )}
+  {slug === 'fact-or-fib' && (
+    <>
+      <circle cx="42" cy="48" r="28" fill={accent} stroke={accent} />
+      <path d="M28 49 l10 10 l19 -22" stroke="#0e2240" stroke-width="6" />
+      <circle cx="80" cy="76" r="28" fill="#0e2240" />
+      <path d="M68 64l24 24M92 64 68 88" stroke-width="6" />
+      <path d="M30 100c-4 2-8 3-12 3 3-3 5-6 5-10" stroke-width="2.6" opacity=".6" />
+    </>
+  )}
+</svg>

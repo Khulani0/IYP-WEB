@@ -38,7 +38,7 @@ export const listWords = (items: readonly string[]) =>
   items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 
 // Pages that always sit in the main nav after the sections.
-export const NAV_PAGES = [{ href: '/course/', label: 'Course' }, { href: '/about/', label: 'About' }];
+export const NAV_PAGES = [{ href: '/games/', label: 'Games' }, { href: '/course/', label: 'Course' }, { href: '/about/', label: 'About' }];
 
 // Official IYP social channels, restored from the old WordPress site. Add no others without the owner's say-so.
 export const SOCIALS = [

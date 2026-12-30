@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import StoryCard from '../components/StoryCard.astro';
 import { frontPage } from '../lib/articles';
+import GamesStrip from '../components/GamesStrip.astro';
 import { SITE } from '../data/site';
 
 const { lead, brief, picks, blocks } = await frontPage();
@@ -60,6 +61,8 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       </div>
     </section>
   )}
+
+  <GamesStrip />
 
   <section class="process" aria-labelledby="proc">
     <div class="wrap">

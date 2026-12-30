@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { allArticles, fmtDate } from '../lib/articles';
 import { SECTIONS, sectionBySlug } from '../data/site';
+import { GAMES } from '../data/games';
 import { coursePages } from '../lib/course';
 import { COURSE, MODULES } from '../data/course';
 const course = await coursePages();
@@ -25,6 +26,11 @@ const more = [
     <h2>Stories</h2>
     <p>Newest first. {stories.length} stories.</p>
     <ul>{stories.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>)}</ul>
+    <h2>Games</h2>
+    <ul>
+      <li><a href="/games/">All games</a></li>
+      {GAMES.map((g) => <li><a href={`/games/${g.slug}/`}>{g.name}</a> <span class="cap credit">{g.hook}</span></li>)}
+    </ul>
     <h2>Free course: {COURSE.name}</h2>
     <ul>
       <li><a href="/course/">Course home</a></li>

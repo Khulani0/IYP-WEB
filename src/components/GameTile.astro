@@ -1,0 +1,19 @@
+---
+import type { Game } from '../data/games';
+import GameIcon from './GameIcon.astro';
+import '../styles/games.css';
+interface Props { game: Game; level?: 2 | 3; }
+const { game, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<li class="g-tile" style={`--accent:${game.accent}`}>
+  <a href={`/games/${game.slug}/`} class="g-tile-link">
+    <div class="g-art"><GameIcon slug={game.slug} accent={game.accent} /></div>
+    <div class="g-body">
+      <span class="cap g-kind">{game.kind}</span>
+      <H class="g-name">{game.name}</H>
+      <span class="g-hook">{game.hook}</span>
+      <span class="cap g-status" data-game-status={game.daily ? game.store : undefined}>{game.daily ? 'A new puzzle every day' : 'Play any time'}</span>
+    </div>
+  </a>
+</li>

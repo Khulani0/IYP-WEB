@@ -1,0 +1,12 @@
+---
+// The "Games" block on the front page: the games as tiles in a row, like a magazine games strip.
+import { GAMES } from '../data/games';
+import GameTile from './GameTile.astro';
+---
+<section class="g-strip" aria-labelledby="games-h">
+  <div class="wrap">
+    <h2 class="sec-title" id="games-h"><a href="/games/">Games<span class="sec-arrow" aria-hidden="true">→</span></a></h2>
+    <ul class="g-grid">{GAMES.map((g) => <GameTile game={g} />)}</ul>
+  </div>
+</section>
+<script>import '../scripts/games/hub.ts';</script>
