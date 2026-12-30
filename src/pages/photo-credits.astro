@@ -22,7 +22,7 @@ const without = all.filter((a) => !a.data.photo);
           <span class="t"><Shot pic={r.pic} alt="" shape="square" sizes="120px" /></span>
           <div>
             <p class="cap credit">{r.role}</p>
-            <h3><a href={`/articles/${r.id}/`}>{r.story}</a></h3>
+            <h2><a href={`/articles/${r.id}/`}>{r.story}</a></h2>
             <p>{r.pic.caption ?? r.pic.alt}</p>
             <p><Credit pic={r.pic} caption={false} /></p>
           </div>
