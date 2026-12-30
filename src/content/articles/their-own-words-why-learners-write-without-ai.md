@@ -4,7 +4,7 @@ dek: "Learners who enter our competition will declare that they used no AI tools
 layout: opinion
 section: inside-iyp
 publishDate: 2026-11-05T10:00:00+02:00
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-30"
 byline: "The Editor"
 authorType: staff
 tags: ["AI", "writing competition", "originality"]
@@ -17,7 +17,7 @@ AI tools do useful things, and the learners who enter will meet them for the res
 
 An entry is a record of what the learner did. She chose a question that published documents could answer, found and checked her sources, and then wrote it down. The writing is the last and smallest part of that work. Most of the learning is in the checking. A tool can produce a smooth paragraph in seconds. It cannot talk to the people who know the story, or find out whether what someone said is true. If it does the writing, the learner has skipped the part that matters.
 
-There is also a question of fairness. A learner who spends a week finding out what is really happening in her street should not be competing with text that never left a screen.
+There is also a question of fairness. A learner who spends a week reading reports and checking figures should not be competing with text that never left a screen.
 
 The course is built so that this is possible. By the tenth hour a learner has a story she has tested, sources she has found herself and an opening she has drafted, so the final article is made of her own material from the start. Asking her to write it herself is not asking for something she has not been prepared to do.
 

@@ -1,10 +1,10 @@
 ---
 title: "Inside the IYP Newsroom: From Pitch to Publication"
-dek: "Nothing goes online without being checked. A look inside the supervised school newsroom, from a learner's pitch to an IYP editor's checks and publication."
+dek: "Nothing goes online without being checked. A look inside IYP's newsroom routine, from a learner's question to an IYP editor's checks and publication."
 layout: "timeline"
 section: inside-iyp
 publishDate: 2026-06-26T10:00:00+02:00
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-30"
 originalPublishDate: 2026-02-24T19:47:26+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -33,7 +33,7 @@ coverCaption: A desk with a laptop, notebook and coffee.
 ---
 How does IYP actually work? It is a fair question. When people hear that school learners are involved in reporting stories, they want to know what the process looks like and how everything is managed. There is a clear structure behind every story that appears on the platform. Nothing is rushed, and nothing goes straight online without being checked.
 
-At the centre of the project is the idea of a supervised school newsroom. This is not a physical newsroom with desks and cameras. It is more of a working routine that happens inside schools, guided by teachers and supported by the central IYP team. It usually starts with a simple idea.
+At the centre of the project is the idea of a newsroom run by IYP. This is not a physical newsroom with desks and cameras. It is a working routine in which every question is checked before research starts, and every story is checked by an editor before it goes online. It usually starts with a simple idea.
 
 A learner might notice a question worth asking, about something that affects people where she lives. She proposes a question that published documents can answer, much like pitching a story. A parent or guardian knows about it, and a teacher may help her if one is helping her. IYP checks that the question is suitable and safe to work on.  
 If the question is approved, the learner begins working on it.

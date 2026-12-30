@@ -4,7 +4,7 @@ dek: "Parents and School Governing Bodies deserve clear answers. Here is what le
 layout: qa
 section: inside-iyp
 publishDate: 2026-10-02T10:00:00+02:00
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-30"
 originalPublishDate: 2026-03-10T17:53:53+02:00
 byline: "IYP Editorial Desk"
 authorType: staff
@@ -20,7 +20,7 @@ When something new is introduced into a school environment, it is natural for pa
 
 The Independent Youth Press understands that trust is earned, not assumed. That is why this project has been designed with care from the beginning, especially with parents and schools in mind.
 
-At its heart, IYP is a learning activity. Learners who take part are not sent out to chase big stories or to put themselves in difficult situations. The focus stays close to school life and community life. The aim is to help them learn how to observe, write, and share information in a responsible way, under guidance.  
+At its heart, IYP is a learning activity. Learners who take part are not sent out to chase big stories or to put themselves in difficult situations. They work from published documents on questions that matter to the public. The aim is to help them learn how to research, write, and share information in a responsible way, under guidance.  
 Safety is always the first priority.
 
 Every part of the process has adult oversight. A parent or guardian must give permission and know about the story. A learner researches only from published documents, such as official reports and statistics, and never contacts anyone or goes anywhere to collect information. A teacher may help, if one wishes to. Once a story is written, an IYP editor reads and checks it, and only the editor can publish it.
