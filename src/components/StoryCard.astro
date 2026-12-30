@@ -36,7 +36,7 @@ const sizes = wanted ?? {
       : variant === 'large' ? <Shot pic={pic} shape="card" {sizes} alt="" {eager} />
       : <Shot pic={pic} shape="card" mobile="square" {sizes} mobileSizes="112px" alt="" />
     ) : (
-      <Cover slug={a.id} {n} section={d.section} layout={d.layout} title={d.title} mode={lead ? 'lead' : 'card'} quote={lead ? quote : undefined} />
+      <Cover slug={a.id} {n} section={d.section} layout={d.layout} title={d.title} mode={lead ? 'lead' : 'card'} quote={lead ? quote : undefined} quiet={!lead} />
     )}
   </div>
   <div class="sc-body">

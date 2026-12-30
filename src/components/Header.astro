@@ -43,7 +43,7 @@ const icon = {
   </ul></div></nav>
 </header>
 
-<div class="bar" id="bar">
+<div class="bar" id="bar" role="region" aria-label="Quick links">
   <div class="wrap">
     <a class="bar-mark" href="/" aria-label="Independent Youth Press, front page"><Logo variant="monogram" decorative /><Logo decorative /></a>
     <nav class="cap" aria-label="Sections, compact"><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
