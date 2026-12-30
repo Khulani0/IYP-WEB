@@ -12,6 +12,7 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 - No em-dashes in site copy. Plain, human English. No invented statistics or quotes.
 - No AI-written learner stories. Real photographs where possible; a story without one gets a drawn cover (`src/components/Cover.astro`; the art is in `src/lib/cover-art.ts`, and `src/lib/covers.ts` gives every story its own design). Red is only ever a small accent on a cover.
 - Do not publish the PBO reference number until confirmed against a SARS letter.
+- No cookies and no cookie banner. The site sets none (`document.cookie` is empty, no `Set-Cookie` header, no request to another site), and the privacy policy and the footer say so. Course progress, notes and app settings stay in this device's localStorage. Add nothing that sets a cookie or loads from another site (the CSP allows only our own files and Cloudflare's analytics beacon).
 
 ## Structure
 - `photos/` uploaded photos (Pages CMS writes `/photos/name.jpg`). `src/lib/photos.ts` resolves them; `src/components/Shot.astro` cuts every shape; `scripts/check-content.mjs` enforces the photo rules (landscape, 1600 px wide, alt, credit, consent or licence) before the build and prints "Stories without a photograph" after it.
