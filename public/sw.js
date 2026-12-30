@@ -7,6 +7,8 @@
    2. The free course: opening any course page saves every course page and the Practice Pack, so the whole course works offline.
    3. CSS, JavaScript and fonts: cache first. Their file names change when the file changes, so a kept copy is never stale.
    4. Pictures: kept as they are seen, newest 60 only. A kept picture shows at once and is refreshed in the background.
+      The logo and app icons are kept when the worker is installed. On the very first visit the page's own pictures loaded
+      before this worker was in charge, so the page lists them and the worker keeps them too.
    5. A new version takes over on the next page load, with no message to the reader. Caches of old versions are deleted.
 
    What it never does
@@ -32,6 +34,7 @@ const NEVER = /^\/(admin|api|cdn-cgi|cms|_cms)(\/|$)/;      // never touched
 const NOT_SAVED = /^\/(search|layouts|offline)(\/|$)/;      // pages that are no use offline
 const isCourse = (path) => path.startsWith('/course/');
 const isHtml = (res) => (res.headers.get('content-type') || '').includes('text/html');
+const isStaticFile = (p) => /^\/(scripts|icons)\//.test(p) || /^\/brand\/[^/]+\.svg$/.test(p) || /^\/(favicon|apple-touch-icon|site\.webmanifest|icon-192|logo-512)/.test(p);
 const key = (url) => { const u = new URL(url); return u.origin + u.pathname; }; // saved without ?query or #hash
 
 self.addEventListener('install', (e) => {
@@ -51,18 +54,37 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== self.location.origin || NEVER.test(p) || req.headers.has('range')) return;
   if (req.mode === 'navigate') e.respondWith(page(e));
   else if (p.startsWith('/_astro/') && /\.(css|js|woff2)$/.test(p)) e.respondWith(cacheFirst(e, ASSETS));
-  else if (/^\/(scripts|icons)\//.test(p) || /^\/brand\/[^/]+\.svg$/.test(p) || /^\/(favicon|apple-touch-icon|site\.webmanifest|icon-192|logo-512)/.test(p)) e.respondWith(cacheFirst(e, STATIC));
+  else if (isStaticFile(p)) e.respondWith(cacheFirst(e, STATIC));
   else if (req.destination === 'image') e.respondWith(picture(e));
 });
 
-// A page asks for the page it is showing to be saved (the very first visit, before this worker was in charge).
+// A page asks for the page it is showing to be saved, with the pictures on it (the very first visit, before this worker was in charge).
 self.addEventListener('message', (e) => {
   const d = e.data;
   if (!d || d.type !== 'save' || typeof d.url !== 'string') return;
   const u = new URL(d.url, self.location.origin);
   if (u.origin !== self.location.origin || NEVER.test(u.pathname)) return;
-  e.waitUntil(fetch(u.href).then((res) => (res.ok && !res.redirected && isHtml(res) ? remember(u.href, res) : 0)).catch(() => {}));
+  e.waitUntil(Promise.all([
+    fetch(u.href).then((res) => (res.ok && !res.redirected && isHtml(res) ? remember(u.href, res) : 0)).catch(() => {}),
+    keepPictures(d.pictures).catch(() => {}),
+  ]));
 });
+
+// The pictures the first page already showed. Same site only, pictures only, at most a dozen. The files that live in the
+// static cache (logo, icons) are saved at install, so they are skipped here.
+async function keepPictures(list) {
+  if (!Array.isArray(list)) return;
+  const cache = await caches.open(IMAGES);
+  for (const item of list.slice(0, 12)) {
+    try {
+      const u = new URL(String(item), self.location.origin);
+      if (u.origin !== self.location.origin || NEVER.test(u.pathname) || isStaticFile(u.pathname) || !/\.(avif|webp|jpe?g|png|gif|svg)$/i.test(u.pathname)) continue;
+      const res = await fetch(u.href);
+      if (res.status === 200 && res.type === 'basic' && (res.headers.get('content-type') || '').startsWith('image/')) await cache.put(u.href, res);
+    } catch { /* kept later, when a page shows it */ }
+  }
+  await trim(IMAGES, IMAGES_MAX);
+}
 
 // ---------- Pages: network first ----------
 async function page(e) {
@@ -166,7 +188,7 @@ async function precache() {
   if (!res.ok) throw new Error('offline page');
   const html = await res.clone().text();
   await (await caches.open(STATIC)).put('/offline/', res);
-  const files = new Set([...html.matchAll(/(?:href|src)="(\/[^"#?]+\.(?:css|js|woff2|webmanifest))"/g)].map((m) => m[1]));
+  const files = new Set([...html.matchAll(/(?:href|src)="(\/[^"#?]+\.(?:css|js|woff2|webmanifest|svg|png))"/g)].map((m) => m[1]));
   await Promise.all([...files].map(async (f) => {
     try {
       const r = await fetch(f);

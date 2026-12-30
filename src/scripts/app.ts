@@ -29,8 +29,13 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     .then((reg) => { if (!first) reg.update().catch(() => {}); })
     .catch(() => {});
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-  // The very first visit: this page loaded before the worker was in charge, so ask it to keep the page too.
-  if (first) navigator.serviceWorker.ready.then((reg) => reg.active?.postMessage({ type: 'save', url: location.href })).catch(() => {});
+  // The very first visit: this page loaded before the worker was in charge, so ask it to keep the page too, and the pictures on it.
+  if (first) navigator.serviceWorker.ready.then((reg) => {
+    const pictures = performance.getEntriesByType('resource')
+      .filter((r) => (r as PerformanceResourceTiming).initiatorType === 'img' && new URL(r.name).origin === location.origin)
+      .map((r) => new URL(r.name).pathname);
+    reg.active?.postMessage({ type: 'save', url: location.href, pictures });
+  }).catch(() => {});
 }
 
 // ---------- Where are we? ----------
