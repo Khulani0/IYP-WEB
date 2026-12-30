@@ -47,7 +47,7 @@ They learn by doing, and by being guided. This kind of support matters, especial
 
 Our pilot is running with two partner branches in Cape Town. Starting small allows the team to focus on quality and to give proper attention to each learner involved. The aim is not to rush. The aim is to build something steady.
 
-As learners take part, they begin to build a record of their work. A learner who completes our ten-hour course will have one full, checked article built from published documents, and a clear picture of how it was made.
+As learners take part, they begin to build a record of their work. A learner who enters the writing competition finishes with one full, checked article built from published documents, and a clear picture of how it was made.
 
 Each story becomes a step forward. For many young people, confidence grows when they see their work valued. When they see something they created published and shared, it gives a sense of achievement. It shows that their voice matters and that their effort means something. That feeling can be powerful.
 
