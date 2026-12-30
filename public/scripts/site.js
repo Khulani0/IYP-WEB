@@ -8,6 +8,18 @@
     new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(mast);
   }
 
+  // The compact bar shows the section links only when all of them fit on one line between the wordmark and the buttons.
+  // They are measured at their natural width (the list never shrinks), so this holds at any window width, text size or font.
+  // When they do not fit the list is hidden (and leaves the tab order); the wordmark, Contents and the button stay.
+  var barNav = bar && bar.querySelector('nav'), barList = barNav && barNav.firstElementChild;
+  if (barNav && barList) {
+    var fitLinks = function () { bar.classList.toggle('links-off', barList.offsetWidth + 24 > barNav.clientWidth); };
+    fitLinks();
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(fitLinks); ro.observe(barNav); ro.observe(barList); }
+    else window.addEventListener('resize', fitLinks);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitLinks);
+  }
+
   // Contents overlay: above everything, own Close button, focus kept inside while open.
   var openers = d.querySelectorAll('[data-menu-open]'), opener = null;
   // Keyboard users land on Close; mouse and touch users get focus on the panel itself, so no focus ring flashes.
@@ -42,6 +54,9 @@
     }
     sc.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);
+    // The strip starts with the current section in view, so a reader on the fifth section does not see it hidden off to the right.
+    var cur = sc.querySelector('[aria-current]');
+    if (cur) sc.scrollLeft = Math.max(0, cur.offsetLeft - (sc.clientWidth - cur.offsetWidth) / 2);
     sc.addEventListener('focusin', function (e) {
       var r = e.target.getBoundingClientRect(), c = sc.getBoundingClientRect(), m = 44;
       if (r.left < c.left + m) sc.scrollBy({ left: r.left - c.left - m });

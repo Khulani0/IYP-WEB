@@ -68,7 +68,9 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; hanging-punctuation: first last; }
+/* scroll-padding keeps a link that takes focus, or an anchor, clear of the fixed bars: the compact bar above (tablet and desktop)
+   and the bottom bar on phones (--thumb-h is 0 elsewhere). Without it the browser parks the link right under the bar. */
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; scroll-padding-bottom: calc(var(--thumb-h) + 16px); hanging-punctuation: first last; }
 body {
   margin: 0; color: var(--ink);
   background: var(--white);
@@ -133,8 +135,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .mast-nav { border-block: 1px solid var(--navy); display: none; }
 @media (min-width: 760px) { .mast-nav { display: block; } }
-.mast-nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 clamp(18px, 3vw, 44px); }
-.mast-nav a { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; position: relative; }
+.mast-nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 clamp(16px, 2.6vw, 44px); }
+.mast-nav a { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; position: relative; white-space: nowrap; }
 .mast-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s var(--ease); }
 .mast-nav a:hover::after, .mast-nav a[aria-current='page']::after { transform: scaleX(1); }
 
@@ -146,18 +148,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 18px; border: 1px solid currentColor; text-decoration: none; transition: background .25s, color .25s; }
 .btn-line:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
 
-/* Compact bar once the masthead has scrolled away (desktop and tablet) */
+/* Compact bar once the masthead has scrolled away (tablet and desktop). The wordmark and the buttons never shrink. The section links
+   sit between them on one line and show only when all of them fit there: public/scripts/site.js measures them and adds .links-off
+   when they do not, so they are never squeezed, wrapped, run into the wordmark or cut off. */
 .bar { position: fixed; inset: 0 0 auto; z-index: 90; background: var(--white); border-bottom: 1px solid var(--navy); transform: translateY(-101%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
 .bar.show { transform: none; visibility: visible; transition-delay: 0s; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 56px; }
-.bar-mark { display: flex; align-items: center; gap: 12px; min-height: var(--tap); text-decoration: none; }
+.bar-mark { flex: none; display: flex; align-items: center; gap: 12px; min-height: var(--tap); text-decoration: none; }
 .bar-mark img:first-child { width: 34px; }
 .bar-mark img + img { width: 220px; }
-.bar nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
-.bar nav a { text-decoration: none; display: flex; align-items: center; min-height: var(--tap); }
+.bar nav { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+.bar nav ul { flex: none; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 22px; white-space: nowrap; }
+.bar nav a { text-decoration: none; display: flex; align-items: center; min-height: var(--tap); white-space: nowrap; }
 .bar nav a:hover { color: var(--red); }
-.bar-r { display: flex; align-items: center; gap: 14px; }
-@media (max-width: 1099px) { .bar nav { display: none; } }
+.bar.links-off nav ul { position: absolute; visibility: hidden; pointer-events: none; }
+.bar-r { flex: none; display: flex; align-items: center; gap: 14px; }
 @media (max-width: 759px) { .bar { display: none; } }
 
 /* Thumb bar on phones: Contents, Search, Register */
@@ -1048,8 +1053,8 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 .rn { margin-block: clamp(40px, 6vw, 72px) clamp(32px, 5vw, 56px); }
 .rn-grid { display: grid; }
 @media (min-width: 701px) { .rn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; padding-top: 24px; } }
-/* Speed: the browser skips rendering home sections below the first screen until they come near it. */
-.sec + .sec, .picks, .process, .involve, .more { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* No content-visibility on the home sections. They were skipped with a guessed height of 900 px, but they are 420 to 2500 px tall,
+   so the page grew and shrank by hundreds of pixels while a phone scrolled. The page is light enough to render in one go. */
 
 /* ---- Photo pages: compact head ----
    Only when the story has a cover photo (the :has() tests below find the photo). The headline band then fits
