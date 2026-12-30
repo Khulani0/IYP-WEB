@@ -139,3 +139,77 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 @keyframes ff-pop { 50% { transform: scale(1.1); } }
 @keyframes ff-flip { 50% { transform: scaleY(0); } }
 @keyframes ff-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* ---------- Morabaraba ---------- */
+.mb-setup { max-width: 62ch; display: grid; gap: 18px; }
+.mb-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mb-field legend { font: 700 var(--step-0)/1.3 var(--label); color: var(--navy); padding: 0; margin-bottom: 8px; }
+.mb-hint { margin: 8px 0 0; color: var(--grey); font-size: var(--step--1); }
+.mb-sub { margin-top: 14px; display: grid; gap: 6px; }
+.mb-sublabel { font: 600 var(--step--1)/1.3 var(--label); color: var(--grey); }
+.mb-setup .g-seg { flex-wrap: wrap; max-width: 100%; }
+.mb-setup .g-seg button { flex: 1 1 auto; }
+.mb-tally h3 { font-family: var(--label); font-size: var(--step-0); margin: 6px 0; }
+.mb-tally table { border-collapse: collapse; font-size: var(--step--1); }
+.mb-tally th, .mb-tally td { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); }
+
+.mb-game { display: grid; gap: 12px; justify-items: center; }
+.mb-hud { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 560px); }
+.mb-card { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'sw who' 'sw count' 'sw turn'; column-gap: 10px; align-items: center; border: 1px solid var(--navy); background: var(--white); padding: 8px 10px; min-width: 0; }
+.mb-card.on { border-width: 3px; padding: 6px 8px; background: var(--panel); }
+.mb-swatch { grid-area: sw; width: 28px; height: 28px; border-radius: 50%; position: relative; }
+.mb-c1 { background: var(--navy); }
+.mb-c2 { background: var(--red); }
+.mb-c2::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--white); }
+.mb-who { grid-area: who; font: 600 var(--step-0)/1.2 var(--label); color: var(--navy); }
+.mb-sm { font-weight: 400; color: var(--grey); font-size: var(--step--1); }
+.mb-count { grid-area: count; font: 400 var(--step--1)/1.3 var(--label); color: var(--grey); }
+.mb-turn { grid-area: turn; font: 700 var(--step--1)/1.3 var(--label); color: var(--navy); min-height: 1.3em; }
+.mb-msg { margin: 0; min-height: 3em; width: min(100%, 560px); text-align: center; font: 600 var(--step-0)/1.4 var(--label); color: var(--navy); }
+
+.mb-board { position: relative; width: min(100%, 560px); aspect-ratio: 1; background: var(--panel); border: 1px solid var(--navy); touch-action: manipulation; }
+.mb-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mb-grid { fill: none; stroke: var(--navy); stroke-width: .7; stroke-linejoin: round; }
+.mb-mills line { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+.mb-mills { mix-blend-mode: normal; }
+
+.mb-pt { position: absolute; width: 13%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.mb-pt::before { content: ''; position: absolute; inset: 36%; border-radius: 50%; background: var(--navy); opacity: .55; }
+.mb-pt.n::before, .mb-pt.r::before { inset: 8%; opacity: 1; border: 2px solid var(--white); box-shadow: 0 0 0 1.5px var(--navy); }
+.mb-pt.n::before { background: var(--navy); }
+.mb-pt.r::before { background: var(--red); }
+.mb-pt.r::after { content: ''; position: absolute; inset: 36%; border-radius: 50%; background: var(--white); }
+.mb-pt:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; z-index: 3; }
+.mb-pt[aria-disabled='true'] { cursor: default; }
+
+/* legal moves: a ring in the accent colour with a navy edge (a ring, not only a colour) */
+.mb-pt.legal::after { content: ''; position: absolute; inset: 16%; border-radius: 50%; border: 3px solid var(--navy); background: var(--accent); }
+.mb-pt.legal::before { opacity: 0; }
+/* a cow that can move */
+.mb-pt.can { box-shadow: 0 0 0 3px var(--accent), 0 0 0 4.5px var(--navy); }
+.mb-pt.sel { box-shadow: 0 0 0 4px var(--white), 0 0 0 7px var(--navy); z-index: 2; }
+/* cows in a mill: a thicker ring */
+.mb-pt.mill::before { box-shadow: 0 0 0 1.5px var(--navy), 0 0 0 5px var(--accent), 0 0 0 6.5px var(--navy); }
+/* cows that may be taken: a white badge with a cross */
+.mb-pt.rem::after { content: '\00d7'; position: absolute; inset: 18%; border-radius: 50%; background: var(--white); border: 3px solid var(--navy); color: var(--navy); font: 700 clamp(1rem, 4.4vw, 1.7rem)/1 var(--label); display: grid; place-items: center; padding-bottom: .12em; box-sizing: border-box; }
+.mb-flag { display: none; position: absolute; left: 50%; top: -3px; width: 9px; height: 9px; margin-left: -4.5px; background: var(--navy); transform: rotate(45deg); border: 1.5px solid var(--white); pointer-events: none; z-index: 1; }
+.mb-pt.last .mb-flag { display: block; }
+
+.mb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mb-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.mb-result { width: min(100%, 560px); border: 3px solid var(--navy); padding: 14px 18px 18px; background: var(--white); text-align: center; }
+.mb-result h2 { margin: 0 0 4px; font-size: var(--step-2); color: var(--navy); }
+.mb-result p { margin: 6px 0; }
+.mb-result:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.mb-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mb-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
+.mb-legend li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; }
+.mb-demo { position: relative; width: 38px; height: 38px; display: block; }
+.mb-demo.mb-pt { position: relative; transform: none; width: 38px; pointer-events: none; }
+.mb-demo.mb-pt.rem::after { font-size: 1.2rem; }
+.mb-demo-lines { width: 100%; max-width: 280px; height: auto; display: block; margin: 8px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mb-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+  .mb-pt.pop::before { animation: mb-pop .22s var(--ease); }
+}
+@media (max-width: 380px) { .mb-card { padding: 6px 8px; } .mb-swatch { width: 22px; height: 22px; } .mb-c2::after { inset: 7px; } }
