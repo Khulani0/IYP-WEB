@@ -2,11 +2,11 @@
 // One uploaded photo, cut by sharp into the shape this spot needs (hero 16:9, card 3:2, tall 4:5,
 // banner 21:9, square 1:1), as AVIF and WebP in several widths, with one JPEG fallback.
 // width and height are always set, so the page never jumps while the photo loads.
-// "mobile" swaps in a second shape on phones (up to 700 px wide), for example a tall crop under a hero.
+// "mobile" swaps in a second shape on phones (up to 700 px wide), for example a tall crop under a hero; "mobileSizes" says how wide it shows there.
 import { getImage } from 'astro:assets';
 import { SHAPES, FOCUS_CSS, type Pic, type Shape } from '../lib/photos';
-interface Props { pic: Pic; shape: Shape; mobile?: Shape; sizes?: string; eager?: boolean; alt?: string; class?: string; }
-const { pic, shape, mobile, sizes = '100vw', eager = false, alt = pic.alt, class: cls } = Astro.props;
+interface Props { pic: Pic; shape: Shape; mobile?: Shape; sizes?: string; mobileSizes?: string; eager?: boolean; alt?: string; class?: string; }
+const { pic, shape, mobile, sizes = '100vw', mobileSizes = '100vw', eager = false, alt = pic.alt, class: cls } = Astro.props;
 const src = pic.src;
 const WIDTHS: Record<Shape, number[]> = {
   hero: [640, 960, 1280, 1600, 1920, 2400], banner: [640, 960, 1280, 1600, 1920, 2400],
@@ -36,8 +36,8 @@ const small = mobile && mobile !== shape ? await cut(mobile) : undefined;
 ---
 <picture class={cls}>
   {small && <>
-    <source media="(max-width: 700px)" type="image/avif" srcset={small.avif.srcset} sizes="100vw" width={small.w} height={small.h} />
-    <source media="(max-width: 700px)" type="image/webp" srcset={small.webp.srcset} sizes="100vw" width={small.w} height={small.h} />
+    <source media="(max-width: 700px)" type="image/avif" srcset={small.avif.srcset} sizes={mobileSizes} width={small.w} height={small.h} />
+    <source media="(max-width: 700px)" type="image/webp" srcset={small.webp.srcset} sizes={mobileSizes} width={small.w} height={small.h} />
   </>}
   <source type="image/avif" srcset={main.avif.srcset} sizes={sizes} />
   <source type="image/webp" srcset={main.webp.srcset} sizes={sizes} />

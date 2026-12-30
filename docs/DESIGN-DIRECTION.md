@@ -1,7 +1,7 @@
 # Design direction: The Magazine
 
 ## The concept
-Independent Youth Press should feel like a school magazine you could hold, not a news app. The website borrows the parts of a printed magazine that help a reader: a nameplate across the top, a cover story that is an event, a contents list of the latest stories, numbered stories, running heads and a back page. There are no issues or editions: the front page simply leads with the editor's chosen cover story (or the newest one) and the latest stories follow.
+Independent Youth Press should feel like a school magazine you could hold, not a news app. The website borrows the parts of a printed magazine that help a reader: a nameplate across the top, a cover story that is an event, picture cards for the latest stories, numbered stories, running heads and a back page. There are no issues or editions: the front page simply leads with the editor's chosen cover story (or the newest one) and the latest stories follow.
 
 It is built on typography and real South African photographs, never decoration. Stories without a suitable photograph get a typographic cover (the story number set large, the way a magazine sets a numeral on a section opener). Nothing is invented and nothing looks generated.
 
@@ -45,15 +45,18 @@ The scale is fluid (`clamp`) and lives in the `--step-*`, `--h1`, `--dek` and `-
 - Every story carries the publishing promise: written by a learner, signed off by a teacher, verified by an editor.
 
 ## Movement and texture (Phase C)
-- Stories move, quietly: the cover photograph zooms very slowly; "More stories" drift sideways and stop on hover, on keyboard focus, on touch and with a Pause button; cards rise into place as you scroll; feature heroes and section photographs move with a light parallax; page changes cross-fade.
-- Backgrounds: plain white (no grain since 30 November 2026), section doors printed as navy-and-white duotones, and very large cropped italic type set faintly behind sections.
-- Everything that moves stops for readers who ask their device for reduced motion, and the drifting rail becomes a plain sideways-scrolling row.
+- Stories move, quietly: cards rise into place as you scroll; feature heroes and section photographs move with a light parallax; page changes cross-fade. Nothing moves by itself: the headline ticker and the drifting rail of stories were removed in December 2026.
+- Backgrounds: plain white (no grain since 30 November 2026).
+- Everything that moves stops for readers who ask their device for reduced motion.
+
+## The front page (Stage 1, December 2026)
+Built phone first, in this order: the masthead, a swipeable strip of section links (phones only; from 760 px the masthead has its own bar), the cover story with a large picture above a large serif headline, "In brief" (headlines only), one block of picture cards per live section, "Editor's picks" (numbered, large red numerals), how a story reaches you, and the calls to action. One card system (`StoryCard.astro`) serves the front page, the section pages and the list of all stories: a red kicker, a serif headline, a standfirst on larger cards, a read time, and a picture. A story without a photograph shows its designed cover (`Cover.astro`); in a box under 170 px wide the cover shows the story number instead of words. Card pictures are decorative (empty alt text) because the headline beside them names the story.
 
 ## Photographs
 Only real photographs taken in South Africa, from Wikimedia Commons (CC0, CC BY, CC BY-SA), each checked on its source page for place and licence, labelled "Illustration" and credited under the photo and on /photo-credits/. Never identifiable children, never anything that could look like IYP learners, tutors, schools or events, and no brand-led images. See photos/SOURCES.json for the record of every file.
 
 ## Deliberately rejected
-Flags, beadwork, "rainbow nation" palettes and faux traditional patterns. Stock photos of smiling children. Gradients, glassmorphism and blob illustrations. The busy circles cover art from the first draft. Gold and orange. Anything that moves without a reason. Motion is limited to page cross-fades (View Transitions), scroll-linked reveals (pure CSS) and a pausable headline ticker, and all of it switches off for reduced-motion users.
+Flags, beadwork, "rainbow nation" palettes and faux traditional patterns. Stock photos of smiling children. Gradients, glassmorphism and blob illustrations. The busy circles cover art from the first draft. Gold and orange. Anything that moves without a reason. Motion is limited to page cross-fades (View Transitions) and scroll-linked reveals (pure CSS), and all of it switches off for reduced-motion users.
 
 ## Reading type (30 November 2026)
 - Story and policy text: Source Serif 4 400, 18 px on phones rising to 20 px on desktop, line-height 1.62, near-black `#12161C`, measure 600 px (62 to 70 characters a line on tablet and desktop; about 40 to 45 on a phone, where the screen sets the width).

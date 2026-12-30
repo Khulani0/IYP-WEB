@@ -125,6 +125,8 @@ const articles = defineCollection({
     blocks: z.array(BLOCK).default([]),
     // The editor's chosen cover story for the front page. If none is ticked, the newest story leads.
     coverStory: z.boolean().default(false),
+    // Optional. Tick to put the story in "Editor's picks" on the front page. Up to four show; with none ticked the picks are the next newest stories.
+    featured: z.boolean().default(false),
     // A sentence copied word for word from the story, used as an oversized quote. The build fails if it is not in the text.
     pullquote: z.string().max(240).optional(),
     // Optional: a teacher also read the story. Shows a small "Teacher reviewed" badge. Not required to publish.

@@ -9,9 +9,9 @@ import serif from '../fonts/source-serif-4-roman-latin.woff2?url';
 import sans from '../fonts/schibsted-grotesk-latin.woff2?url';
 interface Props {
   title: string; description: string; path: string; type?: 'website' | 'article'; image?: string; noindex?: boolean;
-  publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[]; progress?: boolean; home?: boolean;
+  publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[]; progress?: boolean; home?: boolean; strip?: boolean;
 }
-const { progress = false, home = false, ...seo } = Astro.props;
+const { progress = false, home = false, strip = false, ...seo } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-ZA" class="no-js">
@@ -31,7 +31,7 @@ const { progress = false, home = false, ...seo } = Astro.props;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {progress && <div class="progress" id="progress" aria-hidden="true"></div>}
-    <Header path={seo.path} home={home} />
+    <Header path={seo.path} home={home} strip={strip} />
     <main id="main"><slot /></main>
     <Footer />
     <script is:inline src="/scripts/site.js" defer></script>

@@ -1,28 +1,13 @@
 ---
-import Title from '../components/Title.astro';
-import Shot from '../components/Shot.astro';
-import Credit from '../components/Credit.astro';
+// The front page, in reading order: the top story, "In brief", one block of picture cards per section, "Editor's picks",
+// how a story reaches you, and the calls to action. What shows where is decided in frontPage() (src/lib/articles.ts).
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
-import IndexList from '../components/IndexList.astro';
-import { allArticles, fmtDate, readMinutes, liveSections, storyNumbers, coverStory } from '../lib/articles';
-import { SITE, sectionBySlug } from '../data/site';
+import StoryCard from '../components/StoryCard.astro';
+import { frontPage, kickerFor, readLabel, storyNumbers } from '../lib/articles';
+import { SITE } from '../data/site';
 
-const all = await allArticles();
+const { lead, brief, picks, blocks } = await frontPage();
 const nums = await storyNumbers();
-const live = await liveSections();
-// The editor's chosen cover story, or the newest story if none is chosen.
-const lead = await coverStory();
-const rest = all.filter((a) => a.id !== lead?.id);
-const latest = rest.slice(0, 6);
-const drift = rest.slice(6);
-const quoted = all.find((a) => a.data.pullquote && a.id !== lead?.id) ?? all.find((a) => a.data.pullquote);
-const openers = live.map((s) => {
-  const inSec = all.filter((a) => a.data.section === s.slug);
-  return { s, total: inSec.length, photo: inSec.find((a) => a.data.photo && a.id !== lead?.id) ?? inSec.find((a) => a.data.photo) };
-});
-const seen = new Set<string>();
-const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
 const steps = [
   ['Pitch', 'A learner proposes a question that published documents can answer.'],
   ['Report', 'Research comes only from published documents. Learners never interview or contact anyone.'],
@@ -30,113 +15,54 @@ const steps = [
   ['Publish', 'An IYP editor reads it, checks the facts and the consent, and publishes it.'],
 ];
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
-const pauseIcons = '<svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg><svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>';
-const ld = lead?.data;
 ---
-<Base title={SITE.name} description="A student-powered, editor-verified magazine where South African learners publish journalism that is accurate, fair and safe. Read the latest stories." path="/" {jsonLd} home>
+<Base title={SITE.name} description="A student-powered, editor-verified magazine where South African learners publish journalism that is accurate, fair and safe. Read the latest stories." path="/" {jsonLd} home strip>
   <h1 class="sr">Independent Youth Press</h1>
 
-  {tick.length > 0 && (
-    <section class="ticker" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(50, tick.length * 10)}s`}>
-      <div class="ticker-tag cap" aria-hidden="true">Latest</div>
-      <div class="ticker-track"><div class="ticker-move">
-        <ul class="ticker-list">{tick.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
-        <ul class="ticker-list" aria-hidden="true">{tick.map((a) => <li><a href={`/articles/${a.id}/`} tabindex="-1">{a.data.title}</a></li>)}</ul>
-      </div></div>
-      <button class="ticker-pause" type="button" id="ticker-pause" data-pause="ticker" aria-pressed="false" aria-label="Pause the moving headlines" set:html={pauseIcons} />
+  {lead && (
+    <section class="top" aria-label="Top story">
+      <div class="wrap">
+        <StoryCard a={lead} variant="lead" level={2} n={nums.get(lead.id)} eager />
+        <p class="top-note cap credit">So far every story is written by the IYP team. Learner stories begin with our writing competition.</p>
+      </div>
     </section>
   )}
 
-  {lead && ld && (ld.photo ? (
-    <section class="hero dark" aria-labelledby="cover-title">
-      <div class="hero-media" aria-hidden="true">
-        <Shot pic={ld.photo} alt="" shape="hero" mobile="tall" sizes="100vw" eager />
+  {brief.length >= 3 && (
+    <section class="brief" aria-labelledby="brief-h">
+      <div class="wrap">
+        <h2 class="sec-title sec-title--small" id="brief-h">In brief</h2>
+        <ul class="brief-list">
+          {brief.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}
+        </ul>
       </div>
-      <div class="hero-copy wrap">
-        <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}</p>
-        <h2 id="cover-title"><a href={`/articles/${lead.id}/`}>{ld.title}</a></h2>
-        <p class="dek">{ld.dek}</p>
-        <div class="cover-foot">
-          <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
-          <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
-        </div>
-      </div>
-      <p class="hero-credit wrap"><Credit pic={ld.photo} /></p>
     </section>
-  ) : (
-    <section class="hero hero--type dark" aria-labelledby="cover-title">
-      <div class="hero-copy wrap">
-        <p class="cap hero-kicker"><span class="hero-tag">Cover story</span> {sectionBySlug(ld.section).name}{nums.get(lead.id) !== undefined && <span class="hero-no">No. {nums.get(lead.id)}</span>}</p>
-        <h2 id="cover-title" class="split"><a href={`/articles/${lead.id}/`}><Title text={ld.title} /></a></h2>
-        <p class="dek">{ld.dek}</p>
-        <div class="cover-foot">
-          <span class="cap credit">By <b>{ld.byline}</b> · {fmtDate(ld.publishDate)} · {readMinutes(lead.body)} min read</span>
-          <a class="read-link cap" href={`/articles/${lead.id}/`}>Read the cover story →</a>
+  )}
+
+  {blocks.map(({ s, items }) => (
+    <section class="sec" aria-labelledby={`sec-${s.slug}`}>
+      <div class="wrap">
+        <h2 class="sec-title" id={`sec-${s.slug}`}><a href={`/section/${s.slug}/`}>{s.name}<span class="sec-arrow" aria-hidden="true">→</span></a></h2>
+        <div class="sec-grid" data-n={items.length}>
+          {items.map((a, i) => <StoryCard a={a} n={nums.get(a.id)} variant={i === 0 ? 'large' : 'tile'} />)}
         </div>
+        <p class="sec-more"><a class="btn-line cap" href={`/section/${s.slug}/`}><span>More stories in {s.name}</span><span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   ))}
 
-  {latest.length > 0 && (
-    <section class="contents wrap" aria-labelledby="latest-title">
-      <div class="contents-grid">
-        <div class="contents-title">
-          <p class="cap kicker" style="margin:0 0 10px">Contents</p>
-          <h2 id="latest-title">Latest stories</h2>
-          <p>Every story is numbered in the order it was published.</p>
-          <p>So far every story is written by the IYP team. Learner stories begin with our writing competition.</p>
-        </div>
-        <IndexList items={latest} {nums} />
-      </div>
-    </section>
-  )}
-
-  {drift.length > 0 && (
-    <section class="drift" id="drift" aria-labelledby="drift-title">
-      <span class="giant" data-word="Stories" aria-hidden="true"></span>
-      <div class="wrap drift-head">
-        <div><p class="cap kicker" style="margin:0 0 10px">From the archive</p><h2 id="drift-title">More stories</h2></div>
-        <button class="btn-text cap drift-pause" type="button" data-pause="drift" aria-pressed="false" aria-label="Pause the moving stories"><span set:html={pauseIcons} /><span class="drift-state" aria-hidden="true">Pause</span></button>
-      </div>
-      <div class="drift-track">
-        <div class="drift-move" style={`--dur:${Math.max(60, drift.length * 9)}s`}>
-          <ul class="drift-list">{drift.map((a) => <li><Card a={a} n={nums.get(a.id)} /></li>)}</ul>
-          <ul class="drift-list" aria-hidden="true">{drift.map((a) => <li><Card a={a} n={nums.get(a.id)} tabbable={false} /></li>)}</ul>
-        </div>
-      </div>
-    </section>
-  )}
-
-  {quoted && (
-    <figure class="quote wrap">
-      <span class="giant giant--quote" data-word="&#8220;" aria-hidden="true"></span>
-      <blockquote class="reveal">{quoted.data.pullquote}</blockquote>
-      <figcaption class="cap credit">{quoted.data.byline} · <a href={`/articles/${quoted.id}/`}>{quoted.data.title}</a></figcaption>
-    </figure>
-  )}
-
-  {openers.length > 0 && (
-    <section class="doors" aria-labelledby="doors-title">
+  {picks.length > 0 && (
+    <section class="picks" aria-labelledby="picks-h">
       <div class="wrap">
-        <p class="cap kicker" style="margin:0 0 10px">Sections</p>
-        <h2 id="doors-title" class="sr">Sections</h2>
-        <div class="doors-grid">
-          {openers.map(({ s, total, photo }, i) => (
-            <a class="door reveal" href={`/section/${s.slug}/`} style={`--i:${i}`}>
-              <span class="door-media" aria-hidden="true">
-                {photo?.data.photo
-                  ? <span class="door-shot"><Shot pic={photo.data.photo} alt="" shape="card" sizes="(min-width: 900px) 50vw, 100vw" /></span>
-                  : <span class="door-plain"></span>}
-              </span>
-              <span class="door-copy">
-                <span class="cap credit">{String(i + 1).padStart(2, '0')} · {total} stories</span>
-                <span class="door-name">{s.name}</span>
-                <span class="door-blurb">{s.blurb}</span>
-                <span class="read-link cap">Open the section →</span>
-              </span>
-            </a>
+        <h2 class="sec-title sec-title--small" id="picks-h">Editor’s picks</h2>
+        <ol class="picks-list">
+          {picks.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>
+              <span class="pk-n" aria-hidden="true"></span>
+              <span class="pk-t"><span class="cap kicker">{kickerFor(a)}</span><span class="pk-h">{a.data.title}</span><span class="cap credit">{readLabel(a)}</span></span>
+            </a></li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )}
@@ -152,7 +78,19 @@ const ld = lead?.data;
   </section>
 
   <section class="involve" aria-label="Get involved">
-    <a href="/writing-competition/"><span class="cap kicker">For schools</span><h2>Help learners find us</h2><p>Our writing competition is open to every learner. Schools do not need to sign up. Share the page with your learners and their parents.</p><span class="btn-red cap go">The writing competition</span></a>
-    <div class="inv"><span class="cap kicker">For learners</span><h2>Write for the magazine</h2><p>Our national writing competition is on its way. Find out how to take part.</p><p class="inv-links"><a class="read-link cap" href="/writing-competition/">The writing competition →</a><a class="read-link cap" href="/course/">Start the free course →</a></p></div>
+    <div class="wrap involve-grid">
+      <div class="inv inv--learners dark">
+        <p class="cap kicker">For learners</p>
+        <h2>Write for the magazine</h2>
+        <p>Our national writing competition is on its way. Find out how to take part.</p>
+        <p class="inv-links"><a class="btn-red cap" href="/writing-competition/">The writing competition →</a><a class="btn-ghost cap" href="/course/">Start the free course →</a></p>
+      </div>
+      <div class="inv inv--schools">
+        <p class="cap kicker">For schools</p>
+        <h2>Help learners find us</h2>
+        <p>Our writing competition is open to every learner. Schools do not need to sign up. Share the page with your learners and their parents.</p>
+        <p class="inv-links"><a class="btn-line cap" href="/writing-competition/">The writing competition</a></p>
+      </div>
+    </div>
   </section>
 </Base>

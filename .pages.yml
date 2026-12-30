@@ -368,6 +368,7 @@ content:
               - { name: title, label: Title, type: string, default: Read next }
               - { name: stories, label: Stories (leave empty to choose automatically), type: reference, list: { max: 3 }, options: { collection: articles } }
       - { name: coverStory, label: Make this the front-page cover story, type: boolean, default: false, description: 'Tick for one story only. If no story is ticked, the newest story leads the front page.' }
+      - { name: featured, label: Show in Editor's picks on the front page, type: boolean, default: false, description: "Optional. Tick up to four stories. If none are ticked, the picks are the next newest stories." }
       - { name: pullquote, label: Pull quote (optional), type: text, description: 'Copy one strong sentence from the story, word for word. The website will not build if the sentence is not in the story exactly.' }
       - { name: parentConsent, label: A parent or guardian agreed to this story being published, type: boolean, default: false, description: 'Learner stories only. Tick only when you have the consent in writing. The website will not publish a learner story without this tick.' }
       - { name: teacherReviewed, label: A teacher also reviewed this story (optional), type: boolean, default: false, description: 'Optional. Tick if a teacher read the story too. The story then shows a small "Teacher reviewed" mark. It is not needed to publish.' }

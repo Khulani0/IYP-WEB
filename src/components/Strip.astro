@@ -1,0 +1,19 @@
+---
+// A swipeable row of links under the masthead on phones: every live section, then the free course and the writing competition.
+// From 760 px up the masthead has its own navigation bar and this row is hidden. The row scrolls on its own, never the page,
+// and public/scripts/site.js fades its edges to show there is more (the same helper the photo rails use).
+import { liveSections } from '../lib/articles';
+interface Props { path: string; }
+const { path } = Astro.props;
+const live = await liveSections();
+const items = [
+  ...live.map((s) => ({ href: `/section/${s.slug}/`, label: s.name })),
+  { href: '/course/', label: 'Free course' },
+  { href: '/writing-competition/', label: 'Writing competition' },
+];
+---
+<nav class="strip" aria-label="Sections, course and competition">
+  <ul class="strip-list" id="strip" data-rail>
+    {items.map((i) => <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+  </ul>
+</nav>

@@ -3,8 +3,9 @@ import { NAV_PAGES, SITE } from '../data/site';
 import { allArticles, liveSections } from '../lib/articles';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
-interface Props { path: string; home?: boolean; }
-const { path, home = false } = Astro.props;
+import Strip from './Strip.astro';
+interface Props { path: string; home?: boolean; strip?: boolean; }
+const { path, home = false, strip = false } = Astro.props;
 const all = await allArticles();
 const live = await liveSections();
 const count = (slug: string) => all.filter((a) => a.data.section === slug).length;
@@ -19,7 +20,7 @@ const icon = {
   <div class="wrap mast-top cap">
     <span class="lg" style="white-space:nowrap">{SITE.tagline}</span><span class="sm-only"></span>
     <span class="where">Cape Town, South Africa</span>
-    <a href="/writing-competition/" style="white-space:nowrap"><span class="lg">Writing&nbsp;</span>competition →</a>
+    <a href="/writing-competition/" style="white-space:nowrap">Writing competition →</a>
   </div>
   <div class="wrap plate">
     <div class="plate-side">
@@ -36,6 +37,7 @@ const icon = {
       <a class="btn-red cap" href="/writing-competition/">Writing competition</a>
     </div>
   </div>
+  {strip && <Strip path={path} />}
   <nav class="mast-nav cap" aria-label="Sections"><div class="wrap"><ul>
     {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
   </ul></div></nav>

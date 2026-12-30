@@ -110,12 +110,15 @@ You upload one photo. The website makes every shape it needs from it: the big to
 5. **Photo caption**: optional. Licensed photos are labelled "Illustration" automatically.
 
 ### Where the cover photo appears
-A photo is optional. When a story has one, the page changes a little: the headline, standfirst and byline are set closer together and slightly smaller, and the photo follows straight after them, large and the full width of the page, with the caption and credit underneath. That way the photo is seen without scrolling, on a phone too. A story without a photo looks exactly as before. If the story is the **cover story** on the home page, the photo fills the top of the home page. On a computer the words sit at the bottom left on a navy shade, and the rest of the photo stays clear, so a photo with its main subject on the right or in the middle works best there. On a phone the words run across the bottom of the photo.
+A photo is optional. When a story has one, the page changes a little: the headline, standfirst and byline are set closer together and slightly smaller, and the photo follows straight after them, large and the full width of the page, with the caption and credit underneath. That way the photo is seen without scrolling, on a phone too. A story without a photo looks exactly as before. If the story is the **cover story** on the home page, its photo is the large picture at the top of the home page, with the headline, standfirst, byline and photo credit underneath. The photo is shown wide on a computer and as a 3:2 crop on a phone, so a photo with its main subject near the middle works best.
 
 Before you choose any photo, check it once more: no readable brand or company names, no school names (on a sign, a gate, a uniform or a bag) and no child who can be recognised.
 
 ### A story without a photo
-That is fine. The website gives it a designed cover instead, in one of five designs. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.
+That is fine. The website gives it a designed cover instead, in one of six designs. At the end of every build there is a warning list called "Stories without a photograph". It is a reminder, not an error.
+
+### The front page picks its own stories
+Nothing is arranged by hand. From top to bottom the front page shows the **cover story** (tick "Make this the front-page cover story" on one story; with none ticked, the newest story leads), **In brief** (the next four newest stories, headlines only), a block of picture cards for each section, newest first, and **Editor's picks**. To choose the picks, tick "Show in Editor's picks on the front page" on up to four stories. With none ticked, the picks are the next newest stories. Every card shows the story's photo, or its designed cover if it has none.
 
 ### A gallery (optional)
 Under **Gallery**, add between 2 and 12 photos. Each one follows the same rules and has the same fields as the cover photo. Choose **Grid** or **Slider (swipe sideways)** in **How to show the gallery**. Tick **Show full width** on a photo to make it span the grid. In the **Photo essay** layout the gallery photos are placed between the paragraphs instead.

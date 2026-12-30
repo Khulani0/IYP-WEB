@@ -4,6 +4,7 @@
 //   mode "card"  the headline, for story cards and the cover story (default)
 //   mode "lead"  the pull quote (or the standfirst) for the top of an article, where the headline is already shown above
 //   mode "bare"  the story number only, for behind a headline (feature and visual story without a photo)
+// In a small box (a thumbnail, under 170 px wide) the words and label step aside and the story number, big and whole, stands for the story.
 // Six card designs: navy, frame, grey, split, quote (opinion pieces) and ledger (explainers, Q&As, lists, timelines).
 // The layout picks first; other stories are spread across navy, frame, grey and split by story, so a story keeps its cover.
 import { sectionBySlug } from '../data/site';
@@ -39,6 +40,7 @@ const fs = `min(${((86 * k) / Math.sqrt(len)).toFixed(2)}cqw, ${((64 * k) / Math
     <span class="tc-sec"><span>{design === 'quote' ? 'Comment' : name}</span><i></i>{n !== undefined && design !== 'split' && <span>No. {n}</span>}</span>
     {design === 'quote' && <span class="tc-mark">&ldquo;</span>}
     <span class="tc-h">{words}</span>
+    {n !== undefined && <span class="tc-tn" style={`--d:${String(n).length}`}>{n}</span>}
     {design === 'grey' && n !== undefined && <span class="tc-n">{n}</span>}
     {(accent || design === 'navy') && <span class="tc-rule"></span>}
   </div></div>

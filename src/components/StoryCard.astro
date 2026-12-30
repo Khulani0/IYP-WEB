@@ -1,0 +1,52 @@
+---
+// One story card, used on the front page, the section pages and the list of all stories. Every card shows a picture:
+// the photograph, or the designed cover (src/components/Cover.astro) cut to the card's shape.
+//   lead   the top story on the front page: a big picture, the headline, the standfirst, the byline
+//   large  the first story of a section: picture on top, then kicker, headline, standfirst, read time
+//   tile   on a phone: kicker, headline and read time on the left, a small square picture on the right.
+//          From 701 px up the picture goes on top, with the standfirst
+// The card is one link: it sits on the headline, and a stretched ::after makes the whole card the target,
+// so a screen reader reads one link per story and a thumb can hit anywhere on the card.
+// Card pictures are decorative (empty alt) because the headline beside them says what the story is. The lead keeps its alt text and credit.
+import Shot from './Shot.astro';
+import Cover from './Cover.astro';
+import Credit from './Credit.astro';
+import Title from './Title.astro';
+import { fmtShort, isoDate, kickerFor, readLabel, type Article } from '../lib/articles';
+interface Props { a: Article; variant?: 'lead' | 'large' | 'tile'; n?: number; eager?: boolean; date?: boolean; level?: 2 | 3; }
+const { a, variant = 'tile', n, eager = false, date = false, level = 3 } = Astro.props;
+const d = a.data;
+const pic = d.photo;
+const href = `/articles/${a.id}/`;
+const H = (`h${level}`) as 'h2' | 'h3';
+const lead = variant === 'lead';
+// The pull quote (or the standfirst) fills the cover of the top story, so the headline is not said twice one above the other.
+const quote = d.pullquote ?? d.dek;
+const sizes = {
+  lead: '(min-width: 1000px) 58vw, 100vw',
+  large: '(min-width: 1000px) 48vw, 100vw',
+  tile: '(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px',
+}[variant];
+---
+<article class={`sc sc--${variant}`}>
+  <div class="sc-media">
+    {pic ? (
+      variant === 'lead' ? <Shot pic={pic} shape="hero" mobile="card" {sizes} {eager} />
+      : variant === 'large' ? <Shot pic={pic} shape="card" {sizes} alt="" {eager} />
+      : <Shot pic={pic} shape="card" mobile="square" {sizes} mobileSizes="112px" alt="" />
+    ) : (
+      <Cover slug={a.id} {n} section={d.section} layout={d.layout} title={d.title} mode={lead ? 'lead' : 'card'} quote={lead ? quote : undefined} />
+    )}
+  </div>
+  <div class="sc-body">
+    <p class="cap kicker sc-kicker">{kickerFor(a)}</p>
+    <H class={`sc-h${lead ? ' split' : ''}`}><a href={href}>{lead ? <Title text={d.title} /> : d.title}</a></H>
+    <p class="sc-dek">{d.dek}</p>
+    <p class="cap credit sc-meta">
+      {lead && <><span>By <b>{d.byline}</b></span> <span class="sc-dot" aria-hidden="true">·</span> </>}
+      {(lead || date) && <><time datetime={isoDate(d.publishDate)} class="nw">{fmtShort(d.publishDate)}</time> <span class="sc-dot" aria-hidden="true">·</span> </>}
+      <span class="nw">{readLabel(a)}</span>
+    </p>
+    {lead && pic && <p class="cap credit sc-credit"><Credit pic={pic} /></p>}
+  </div>
+</article>
