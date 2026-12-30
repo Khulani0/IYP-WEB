@@ -63,3 +63,79 @@
 .g-note { color: var(--grey); font-size: var(--step--1); margin-top: 24px; max-width: 62ch; }
 .hub-note { margin-top: 26px; max-width: 62ch; color: var(--grey); }
 .hub-list { padding-block: clamp(26px, 5vw, 56px) clamp(48px, 8vw, 96px); }
+
+/* ---------- Shared: share row, buttons used by the games ---------- */
+.g-share { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.g-share a, .g-share button { font-family: var(--label); font-weight: 600; cursor: pointer; }
+button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font-weight: 600; cursor: pointer; }
+.btn-line:focus-visible, .btn-red:focus-visible, .g-seg button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.g-seg { display: inline-flex; border: 1px solid var(--navy); }
+.g-seg button { min-height: var(--tap); padding: 0 16px; background: var(--white); color: var(--navy); border: 0; font: 600 var(--step-0)/1 var(--label); cursor: pointer; }
+.g-seg button + button { border-left: 1px solid var(--navy); }
+.g-seg button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+
+/* ---------- Fivefold ---------- */
+/* Three results, each with its own colour AND shape: right place = solid blue with a tick, wrong place = orange stripes with a diamond,
+   not in the word = grey with a bar. The blue and orange pair stays apart for the common kinds of colour blindness. */
+:root { --ff-ok: #0a5ea8; --ff-in: #ffb400; --ff-in2: #e99a00; --ff-no: #58606f; }
+.ff { display: grid; justify-items: center; gap: 12px; max-width: 520px; margin-inline: auto; }
+.ff-modes { display: inline-flex; border: 1px solid var(--navy); }
+.ff-modes button { min-height: var(--tap); padding: 0 16px; background: var(--white); color: var(--navy); border: 0; font: 600 var(--step-0)/1 var(--label); cursor: pointer; }
+.ff-modes button + button { border-left: 1px solid var(--navy); }
+.ff-modes button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+.ff-modes button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.ff-note { margin: 0; color: var(--grey); text-align: center; }
+.ff-msg { margin: 0; min-height: 1.5em; font: 600 var(--step-0)/1.5 var(--label); text-align: center; color: var(--navy); }
+.ff-board { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: min(100%, 340px); }
+.ff-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ff-tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px solid #0e224040; background: var(--white); color: var(--navy); font: 700 clamp(1.6rem, 8vw, 2.1rem)/1 var(--label); text-transform: uppercase; user-select: none; }
+.ff-tile.has { border-color: var(--navy); }
+.ff-tile.ok { background: var(--ff-ok); border-color: var(--ff-ok); color: var(--white); }
+.ff-tile.in { background: repeating-linear-gradient(135deg, var(--ff-in) 0 7px, var(--ff-in2) 7px 14px); border-color: #a86700; color: var(--navy); }
+.ff-tile.no { background: var(--ff-no); border-color: var(--ff-no); color: var(--white); }
+.ff-tile.ok::after, .ff-tile.in::after, .ff-tile.no::after { content: ''; position: absolute; top: 4px; right: 4px; width: 13px; height: 13px; background-repeat: no-repeat; background-size: contain; }
+.ff-tile.ok::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ff-tile.in::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1.5 12.5 7 7 12.5 1.5 7z' fill='%230e2240'/%3E%3C/svg%3E"); }
+.ff-tile.no::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h9' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ff-keys { display: grid; gap: 6px; width: 100%; max-width: 500px; }
+.ff-keyrow { display: flex; gap: 5px; justify-content: center; }
+.ff-key { flex: 1 1 0; min-width: 0; height: 52px; display: grid; place-items: center; position: relative; padding: 0; border: 1px solid #0e224066; background: var(--panel); color: var(--navy); font: 700 1.05rem/1 var(--label); text-transform: uppercase; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ff-key.wide { flex: 1.6 1 0; font-size: .8125rem; }
+.ff-key:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; z-index: 1; }
+.ff-key:active { background: #dfe3ea; }
+.ff-key.ok { background: var(--ff-ok); border-color: var(--ff-ok); color: var(--white); }
+.ff-key.in { background: repeating-linear-gradient(135deg, var(--ff-in) 0 6px, var(--ff-in2) 6px 12px); border-color: #a86700; color: var(--navy); }
+.ff-key.no { background: var(--ff-no); border-color: var(--ff-no); color: var(--white); opacity: .85; }
+.ff-key.ok::after, .ff-key.in::after, .ff-key.no::after { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; background-repeat: no-repeat; background-size: contain; }
+.ff-key.ok::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ff-key.in::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1.5 12.5 7 7 12.5 1.5 7z' fill='%230e2240'/%3E%3C/svg%3E"); }
+.ff-key.no::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@media (max-width: 380px) { .ff-key { height: 48px; font-size: .95rem; } .ff-keyrow { gap: 4px; } }
+.ff-result { width: 100%; border: 2px solid var(--navy); padding: 16px 18px 6px; scroll-margin-top: 80px; }
+.ff-result:focus { outline: none; }
+.ff-rh { font-size: var(--step-2); margin: 0 0 6px; }
+.ff-result p { margin: 6px 0; font-size: var(--step-0); }
+.ff-share-grid { margin: 12px 0 0; padding: 12px 14px; background: var(--panel); font: 400 1rem/1.35 var(--label); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ff-fine { color: var(--grey); font-size: var(--step--1) !important; }
+.ff-stats { width: 100%; }
+.ff-nums { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.ff-nums b { display: block; font: 700 var(--step-2)/1.1 var(--label); }
+.ff-nums span { font: 600 .75rem/1.2 var(--label); color: var(--grey); }
+.ff-dist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
+.ff-dist li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: center; font: 600 .875rem/1 var(--label); }
+.ff-bar { display: block; background: var(--navy); color: var(--white); padding: 4px 8px; text-align: right; min-width: 24px; }
+.ff-bar.now { background: var(--ff-ok); }
+/* A small key to the shapes, used on the page and in How to play */
+.ff-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
+.ff-legend li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
+.ff-legend .ff-tile { width: 48px; font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ff-tile.pop { animation: ff-pop .12s ease-out; }
+  .ff-tile.flip { animation: ff-flip .3s ease-in-out; }
+  .ff-row.shake { animation: ff-shake .4s; }
+  .ff-bar { transition: width .5s var(--ease); }
+}
+@keyframes ff-pop { 50% { transform: scale(1.1); } }
+@keyframes ff-flip { 50% { transform: scaleY(0); } }
+@keyframes ff-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
