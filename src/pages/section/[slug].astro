@@ -13,10 +13,11 @@ export async function getStaticPaths() {
 }
 const { s, items } = Astro.props;
 const [lead, ...rest] = items;
+// The ItemList positions (1, 2, 3 ...) are structured data for search engines. Readers never see them: no page shows a story number.
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
   inLanguage: 'en-ZA', isPartOf: { '@id': SITE.url + '/#website' }, publisher: { '@id': SITE.url + '/#org' },
-  ...(items.length ? { mainEntity: { '@type': 'ItemList', itemListElement: items.map((a) => ({ '@type': 'ListItem', url: `${SITE.url}/articles/${a.id}/` })) } } : {}),
+  ...(items.length ? { mainEntity: { '@type': 'ItemList', itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/articles/${a.id}/` })) } } : {}),
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },

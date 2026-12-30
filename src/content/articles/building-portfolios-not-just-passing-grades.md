@@ -33,7 +33,7 @@ These are the kinds of things that matter when applying for university, training
 Many young people in South Africa face real challenges when trying to move from school into the working world. One of the biggest challenges is the lack of practical exposure. Even motivated learners often struggle to find spaces where they can gain real experience while they are still in school.  
 This is where IYP tries to make a difference.
 
-Instead of focusing only on theory, the project gives learners a chance to practise real skills. They learn how to find, read and check published information. They learn how to ask questions. They learn how to listen carefully. They learn how to write clearly so that others can understand what they are saying.
+Instead of focusing only on theory, the project gives learners a chance to practise real skills. They learn how to find, read and check published information. They learn how to ask questions. They learn how to read figures with care. They learn how to write clearly so that others can understand what they are saying.
 
 These may sound like simple things, but they are important life skills. Each story a learner writes is checked by an IYP editor, corrected and improved, and a teacher may mentor her along the way if her school takes part.
 
@@ -47,7 +47,7 @@ They learn by doing, and by being guided. This kind of support matters, especial
 
 Our pilot is running with two partner branches in Cape Town. Starting small allows the team to focus on quality and to give proper attention to each learner involved. The aim is not to rush. The aim is to build something steady.
 
-As learners take part, they begin to build a record of their work. A learner who completes our ten-hour course will have one full, checked article about a story from her own community, and a clear picture of how it was made.
+As learners take part, they begin to build a record of their work. A learner who completes our ten-hour course will have one full, checked article built from published documents, and a clear picture of how it was made.
 
 Each story becomes a step forward. For many young people, confidence grows when they see their work valued. When they see something they created published and shared, it gives a sense of achievement. It shows that their voice matters and that their effort means something. That feeling can be powerful.
 

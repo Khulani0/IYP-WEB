@@ -8,7 +8,7 @@ Static magazine site on Astro 5, hosted on Cloudflare Pages, edited through Page
 - Learners never publish on their own and never get a CMS login. One gate: an IYP editor publishes (`draft: false`). A learner story (`authorType: learner`) cannot be published unless `parentConsent: true`; the build fails otherwise. `teacherReviewed` is optional and only shows a small "Teacher reviewed" badge.
 - No anonymous content. Bylines use consented names only. No author profile pages for minors.
 - No outside company or organisation names in copy unless they have agreed to be named.
-- No story numbers anywhere: no "No. 7" labels, no counters, no numbered lists of stories. Stories are ordered by date only. Numbers that are content (steps, chapters, dates, read times, statistics) stay.
+- No story numbers anywhere: no "No. 7" labels, no counters, no numbered lists of stories. Stories are ordered by date only. Numbers that are content (steps, chapters, dates, read times, statistics) stay. The one exception readers never see: the `position` values in the section page's JSON-LD ItemList (`src/pages/section/[slug].astro`), which search engines need.
 - No em-dashes in site copy. Plain, human English. No invented statistics or quotes.
 - No AI-written learner stories. Real photographs where possible; a story without one gets a drawn cover (`src/components/Cover.astro`; the art is in `src/lib/cover-art.ts`, and `src/lib/covers.ts` gives every story its own design). Red is only ever a small accent on a cover.
 - Do not publish the PBO reference number until confirmed against a SARS letter.
