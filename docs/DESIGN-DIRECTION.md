@@ -16,14 +16,17 @@ It is built on typography and real South African photographs, never decoration. 
 Red text is never placed on navy (2.8:1). Every colour lives in CSS custom properties in `src/styles/global.css`, so a palette change is a one-file edit.
 
 ## Type
-- **Fraunces** (display): an expressive old-style serif with an optical-size axis. At 144 pt optical size it becomes sharp and elegant (the Vogue and Kinfolk register). Heavy and tight it has the punch of a Rolling Stone cover line. Its italic gives the numbers, section openers and pull quotes their character.
-- **Newsreader** (text): designed for long reading on screens. Story text is set at about 20 px with a 66-character measure and 1.6 leading.
-- **Archivo** (labels): small tracked capitals for section labels, bylines and credits, in the way Vogue credits photographers. It is used small and never for headlines.
+Updated 30 December 2026 (Stage 1 of the mobile magazine work). Two open-source families, both under the SIL Open Font License 1.1 (see /licences/):
+- **Source Serif 4** (headlines and story text): a variable serif with an optical size axis, so small text and large headlines each get their own drawing (`font-optical-sizing: auto`). Headlines are set at weight 650, story text at 400, pull quotes and emphasis in the italic.
+- **Schibsted Grotesk** (kickers, labels, navigation, buttons, bylines, read times, captions): a plain, sturdy sans in weights 400 to 700. Kickers are red and in sentence case, like a section label, never all capitals.
+- The masthead wordmark is a drawing (SVG), so it needs no font. Fraunces, Newsreader and Archivo are gone from the site.
 
-All three fonts are self-hosted, Latin subset and variable, with about 165 KB of roman styles on first load. Italics load only when used. The scale is fluid (`clamp`) and uses `font-optical-sizing`, `text-wrap: balance` for headlines, `pretty` for paragraphs, and hanging punctuation where the browser supports it.
+Files are Latin-only woff2 subsets of the official variable fonts, in `src/fonts/`: Source Serif 4 roman (weights 400 to 700, optical size 8 to 60) 51 KB, its italic (one weight, optical size 14 to 40) 29 KB, Schibsted Grotesk 24 KB. Accented letters sit in separate `ext` files (35 KB and 13 KB) that the browser fetches only on a page that has one. First load is 106 KB (was 144 KB), and only the serif and the sans are preloaded. `font-display: swap`, with Georgia, Noto Serif, Arial and Roboto resized to match (size-adjust and the three metric overrides, worked out from the site's own text) so lines break in the same places before and after the swap. Source Serif 4's licence reserves the name "Source", so the changed copies are renamed "IYP Serif" inside the files.
+
+The scale is fluid (`clamp`) and lives in the `--step-*`, `--h1`, `--dek` and `--read` variables: story text 18 px on a phone, 19 px on a tablet, 20 px on a desktop; kickers and captions 13 to 14 px; story headline 32 to 60 px; standfirst 20 to 26 px. On a phone the screen sets the line length (about 40 to 45 characters at 18 px); from tablet up the measure is 600 px, which is 62 to 70 characters. `text-wrap: balance` for headlines, `pretty` for paragraphs, hanging punctuation where the browser supports it.
 
 ## Nameplate and mark
-- **Wordmark:** "Independent *Youth* Press", drawn from Fraunces outlines into clean SVG. "Youth" is set in italic because the young writers are the point.
+- **Wordmark:** "Independent *Youth* Press", drawn from Fraunces outlines into clean SVG (credited on /licences/). "Youth" is set in italic because the young writers are the point.
 - **Monogram:** IYP in a navy block with a red press rule under the letters, a direct descendant of the red bars in the original logo. It is used for the favicon, the compact header and social images.
 - **Fallback:** the original PNG logo stays in `public/brand/` as a fallback.
 
@@ -53,5 +56,5 @@ Only real photographs taken in South Africa, from Wikimedia Commons (CC0, CC BY,
 Flags, beadwork, "rainbow nation" palettes and faux traditional patterns. Stock photos of smiling children. Gradients, glassmorphism and blob illustrations. The busy circles cover art from the first draft. Gold and orange. Anything that moves without a reason. Motion is limited to page cross-fades (View Transitions), scroll-linked reveals (pure CSS) and a pausable headline ticker, and all of it switches off for reduced-motion users.
 
 ## Reading type (30 November 2026)
-- Story and policy text: Newsreader 400, 19px on phones rising to 21px on desktop, line-height 1.65, near-black `#12161C`, measure 625px (measured at 66 to 72 characters a line at 21px).
-- Fonts are Latin only, woff2, 143 KB in total (was 306 KB): Fraunces roman and italic narrowed to weights 300 to 600 with the optical size fixed, Newsreader roman 400 to 700, Newsreader italic 400 only, Archivo 600 only. Preloaded: Fraunces roman, Newsreader roman and Archivo, the three used above the fold.
+- Story and policy text: Source Serif 4 400, 18 px on phones rising to 20 px on desktop, line-height 1.62, near-black `#12161C`, measure 600 px (62 to 70 characters a line on tablet and desktop; about 40 to 45 on a phone, where the screen sets the width).
+- Font files and weights: see the Type section above (106 KB on first load, serif and sans preloaded).

@@ -16,10 +16,11 @@ export async function getStaticPaths() {
 
 const root = process.cwd();
 const font = (f: string) => readFileSync(join(root, 'src/og-fonts', f));
+// Static Latin cuts of the two site fonts: Source Serif 4 Bold (optical size 48) for the headline, Schibsted Grotesk SemiBold for labels.
+// The serif file is renamed "IYP Serif" inside, as the font licence requires; the name below is only the label satori uses.
 const fonts = [
-  { name: 'Fraunces', data: font('Fraunces-SemiBold.ttf'), weight: 600 as const, style: 'normal' as const },
-  { name: 'Fraunces', data: font('Fraunces-Italic.ttf'), weight: 400 as const, style: 'italic' as const },
-  { name: 'Archivo', data: font('Archivo-SemiBold.ttf'), weight: 600 as const, style: 'normal' as const },
+  { name: 'Source Serif 4', data: font('IYPSerif-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
+  { name: 'Schibsted Grotesk', data: font('SchibstedGrotesk-SemiBold.ttf'), weight: 600 as const, style: 'normal' as const },
 ];
 const mark = 'data:image/svg+xml;base64,' + readFileSync(join(root, 'public/brand/iyp-wordmark-paper.svg')).toString('base64');
 const POS: Record<string, string> = { centre: 'centre', top: 'top', bottom: 'bottom', left: 'left', right: 'right' };
@@ -43,13 +44,13 @@ export const GET: APIRoute = async ({ props }) => {
     h('div', { position: 'absolute', left: 0, right: 0, bottom: 0, top: bg ? 170 : 0, display: 'flex',
       ...(bg ? { backgroundImage: 'linear-gradient(0deg, #0e2240 0%, #0e2240f0 62%, #0e224000 100%)' } : {}) }),
     h('div', { position: 'absolute', left: 64, right: 64, bottom: 56, top: 56, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }, [
-      h('div', { display: 'flex', alignItems: 'center', fontFamily: 'Archivo', fontSize: 22, letterSpacing: 3, textTransform: 'uppercase', color: '#ffffff', marginBottom: 22 }, [
+      h('div', { display: 'flex', alignItems: 'center', fontFamily: 'Schibsted Grotesk', fontWeight: 600, fontSize: 26, letterSpacing: 0.5, color: '#ffffff', marginBottom: 22 }, [
         h('div', { display: 'flex', backgroundColor: '#c2092a', padding: '7px 12px' }, sectionBySlug(d.section).name),
       ]),
-      h('div', { display: 'flex', fontFamily: 'Fraunces', fontWeight: 600, fontSize: size, lineHeight: 1.02, letterSpacing: -1 }, title),
+      h('div', { display: 'flex', fontFamily: 'Source Serif 4', fontWeight: 700, fontSize: size, lineHeight: 1.06, letterSpacing: -1 }, title),
       h('div', { display: 'flex', marginTop: 34, paddingTop: 22, borderTop: '1px solid #ffffff55', alignItems: 'center', justifyContent: 'space-between' }, [
         { type: 'img', props: { src: mark, width: 420, height: 42 } },
-        h('div', { display: 'flex', fontFamily: 'Archivo', fontSize: 18, letterSpacing: 2, textTransform: 'uppercase', color: '#b9c2d3' }, 'independentyouthpress.org.za'),
+        h('div', { display: 'flex', fontFamily: 'Schibsted Grotesk', fontWeight: 600, fontSize: 22, letterSpacing: 0.5, color: '#b9c2d3' }, 'independentyouthpress.org.za'),
       ]),
     ]),
   ].filter(Boolean));

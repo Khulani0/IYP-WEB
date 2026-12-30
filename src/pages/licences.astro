@@ -1,0 +1,27 @@
+---
+// /licences/: the two fonts the site is set in, their copyright notices and the SIL Open Font License they are used under.
+// The licence asks that every copy of a font carry its copyright notice and the licence. The font files carry both in their
+// own metadata, the full texts are published at the links below, and this page shows the licence in full.
+import Base from '../layouts/Base.astro';
+import raw from '../fonts/LICENSE-schibsted-grotesk.txt?raw';
+
+// The licence text, reflowed into paragraphs (the original has a hard line break every 75 characters).
+const body = raw.slice(raw.indexOf('PREAMBLE'));
+const parts = body.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter((p) => p && !/^-+$/.test(p));
+const heads = new Set(['PREAMBLE', 'DEFINITIONS', 'PERMISSION & CONDITIONS', 'TERMINATION', 'DISCLAIMER']);
+---
+<Base title="Fonts and licences" description="The two open-source fonts this magazine is set in, their copyright notices and the licence that lets us use them, plus a credit for the masthead lettering." path="/licences/">
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Independent Youth Press</p><h1>Fonts and licences</h1><p class="blurb">This magazine is set in two open-source fonts. Anyone may use them, free of charge, under the SIL Open Font License. This page gives their copyright notices and the licence in full.</p></header>
+  <div class="wrap prose" style="max-width:900px">
+    <h2>Source Serif 4</h2>
+    <p>Headlines and story text. Copyright 2014 to 2023 Adobe, with Reserved Font Name “Source”. Source is a trademark of Adobe in the United States and other countries. Version 4.005 from the official repository: <a href="https://github.com/adobe-fonts/source-serif" rel="noopener">github.com/adobe-fonts/source-serif</a>. <a href="/licences/source-serif-4-OFL.txt">Licence text from the repository</a>.</p>
+    <p>The licence reserves the name “Source” for the original fonts. The copies served here have been changed: they are cut down to Latin letters, numbers and punctuation, their weight range is limited to 400 to 700, and the italic has one weight. Because they are changed, they are renamed “IYP Serif” inside the font files. The drawing of the letters is Adobe’s and has not been altered.</p>
+    <h2>Schibsted Grotesk</h2>
+    <p>Kickers, labels, navigation, buttons, bylines, read times and captions. Copyright 2023 The Schibsted-Grotesk Project Authors. From the official repository: <a href="https://github.com/schibsted/schibsted-grotesk" rel="noopener">github.com/schibsted/schibsted-grotesk</a>. <a href="/licences/schibsted-grotesk-OFL.txt">Licence text from the repository</a>.</p>
+    <p>The copies served here are cut down to Latin letters, numbers and punctuation and their weight range is limited to 400 to 700. The font keeps its own name.</p>
+    <h2>The masthead lettering</h2>
+    <p>The nameplate at the top of every page is a drawing (an SVG image), not a font, so no font file is needed to show it. Its letters were drawn from Fraunces, Copyright 2020 The Fraunces Project Authors (<a href="https://github.com/undercasetype/Fraunces" rel="noopener">github.com/undercasetype/Fraunces</a>), also used under the SIL Open Font License 1.1. <a href="/licences/fraunces-OFL.txt">Licence text</a>.</p>
+    <h2>The SIL Open Font License, Version 1.1</h2>
+    {parts.map((p) => heads.has(p) ? <h3>{p.charAt(0) + p.slice(1).toLowerCase()}</h3> : <p class="licence-p">{p}</p>)}
+  </div>
+</Base>
