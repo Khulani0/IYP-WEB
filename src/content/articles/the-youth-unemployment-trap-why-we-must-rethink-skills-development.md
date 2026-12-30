@@ -5,7 +5,7 @@ layout: standard
 section: education
 publishDate: 2026-06-02T10:00:00+02:00
 originalPublishDate: 2026-02-24T19:39:41+02:00
-updatedDate: "2026-12-25"
+updatedDate: "2026-12-30"
 byline: "IYP Editorial Desk"
 authorType: staff
 tags: ["youth unemployment", "skills development"]
@@ -35,7 +35,7 @@ At the same time, schools are doing what they are meant to do. They teach subjec
 
 This is where the thinking behind the Independent Youth Press began to connect with a much bigger picture. The project was not created to fix unemployment. That would be an unrealistic promise. But it was built on a simple idea: if young people can be given safe, structured chances to practise real skills while they are still in school, it can help them feel more prepared for what comes next.
 
-At IYP, learners are encouraged to take part in something practical. They work on stories that come from their own surroundings. These are not big national headlines. They are often about everyday things, a school event, a community initiative, or an issue people are talking about locally. Through this process, learners begin to learn how to observe, how to ask questions, and how to put their thoughts into words that others can understand.
+At IYP, learners are encouraged to take part in something practical. They work on public questions that published documents can answer. These are not big national headlines. They are often about everyday things, such as how much a province budgets for youth development, or how food prices have changed. Through this process, learners begin to learn how to read published documents, how to ask clear questions, and how to put their thoughts into words that others can understand.
 
 What makes this different from a normal school assignment is that the work has a purpose beyond the classroom. Every story is read and checked by an IYP editor before it is published, and a learner cannot publish a story on their own. This means learners are not just practising. They are taking part in something real, with responsibility and support at the same time.
 

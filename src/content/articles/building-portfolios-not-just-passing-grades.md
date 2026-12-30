@@ -4,7 +4,7 @@ dek: "Marks matter, but young people are also asked what they have actually done
 layout: standard
 section: education
 publishDate: 2026-04-14T10:00:00+02:00
-updatedDate: "2026-12-25"
+updatedDate: "2026-12-30"
 cover: "/photos/pexels-andrea-piacquadio-3760072.jpg"
 coverAlt: "One person hands a few sheets of paper across a table to another person, seen from the elbows down, in front of a bright window."
 coverFocus: "centre"
@@ -33,7 +33,7 @@ These are the kinds of things that matter when applying for university, training
 Many young people in South Africa face real challenges when trying to move from school into the working world. One of the biggest challenges is the lack of practical exposure. Even motivated learners often struggle to find spaces where they can gain real experience while they are still in school.  
 This is where IYP tries to make a difference.
 
-Instead of focusing only on theory, the project gives learners a chance to practise real skills. They learn how to observe what is happening around them. They learn how to ask questions. They learn how to listen carefully. They learn how to write clearly so that others can understand what they are saying.
+Instead of focusing only on theory, the project gives learners a chance to practise real skills. They learn how to find, read and check published information. They learn how to ask questions. They learn how to listen carefully. They learn how to write clearly so that others can understand what they are saying.
 
 These may sound like simple things, but they are important life skills. Each story a learner writes is checked by an IYP editor, corrected and improved, and a teacher may mentor her along the way if her school takes part.
 
