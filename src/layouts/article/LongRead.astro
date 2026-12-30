@@ -11,7 +11,7 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: fa
 const { intro, parts, outro } = splitParts(items, d);
 ---
 <header class="lr-head wrap">
-  <p class="cap lr-run"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit">Long read</span><span class="credit">{mins} min</span>{parts.length > 1 && <span class="credit">{parts.length} chapters</span>}</p>
+  <p class="cap lr-run"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit">Long read</span>{parts.length > 1 && <span class="credit">{parts.length} chapters</span>}</p>
   <h1>{d.title}</h1>
   <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />

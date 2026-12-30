@@ -1,6 +1,6 @@
 ---
 import Updated from '../../components/article/Updated.astro';
-// opinion: large first-person headline, narrow column, the big pull quote up front, no hero crop,
+// opinion: large first-person headline, narrow column, the photo (if any) and then the big pull quote up front, no hero crop,
 // and a byline block. Never shows portraits of minors.
 import Photo from '../../components/Photo.astro';
 import { fmtDate } from '../../lib/articles';
@@ -24,8 +24,8 @@ const { items } = buildFlow(a, { autoPull: false });
     {d.teacherReviewed && <p class="cap credit" style="margin-top:10px"><span class="badge-tr">Teacher reviewed</span></p>}
   </aside>
   <div class="o-col">
-    {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
     {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 620px, 100vw" eager class="o-img" />}
+    {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
     <Flow {items} {a} class="o-body" />
   </div>
 </div>

@@ -545,12 +545,14 @@ body.menu-open { overflow: hidden; }
 .a-body img { margin-block: 1.6em; }
 .badge-tr { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; }
 /* The end of a story: a quiet line about the WhatsApp channel, then the share links. */
-.wa-line { max-width: var(--measure); margin: 28px auto 0; color: var(--grey); }
+/* The end of a story: a thin rule, then the WhatsApp line and the share links, in the same column as the text. */
+.a-end { margin-top: clamp(36px, 5vw, 56px); }
+.a-end-in { max-width: var(--measure); margin-inline: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.wa-line { margin: 0; color: var(--grey); }
 .wa-line a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); text-decoration-color: var(--line); }
 .wa-line a:hover { color: var(--red); text-decoration-color: currentColor; }
 .wa-line svg { width: 18px; height: 18px; flex: none; }
-.wa-line + .share { margin-top: 4px; }
-.share { max-width: var(--measure); margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.share { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .share > span { margin-right: 8px; }
 .share a, .share button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--navy); background: none; text-decoration: none; transition: background .2s, color .2s; }
 .share a:hover, .share button:hover { background: var(--navy); color: var(--white); }
@@ -684,7 +686,6 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .qa { display: grid; gap: 36px; padding-top: clamp(32px, 5vw, 60px); }
 @media (min-width: 1000px) { .qa { grid-template-columns: minmax(0, 360px) minmax(0, 680px); justify-content: center; column-gap: 64px; align-items: start; } .qa-intro { position: sticky; top: 84px; } }
 .qa-intro { max-width: 760px; width: 100%; align-self: start; background: var(--panel); border-top: 3px solid var(--navy); padding: clamp(22px, 3vw, 36px); font-size: 1.1rem; }
-.qa-dek { font-family: var(--display); font-size: var(--step-2); line-height: 1.2; }
 .qa .a-body { margin-top: 0; }
 .q { display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: baseline; font-size: var(--step-3); margin: 1.6em 0 .6em; }
 .q span { font-style: italic; font-weight: 400; color: var(--red); }
@@ -732,7 +733,7 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print { .mast-top, .mast-nav, .strip, .bar, .thumb, .overlay, .share, .wa-line, .app-card, .back, .progress { display: none; } }
+@media print { .mast-top, .mast-nav, .strip, .bar, .thumb, .overlay, .a-end, .share, .wa-line, .app-card, .back, .progress { display: none; } }
 
 /* ---------- Gallery (2 to 12 photos) ---------- */
 .gallery { margin-block: clamp(40px, 6vw, 72px); }
@@ -904,13 +905,20 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .lr-ch-head::after { content: ''; display: block; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); margin: 22px auto 0; }
 
 /* Profile and interview */
-.pf-head { display: grid; gap: clamp(20px, 4vw, 56px); padding-block: clamp(24px, 5vw, 72px); align-items: end; }
-@media (min-width: 900px) { .pf-head { grid-template-columns: 5fr 7fr; } }
+/* In the page the order is headline, portrait, facts (the reading order on a phone). From 900px the portrait stands on the left
+   and the headline and the facts stack beside it, level with the bottom of the portrait. */
+.pf-head { display: grid; gap: clamp(20px, 4vw, 56px); padding-block: clamp(24px, 5vw, 72px); }
+@media (min-width: 900px) {
+  .pf-head { grid-template-columns: 5fr 7fr; grid-template-rows: 1fr auto; align-items: end; row-gap: 0; }
+  .pf-face { grid-column: 1; grid-row: 1 / span 2; }
+  .pf-copy { grid-column: 2; grid-row: 1; }
+  .pf-facts { grid-column: 2; grid-row: 2; margin-top: 26px; }
+}
 .pf-img { aspect-ratio: 4 / 5; max-height: 80svh; }
 .pf-face .photo-cap { font-size: .8rem; }
 .pf-copy h1 { font-size: var(--h1); font-weight: var(--w-head); line-height: 1.06; letter-spacing: -.018em; margin-top: 8px; }
 .pf-copy .dek { font-style: italic; font-size: var(--step-2); line-height: 1.3; color: var(--grey); margin: 20px 0 16px; max-width: 34ch; }
-.pf-facts { border-top: 3px solid var(--navy); margin-top: 26px; padding-top: 14px; }
+.pf-facts { border-top: 3px solid var(--navy); padding-top: 14px; }
 .pf-facts dl > div { display: contents; }
 .pf-flow .q { display: block; font-family: var(--label); font-size: 1rem; font-weight: 600; letter-spacing: .01em; line-height: 1.45; margin: 2em 0 .6em; color: var(--navy); }
 .pf-flow .q::before { display: none; }
@@ -959,7 +967,7 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .el-band { background: var(--panel); padding: clamp(16px, 5vw, 88px) clamp(0px, 3vw, 40px); }
 .el-sheet { background: var(--white); max-width: 780px; margin: 0 auto; padding: clamp(28px, 7vw, 88px) clamp(20px, 6vw, 80px); border: 1px solid var(--line); }
 .el-head { text-align: center; margin-bottom: clamp(24px, 4vw, 44px); }
-.el-head .cap { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 12px; }
+.el-head > .cap:first-child { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 12px; }
 .el-head h1 { font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5.2rem); font-style: italic; font-weight: 400; line-height: 1; letter-spacing: -.018em; margin: 10px auto 0; max-width: 16ch; }
 .el-head .dek { font-size: var(--step-1); line-height: 1.4; color: var(--grey); max-width: 38ch; margin: 22px auto 14px; }
 .el-head::after { content: ''; display: block; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); margin: 26px auto 0; }
@@ -1138,9 +1146,8 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
 :where(article:has(.an-lead picture)) .an-copy .an-btn { min-height: 48px; margin: 14px 24px 0 0; vertical-align: middle; }
 :where(article:has(.an-lead picture)) .an-copy .byline { display: inline-block; margin: 14px 0 0; vertical-align: middle; }
 :where(article:has(.an-lead picture)) .an-lead { padding-top: clamp(14px, 2vw, 24px); }
-/* Opinion with a photo: the photo comes first in the column, above the pull quote. */
-:where(article:has(.o-img)) .o-col { display: flex; flex-direction: column; }
-:where(article:has(.o-img)) .o-col > .photo { order: -1; margin-bottom: 28px; }
+/* Opinion with a photo: the photo is first in the column, above the pull quote (and first in the page too). */
+.o-col > .photo { margin-bottom: 28px; }
 :where(article:has(.an-lead picture)) .an-hero .an-grid { grid-template-columns: 1fr; }
 /* Report or update with a photo: the photo comes straight after the head, then the three-part summary. */
 :where(article:has(.lead-wrap picture)) .ru-board { padding-top: clamp(24px, 3.5vw, 44px); }
@@ -1382,4 +1389,26 @@ html:has(.vs-screens) { scroll-snap-type: y proximity; }
   .c-safe { background: none; color: var(--ink); }
   .sp-sec { break-inside: avoid-page; }
   a { color: inherit; text-decoration: none; }
+}
+
+/* ---------- Editor guide (/admin-guide/): the one-page "How to post a story", made to print on one A4 sheet ---------- */
+.guide { max-width: 48rem; margin-inline: auto; padding-block: clamp(28px, 5vw, 56px) clamp(52px, 8vw, 96px); font-size: 1rem; line-height: 1.55; color: var(--ink); overflow-wrap: break-word; }
+.guide-note { margin: 0 0 14px; color: var(--grey); }
+.guide h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem); margin: 0 0 12px; padding-bottom: .08em; color: var(--navy); }
+.guide h2 { font-family: var(--label); font-size: 1.0625rem; font-weight: 650; letter-spacing: 0; line-height: 1.25; color: var(--navy); margin: 1.5em 0 .3em; }
+.guide p { margin: 0 0 .6em; }
+.guide ul { margin: .3em 0 .7em; padding-left: 1.15em; }
+.guide li { margin-bottom: .3em; }
+.guide strong { font-weight: 650; }
+@media (min-width: 700px) { .guide-cols ul { columns: 2; column-gap: 32px; } .guide-cols li { break-inside: avoid; } }
+@media print {
+  .guide { max-width: none; padding: 0; margin: 0; font-size: 9.5pt; line-height: 1.34; }
+  .guide-note { display: none; }
+  body:has(.guide) .mast { display: none; } /* the title is the first line: no logo block above it, so the sheet has room */
+  .guide h1 { font-size: 21pt; margin: 0 0 4pt; padding: 0; }
+  .guide h2 { font-size: 10.5pt; margin: 7pt 0 2pt; break-after: avoid; }
+  .guide p { margin: 0 0 3pt; }
+  .guide ul { margin: 2pt 0 4pt; }
+  .guide li { margin-bottom: 1.5pt; }
+  .guide-cols ul { columns: 2; column-gap: 16pt; }
 }

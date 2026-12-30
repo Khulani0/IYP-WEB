@@ -1,9 +1,8 @@
 ---
-import Updated from '../../components/article/Updated.astro';
+import Byline from '../../components/article/Byline.astro';
 // editors-letter: a single centred sheet, like a printed letter, ending in a signature.
 import Photo from '../../components/Photo.astro';
 import Flow from '../../components/Flow.astro';
-import { fmtDate } from '../../lib/articles';
 import { buildFlow } from '../../lib/flow';
 const { a, sec, mins } = Astro.props;
 const d = a.data;
@@ -17,7 +16,7 @@ const role = d.signatureRole ?? (d.authorType === 'staff' ? 'Independent Youth P
       <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit">{d.authorType === 'staff' ? 'A letter from the editors' : 'A letter'}</span></p>
       <h1>{d.title}</h1>
       <p class="dek">{d.dek}</p>
-      <p class="cap credit"><time class="nw" datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time><Updated d={d} />{'\u00a0· '}{mins} min read{d.teacherReviewed && <> · <span class="badge-tr">Teacher reviewed</span></>}</p>
+      <Byline d={d} mins={mins} />
     </header>
     {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 800px) 640px, 100vw" eager class="el-img" />}
     <Flow {items} {a} class="el-body" />

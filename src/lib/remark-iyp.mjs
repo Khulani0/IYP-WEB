@@ -1,4 +1,4 @@
-// Editor components for story Markdown. Syntax is documented in docs/EDITOR-GUIDE.md.
+// Editor components for story Markdown. Syntax is documented in docs/EDITOR-REFERENCE.md.
 //
 //   :::pullquote{cite="Name"}            :::keypoints            :::callout{title="What is a lede?"}
 //   Words copied from the story.          - First point           Short explanation.

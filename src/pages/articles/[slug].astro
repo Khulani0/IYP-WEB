@@ -51,9 +51,11 @@ const L = LAYOUT_COMPONENTS[d.layout as keyof typeof LAYOUT_COMPONENTS];
   <article data-article class={`layout-${d.layout}`}>
     <L {a} {sec} {mins} {Content} {headings} />
     {!['photo-essay', 'visual-story'].includes(d.layout) && <Gallery d={d} />}
-    <div class="a-end" data-article-end>
-      <WhatsAppLine />
-      <Share title={d.title} {url} />
+    <div class="a-end wrap" data-article-end>
+      <div class="a-end-in">
+        <WhatsAppLine />
+        <Share title={d.title} {url} />
+      </div>
     </div>
   </article>
   <ReadNext {a} {all} />

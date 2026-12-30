@@ -1,5 +1,6 @@
 ---
-// qa: an intro panel, then question headings taken word for word from the story above the paragraphs that answer them.
+// qa: headline, standfirst and byline, then an introduction panel, then question headings taken word for word from the story
+// above the paragraphs that answer them.
 import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
 import Flow from '../../components/Flow.astro';
@@ -16,10 +17,11 @@ const rest = insertQuestions(cut > 0 ? items.slice(cut) : items, d.qa);
 <header class="a-head wrap">
   <p class="runhead cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="credit" aria-hidden="true">·</span><span class="credit">Questions and answers</span></p>
   <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
   <Byline d={d} mins={mins} />
 </header>
 <div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>
 <div class="wrap qa" data-pagefind-body>
-  {intro.length > 0 && <div class="qa-intro"><p class="cap kicker">In short</p><p class="qa-dek">{d.dek}</p><Flow items={intro} index={false} {a} class="qa-intro-body" /></div>}
+  {intro.length > 0 && <div class="qa-intro"><p class="cap kicker">Introduction</p><Flow items={intro} index={false} {a} class="qa-intro-body" /></div>}
   <Flow items={rest} index={false} {a} />
 </div>

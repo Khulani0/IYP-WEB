@@ -1,6 +1,6 @@
 ---
 import Title from '../../components/Title.astro';
-// by-the-numbers: the story's key figures set very large, each with its source, before the text.
+// by-the-numbers: the headline band and the photo (if any), then the story's key figures set very large, each with its source, before the text.
 // Every figure must come from a named source; the build fails without one. Never invent a number.
 import Lead from '../../components/article/Lead.astro';
 import Byline from '../../components/article/Byline.astro';
@@ -18,6 +18,7 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
     <Byline d={d} mins={mins} />
   </div>
 </header>
+{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>}
 {d.figures.length > 0 && (
   <section class="bn-figs" aria-label="The numbers">
     <dl class="wrap bn-grid">
@@ -30,5 +31,4 @@ const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
     </dl>
   </section>
 )}
-{d.photo && <div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>}
 <div class="wrap bn-body"><Flow {items} {a} class="roomy" /></div>

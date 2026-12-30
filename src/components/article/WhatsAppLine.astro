@@ -5,6 +5,6 @@ import { SOCIALS } from '../../data/site';
 import { ICONS } from '../../lib/icons';
 const wa = SOCIALS.find((s) => s.short === 'WhatsApp')!;
 ---
-<p class="wa-line wrap cap">
+<p class="wa-line cap">
   <a href={wa.href} rel="noopener me" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={ICONS.WhatsApp} />Get new stories on WhatsApp<span class="sr"> (opens in a new tab)</span></a>
 </p>

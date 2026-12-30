@@ -1,0 +1,12 @@
+---
+// A printable copy of docs/EDITOR-GUIDE.md ("How to post a story"). The page reads that file, so the guide in the repository and this page cannot drift apart.
+// noindex, so scripts/check-seo.mjs leaves it out of the sitemap. It has no data-pagefind-body, so search never finds it. Nothing on the site links to it.
+import Base from '../layouts/Base.astro';
+import { Content } from '../../docs/EDITOR-GUIDE.md';
+---
+<Base title="How to post a story" description="A one-page guide for IYP editors: how to sign in to the editing tool, fill in a story, publish it and fix a mistake." path="/admin-guide/" noindex>
+  <article class="guide wrap">
+    <p class="cap guide-note">Print this page with Ctrl+P (Cmd+P on a Mac). It is made to fit one A4 sheet. The long version, with blocks, dates and photo sources, is docs/EDITOR-REFERENCE.md in the repository.</p>
+    <Content />
+  </article>
+</Base>
