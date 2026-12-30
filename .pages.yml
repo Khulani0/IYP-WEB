@@ -31,13 +31,10 @@ content:
         required: true
         options:
           values:
-            - { value: society, label: Society }
+            - { value: environment, label: Environment }
             - { value: education, label: Education & Careers }
             - { value: tech-media, label: Tech & Media }
-            - { value: culture, label: Culture & Life }
-            - { value: voices, label: Voices }
-            - { value: science, label: Science & Environment }
-            - { value: sport, label: Sport }
+            - { value: society, label: Society }
             - { value: inside-iyp, label: Inside IYP }
       - name: layout
         label: Layout (how the story looks)

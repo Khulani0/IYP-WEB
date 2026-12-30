@@ -1,4 +1,4 @@
-import { SECTIONS, MIN_SECTION_STORIES, sectionBySlug } from '../data/site';
+import { SECTIONS, sectionBySlug } from '../data/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { toPic, type Pic } from './photos';
 type Entry = CollectionEntry<'articles'>;
@@ -36,10 +36,11 @@ export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg' });
 export const isoDate = (d: Date) => d.toISOString();
 
-/** Sections with enough published stories to be shown in nav, menu, home rows and footer. */
-export async function liveSections() {
+/** Sections with at least one published story. Only these get a block on the front page. The header, the phone strip,
+ *  the Contents menu, the footer and the sitemap page list every section in SECTIONS, with or without stories. */
+export async function sectionsWithStories() {
   const all = await allArticles();
-  return SECTIONS.filter((s) => all.filter((a) => a.data.section === s.slug).length >= MIN_SECTION_STORIES);
+  return SECTIONS.filter((s) => all.some((a) => a.data.section === s.slug));
 }
 
 /** The cover story: the newest story the editor ticked as cover story, otherwise the newest story. */
@@ -80,7 +81,7 @@ export async function frontPage() {
   const brief = others.filter((a) => !featuredIds.has(a.id)).slice(0, 4);
   const briefIds = new Set(brief.map((a) => a.id));
   const picks = [...featured, ...others.filter((a) => !featuredIds.has(a.id) && !briefIds.has(a.id))].slice(0, 4);
-  const blocks = (await liveSections())
+  const blocks = (await sectionsWithStories())
     .map((s) => ({ s, total: all.filter((a) => a.data.section === s.slug).length, items: others.filter((a) => a.data.section === s.slug && !briefIds.has(a.id)).slice(0, HOME_PER_SECTION) }))
     .filter((b) => b.items.length > 0);
   return { all, lead, brief, picks, blocks };

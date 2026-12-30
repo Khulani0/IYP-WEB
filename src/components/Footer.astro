@@ -1,9 +1,7 @@
 ---
-import { SITE } from '../data/site';
-import { liveSections } from '../lib/articles';
+import { SITE, SECTIONS } from '../data/site';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
-const live = await liveSections();
 const y = new Date().getFullYear();
 ---
 <footer class="back">
@@ -17,7 +15,7 @@ const y = new Date().getFullYear();
         <h2 class="cap kicker">Follow IYP</h2>
         <Social />
       </div>
-      {live.length > 0 && <div><h2 class="cap kicker">Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>}
+      <div><h2 class="cap kicker">Sections</h2><ul>{SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
       <div><h2 class="cap kicker">IYP</h2><ul>
         <li><a href="/about/">About</a></li><li><a href="/how-it-works/">How we publish</a></li>
         <li><a href="/writing-competition/">Writing competition</a></li><li><a href="/course/">Free course</a></li><li><a href="/register-your-school/">For schools</a></li>

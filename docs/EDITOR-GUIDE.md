@@ -25,7 +25,7 @@ There is one gate: an IYP editor publishes. Learners never have a login, so they
 2. Choose the IYP-WEB project, then **Articles**, then **Add an entry**.
 3. Fill in the fields from top to bottom:
    - **Headline** and **Standfirst**: the standfirst only says what the story says.
-   - **Section**.
+   - **Section**: one of five, in this order: Environment, Education & Careers, Tech & Media, Society and Inside IYP. They follow the topics of the writing competition, and each section's page says which competition categories it covers (they are listed in `src/data/site.ts`). A competition story goes in the section of its category. IYP's own news and plans go in Inside IYP. A section with no stories yet still shows in the menu, with a short page that points to the writing competition and the free course. That page stays out of search engines and the sitemap until its first story is published.
    - **Who wrote it**: choose **A learner** for learner stories.
    - **Byline**: exactly the consented name.
    - **Publish date and time**: type it as text (see "How to type a date" below).

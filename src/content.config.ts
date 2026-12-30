@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { readDate } from './lib/dates.mjs';
 
-const sections = ['society','education','tech-media','culture','voices','science','sport','inside-iyp'] as const;
+const sections = ['environment','education','tech-media','society','inside-iyp'] as const;
 export const LAYOUTS = [
   'standard', 'feature', 'opinion', 'explainer', 'photo-essay', 'qa', 'brief',
   'long-read', 'profile-interview', 'timeline', 'by-the-numbers', 'editors-letter', 'list-guide', 'visual-story', 'report-update', 'announcement',

@@ -1,10 +1,12 @@
 ---
-// A section page: the section's name and one line about it, the newest story as a large card, then every other story as a card
-// (picture, kicker, headline, standfirst, date and read time). Newest first. The same cards as the front page (StoryCard.astro).
+// A section page: the section's name, one line about it and the competition categories it covers, the newest story as a large card,
+// then every other story as a card (picture, kicker, headline, standfirst, date and read time). Newest first. The same cards as
+// the front page (StoryCard.astro). A section with no stories yet shows a plain empty state, is marked noindex and is left out
+// of the sitemap (scripts/check-seo.mjs does that for every noindex page) until its first story is published.
 import Base from '../../layouts/Base.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { allArticles } from '../../lib/articles';
-import { SECTIONS, SITE } from '../../data/site';
+import { SECTIONS, SITE, listWords } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
   return SECTIONS.map((s) => ({ params: { slug: s.slug }, props: { s, items: all.filter((a) => a.data.section === s.slug) } }));
@@ -14,7 +16,7 @@ const [lead, ...rest] = items;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.blurb, url: `${SITE.url}/section/${s.slug}/`,
   inLanguage: 'en-ZA', isPartOf: { '@id': SITE.url + '/#website' }, publisher: { '@id': SITE.url + '/#org' },
-  mainEntity: { '@type': 'ItemList', itemListElement: items.map((a) => ({ '@type': 'ListItem', url: `${SITE.url}/articles/${a.id}/` })) },
+  ...(items.length ? { mainEntity: { '@type': 'ItemList', itemListElement: items.map((a) => ({ '@type': 'ListItem', url: `${SITE.url}/articles/${a.id}/` })) } } : {}),
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
@@ -28,7 +30,8 @@ const jsonLd = [{
       <p class="cap kicker" style="margin:0">Section</p>
       <h1>{s.name}</h1>
       <p class="sp-blurb">{s.blurb}</p>
-      <p class="cap credit sp-count">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>
+      <p class="sp-covers"><b>Stories here cover</b> {listWords(s.covers)}.</p>
+      {items.length > 0 && <p class="cap credit sp-count">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>}
     </header>
     {lead ? (
       <>
@@ -42,10 +45,11 @@ const jsonLd = [{
         )}
       </>
     ) : (
-      <div class="empty">
-        <p>No stories here yet. An IYP editor reads every story before it appears, so this section fills up as stories are published.</p>
-        <p><a class="btn-line cap" href="/">Back to the front page</a></p>
-      </div>
+      <section class="se" aria-labelledby="se-h">
+        <h2 id="se-h">No stories here yet</h2>
+        <p>{s.fromCompetition ? 'The first stories here will come from the IYP writing competition.' : 'The first stories here will come from the IYP team.'}</p>
+        <p class="se-links"><a class="btn-red cap" href="/writing-competition/">The writing competition →</a><a class="btn-line cap" href="/course/">Start the free course →</a></p>
+      </section>
     )}
   </div>
 </Base>

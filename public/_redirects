@@ -76,6 +76,11 @@
 /posts/ / 301
 /contributors/ /about/ 301
 /feed/ /rss.xml 301
+# Section pages retired when the sections were matched to the writing competition. They never held a story.
+/section/culture/ /section/society/ 301
+/section/voices/ /section/society/ 301
+/section/science/ /section/environment/ 301
+/section/sport/ /section/society/ 301
 /category/* / 301
 /tag/* / 301
 /author/* / 301

@@ -1,11 +1,11 @@
 ---
-// Helpful 404: the newest stories (as the same picture cards as everywhere else) and every live section, so a reader who
+// Helpful 404: the newest stories (as the same picture cards as everywhere else) and every section, so a reader who
 // followed an old link can carry on reading. noindex.
 import Base from '../layouts/Base.astro';
 import StoryCard from '../components/StoryCard.astro';
-import { allArticles, liveSections } from '../lib/articles';
+import { allArticles } from '../lib/articles';
+import { SECTIONS } from '../data/site';
 const latest = (await allArticles()).slice(0, 4);
-const live = await liveSections();
 ---
 <Base title="Page not found" description="This page could not be found. Try the newest stories, a section, or a search of the magazine." path="/404/" noindex strip>
   <header class="s-open wrap"><p class="cap kicker" style="margin:0">Error 404</p><h1>Lost the story</h1><p class="blurb">That page has moved or never existed. Old links from our first website usually lead straight to the new page; if this one did not, the story may still be below.</p></header>
@@ -15,11 +15,7 @@ const live = await liveSections();
     <div class="sp-grid nf-grid">
       {latest.map((a) => <StoryCard a={a} variant="tile" date sizes="(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px" />)}
     </div>
-    {live.length > 0 && (
-      <>
-        <h2 class="sec-title sec-title--small">Sections</h2>
-        <ul class="nf-links">{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul>
-      </>
-    )}
+    <h2 class="sec-title sec-title--small">Sections</h2>
+    <ul class="nf-links">{SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul>
   </div>
 </Base>
