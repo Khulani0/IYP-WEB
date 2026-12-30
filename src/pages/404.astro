@@ -1,16 +1,26 @@
 ---
-// Helpful 404: the newest stories and every live section, so a reader who followed an old link can carry on reading. noindex.
+// Helpful 404: the newest stories (as the same picture cards as everywhere else) and every live section, so a reader who
+// followed an old link can carry on reading. noindex.
 import Base from '../layouts/Base.astro';
-import { allArticles, liveSections, fmtShort } from '../lib/articles';
-const latest = (await allArticles()).slice(0, 5);
+import StoryCard from '../components/StoryCard.astro';
+import { allArticles, liveSections, storyNumbers } from '../lib/articles';
+const latest = (await allArticles()).slice(0, 4);
+const nums = await storyNumbers();
 const live = await liveSections();
 ---
-<Base title="Page not found" description="This page could not be found. Try the newest stories, a section, or a search of the magazine." path="/404/" noindex>
+<Base title="Page not found" description="This page could not be found. Try the newest stories, a section, or a search of the magazine." path="/404/" noindex strip>
   <header class="s-open wrap"><p class="cap kicker" style="margin:0">Error 404</p><h1>Lost the story</h1><p class="blurb">That page has moved or never existed. Old links from our first website usually lead straight to the new page; if this one did not, the story may still be below.</p></header>
-  <div class="wrap prose">
-    <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-red cap" href="/">Front page</a><a class="btn-line cap" href="/search/">Search the magazine</a></p>
-    <h2>The newest stories</h2>
-    <ul>{latest.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{fmtShort(a.data.publishDate)}</span></li>)}</ul>
-    {live.length > 0 && <><h2>Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></>}
+  <div class="wrap nf">
+    <p class="nf-actions"><a class="btn-red cap" href="/">Front page</a><a class="btn-line cap" href="/search/">Search the magazine</a></p>
+    <h2 class="sec-title sec-title--small">The newest stories</h2>
+    <div class="sp-grid nf-grid">
+      {latest.map((a) => <StoryCard a={a} n={nums.get(a.id)} variant="tile" date sizes="(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px" />)}
+    </div>
+    {live.length > 0 && (
+      <>
+        <h2 class="sec-title sec-title--small">Sections</h2>
+        <ul class="nf-links">{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </>
+    )}
   </div>
 </Base>

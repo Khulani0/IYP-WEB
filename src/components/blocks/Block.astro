@@ -3,7 +3,7 @@
 // See docs/EDITOR-GUIDE.md for when to use each one.
 import Photo from '../Photo.astro';
 import Shot from '../Shot.astro';
-import Card from '../Card.astro';
+import StoryCard from '../StoryCard.astro';
 import Credit from '../Credit.astro';
 import { allArticles, storyNumbers } from '../../lib/articles';
 interface Props { b: any; a?: any; }
@@ -113,6 +113,6 @@ if (b.type === 'related') {
 {b.type === 'related' && related.length > 0 && (
   <section class="blk blk-rel" aria-label={b.title}>
     <p class="cap kicker">{b.title}</p>
-    <div class="blk-rel-row">{related.map((r) => <Card a={r} n={nums?.get(r.id)} />)}</div>
+    <div class="blk-rel-row">{related.map((r) => <StoryCard a={r} n={nums?.get(r.id)} variant="tile" sizes="(min-width: 701px) 28vw, 112px" />)}</div>
   </section>
 )}

@@ -13,8 +13,8 @@ import Cover from './Cover.astro';
 import Credit from './Credit.astro';
 import Title from './Title.astro';
 import { fmtShort, isoDate, kickerFor, readLabel, type Article } from '../lib/articles';
-interface Props { a: Article; variant?: 'lead' | 'large' | 'tile'; n?: number; eager?: boolean; date?: boolean; level?: 2 | 3; }
-const { a, variant = 'tile', n, eager = false, date = false, level = 3 } = Astro.props;
+interface Props { a: Article; variant?: 'lead' | 'large' | 'tile'; n?: number; eager?: boolean; date?: boolean; level?: 2 | 3; sizes?: string; }
+const { a, variant = 'tile', n, eager = false, date = false, level = 3, sizes: wanted } = Astro.props;
 const d = a.data;
 const pic = d.photo;
 const href = `/articles/${a.id}/`;
@@ -22,7 +22,8 @@ const H = (`h${level}`) as 'h2' | 'h3';
 const lead = variant === 'lead';
 // The pull quote (or the standfirst) fills the cover of the top story, so the headline is not said twice one above the other.
 const quote = d.pullquote ?? d.dek;
-const sizes = {
+// "sizes" tells the browser how wide the picture shows, so it fetches the right file. A page with a different layout passes its own.
+const sizes = wanted ?? {
   lead: '(min-width: 1000px) 58vw, 100vw',
   large: '(min-width: 1000px) 48vw, 100vw',
   tile: '(min-width: 1000px) 23vw, (min-width: 701px) 46vw, 112px',

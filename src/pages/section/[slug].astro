@@ -1,9 +1,9 @@
 ---
-import Shot from '../../components/Shot.astro';
+// A section page: the section's name and one line about it, the newest story as a large card, then every other story as a card
+// (picture, kicker, headline, standfirst, date and read time). Newest first. The same cards as the front page (StoryCard.astro).
 import Base from '../../layouts/Base.astro';
-import Cover from '../../components/Cover.astro';
-import IndexList from '../../components/IndexList.astro';
-import { allArticles, fmtDate, readMinutes, storyNumbers } from '../../lib/articles';
+import StoryCard from '../../components/StoryCard.astro';
+import { allArticles, storyNumbers } from '../../lib/articles';
 import { SECTIONS, SITE } from '../../data/site';
 export async function getStaticPaths() {
   const all = await allArticles();
@@ -23,30 +23,30 @@ const jsonLd = [{
   ],
 }];
 ---
-<Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} noindex={items.length === 0} {jsonLd}>
-  <header class="s-open wrap">
-    <p class="cap kicker" style="margin:0">Section</p>
-    <h1>{s.name}</h1>
-    <p class="blurb">{s.blurb}</p>
-    <p class="count cap credit">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>
-  </header>
-  {lead ? (
-    <div class="wrap">
-      <a class="s-lead" href={`/articles/${lead.id}/`}>
-        <div class="frame">{lead.data.photo ? <Shot pic={lead.data.photo} shape="card" mobile="hero" sizes="(min-width: 900px) 50vw, 100vw" eager /> : <Cover slug={lead.id} n={nums.get(lead.id)} section={lead.data.section} layout={lead.data.layout} title={lead.data.title} />}</div>
-        <div>
-          <p class="cap kicker" style="margin:0">Latest in {s.name} · No. {nums.get(lead.id)}</p>
-          <h2>{lead.data.title}</h2>
-          <p class="dek">{lead.data.dek}</p>
-          <p class="cap credit">By <b>{lead.data.byline}</b> · {fmtDate(lead.data.publishDate)} · {readMinutes(lead.body)} min read</p>
+<Base title={`${s.name} stories`} description={`${s.blurb} Student-written, editor-verified journalism from Independent Youth Press.`} path={`/section/${s.slug}/`} noindex={items.length === 0} {jsonLd} strip>
+  <div class="wrap">
+    <header class="sp-head">
+      <p class="cap kicker" style="margin:0">Section</p>
+      <h1>{s.name}</h1>
+      <p class="sp-blurb">{s.blurb}</p>
+      <p class="cap credit sp-count">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>
+    </header>
+    {lead ? (
+      <>
+        <div class="sp-lead">
+          <StoryCard a={lead} n={nums.get(lead.id)} variant="large" level={2} date eager sizes="(min-width: 1000px) 58vw, 100vw" />
         </div>
-      </a>
-      {rest.length > 0 && <div class="s-index"><IndexList items={rest} {nums} /></div>}
-    </div>
-  ) : (
-    <div class="wrap empty">
-      <p>No stories here yet. An IYP editor reads every story before it appears, so this section fills up as stories are published.</p>
-      <p><a class="btn-line cap" href="/">Back to the front page</a></p>
-    </div>
-  )}
+        {rest.length > 0 && (
+          <div class="sp-grid">
+            {rest.map((a) => <StoryCard a={a} n={nums.get(a.id)} variant="tile" level={2} date sizes="(min-width: 1000px) 30vw, (min-width: 701px) 46vw, 112px" />)}
+          </div>
+        )}
+      </>
+    ) : (
+      <div class="empty">
+        <p>No stories here yet. An IYP editor reads every story before it appears, so this section fills up as stories are published.</p>
+        <p><a class="btn-line cap" href="/">Back to the front page</a></p>
+      </div>
+    )}
+  </div>
 </Base>
