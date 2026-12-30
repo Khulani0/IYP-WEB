@@ -3,28 +3,28 @@ import GamePage from '../../layouts/GamePage.astro';
 ---
 <GamePage slug="morabaraba">
   <Fragment slot="how">
-    <h3>The board</h3>
+    <h2>The board</h2>
     <p>There are 24 points where lines meet: three squares, one inside the next, joined by lines across the middle of each side and by lines across the corners. Cows sit on the points and move along the lines, one step at a time.</p>
-    <h3>Placing</h3>
+    <h2>Placing</h2>
     <p>Navy goes first. Each player has 12 cows. Take turns putting one cow on any empty point until all 24 are down.</p>
-    <h3>Moving</h3>
+    <h2>Moving</h2>
     <p>Then take turns moving one of your cows along a line to the touching empty point. A cow cannot jump over another.</p>
-    <h3>Mills and shooting cows</h3>
+    <h2>Mills and shooting cows</h2>
     <p>Three of your cows in a row on one line make a <b>mill</b>. This works along the sides of the squares, across the middle lines and along the corner lines, and you can make a mill while placing or while moving. Each time you make a mill, you shoot one of your opponent’s cows and take it off the board. If one move makes two mills at once, you still shoot only one cow.</p>
     <p>Cows that are in a mill are safe. You may only shoot a cow from a mill when every one of your opponent’s cows is in a mill. You may open a mill and close it again later to shoot again.</p>
     <p>One extra rule keeps this fair: if a cow opens a mill and makes a different mill in the same move, it may not step straight back next turn if that would remake the first mill. It must wait one turn.</p>
-    <h3>Flying</h3>
+    <h2>Flying</h2>
     <p>When a player is down to exactly three cows, those cows can fly: on your turn, move one to any empty point. If only one player has three cows, only that player flies.</p>
-    <h3>How a game ends</h3>
+    <h2>How a game ends</h2>
     <ul>
       <li>You win when your opponent has only two cows, or cannot move.</li>
       <li>It is a draw if the board fills up while placing and nobody can shoot, or if a player has three cows and ten turns each pass without anybody making a mill.</li>
       <li>One rule is our own: if exactly the same position comes up three times while moving, the game is a draw, so a game can never go on forever.</li>
     </ul>
-    <h3>Playing on the screen</h3>
+    <h2>Playing on the screen</h2>
     <p>Tap or click a point. Empty points you can use show a ring. Your cows that can move have a ring around them. After you pick a cow, the points it can reach show rings. Cows you may shoot show a cross. Completed mills have a bright line through them and a ring round each cow. With a keyboard, use the arrow keys to move between points and Enter or Space to choose.</p>
     <p>Against the computer you can undo your last move, which also takes back the computer’s reply. Easy plays a short-sighted game and sometimes slips. Medium thinks a few moves ahead. Hard thinks as far ahead as it can in about a second.</p>
-    <h3>Where these rules come from</h3>
+    <h2>Where these rules come from</h2>
     <p>Morabaraba is played in many places with small differences. We followed the “generally accepted rules” from <a href="https://esportscommentator.blogspot.com/2017/12/morabaraba-rules.html" rel="noopener">Mind Sports South Africa</a>, and compared them with the <a href="https://en.wikipedia.org/wiki/Morabaraba" rel="noopener">Wikipedia article</a>, a <a href="https://eu.aimint.org/wp-content/uploads/2017/01/morabaraba.pdf" rel="noopener">Lesotho junior rule sheet</a> and four more descriptions. Where they differ, we picked the most common version. Choices to know about: twelve cows each (the Lesotho junior sheet uses nine), a board with corner lines (some boards have none), and a draw when a player has three cows and ten turns each pass with no mill (one source asks for both players to have three).</p>
     <ul class="mb-legend" aria-label="What the markers mean">
       <li><span class="mb-pt mb-demo n" aria-hidden="true"></span><span>A navy cow. Navy goes first.</span></li>

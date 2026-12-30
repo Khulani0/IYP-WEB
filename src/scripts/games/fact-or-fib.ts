@@ -191,7 +191,6 @@ function start(root: HTMLElement) {
     if (mode === 'daily') {
       const grid = document.createElement('pre');
       grid.className = 'ff-share-grid';
-      grid.setAttribute('aria-label', 'Your result as squares');
       grid.textContent = shareTextFor();
       result.appendChild(grid);
       result.appendChild(shareRow(shareTextFor, say));

@@ -237,7 +237,6 @@ function start(root: HTMLElement) {
       const turn = !s.over && s.turn === p;
       card.classList.toggle('on', turn);
       (root!.querySelector(`#mb-turn-${p}`) as HTMLElement).textContent = turn ? 'To play' : '';
-      card.setAttribute('aria-label', `${COLOUR[p]}: ${c.textContent}${turn ? ', to play' : ''}`);
     }
     boardEl.dataset.turn = String(s.turn);
     boardEl.dataset.phase = s.over ? 'over' : s.removing ? 'remove' : phase(s);
