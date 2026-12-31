@@ -3,7 +3,7 @@
 // If the browser blocks storage the card is never shown by itself (it cannot remember "Not now"); the Contents menu still offers it.
 //
 // The card appears by itself only when ALL of these are true:
-//   - the browser can install the app (Chrome, Edge, Samsung Internet) or it is Safari on an iPhone or iPad (two-step guide);
+//   - the browser can install the app (Chrome, Edge, Samsung Internet) or it is Safari, Chrome or Edge on an iPhone or iPad (two-step guide);
 //   - the app is not installed yet, and "Not now" was not chosen in the last 30 days;
 //   - it has not been shown already in this visit, and at least 20 seconds of the visit have passed;
 //   - the reader has shown real interest: reached the end of a story (on a story page, the end of that story), or comes back
@@ -41,8 +41,11 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
 // ---------- Where are we? ----------
 const ua = navigator.userAgent;
 const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-// Only Safari can add to the Home Screen with the two steps we describe. Chrome, Firefox and others on iOS show nothing.
-const iosSafari = ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|YaBrowser/.test(ua);
+// Safari, Chrome and Edge on iPhone and iPad can all add a site to the Home Screen from the Share sheet, so all three get the two steps.
+// Only the first step differs, because each has its Share button in a different place. Firefox and the rest show nothing.
+const iosOther = /FxiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|YaBrowser/.test(ua);
+const iosBrowser = !ios || iosOther ? null : /EdgiOS/.test(ua) ? 'edge' : /CriOS/.test(ua) ? 'chrome' : /Safari\//.test(ua) ? 'safari' : null;
+const iosGuide = iosBrowser !== null;
 const insideApp = () => ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some((m) => matchMedia(`(display-mode: ${m})`).matches)
   || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
@@ -93,12 +96,13 @@ function init(card: HTMLElement) {
 
   // ----- Showing and hiding -----
   let opener: HTMLElement | null = null;
-  const canInstall = () => !!deferred || iosSafari;
+  const canInstall = () => !!deferred || iosGuide;
   const sync = () => { if (item) item.hidden = !canInstall() || insideApp(); };
   const typing = () => { const a = document.activeElement as HTMLElement | null; return !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable); };
 
   function open(byReader: boolean) {
-    const guide = !deferred && iosSafari;
+    const guide = !deferred && iosGuide;
+    if (guide && iosBrowser !== 'safari') { const t = steps.querySelector('[data-app-step1]'); if (t) t.innerHTML = iosBrowser === 'edge' ? 'Tap the menu button (<b>three dots</b>), then <b>Share</b>.' : 'Tap the <b>Share</b> button next to the address bar.'; }
     steps.hidden = !guide;
     installBtn.hidden = guide;
     card.hidden = false;
@@ -126,8 +130,8 @@ function init(card: HTMLElement) {
     if (moment()) { open(false); return; }
     if (eligible() && Date.now() - started < GIVE_UP) setTimeout(look, 2500);
   };
-  // A browser that cannot install at all (no install event, not iOS Safari) is never asked: no timers, nothing shown.
-  if (iosSafari || 'onbeforeinstallprompt' in window) setTimeout(look, Math.max(0, FIRST_WAIT - (now - visit.t)) + 50);
+  // A browser that cannot install at all (no install event, not Safari, Chrome or Edge on iOS) is never asked: no timers, nothing shown.
+  if (iosGuide || 'onbeforeinstallprompt' in window) setTimeout(look, Math.max(0, FIRST_WAIT - (now - visit.t)) + 50);
 
   // ----- Android, Chrome, Edge, Samsung Internet -----
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e as InstallEvent; sync(); });
