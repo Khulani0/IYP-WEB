@@ -57,7 +57,6 @@ function start(root: HTMLElement) {
           <div class="g-seg" role="group" aria-label="Computer level">
             ${(['easy', 'medium', 'hard'] as Level[]).map((l) => `<button type="button" data-level="${l}" aria-pressed="${level === l}">${LEVEL_TEXT[l]}</button>`).join('')}
           </div>
-          <p class="mb-hint" id="mb-level-hint"></p>
           <div class="mb-sub"><span class="mb-sublabel" id="mb-side-label">You play</span>
             <div class="g-seg" role="group" aria-labelledby="mb-side-label">
               <button type="button" data-side="1" aria-pressed="${human === 1}">First (Navy)</button>
@@ -69,17 +68,11 @@ function start(root: HTMLElement) {
         <div class="mb-tally" id="mb-tally"></div>
       </div>`;
     const q = (s: string) => root!.querySelector(s) as HTMLElement;
-    const hints: Record<Level, string> = {
-      easy: 'Looks one move ahead and sometimes slips. A good place to learn.',
-      medium: 'Thinks a few moves ahead and rarely slips.',
-      hard: 'Thinks as far ahead as it can in about a second and does not slip.',
-    };
     const paint = () => {
       root!.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.mode === mode)));
       root!.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.level === level)));
       root!.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', String(Number((b as HTMLElement).dataset.side) === human)));
       (q('#mb-opts') as HTMLElement).hidden = mode === 'two';
-      q('#mb-level-hint').textContent = hints[level];
     };
     paint();
     root!.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { mode = (b as HTMLElement).dataset.mode as Mode; paint(); }));
@@ -111,7 +104,8 @@ function start(root: HTMLElement) {
           ${[1, 2].map((p) => `<div class="mb-card" id="mb-card-${p}" data-p="${p}"><span class="mb-swatch mb-c${p}" aria-hidden="true"></span><span class="mb-who"><b>${COLOUR[p]}</b>${mode === 'cpu' ? ` <span class="mb-sm">(${who(p)})</span>` : ''}</span><span class="mb-count" id="mb-count-${p}"></span><span class="mb-turn" id="mb-turn-${p}"></span></div>`).join('')}
         </div>
         <p class="mb-msg" id="mb-msg" role="status" aria-live="polite"></p>
-        <div class="mb-board" id="mb-board" role="group" aria-label="Morabaraba board. Use the arrow keys to move between points.">
+        <div class="mb-board" id="mb-board" role="group" aria-label="Morabaraba board" aria-describedby="mb-kbd">
+          <span class="sr" id="mb-kbd">Use the arrow keys to move between points, and Enter or Space to choose one.</span>
           <svg viewBox="0 0 100 100" class="mb-lines" aria-hidden="true" focusable="false">
             <g class="mb-grid">
               <rect x="8" y="8" width="84" height="84"/><rect x="22" y="22" width="56" height="56"/><rect x="36" y="36" width="28" height="28"/>
@@ -181,7 +175,7 @@ function start(root: HTMLElement) {
     if (s.over) return '';
     const me = COLOUR[s.turn];
     const who = mode === 'cpu' ? 'Your turn' : `${me} to play`;
-    if (s.removing) return `Mill! ${mode === 'cpu' ? 'Choose' : me + ', choose'} a ${COLOUR[3 - s.turn].toLowerCase()} cow to remove. The cows marked with a cross can be taken.`;
+    if (s.removing) return `Mill! Tap a ${COLOUR[3 - s.turn].toLowerCase()} cow with ✕ to remove it.`;
     if (phase(s) === 'place') return `${who}: place a cow on any empty point. ${s.hand[s.turn]} left to place.`;
     if (flies(s, s.turn)) return selected === null ? `${who}: you have three cows, so you can fly. Choose one of your cows.` : 'Now choose any empty point to fly to.';
     return selected === null ? `${who}: choose one of your cows to move.` : 'Now choose a marked point to move to.';
@@ -250,7 +244,7 @@ function start(root: HTMLElement) {
     const s = game.state;
     if (s.removing) {
       if (removable(s, s.turn).includes(p)) act({ type: 'remove', at: p });
-      else say('That cow cannot be taken. Choose one of the cows marked with a cross.');
+      else say(`Tap a ${COLOUR[3 - s.turn].toLowerCase()} cow with ✕ to remove it.`);
       return;
     }
     if (phase(s) === 'place') {
@@ -294,10 +288,11 @@ function start(root: HTMLElement) {
   function describe(acts: any[]): string {
     const me = COLOUR[3 - human];
     let t = `${me} `;
+    const took = acts.find((a) => a.type === 'remove');
+    if (took) return `Mill! ${me} took your cow on the ${pname(took.at)}.`;
     for (const a of acts) {
       if (a.type === 'place') t += `placed a cow on the ${pname(a.to)}`;
       else if (a.type === 'move') t += `moved a cow from the ${pname(a.from)} to the ${pname(a.to)}`;
-      else t += ` and took your cow on the ${pname(a.at)}`;
     }
     return t + '.';
   }

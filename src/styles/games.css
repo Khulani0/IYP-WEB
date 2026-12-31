@@ -43,10 +43,6 @@
 /* ---------- Every game page ---------- */
 .g-head { padding-block: clamp(22px, 4vw, 48px) 18px; }
 .g-head h1 { font-size: var(--step-5); font-weight: 400; font-style: italic; line-height: 1.04; letter-spacing: -.018em; margin: 10px 0 0; padding-bottom: .08em; overflow-wrap: anywhere; }
-.g-head .g-hook { display: block; margin-top: 10px; font-size: var(--step-1); color: var(--grey); max-width: 44ch; }
-.g-rules { list-style: none; counter-reset: gr; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 62ch; }
-.g-rules li { counter-increment: gr; display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: var(--step-0); line-height: 1.45; }
-.g-rules li::before { content: counter(gr); width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font: 700 .875rem/26px var(--label); text-align: center; }
 .g-how { margin-top: 16px; border: 1px solid var(--navy); max-width: 62ch; }
 .g-how > summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); padding: 0 16px; font-family: var(--label); font-weight: 700; font-size: var(--step-0); list-style: none; }
 .g-how > summary::-webkit-details-marker { display: none; }
@@ -56,11 +52,22 @@
 .g-how-body { padding: 4px 16px 18px; font-size: var(--step-0); line-height: 1.5; }
 .g-how-body h2, .g-how-body h3 { font-family: var(--label); font-size: var(--step-0); margin: 16px 0 4px; }
 .g-how-body p, .g-how-body ul { margin: 6px 0; }
+.g-how-list { display: grid; gap: 8px; }
 .g-how-body ul { padding-left: 1.2em; }
 .g-stage { margin-block: 22px clamp(48px, 8vw, 96px); }
+/* Phones: the title and the closed How to play button share one row, and the Fivefold board sizes itself to the screen, so the
+   board and its keyboard (with Enter) show without scrolling on a 390 x 844 phone. */
+@media (max-width: 759px) {
+  .g-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 14px 6px; }
+  .g-head .kicker { flex: 1 0 100%; }
+  .g-head h1 { flex: 1 1 auto; font-size: var(--step-3); margin: 0; }
+  .g-head .g-how { margin: 0; flex: 0 0 auto; }
+  .g-head .g-how[open] { flex: 1 0 100%; margin-top: 6px; }
+  .g-how > summary { min-height: 44px; padding: 0 12px; gap: 10px; font-size: var(--step--1); }
+  .g-stage { margin-block: 8px 48px; }
+}
 .g-nojs { border: 2px solid var(--navy); padding: 16px 18px; max-width: 62ch; background: var(--panel); }
 .g-nojs p { margin: 0; }
-.g-note { color: var(--grey); font-size: var(--step--1); margin-top: 24px; max-width: 62ch; }
 .hub-note { margin-top: 26px; max-width: 62ch; color: var(--grey); }
 .hub-list { padding-block: clamp(26px, 5vw, 56px) clamp(48px, 8vw, 96px); }
 
@@ -85,6 +92,7 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .ff-modes button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
 .ff-modes button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .ff-note { margin: 0; color: var(--grey); text-align: center; }
+.ff-note:empty, .fb-note:empty { display: none; }
 .ff-msg { margin: 0; min-height: 1.5em; font: 600 var(--step-0)/1.5 var(--label); text-align: center; color: var(--navy); }
 .ff-board { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: min(100%, 340px); }
 .ff-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -110,7 +118,13 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .ff-key.ok::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .ff-key.in::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1.5 12.5 7 7 12.5 1.5 7z' fill='%230e2240'/%3E%3C/svg%3E"); }
 .ff-key.no::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
-@media (max-width: 380px) { .ff-key { height: 48px; font-size: .95rem; } .ff-keyrow { gap: 4px; } }
+@media (max-width: 759px) {
+  .ff { gap: 8px; --ff-tile: clamp(34px, calc((100dvh - 556px) / 6), 62px); }
+  .ff-board { width: calc(var(--ff-tile) * 5 + 24px); }
+  .ff-key { height: 46px; }
+  .ff-tile.ok::after, .ff-tile.in::after, .ff-tile.no::after { top: 3px; right: 3px; width: 10px; height: 10px; }
+}
+@media (max-width: 380px) { .ff-key { height: 46px; font-size: .95rem; } .ff-keyrow { gap: 4px; } }
 .ff-result { width: 100%; border: 2px solid var(--navy); padding: 16px 18px 6px; scroll-margin-top: 80px; }
 .ff-result:focus { outline: none; }
 .ff-rh { font-size: var(--step-2); margin: 0 0 6px; }
@@ -126,9 +140,6 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .ff-bar { display: block; background: var(--navy); color: var(--white); padding: 4px 8px; text-align: right; min-width: 24px; }
 .ff-bar.now { background: var(--ff-ok); }
 /* A small key to the shapes, used on the page and in How to play */
-.ff-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
-.ff-legend li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
-.ff-legend .ff-tile { width: 48px; font-size: 1.4rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .ff-tile.pop { animation: ff-pop .12s ease-out; }
@@ -144,7 +155,6 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .mb-setup { max-width: 62ch; display: grid; gap: 18px; }
 .mb-field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mb-field legend { font: 700 var(--step-0)/1.3 var(--label); color: var(--navy); padding: 0; margin-bottom: 8px; }
-.mb-hint { margin: 8px 0 0; color: var(--grey); font-size: var(--step--1); }
 .mb-sub { margin-top: 14px; display: grid; gap: 6px; }
 .mb-sublabel { font: 600 var(--step--1)/1.3 var(--label); color: var(--grey); }
 .mb-setup .g-seg { flex-wrap: wrap; max-width: 100%; }
@@ -191,7 +201,13 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 /* cows in a mill: a thicker ring */
 .mb-pt.mill::before { box-shadow: 0 0 0 1.5px var(--navy), 0 0 0 5px var(--accent), 0 0 0 6.5px var(--navy); }
 /* cows that may be taken: a white badge with a cross */
-.mb-pt.rem::after { content: '\00d7'; position: absolute; inset: 18%; border-radius: 50%; background: var(--white); border: 3px solid var(--navy); color: var(--navy); font: 700 clamp(1rem, 4.4vw, 1.7rem)/1 var(--label); display: grid; place-items: center; padding-bottom: .12em; box-sizing: border-box; }
+.mb-pt.rem::after { content: '\2715'; position: absolute; inset: 18%; border-radius: 50%; background: var(--white); border: 3px solid var(--navy); color: var(--navy); font: 700 clamp(1rem, 4.4vw, 1.7rem)/1 var(--label); display: grid; place-items: center; padding-bottom: .12em; box-sizing: border-box; }
+/* The cows that may be taken pulse gently; with reduced motion they get a thicker ring instead. */
+@media (prefers-reduced-motion: no-preference) {
+  .mb-pt.rem::after { animation: mb-pulse 1.2s ease-in-out infinite; }
+  @keyframes mb-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 #0e224066; } 50% { transform: scale(1.14); box-shadow: 0 0 0 6px #0e224033; } }
+}
+@media (prefers-reduced-motion: reduce) { .mb-pt.rem::after { border-width: 5px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px var(--navy); } }
 .mb-flag { display: none; position: absolute; left: 50%; top: -3px; width: 9px; height: 9px; margin-left: -4.5px; background: var(--navy); transform: rotate(45deg); border: 1.5px solid var(--white); pointer-events: none; z-index: 1; }
 .mb-pt.last .mb-flag { display: block; }
 
@@ -202,12 +218,6 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .mb-result p { margin: 6px 0; }
 .mb-result:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .mb-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.mb-legend { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
-.mb-legend li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; }
-.mb-demo { position: relative; width: 38px; height: 38px; display: block; }
-.mb-demo.mb-pt { position: relative; transform: none; width: 38px; pointer-events: none; }
-.mb-demo.mb-pt.rem::after { font-size: 1.2rem; }
-.mb-demo-lines { width: 100%; max-width: 280px; height: auto; display: block; margin: 8px 0; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes mb-pop { from { transform: scale(.4); } to { transform: scale(1); } }
   .mb-pt.pop::before { animation: mb-pop .22s var(--ease); }
@@ -235,7 +245,6 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .fb-btn:disabled { cursor: default; opacity: .5; }
 .fb-btn:disabled.is-answer { opacity: 1; box-shadow: 0 0 0 4px var(--accent), 0 0 0 6px var(--navy); }
 .fb-btn:disabled.picked:not(.is-answer) { text-decoration: line-through; }
-.fb-keys { margin: 0; color: var(--grey); }
 .fb-verdict { display: flex; align-items: center; gap: 8px; margin: 0; font: 400 var(--step-1)/1.3 var(--label); color: var(--navy); }
 .fb-verdict svg { flex: none; padding: 3px; width: 28px; height: 28px; box-sizing: border-box; color: var(--white); }
 .fb-verdict.right svg { background: var(--navy); }

@@ -152,8 +152,7 @@ function start(root: HTMLElement) {
         <li><b>${s.streak.best}</b><span>Best streak</span></li>
       </ul>
       <h3>How many guesses you needed</h3>
-      <ul class="ff-dist">${s.dist.map((n, i) => `<li><span class="ff-dl">${i + 1}</span><span class="ff-bar${i === lastRow ? ' now' : ''}" style="width:${Math.max(8, Math.round((n / max) * 100))}%">${n}</span></li>`).join('')}</ul>
-      <p class="ff-fine">Streaks count days in a row that you solve the daily puzzle. Missing a day just starts a new streak. Practice games never change these numbers.</p>`;
+      <ul class="ff-dist">${s.dist.map((n, i) => `<li><span class="ff-dl">${i + 1}</span><span class="ff-bar${i === lastRow ? ' now' : ''}" style="width:${Math.max(8, Math.round((n / max) * 100))}%">${n}</span></li>`).join('')}</ul>`;
   }
   const refreshStats = () => { $('ff-stats-body').innerHTML = statsHtml(); };
 
@@ -168,10 +167,6 @@ function start(root: HTMLElement) {
       grid.textContent = shareTextFor();
       result.appendChild(grid);
       result.appendChild(shareRow(shareTextFor, say));
-      const p = document.createElement('p');
-      p.className = 'ff-fine';
-      p.textContent = 'A new word arrives at midnight, South African time. You can keep playing in Practice until then.';
-      result.appendChild(p);
     } else {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn-red cap'; b.textContent = 'Another word';
@@ -258,12 +253,12 @@ function start(root: HTMLElement) {
       const t = saved.today;
       guesses = t.day === day ? [...t.guesses] : [];
       over = t.day === day && t.done; won = over && t.won;
-      note.textContent = `Puzzle for ${prettyDay(day)}. The same word for everyone in South Africa.`;
+      note.textContent = '';
     } else {
       let a = answers[Math.floor(Math.random() * answers.length)];
       if (a === lastPractice) a = answers[(answers.indexOf(a) + 1) % answers.length];
       lastPractice = a; answer = a; guesses = []; over = false; won = false;
-      note.textContent = 'Practice: a random word. It does not change your streak or your stats.';
+      note.textContent = '';
     }
     guesses.forEach((g, r) => paintRowNow(r, g, score(g, answer)));
     paintKeys(); paintCurrent(); refreshStats();

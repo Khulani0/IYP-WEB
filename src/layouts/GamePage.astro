@@ -1,6 +1,6 @@
 ---
-// The frame every game page shares: the title and hook, the three rules (always visible), a "How to play" panel,
-// the play area (the slot), and a polite message when JavaScript is off.
+// The frame every game page shares: the title, one closed "How to play" panel of a few short lines (src/data/games.ts),
+// the play area (the slot), and a polite message when JavaScript is off. Almost no other text.
 import Base from './Base.astro';
 import { gameBySlug } from '../data/games';
 import { SITE } from '../data/site';
@@ -18,15 +18,12 @@ const jsonLd = [{
   <div class="wrap g-head" style={`--accent:${game.accent}`}>
     <p class="cap kicker" style="margin:0"><a href="/games/">Games</a> · {game.kind}</p>
     <h1>{game.name}</h1>
-    <span class="g-hook">{game.hook}</span>
-    <ol class="g-rules" aria-label="The rules in three lines">{game.rules.map((r) => <li>{r}</li>)}</ol>
-    <details class="g-how"><summary>How to play</summary><div class="g-how-body"><slot name="how" /></div></details>
+    <details class="g-how"><summary>How to play</summary><div class="g-how-body"><ul class="g-how-list">{game.how.map((r) => <li>{r}</li>)}</ul></div></details>
   </div>
   <div class="wrap g-stage" style={`--accent:${game.accent}`}>
     <noscript>
-      <div class="g-nojs"><p><strong>This game needs JavaScript.</strong> Please turn it on in your browser settings and reload this page. The rules above show how it works, and nothing is stored anywhere except on your own device.</p></div>
+      <div class="g-nojs"><p><strong>This game needs JavaScript.</strong> Please turn it on and reload this page.</p></div>
     </noscript>
     <slot />
-    <p class="g-note">Your results and streaks are kept only on this device. We do not use accounts, adverts or tracking, and nothing you play is sent anywhere.</p>
   </div>
 </Base>

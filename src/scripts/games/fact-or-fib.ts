@@ -1,4 +1,4 @@
-// Fact or Fib: ten statements about South Africa, tap True or False, then see a one-line explanation and two sources.
+// Fact or Fib: ten statements about South Africa, tap True or False, then see a one-line explanation and one Source link.
 // Daily round: the same ten for everyone, switching at midnight South African time. Practice: random rounds, no streak.
 // Results are kept only in this device's localStorage ("iyp-games-v1:fib"). Nothing is sent anywhere.
 import BANK from '../../data/fib-bank.json';
@@ -114,11 +114,11 @@ function start(root: HTMLElement) {
     card.innerHTML = `
       <p class="fb-kicker cap">${esc(factOf(it).topic)} · ${i + 1} of ${items.length}</p>
       <h2 class="fb-q" id="fb-q">${esc(textOf(it))}</h2>
-      <div class="fb-btns" role="group" aria-label="Is this true or false?">
+      <div class="fb-btns" role="group" aria-label="Is this true or false?" aria-describedby="fb-kbd">
         <button type="button" class="fb-btn fb-true" data-ans="true">${TICK}<span>True</span></button>
         <button type="button" class="fb-btn fb-false" data-ans="false">${CROSS}<span>False</span></button>
       </div>
-      <p class="fb-keys cap">Keyboard: press T for True or F for False.</p>
+      <span class="sr" id="fb-kbd">Keyboard: press T for True or F for False.</span>
       <div class="fb-after" id="fb-after" hidden></div>`;
     paintDots();
   }
@@ -143,7 +143,7 @@ function start(root: HTMLElement) {
       <p class="fb-verdict ${right ? 'right' : 'wrong'}">${right ? TICK : CROSS}<b>${right ? 'Correct.' : 'Not quite.'}</b> It is ${truth ? 'true' : 'false'}.</p>
       <p class="fb-why">${esc(why)}</p>
       <p><button type="button" class="btn-red cap" id="fb-next">${last ? 'See my score' : 'Next statement'}</button></p>
-      <p class="fb-src cap">Checked against: <a href="${esc(f.p[1])}" target="_blank" rel="noopener">${esc(f.p[0])}</a> and <a href="${esc(f.s[1])}" target="_blank" rel="noopener">${esc(f.s[0])}</a></p>`;
+      <p class="fb-src cap"><a href="${esc(f.p[1])}" target="_blank" rel="noopener">Source<span class="sr"> (opens in a new tab): ${esc(f.p[0])}</span></a></p>`;
     paintDots();
     if (mode === 'daily') { saved.today = { day, items, answers: [...answers], done: false }; save(NAME, saved); }
     say(`${right ? 'Correct.' : 'Not quite.'} It is ${truth ? 'true' : 'false'}. ${why}`);
@@ -169,8 +169,7 @@ function start(root: HTMLElement) {
         <li><b>${s.perfect}</b><span>Perfect rounds</span></li>
         <li><b>${liveS}</b><span>Current streak</span></li>
         <li><b>${s.streak.best}</b><span>Best streak</span></li>
-      </ul>
-      <p class="ff-fine">A streak counts days in a row that you finish the daily round, whatever your score. Missing a day just starts a new streak. Practice rounds never change these numbers.</p>`;
+      </ul>`;
   }
   const refreshStats = () => { $('fb-stats-body').innerHTML = statsHtml(); };
 
@@ -194,10 +193,6 @@ function start(root: HTMLElement) {
       grid.textContent = shareTextFor();
       result.appendChild(grid);
       result.appendChild(shareRow(shareTextFor, say));
-      const p = document.createElement('p');
-      p.className = 'ff-fine';
-      p.textContent = 'A new round arrives at midnight, South African time. You can keep going in Practice until then.';
-      result.appendChild(p);
     } else {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn-red cap'; b.textContent = 'Another round';
@@ -226,10 +221,10 @@ function start(root: HTMLElement) {
       items = dailyItems(day);
       const t = saved.today;
       answers = t.day === day && JSON.stringify(t.items) === JSON.stringify(items) ? [...t.answers] : [];
-      note.textContent = `${prettyDay(day)}. The same ten statements for everyone today. They change at midnight.`;
+      note.textContent = '';
     } else {
       items = practiceItems(); answers = [];
-      note.textContent = 'Practice: a fresh random round each time. It does not change your streak or stats.';
+      note.textContent = '';
     }
     refreshStats();
     if (answers.length >= items.length) { finish(true); return; }
