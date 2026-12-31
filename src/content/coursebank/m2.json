@@ -31,23 +31,23 @@
     "id": "m2-q02",
     "lesson": "news-values",
     "type": "tfr",
-    "q": "Every textbook gives exactly the same list of news values.",
-    "answer": false,
-    "whyTrue": "That is not right. Researchers have proposed different lists over the years, and they keep changing them.",
-    "whyFalse": "Correct. Lists differ, and the researchers who built them say that no list can explain everything.",
+    "q": "Different books give different lists of news values.",
+    "answer": true,
+    "whyTrue": "Right. Researchers have proposed different lists over the years, and they keep changing them.",
+    "whyFalse": "That is not right. Lists differ, and the researchers who built them say that no list can explain everything.",
     "reasons": [
       {
-        "text": "Different authors have proposed different lists, so the values are a model and not a law.",
+        "text": "The values are a model that researchers keep testing.",
         "correct": true,
         "why": "Researchers who studied news selection have offered longer and shorter lists, and some of them say their own lists can be contested."
       },
       {
-        "text": "There is only one list, but newspapers ignore it.",
+        "text": "There is one official list, but most books leave bits out.",
         "correct": false,
         "why": "There is no single official list. The lists come from researchers and teachers, and they differ."
       },
       {
-        "text": "News values were fixed by law in 1965.",
+        "text": "A law passed in 1965 fixed the list of news values.",
         "correct": false,
         "why": "No law sets news values. An important 1965 study proposed a list, but it was research, not legislation."
       }
@@ -107,12 +107,12 @@
         "why": "There is no fixed formula. The values are reasons to think about a story, not a scoring sheet."
       },
       {
-        "text": "They weigh the values together, along with practical limits such as space, time and what else happened that day.",
+        "text": "They weigh the values together with limits such as time",
         "correct": true,
         "why": "This matches what researchers describe. A story with one strong value can be chosen, and several together make a stronger case."
       },
       {
-        "text": "They choose only stories with a famous person in them.",
+        "text": "They choose only stories that have a famous person in them.",
         "correct": false,
         "why": "Prominence is one value among several. Many chosen stories have no famous person in them."
       },
@@ -135,17 +135,17 @@
         "why": "Importance and drama are different. A quiet story can change many lives, and that is a strong reason to report it."
       },
       {
-        "text": "It is shorter than other stories.",
+        "text": "It is shorter than the other stories on offer that day.",
         "correct": false,
         "why": "Length is not a news value. A short story is no more or less important."
       },
       {
-        "text": "Quiet stories are always cheaper to produce.",
+        "text": "Quiet stories are cheaper for a newsroom to produce.",
         "correct": false,
         "why": "Cost may matter to a newsroom, but it is not a reason that a story deserves readers' time."
       },
       {
-        "text": "Readers like to be bored sometimes.",
+        "text": "Readers like a quiet story after an exciting one.",
         "correct": false,
         "why": "Nobody chooses a story because it is boring. The reason is what it means for readers."
       }
@@ -189,17 +189,17 @@
     "whyFalse": "Correct. Prominence is a news value, not a test of the public interest.",
     "reasons": [
       {
-        "text": "Being well known does not give the public a stake in a person's private details.",
+        "text": "A famous name does not give the public a stake in private details.",
         "correct": true,
         "why": "The public interest is about information that matters to citizens, such as how public roles are carried out. Private details usually do not."
       },
       {
-        "text": "Famous people have no right to privacy.",
+        "text": "Famous people give up their right to privacy by being famous.",
         "correct": false,
         "why": "They do. The Press Code asks the media to take care with the private lives of individuals."
       },
       {
-        "text": "Only politicians count as well-known people.",
+        "text": "Only politicians count as well-known people for this purpose.",
         "correct": false,
         "why": "Many kinds of people are well known. The point is that fame does not decide the public interest."
       }
@@ -212,7 +212,7 @@
     "q": "Which question is the most useful for working out who a story is for?",
     "options": [
       {
-        "text": "How many words should it be?",
+        "text": "How many words should the story be when it is done?",
         "correct": false,
         "why": "Word count affects planning, but it says nothing about the audience."
       },
@@ -222,12 +222,12 @@
         "why": "This question links the story to something readers will do or think, which is the best way to define an audience."
       },
       {
-        "text": "Which headline will get the most clicks?",
+        "text": "Which headline would get the most clicks from readers?",
         "correct": false,
         "why": "Clicks measure curiosity, not need. They are not a test of the audience."
       },
       {
-        "text": "What is my favourite part of the subject?",
+        "text": "What is my favourite part of the subject to write about?",
         "correct": false,
         "why": "Your interest matters for staying motivated, but it does not describe readers."
       }
@@ -262,25 +262,25 @@
     "id": "m2-q11",
     "lesson": "audience-and-public-interest",
     "type": "mc",
-    "q": "Which of these may a learner publish about a person mentioned in a published budget?",
+    "q": "Which of these may a learner include in a story about a person mentioned in a published budget?",
     "options": [
       {
-        "text": "Their home address",
+        "text": "Their home address, even if it can be found online",
         "correct": false,
-        "why": "IYP's Editorial Ethics Policy says that learners may not publish private personal information such as addresses."
+        "why": "IYP's Editorial Ethics Policy rules out private personal information such as addresses in a story."
       },
       {
-        "text": "Their ID number",
+        "text": "Their ID number, even if it appears on an old form",
         "correct": false,
         "why": "ID numbers are private personal information, and the policy rules them out."
       },
       {
-        "text": "Their phone number",
+        "text": "Their phone number, even if a friend has shared it",
         "correct": false,
-        "why": "Contact details are private information and may not be published."
+        "why": "Contact details are private information and do not belong in a story."
       },
       {
-        "text": "The public role the budget gives them, in the document's own words",
+        "text": "Their public role, as the budget words it",
         "correct": true,
         "why": "A public role shown in a published document is what a story is built on. It is not private information."
       }
@@ -293,9 +293,9 @@
     "q": "A story makes a critical claim about an identifiable organisation. In IYP's process, who gives the organisation a chance to respond?",
     "options": [
       {
-        "text": "The learner, by phoning the organisation",
+        "text": "The learner, by reading a different document about the organisation",
         "correct": false,
-        "why": "Learners never interview or contact anyone, so this is ruled out."
+        "why": "Reading more documents is good research, but it does not give the organisation a chance to respond. IYP does that."
       },
       {
         "text": "IYP, before publication",
@@ -303,9 +303,9 @@
         "why": "IYP's Editorial Ethics Policy says that IYP will give the person or organisation a reasonable opportunity to respond before publication, unless there is a compelling safety or legal reason not to."
       },
       {
-        "text": "The learner's teacher, by email",
+        "text": "The learner, by checking a second report on the same subject",
         "correct": false,
-        "why": "The policy puts this duty on IYP. A teacher may help a learner choose a question, but does not take this role."
+        "why": "Checking a second report tests the facts, but it is not a chance to respond. The policy puts this duty on IYP."
       },
       {
         "text": "Nobody, because published documents are public anyway",
@@ -386,17 +386,17 @@
     "whyFalse": "Correct. 'The documents do not say' is a finding, as long as you checked the right documents.",
     "reasons": [
       {
-        "text": "A missing answer tells readers what is not published, and that can be a finding.",
+        "text": "'The documents do not say' is a finding in itself.",
         "correct": true,
         "why": "A question lets the documents decide. Sometimes they show what was expected, sometimes a surprise, and sometimes nothing."
       },
       {
-        "text": "You should then ask someone directly.",
+        "text": "You should then hide the gap and report only what you found.",
         "correct": false,
-        "why": "Learners do not contact anyone. Without an answer in the documents, you report that, or you change the question."
+        "why": "Hiding the gap would mislead readers. Say what the documents do not show, or change the question."
       },
       {
-        "text": "You should invent the most likely answer.",
+        "text": "You should fill the gap with the most likely answer.",
         "correct": false,
         "why": "Never invent anything. Inventing an answer is the opposite of research."
       }
@@ -442,19 +442,19 @@
         "why": "A press release states what an office wants known. You still need to check it against the original report."
       },
       {
-        "text": "Turn it into a question and look for the original figures.",
+        "text": "Turn it into a question and find the original figures",
         "correct": true,
         "why": "A claim becomes a question such as 'What share of water did Tinderwood lose in each year?', which the original reports can answer."
       },
       {
-        "text": "Ignore it, because press releases are always wrong.",
+        "text": "Ignore it, because press releases are usually wrong",
         "correct": false,
         "why": "Press releases are not always wrong. They are claims to check."
       },
       {
-        "text": "Ask the mayor's office for proof.",
+        "text": "Check a second press release from the same office",
         "correct": false,
-        "why": "Learners do not contact anyone. Published documents are the route."
+        "why": "A second press release from the same office is another claim, not a check. Published reports are the route."
       }
     ]
   },
@@ -465,22 +465,22 @@
     "q": "Which of these is an angle rather than a topic?",
     "options": [
       {
-        "text": "School meals",
+        "text": "School meals and school nutrition in general",
         "correct": false,
         "why": "A subject area. It does not say what to focus on."
       },
       {
-        "text": "How a school meal budget changed over five years",
+        "text": "How the cost of school meals changed over five years",
         "correct": true,
         "why": "This picks one part of the subject to focus on, and leads to specific documents."
       },
       {
-        "text": "Education",
+        "text": "Food prices and how they affect many families",
         "correct": false,
-        "why": "A very wide topic."
+        "why": "A topic. It names a subject but not what to focus on."
       },
       {
-        "text": "Food",
+        "text": "How food is grown and sold in South Africa",
         "correct": false,
         "why": "A very wide topic."
       }
@@ -520,19 +520,19 @@
       },
       {
         "left": "Do residents like the council's water plan?",
-        "right": "A source type documents can supply"
+        "right": "A question documents can answer"
       }
     ],
-    "why": "Each question fails in a different way. Spotting the missing part tells you how to repair it."
+    "why": "Each question fails in a different way. Spotting the missing part tells you how to repair it. The last one asks for opinions, and no published document can supply those."
   },
   {
     "id": "m2-q22",
     "lesson": "angles-and-answerable-questions",
     "type": "tfr",
-    "q": "A question that can only be answered with 'yes' or 'no' is always the strongest kind.",
-    "answer": false,
-    "whyTrue": "That is not right. Yes-or-no questions are often thin, because they hide the size and shape of a change.",
-    "whyFalse": "Correct. Questions about how much, how many or how something changed usually give richer answers.",
+    "q": "Asking how much or how many usually gives a fuller answer than a yes-or-no question.",
+    "answer": true,
+    "whyTrue": "Right. A yes-or-no answer often hides the size and shape of a change.",
+    "whyFalse": "That is not right. Questions about how much, how many or how something changed usually give richer answers.",
     "reasons": [
       {
         "text": "A yes-or-no answer often hides how much something changed.",
@@ -540,12 +540,12 @@
         "why": "'Did spending rise?' can be answered in one word. 'How did spending change each year?' shows the pattern."
       },
       {
-        "text": "Yes-or-no questions are not allowed.",
+        "text": "Yes-or-no questions are against IYP's rules.",
         "correct": false,
         "why": "There is no such rule. They are just often too thin."
       },
       {
-        "text": "Documents never contain yes-or-no answers.",
+        "text": "Documents rarely give a clear yes-or-no answer to anything.",
         "correct": false,
         "why": "They sometimes do. The problem is how little the answer tells a reader."
       }
@@ -555,27 +555,27 @@
     "id": "m2-q23",
     "lesson": "angles-and-answerable-questions",
     "type": "mc",
-    "q": "A learner wants to ask a water engineer why pipes burst in her town. What is wrong with this plan?",
+    "q": "A learner wants to find out why pipes burst in their town. Which plan follows IYP's research rule?",
     "options": [
       {
-        "text": "It would mean contacting someone, and learners research only from published documents.",
+        "text": "Read the published reports and policies on pipe repairs",
         "correct": true,
-        "why": "IYP's Student Agreement says the learner will not interview or contact anyone, and will research only from published documents."
+        "why": "IYP's Student Agreement says the learner will research only from published documents and will not interview or contact anyone."
       },
       {
-        "text": "Engineers are always too busy to answer.",
+        "text": "Read a private memo that someone has shared with them",
         "correct": false,
-        "why": "Whether someone is busy is not the issue. Learners do not contact anyone."
+        "why": "A private memo is not a published document. Learners research only from published documents."
       },
       {
-        "text": "Pipes never burst.",
+        "text": "Walk round town and record which pipes are leaking",
         "correct": false,
-        "why": "Pipes do burst. The plan fails because of how the information would be gathered."
+        "why": "Learners do not go anywhere to collect information, so this plan is ruled out."
       },
       {
-        "text": "Nothing, as long as she asks politely.",
+        "text": "Collect a few opinions posted in a local social media group",
         "correct": false,
-        "why": "Politeness does not change the rule. Learners do not contact people."
+        "why": "Posts are opinions, not published documents such as reports or policies. Learners research only from published documents."
       }
     ]
   },
@@ -598,7 +598,7 @@
       {
         "text": "What does the Council Water Plan say Tinderwood will do by 2027/28?",
         "correct": false,
-        "why": "It asks about a plan and a date, and there is enough in the plan to write about."
+        "why": "It asks what a published plan commits to. The plan itself is the finding, so the question is fine."
       },
       {
         "text": "How did water losses in Tinderwood compare with the plan's target over five years?",
@@ -700,7 +700,7 @@
     "items": [
       "Choose one question that published documents can answer",
       "Make sure a parent or guardian knows",
-      "Send the question to IYP as a topic proposal",
+      "Propose the question to IYP once IYP is taking proposals",
       "Wait for IYP to approve it",
       "Begin researching from published documents"
     ],
@@ -716,17 +716,17 @@
     "whyFalse": "Correct. Four sections follow the competition's topics, and Inside IYP is for IYP's own news.",
     "reasons": [
       {
-        "text": "Inside IYP holds IYP's own news, plans and how it works, and not competition categories.",
+        "text": "Inside IYP holds IYP's own news, not competition categories.",
         "correct": true,
         "why": "On IYP's site, Inside IYP is marked as not coming from the competition."
       },
       {
-        "text": "Inside IYP holds the largest number of categories.",
+        "text": "Inside IYP holds the largest number of competition categories.",
         "correct": false,
         "why": "It holds none. Society holds the most, with eight."
       },
       {
-        "text": "The competition has only one topic.",
+        "text": "The competition has just one topic, which is water.",
         "correct": false,
         "why": "IYP's site lists four sections of competition topics and twenty categories."
       }
@@ -739,24 +739,24 @@
     "q": "A friend says, 'If IYP approves my question, my story will definitely be published.' Which reply is correct?",
     "options": [
       {
-        "text": "Yes, approval means publication.",
+        "text": "Yes, once IYP approves a question the story will be published.",
         "correct": false,
         "why": "Approval only lets you begin research. It is not a promise of publication."
       },
       {
-        "text": "No. Approval lets you begin research, and an IYP editor still checks every story and decides whether to publish.",
+        "text": "No. Approval lets you start research. It does not promise publication.",
         "correct": true,
-        "why": "IYP's 'How we publish' page says the editor reads, checks and decides, and that only an editor can publish."
+        "why": "IYP's 'How we publish' page says the editor reads, checks and decides, and that only an editor can publish. The competition page does not promise publication of any entry."
       },
       {
-        "text": "No. Learners can publish their own story once the question is approved.",
+        "text": "No. A learner can publish their own story once the question is approved.",
         "correct": false,
-        "why": "IYP says a learner cannot publish a story herself."
+        "why": "IYP says a learner cannot publish a story themselves."
       },
       {
-        "text": "Yes, as long as the story is long enough.",
+        "text": "Yes, as long as the story is long enough and well written.",
         "correct": false,
-        "why": "Length has nothing to do with it. Every story goes through editor review."
+        "why": "Length and good writing do not promise publication. Every story goes through editor review."
       }
     ]
   }

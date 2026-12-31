@@ -40,9 +40,9 @@ const nextLabel = next ? `Next: ${next.title}` : `Take the Module ${m.n} test`;
   </header>
 
   <div class="wrap c-lesson" data-lesson-wrap>
-    <div class="c-lock" data-lock hidden role="status">
-      <h2>This lesson is not open yet</h2>
-      <p data-lock-text>Finish the earlier lessons first.</p>
+    <div class="c-lock" data-lock data-pending={initial === 'open' ? undefined : ''} role="status">
+      <h2 data-lock-title="This lesson is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
       <p><a class="c-btn" href={m.url} data-lock-link>Go to where you stopped</a></p>
     </div>
 

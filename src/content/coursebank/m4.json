@@ -31,25 +31,25 @@
   "id": "m4-q02",
   "lesson": "primary-and-secondary-sources",
   "type": "tfr",
-  "q": "If a source is primary, everything in it is true.",
-  "answer": false,
-  "whyTrue": "A primary source is closer to the evidence, but it can still be wrong or one-sided.",
-  "whyFalse": "Correct. Primary describes where a source sits in the chain, not how reliable it is.",
+  "q": "A primary source can still be incomplete or one-sided.",
+  "answer": true,
+  "whyTrue": "Correct. A primary source is closer to the evidence, but it can still be wrong or one-sided.",
+  "whyFalse": "That is not right. Primary describes where a source sits in the chain, not whether it is complete or fair.",
   "reasons": [
+   {
+    "text": "Primary describes where a source sits in the chain, not how reliable it is.",
+    "correct": true,
+    "why": "This is why you read its notes and compare it with other documents."
+   },
    {
     "text": "Only secondary sources can contain errors, because they are written later.",
     "correct": false,
     "why": "Any source can contain errors, including original ones."
    },
    {
-    "text": "Primary sources are always passed on by someone else before they are published.",
+    "text": "A primary source is always passed on by someone else before it is published.",
     "correct": false,
     "why": "The opposite is true. A primary source is original."
-   },
-   {
-    "text": "It can be incomplete or one-sided, so you still check it.",
-    "correct": true,
-    "why": "This is why you read its notes and compare it with other documents."
    }
   ]
  },
@@ -60,22 +60,22 @@
   "q": "A newspaper printed an article on 12 November. For the question \"What did the newspaper say on 12 November?\", the article is which kind of source?",
   "options": [
    {
-    "text": "It is not a source of any kind",
-    "correct": false,
-    "why": "Every document can be a source, depending on the question."
-   },
-   {
-    "text": "Tertiary",
+    "text": "Tertiary, because it sums up what other newspapers have said",
     "correct": false,
     "why": "A tertiary source sums up other sources. This article is the thing you are asking about."
    },
    {
-    "text": "Always secondary",
+    "text": "It is not a source of any kind, because it is only a news story",
+    "correct": false,
+    "why": "Every document can be a source, depending on the question."
+   },
+   {
+    "text": "Always secondary, because every news article is a secondary source",
     "correct": false,
     "why": "The label depends on the question. The same article can be secondary for another question."
    },
    {
-    "text": "A primary source",
+    "text": "A primary source, because it is evidence of what the paper said",
     "correct": true,
     "why": "For this question the article is the original evidence of what the paper said."
    }
@@ -151,7 +151,7 @@
   "q": "What is a common limit of official statistics from a household survey?",
   "options": [
    {
-    "text": "They are written by the news media that report them",
+    "text": "They are written by the news media that report them each quarter",
     "correct": false,
     "why": "Official statistics are produced by the statistics office, not by newspapers."
    },
@@ -182,17 +182,17 @@
   "whyFalse": "A budget is a plan. Treating it as spending would mean you report a plan as a fact.",
   "reasons": [
    {
-    "text": "It is a plan for money in and out.",
+    "text": "A plan for money coming in and going out, not a record of results.",
     "correct": true,
     "why": "Reports on spending, such as audited statements, show what actually happened."
    },
    {
-    "text": "Budgets are always kept secret until the year ends.",
+    "text": "Budgets are always kept secret until the financial year has ended.",
     "correct": false,
     "why": "Budgets are published, which is why you can read them."
    },
    {
-    "text": "Budgets only list what was spent in earlier years.",
+    "text": "Budgets only list what was spent in earlier years, never plans.",
     "correct": false,
     "why": "Some budget documents show past spending too, but the budget itself is forward-looking."
    }
@@ -258,17 +258,17 @@
   "q": "You want an earlier year's local government audit report from the Auditor-General. Where should you look first?",
   "options": [
    {
-    "text": "In the Constitution",
+    "text": "In the Constitution, which lists every audit report ever made",
     "correct": false,
     "why": "The Constitution does not contain the audit reports."
    },
    {
-    "text": "On a page that sums up the news about audits",
+    "text": "On a news page that sums up the audit results for readers",
     "correct": false,
     "why": "A summary is secondary. The original report is held by the Auditor-General."
    },
    {
-    "text": "In a post that quotes the report",
+    "text": "In a social media post that quotes parts of the report",
     "correct": false,
     "why": "A post is a retelling. Go to the report itself."
    },
@@ -291,7 +291,7 @@
     "why": "A minus sign does that, not quotation marks."
    },
    {
-    "text": "They ask for the exact phrase",
+    "text": "They ask for the words as an exact phrase",
     "correct": true,
     "why": "Words in quotation marks are matched together as a phrase."
    },
@@ -311,11 +311,16 @@
   "id": "m4-q13",
   "lesson": "searching-well",
   "type": "tfr",
-  "q": "site: treasury.gov.za (with a space after the colon) works the same way as site:treasury.gov.za.",
-  "answer": false,
-  "whyTrue": "The space usually breaks the operator. The engine then treats the words as ordinary search terms.",
-  "whyFalse": "Correct. Do not put a space between an operator and its term.",
+  "q": "A space after the colon in site: treasury.gov.za can stop the operator from working.",
+  "answer": true,
+  "whyTrue": "Correct. The space usually breaks the operator, and the engine then treats the words as ordinary search terms.",
+  "whyFalse": "That is not right. A space after the colon usually breaks the operator. Do not put a space between an operator and its term.",
   "reasons": [
+   {
+    "text": "A space after the colon usually breaks the operator.",
+    "correct": true,
+    "why": "Search help pages say not to put spaces between the operator and the term."
+   },
    {
     "text": "The operator only works if every letter is a capital letter.",
     "correct": false,
@@ -325,11 +330,6 @@
     "text": "The site: operator only works on websites that end in .com.",
     "correct": false,
     "why": "It works on any domain, such as treasury.gov.za."
-   },
-   {
-    "text": "A space after the colon usually breaks the operator.",
-    "correct": true,
-    "why": "Search help pages say not to put spaces between the operator and the term."
    }
   ]
  },
@@ -354,22 +354,22 @@
   "q": "A link begins www.statssa.gov.za.example.net/report.pdf. Whose site is it?",
   "options": [
    {
-    "text": "The owner of example.net",
+    "text": "The owner of the example.net domain, read from the right",
     "correct": true,
     "why": "Reading from the right, the domain is example.net. The earlier parts are just labels."
    },
    {
-    "text": "Any site on the .za ending",
+    "text": "Any site in South Africa's .za family of names",
     "correct": false,
     "why": "The site name ends in .net, not .za."
    },
    {
-    "text": "The government's, because it contains gov.za",
+    "text": "The government's, because the link contains gov.za",
     "correct": false,
     "why": "Words in front of the real domain do not make a site official."
    },
    {
-    "text": "Statistics South Africa's",
+    "text": "Statistics South Africa, because its name is in the link",
     "correct": false,
     "why": "The real domain is read from the right, and it does not end in statssa.gov.za here."
    }
@@ -382,7 +382,7 @@
   "q": "You filter a search to \"after 2025\", but one result is a 2022 report. What is the most likely reason?",
   "options": [
    {
-    "text": "Dates are not allowed in searches",
+    "text": "Search engines do not allow dates to be used in searches",
     "correct": false,
     "why": "Search engines allow dates, though they can be imperfect."
    },
@@ -415,7 +415,7 @@
     "why": "This looks for published documents on government sites."
    },
    {
-    "text": "Photographs of a neighbour",
+    "text": "Photographs of someone who lives near you",
     "correct": false,
     "why": "Never search for photographs of private people."
    },
@@ -425,7 +425,7 @@
     "why": "Never search for private contact details."
    },
    {
-    "text": "A classmate's home address",
+    "text": "The home address of someone in your class",
     "correct": false,
     "why": "Never search for a private person's address or details."
    }
@@ -435,25 +435,25 @@
   "id": "m4-q18",
   "lesson": "searching-well",
   "type": "tfr",
-  "q": "If a search finds nothing on a site, the document does not exist.",
-  "answer": false,
-  "whyTrue": "A missing result usually means the engine has not indexed the page, or you used the wrong words.",
-  "whyFalse": "Correct. Operators are bound by what the engine has indexed. Try other words, or the body's own publications page.",
+  "q": "A search limited to a site can miss a document that the site has published.",
+  "answer": true,
+  "whyTrue": "Correct. Operators are bound by what the engine has indexed, so a missing result does not prove a missing document.",
+  "whyFalse": "That is not right. A missing result usually means the engine has not indexed the page, or you used the wrong words.",
   "reasons": [
+   {
+    "text": "The engine may not have indexed the page, or the words may differ.",
+    "correct": true,
+    "why": "Search engines only know the pages they have found. Try other words, or the body's own publications page."
+   },
    {
     "text": "An operator always shows every page on the site you name.",
     "correct": false,
     "why": "Operators never promise every page."
    },
    {
-    "text": "Documents are only ever published on search engines.",
+    "text": "Documents are only ever published through search engines, not by bodies.",
     "correct": false,
     "why": "Documents are published by bodies on their own sites."
-   },
-   {
-    "text": "The engine may not have indexed it.",
-    "correct": true,
-    "why": "Search engines only know the pages they have found."
    }
   ]
  },
@@ -484,17 +484,17 @@
     "why": "The note is exactly the kind of limit you must respect."
    },
    {
-    "text": "Average the old and new figures",
+    "text": "Average the old and the new figures to smooth it out",
     "correct": false,
     "why": "Mixing figures made in different ways produces a number with no clear meaning."
    },
    {
-    "text": "Compare them anyway and add a footnote",
+    "text": "Compare them anyway and add a footnote about it",
     "correct": false,
     "why": "A footnote does not fix a comparison that the publisher says is not valid."
    },
    {
-    "text": "Do not compare them, and say why",
+    "text": "Do not compare them, and say why in the story",
     "correct": true,
     "why": "You report the new estimates on their own and explain the change in definition."
    }
@@ -532,25 +532,25 @@
   "id": "m4-q22",
   "lesson": "reading-a-long-report-fast",
   "type": "tfr",
-  "q": "The date a report was published is always the period its figures cover.",
+  "q": "The publication date on a report's cover tells you which period its figures cover.",
   "answer": false,
   "whyTrue": "Reports usually cover an earlier period than their publication date.",
   "whyFalse": "Correct. A report published in 2026 may describe 2024-25, so write down both the publication date and the period covered.",
   "reasons": [
    {
-    "text": "Reports never show a publication date anywhere in them.",
+    "text": "A report may describe a period that ended before it was published.",
+    "correct": true,
+    "why": "The cover and the notes show the period covered."
+   },
+   {
+    "text": "Reports never show a publication date, so the date cannot be used.",
     "correct": false,
     "why": "Most reports show one, usually on the cover."
    },
    {
-    "text": "The period covered always comes after the publication date.",
+    "text": "The period covered always begins after the report has been published.",
     "correct": false,
-    "why": "A published report cannot describe the future as if it had happened."
-   },
-   {
-    "text": "It may describe a period that ended long before.",
-    "correct": true,
-    "why": "The cover and the notes show the period covered."
+    "why": "Some documents, such as budgets, cover future years, but 'always' is wrong."
    }
   ]
  },
@@ -583,7 +583,7 @@
   "id": "m4-q24",
   "lesson": "reading-a-long-report-fast",
   "type": "mc",
-  "q": "The Tinderwood press release says water cuts fell by more than two thirds. Why should you not accept this from Table 2 alone?",
+  "q": "The Tinderwood press release says water cuts fell by more than two thirds. Why can you not say this from the figures in Table 2?",
   "options": [
    {
     "text": "Table 2 has no figures at all for days with a water cut",
@@ -591,12 +591,12 @@
     "why": "Table 2 does give the number of days with a water cut."
    },
    {
-    "text": "The note says the definition of a cut changed in 2023/24",
+    "text": "The table's note says what counts as a cut changed in 2023/24",
     "correct": true,
     "why": "From 2023/24 a cut counts only if it lasts longer than 24 hours, not 12, so the years are not like for like."
    },
    {
-    "text": "Press releases are never correct about anything",
+    "text": "Press releases are never correct, so every claim in one is wrong",
     "correct": false,
     "why": "A press release can be correct. You check it."
    },
@@ -614,22 +614,22 @@
   "q": "Which of the five questions helps you decide whether a figure may be out of date?",
   "options": [
    {
-    "text": "Who made it?",
+    "text": "Who made it, and what do they usually publish?",
     "correct": false,
     "why": "This identifies the maker, not the age of the figure."
    },
    {
-    "text": "Who else says so?",
+    "text": "Who else says so, and do they agree?",
     "correct": false,
     "why": "Agreement between sources checks accuracy. It does not date a figure."
    },
    {
-    "text": "When?",
+    "text": "When was it made, and for what period?",
     "correct": true,
     "why": "The date made and the period covered tell you how old the figure is."
    },
    {
-    "text": "Why was it made?",
+    "text": "Why was it made, and for whom?",
     "correct": false,
     "why": "Purpose shapes content. It does not tell you the date."
    }
@@ -639,25 +639,25 @@
   "id": "m4-q26",
   "lesson": "judging-a-source",
   "type": "tfr",
-  "q": "IYP lets a learner phone a department to confirm a figure in a report.",
+  "q": "IYP lets a learner use unpublished records they were given, if they help to confirm a figure in a report.",
   "answer": false,
   "whyTrue": "IYP's rule is that learners work only from published documents and never contact anyone.",
-  "whyFalse": "Correct. Learners do not interview or contact anyone. They check documents against other published documents.",
+  "whyFalse": "Correct. Learners use only published documents. They check one document against other published documents.",
   "reasons": [
    {
-    "text": "IYP's rule is published documents only, and no contact.",
+    "text": "IYP's rule is published documents only, and learners check one against another.",
     "correct": true,
     "why": "This is in IYP's How we publish page."
    },
    {
-    "text": "Departments never answer phone calls from the public.",
+    "text": "Departments never share records with the public, so no such records exist anywhere.",
     "correct": false,
     "why": "That is not the reason. The rule is IYP's, and it applies whatever the department does."
    },
    {
-    "text": "Phoning is allowed if the learner is over 16 and a parent agrees.",
+    "text": "A parent's agreement lets a learner use any record, published or not.",
     "correct": false,
-    "why": "IYP has no such age exception."
+    "why": "IYP has no such exception. Parental consent is needed to take part, but it does not change this rule."
    }
   ]
  },
@@ -668,7 +668,7 @@
   "q": "Which source is weakest as evidence for a figure?",
   "options": [
    {
-    "text": "An undated, unsigned page",
+    "text": "An undated, unsigned page with no sources listed",
     "correct": true,
     "why": "You cannot tell who made it, when or from what, so you cannot check it."
    },
@@ -678,12 +678,12 @@
     "why": "It can be traced back and checked."
    },
    {
-    "text": "A statistics release with a full method note",
+    "text": "A statistics release with a full note on its method",
     "correct": false,
     "why": "It is the original, with its method."
    },
    {
-    "text": "An independent audit report on the same body",
+    "text": "An independent audit report on the body concerned",
     "correct": false,
     "why": "It is made by a body separate from the one audited."
    }
@@ -701,7 +701,7 @@
     "why": "The release counts communal taps too, which the target does not."
    },
    {
-    "text": "9%, the share with a communal tap within 200 metres",
+    "text": "9%, the share with a communal tap nearby",
     "correct": false,
     "why": "That is a different group of households."
    },
@@ -743,7 +743,7 @@
     "why": "That is your opinion. Keep opinions out of the record."
    },
    {
-    "text": "See report",
+    "text": "The report has the household figures somewhere in its tables",
     "correct": false,
     "why": "This does not say what you took from it."
    },
@@ -763,13 +763,18 @@
   "id": "m4-q31",
   "lesson": "the-research-record",
   "type": "tfr",
-  "q": "You should fill in your research record after the article is finished.",
+  "q": "A research record is best written up from memory once the article is finished.",
   "answer": false,
   "whyTrue": "Waiting means you forget where facts came from and what you checked.",
   "whyFalse": "Correct. Keep the record as you go, so every fact can be traced and checked.",
   "reasons": [
    {
-    "text": "The record is only for the editor to read after the story is published.",
+    "text": "You add to it as you go, so each fact can be traced later.",
+    "correct": true,
+    "why": "IYP asks learners to keep a research record as they go."
+   },
+   {
+    "text": "The record is only for the editor to read once the story is published.",
     "correct": false,
     "why": "It is kept during research, and an editor uses it to check facts."
    },
@@ -777,11 +782,6 @@
     "text": "A record is optional if all of your sources are official bodies.",
     "correct": false,
     "why": "Every source goes in the record."
-   },
-   {
-    "text": "You add to it as you go.",
-    "correct": true,
-    "why": "IYP asks learners to keep a research record as they go."
    }
   ]
  },
@@ -792,9 +792,9 @@
   "q": "Which is a good \"how I checked\" entry?",
   "options": [
    {
-    "text": "My teacher looked at it and agreed",
+    "text": "I felt sure it was right when I wrote it down",
     "correct": false,
-    "why": "Agreement from others is not a check, and it is not a document."
+    "why": "Feeling sure is not a check, and it is not a document."
    },
    {
     "text": "It is from an official government website",
@@ -802,7 +802,7 @@
     "why": "This is about where it came from, not how you tested it."
    },
    {
-    "text": "37,840 divided by 44,000 is 86%",
+    "text": "37,840 divided by 44,000 is 0.86, so 86%",
     "correct": true,
     "why": "You worked out the share from the table's own counts."
    },

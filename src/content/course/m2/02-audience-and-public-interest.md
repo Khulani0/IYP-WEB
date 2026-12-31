@@ -13,24 +13,24 @@ checks:
   - type: mc
     q: "Which idea has the clearest claim to the public interest?"
     options:
-      - { text: "How often a municipality has cut off water to its households", correct: true, why: "It concerns something many people depend on, and readers could use it to plan or to ask questions of their council." }
+      - { text: "How often a municipality has cut water to its households", correct: true, why: "It concerns something many people depend on, and readers could use it to plan or to ask questions of their council." }
       - { text: "Which celebrity wore the most expensive outfit to a party", correct: false, why: "Many people may be curious, but nothing important to their lives depends on knowing it." }
-      - { text: "A rumour about a neighbour's family trouble", correct: false, why: "It may interest people, but it is private, and nobody needs it to decide or act on anything that matters." }
-      - { text: "A joke that is going round online", correct: false, why: "It may be popular and fun, but popularity is not the same as importance to citizens." }
+      - { text: "A rumour about the private family trouble of a neighbour", correct: false, why: "It may interest people, but it is private, and nobody needs it to decide or act on anything that matters." }
+      - { text: "A funny video that is going round online this week", correct: false, why: "It may be popular and fun, but popularity is not the same as importance to citizens." }
   - type: tfr
     q: "If a topic interests a lot of people, it is automatically in the public interest."
     answer: false
     whyTrue: "That is not right. Curiosity can be large and still concern nothing that people need to know to decide or act."
     whyFalse: "Correct. How many people are curious and what they need to know are two different tests."
     reasons:
-      - { text: "Public interest is about information of real importance to citizens, not about how many people are curious.", correct: true, why: "This matches how press codes describe it: information of legitimate interest or importance to citizens." }
+      - { text: "It depends on what citizens need to know, not on curiosity.", correct: true, why: "This matches how press codes describe it: information of legitimate interest or importance to citizens." }
       - { text: "Public interest only applies to stories about government.", correct: false, why: "Health, safety, prices and many other subjects can be in the public interest. Government is only one of them." }
-      - { text: "Popular topics are never worth reporting.", correct: false, why: "Popular topics can be worth reporting. The point is that popularity alone does not settle the question." }
+      - { text: "Popular topics are not worth reporting in a serious paper.", correct: false, why: "Popular topics can be worth reporting. The point is that popularity alone does not settle the question." }
   - type: mc
     q: "Your question is about a published council budget, and the budget names the official in charge. What is the fair way to treat that person in your story?"
     options:
-      - { text: "Report only what the document shows about the public role, and leave the person's private life out.", correct: true, why: "A published budget is about a public role. Private details are not needed to answer your question and could harm someone." }
-      - { text: "Add what you have heard about the person's family, to make it livelier.", correct: false, why: "Rumours are not published documents, and they are unfair and possibly harmful. They have no place in a story." }
+      - { text: "Report what the document shows about their public role", correct: true, why: "A published budget is about a public role. Private details are not needed to answer your question and could harm someone." }
+      - { text: "Add what you have heard about their family to liven it up", correct: false, why: "Rumours are not published documents, and they are unfair and possibly harmful. They have no place in a story." }
       - { text: "Guess why the person made the choice and state it as fact.", correct: false, why: "A guess presented as fact is unfair and may be wrong. If the document does not give a reason, you cannot either." }
 exercises: [m2-spot-public-interest]
 ---
@@ -58,7 +58,11 @@ The **public interest** is about what people have a real stake in knowing. The S
 The Press Code is the code of ethics that guides South African print and online media. Its preamble says that the media's work is guided at all times by the public interest. The code uses the idea again in many clauses, for example when it says that a person's right to privacy may be overridden by a legitimate public interest.
 :::
 
-Press codes in other countries give examples of what counts. The United Kingdom's Editors' Code, for example, lists detecting or exposing crime or serious impropriety, protecting public health or safety, and contributing to a matter of public debate.
+The press code of another country gives examples of what counts.
+
+:::example{source="The Editors' Code of Practice (United Kingdom), section 'The public interest'" url="https://www.editorscode.org.uk/the-code/the-code-with-links/" date="2026-12-31"}
+The United Kingdom's Editors' Code ends with a section on the public interest. Its list includes detecting or exposing crime or serious impropriety, protecting public health or safety, and contributing to a matter of public debate.
+:::
 
 The two ideas overlap. The strongest stories are important and also interesting to read. A good writer makes an important subject easy to follow. But when the two come apart, the public interest comes first.
 
@@ -80,7 +84,7 @@ Real people and organisations appear in almost every story. A fair story treats 
 For these reasons, choose questions about published figures, plans and rules, not about one person's wrongdoing. Codes of ethics also ask journalists to weigh the public's need to know against the harm a story might do. Questions about published figures and plans keep that harm very low.
 
 :::watchout
-A famous name does not turn gossip into public interest. Prominence is a news value. It is not a licence to publish private details.
+A famous name does not turn gossip into public interest. Prominence is a news value, and it gives no licence to publish private details.
 :::
 
 :::editor

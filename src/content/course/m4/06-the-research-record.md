@@ -13,24 +13,24 @@ checks:
   - type: mc
     q: "Which entry for the field \"what it cannot show\" is best?"
     options:
-      - { text: "Nothing, because the report is official", correct: false, why: "Every source has limits. An official report still counts only certain things in certain ways." }
-      - { text: "It counts households, not how reliable the water supply is on a given day", correct: true, why: "This names a real gap between what the table measures and what a reader might think it shows." }
-      - { text: "It might be wrong", correct: false, why: "This is too vague to help. Say what the limit is." }
+      - { text: "Nothing, because the report comes from the municipality and is official", correct: false, why: "Every source has limits. An official report still counts only certain things in certain ways." }
+      - { text: "It counts households, not how reliable the supply is each day", correct: true, why: "This names a real gap between what the table measures and what a reader might think it shows." }
+      - { text: "It might be wrong or out of date, but nobody can say how", correct: false, why: "This is too vague to help. Say what the limit is." }
   - type: tfr
     q: "In your research record, you may paste a long passage from a report instead of summarising it."
     answer: false
     whyTrue: "Pasting is not allowed. IYP's rule is that you write in your own words and do not copy and paste."
     whyFalse: "Correct. You write notes in your own words and give the page or table where the passage is."
     reasons:
-      - { text: "IYP's rule is that you use your own words and do not copy and paste.", correct: true, why: "This is in IYP's Editorial Ethics Policy. A short phrase can be in quotation marks, with its page number." }
-      - { text: "Long passages cannot be read on a phone.", correct: false, why: "That is not the reason. The rule is about your own words and original work." }
-      - { text: "A research record has room for one word only.", correct: false, why: "A row has room for what you need. Keep it clear and short." }
+      - { text: "IYP's rule is to use your own words and not copy and paste.", correct: true, why: "This is in IYP's Editorial Ethics Policy. A short phrase can be in quotation marks, with its page number." }
+      - { text: "Long passages are hard to read on a small phone screen.", correct: false, why: "That is not the reason. The rule is about your own words and original work." }
+      - { text: "A research record has room for only a few words in each row.", correct: false, why: "A row has room for what you need. Keep it clear and short." }
   - type: mc
     q: "What does \"how you checked\" record?"
     options:
-      - { text: "How long you spent reading", correct: false, why: "Time spent is not a check. The row should say what you compared or worked out." }
-      - { text: "What you compared the figure with, or what you worked out to test it", correct: true, why: "For example, another document made separately, or a sum you did from the table." }
-      - { text: "Who agreed with you", correct: false, why: "Agreement from other people is not a check on the document, and learners do not contact anyone." }
+      - { text: "How long you spent reading the document and how closely", correct: false, why: "Time spent is not a check. The row should say what you compared or worked out." }
+      - { text: "What you compared the figure with, or worked out to test it", correct: true, why: "For example, another document made separately, or a sum you did from the table." }
+      - { text: "Whether you felt sure about the figure when you wrote it down", correct: false, why: "Feeling sure is not a check. A check tests the figure against evidence." }
 exercises: [m4-notes-record]
 ---
 Good researchers can find a fact again. They know where it came from, what exactly it said, and what they did to test it. A **research record** is the written log that makes this possible. You add to it as you go.

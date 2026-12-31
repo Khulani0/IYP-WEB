@@ -164,10 +164,15 @@ a.c-map-a:hover .c-map-t b { text-decoration: underline; }
 /* ---------- Lesson ---------- */
 .c-lesson { padding-block: clamp(22px, 4vw, 44px) 40px; }
 .c-gated { max-width: var(--col); margin-inline: auto; font-size: var(--read); line-height: var(--read-lh); }
-.c-lock { max-width: var(--col); margin: 0 auto 24px; border: 3px solid var(--navy); padding: 20px 22px; background: var(--tint); }
+.c-lock { display: none; max-width: var(--col); margin: 0 auto 24px; border: 3px solid var(--navy); padding: 20px 22px; background: var(--tint); }
+.js .c-lock[data-pending], .c-lock[data-show] { display: block; }
+.c-lock[data-pending] .c-btn { visibility: hidden; }
 .c-lock h2 { font-size: var(--step-2); color: var(--navy); margin: 0 0 .4em; }
 .js .c-gated:not([data-open]) { visibility: hidden; }
 .js .c-gated[data-locked] { display: none; }
+/* The footer waits until the gate has decided (a locked page collapses its text), so the page never jumps. It shows by itself after 3 seconds if the script cannot run. */
+html.js:not(.c-ready) footer.back { visibility: hidden; animation: c-show 0s 3s forwards; }
+@keyframes c-show { to { visibility: visible; } }
 .no-js .c-needs-js { display: none; }
 .c-obj { margin: 0 0 1.6em; padding: 16px 20px; background: var(--tint); border-left: 6px solid var(--accent); font-size: var(--step-0); line-height: 1.5; }
 .c-obj h2 { font-family: var(--label); font-size: var(--step--1); font-weight: 700; color: var(--navy); margin: 0 0 6px; letter-spacing: .01em; }

@@ -116,9 +116,9 @@
         "why": "A press release is written by the organisation about itself, and it praises its own staff."
       },
       {
-        "text": "URGENT: the dam wall will burst tonight. No one will tell you. Forward to everyone you know!",
+        "text": "The Tinderwood dam authority's published notice says the wall is sound. URGENT: the dam wall will burst tonight. Forward to everyone you know!",
         "bucket": "false",
-        "why": "It has no named source, creates fear and asks you to share. Whoever sends it, it is false or unchecked information."
+        "why": "A published notice shows this is false. The sender gave no source."
       },
       {
         "text": "Our great leader alone keeps Tinderwood safe. Those who question him are enemies of the town. Stand with us!",

@@ -13,24 +13,24 @@ checks:
   - type: mc
     q: "A published article gave a figure as R72 million. The source says R27 million. Which correction is best?"
     options:
-      - { text: "\"Correction: an earlier version said R72 million. The correct figure is R27 million, as given in the report.\"", correct: true, why: "It says what was wrong, what is right, and where the right figure comes from. Nobody has to guess." }
-      - { text: "\"We apologise for any confusion caused by recent reporting.\"", correct: false, why: "It never says what was wrong, so readers who saw the error cannot tell whether it affects them." }
-      - { text: "Quietly change the figure in the text and say nothing.", correct: false, why: "Readers who saw the wrong figure are never told. The Press Code asks for the change to be indicated when content is amended online." }
+      - { text: "\"Correction: we said R72 million. The right figure is R27 million, from the report.\"", correct: true, why: "It says what was wrong, what is right, and where the right figure comes from. Nobody has to guess." }
+      - { text: "\"We apologise for any confusion caused by our recent reporting on the municipal budget.\"", correct: false, why: "It never says what was wrong, so readers who saw the error cannot tell whether it affects them." }
+      - { text: "Change the figure in the text quietly, and do not tell readers it was ever wrong.", correct: false, why: "Readers who saw the wrong figure are never told. The Press Code asks for the change to be indicated when content is amended online." }
   - type: tfr
     q: "The Press Council fines publications whose stories are wrong."
     answer: false
     whyTrue: "That is not how it works. The Council's tools are apologies, corrections and published rulings."
     whyFalse: "Correct. Its main remedies are apologies, corrections and published findings, not fines for content."
     reasons:
-      - { text: "The Council's own complaints procedure says monetary fines are not imposed for content.", correct: true, why: "Fines can apply to failures such as not attending hearings or repeatedly ignoring rulings, but not to what was published." }
-      - { text: "The Press Council has no power to do anything about a wrong story.", correct: false, why: "It can rule that a publication broke the Code and require an apology or correction from publications that subscribe." }
-      - { text: "Only courts deal with wrong stories.", correct: false, why: "The Press Council is a separate, voluntary route. Courts are another, and they do not replace each other." }
+      - { text: "Its own complaints page says monetary fines are not imposed for content.", correct: true, why: "Fines can apply to failures such as not attending hearings or repeatedly ignoring rulings, but not to what was published." }
+      - { text: "The Press Council has no power at all to act when a publication prints a wrong story.", correct: false, why: "It can rule that a publication broke the Code and require an apology or correction from publications that subscribe." }
+      - { text: "Only the courts can deal with wrong stories, so the Council has no say.", correct: false, why: "The Press Council is a separate, voluntary route. Courts are another, and they do not replace each other." }
   - type: mc
     q: "Which description of the Press Council is closest to what its constitution says?"
     options:
-      - { text: "A government department that licences newspapers.", correct: false, why: "It is not run by the state. Its constitution describes a voluntary system made up exclusively of representatives of the press and the public." }
-      - { text: "A voluntary, independent body that keeps the Press Code and handles complaints about publications that subscribe.", correct: true, why: "The constitution calls it a voluntary independent co-regulatory system, and it is the custodian of the Code." }
-      - { text: "A court that can send journalists to prison.", correct: false, why: "It is not a court. It offers mediation and adjudication of ethics complaints without such powers." }
+      - { text: "A government department that licences newspapers and can withdraw their licence.", correct: false, why: "It is not run by the state. Its constitution describes a voluntary system made up exclusively of representatives of the press and the public." }
+      - { text: "A voluntary body that keeps the Press Code and takes complaints about subscribers.", correct: true, why: "The constitution calls it a voluntary, independent system in which the press and the public work together, and it is the custodian of the Code." }
+      - { text: "A court of law that can fine publications or send their journalists to prison.", correct: false, why: "It is not a court. It offers mediation and arbitration of ethics complaints, without such powers." }
 ---
 Everyone makes mistakes. What separates a trusted publication from the rest is what it does next. **Accountability** means being answerable for what you publish: owning mistakes, explaining them, and letting people challenge what you printed.
 
@@ -58,13 +58,13 @@ Write a two-sentence correction for this made-up error: a story said days with a
 
 ## How the Press Council works
 
-The **Press Council** of South Africa is a voluntary, independent, co-regulatory body. Its constitution says it involves exclusively representatives of the press and the public. It keeps the Press Code, which sets the standards, and it handles complaints about publications that subscribe to it. Complaining to it is free, informal and does not require a lawyer.
+The **Press Council** of South Africa is a voluntary, independent body. Its constitution says the work is shared between the press and the public, and that it involves exclusively representatives of the two. It keeps the Press Code, which sets the standards, and it handles complaints about publications that subscribe to it. Complaining is free and informal, and the Public Advocate helps you put it clearly.
 
-In outline, a complaint goes through these steps:
+A learner does not file or handle complaints. This is how the system works, in outline:
 
 1. It should normally be made within 20 working days of publication.
 2. The Public Advocate helps the complainant put it clearly and tries to settle it with the publication.
-3. If it is not settled, the Press Ombud decides, on the papers or after a hearing.
+3. If it is not settled, the Press Ombud decides it, on the papers or after a hearing.
 4. Either side may apply for leave to appeal to the Chair of Appeals, and an Appeals Panel hears an appeal if leave is granted.
 
 The Council's remedies are about the record. For a minor error the sanction can be an apology on an inside page. For a serious breach, the Ombud approves the wording of the apology and has the final say on where it goes. The Council says monetary fines are not imposed for content.
@@ -73,7 +73,7 @@ The Council's remedies are about the record. For a minor error the sanction can 
 When a reader complains about a story, a professional newsroom checks the facts, decides whether a correction or apology is needed, and publishes it. If the reader is not satisfied, they can take the complaint to the Press Council (if the publication subscribes). The Public Advocate first tries to settle it with the publication. A learner does not file or handle complaints.
 :::
 
-Only publications that subscribe are under the Council's jurisdiction. IYP's Editorial Ethics Policy says it is aligned with generally accepted journalism ethics and relevant Press Council standards. It does not say IYP is a subscriber.
+The Council covers only publications that subscribe to it. IYP's Editorial Ethics Policy says it is aligned with generally accepted journalism ethics and relevant Press Council standards. It does not say IYP is a subscriber.
 
 ## How IYP handles mistakes
 

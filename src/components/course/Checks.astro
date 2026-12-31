@@ -4,7 +4,12 @@
 // hidden and the right answers are written out in a <noscript> block instead.
 import { jsonForScript } from '../../lib/course';
 interface Props { id: string; checks: any[] }
-const { id, checks } = Astro.props;
+const { id, checks: raw } = Astro.props;
+// Options are shuffled when the page is built, in a fixed order for each question (so the answer is never the first one by habit
+// and the buttons, the saved JSON and the no-script answers all agree). The shuffle is seeded by the question text.
+const seeded = (text: string) => { let h = 2166136261; for (const ch of text) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
+const shuffled = <T,>(arr: T[], seed: string) => { const r = seeded(seed); const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const checks = raw.map((c: any) => c.type === 'mc' ? { ...c, options: shuffled(c.options, id + c.q) } : { ...c, reasons: shuffled(c.reasons, id + c.q) });
 const letters = 'ABCD';
 const data = checks.map((c) => c.type === 'mc'
   ? { type: 'mc', options: c.options.map((o: any) => ({ correct: !!o.correct, why: o.why })) }

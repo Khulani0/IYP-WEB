@@ -26,9 +26,9 @@ const lastLesson = m.lessons[m.lessons.length - 1];
     </div>
   </header>
   <div class="wrap c-lesson">
-    <div class="c-lock" data-lock hidden role="status">
-      <h2>This test is not open yet</h2>
-      <p data-lock-text>Finish the lessons in this module first.</p>
+    <div class="c-lock" data-lock data-pending role="status">
+      <h2 data-lock-title="This test is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
       <p><a class="c-btn" href={m.url} data-lock-link>Go to where you stopped</a></p>
     </div>
     <div class="c-gated" data-gated>

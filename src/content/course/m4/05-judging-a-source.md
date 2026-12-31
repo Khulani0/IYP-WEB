@@ -16,21 +16,21 @@ checks:
     whyTrue: "That would make you throw away accurate documents. An interest is a reason to check, not proof of error."
     whyFalse: "Correct. An interested source may be accurate, so you check it against other evidence."
     reasons:
-      - { text: "A source with an interest can still be accurate, and a neutral source can still make mistakes.", correct: true, why: "Bias and error are different things. Check the evidence in both cases." }
-      - { text: "Only government documents have interests.", correct: false, why: "Companies, charities, newspapers and individuals all have interests." }
-      - { text: "Interests never affect what a source says.", correct: false, why: "They can shape what is included or stressed, which is why you check." }
+      - { text: "An interested source can still be accurate, and a neutral one can still err.", correct: true, why: "Bias and error are different things. Check the evidence in both cases." }
+      - { text: "Only government documents have interests, so other sources are safe.", correct: false, why: "Companies, charities, newspapers and individuals all have interests." }
+      - { text: "Interests never affect what a source says, so there is nothing to check.", correct: false, why: "They can shape what is included or stressed, which is why you check." }
   - type: mc
     q: "A news site and a government news service both report the same statistic from a Statistics South Africa release. How many sources are they?"
     options:
-      - { text: "Two independent sources", correct: false, why: "Both take the figure from one release. They are copies of one source, not two checks." }
+      - { text: "Two independent sources, because two outlets reported it", correct: false, why: "Both take the figure from one release. They are copies of one source, not two checks." }
       - { text: "One source, the release, with two reports of it", correct: true, why: "Go to the release. That is where the figure was made, and where its notes and method are." }
-      - { text: "No sources, because news is never a source", correct: false, why: "News reports are secondary sources. They are useful to find the primary document." }
+      - { text: "No sources, because news reports are never a source", correct: false, why: "News reports are secondary sources. They are useful to find the primary document." }
   - type: mc
     q: "Which of these is a question about the evidence behind a source?"
     options:
-      - { text: "How many people shared it?", correct: false, why: "Popularity is not evidence. A false claim can be shared widely." }
+      - { text: "How many people have shared it or liked it?", correct: false, why: "Popularity is not evidence. A false claim can be shared widely." }
       - { text: "What is it based on, and can I see that basis?", correct: true, why: "A good source points to its data, documents or method. You can look at them yourself." }
-      - { text: "Does the page look professional?", correct: false, why: "Design is easy to copy. Judge the content, the maker and the evidence." }
+      - { text: "Does the page look professional and well designed?", correct: false, why: "Design is easy to copy. Judge the content, the maker and the evidence." }
 exercises: [m4-rank-sources]
 ---
 Finding a document is half the job. The other half is deciding how far you can lean on it. No source is perfect, and no one rule fits all. Five questions help.
@@ -62,7 +62,7 @@ The Tinderwood press release says 95% of households have water. The Water Servic
 Two sites repeating one announcement count as one source.
 
 :::example{source="SAnews (government news service), \"Minister Meth welcomes decline in unemployment rate\", 12 November 2025" url="https://www.sanews.gov.za/node/78198" date="2026-12-31"}
-The article reports the unemployment rate for the third quarter of 2025, 31,9%, as published by Statistics South Africa. Another news site carried the same figure on 11 November. Both trace back to one Statistics South Africa release. They show that the figure was widely reported. They do not check it. For that, you need the release and its notes.
+The article reports the unemployment rate for the third quarter of 2025, 31,9%, as published by Statistics South Africa. Like other news reports of the same figure, it traces back to one Statistics South Africa release. Such reports show that the figure was widely reported. They do not check it. For that, you need the release and its notes.
 :::
 
 ## IYP's rules about evidence

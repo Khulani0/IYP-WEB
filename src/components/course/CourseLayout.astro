@@ -28,7 +28,7 @@ const nojs: Record<string, string> = {
 };
 ---
 <Base title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd}>
-  <noscript slot="head"><style is:inline>[data-gated]{display:block!important;visibility:visible!important}.c-needs-js{display:none!important}</style></noscript>
+  <noscript slot="head"><style is:inline>[data-gated]{display:block!important;visibility:visible!important}footer.back{visibility:visible!important}.c-needs-js{display:none!important}</style></noscript>
   <div class="course" data-course-page={kind} data-id={id} data-module={n} style={style}>
     {nojs[kind] && <noscript><p class="c-nojs wrap" role="note">{nojs[kind]}</p></noscript>}
     <slot />

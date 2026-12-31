@@ -13,24 +13,24 @@ checks:
   - type: mc
     q: "Which document would show what Tinderwood planned to spend on pipe repairs in 2025/26?"
     options:
-      - { text: "The municipality's budget", correct: true, why: "A budget is a plan for money to be received and spent. It is the document that sets out planned amounts." }
+      - { text: "The municipality's budget for the 2025/26 year", correct: true, why: "A budget is a plan for money to be received and spent. It is the document that sets out planned amounts." }
       - { text: "The Water Services Report's table on households", correct: false, why: "That table counts households by the water they use. It says nothing about planned spending." }
-      - { text: "A press release about water", correct: false, why: "A press release gives the organisation's own message. The planned amount sits in the budget." }
+      - { text: "A press release about water from the mayor's office", correct: false, why: "A press release gives the organisation's own message. The planned amount sits in the budget." }
   - type: mc
     q: "The Tinderwood Pipe Repair Policy says reported leaks on main pipes \"are to be repaired within 48 hours\". What does this show?"
     options:
-      - { text: "That every leak was repaired within 48 hours", correct: false, why: "A policy states what is meant to happen. It does not record what did happen." }
-      - { text: "That the municipality has set itself a target", correct: true, why: "The policy shows an intention. Its section 4.2 says the first figure on repairs will appear in the 2026/27 report, so the results come later." }
-      - { text: "That the policy is a law", correct: false, why: "A municipal policy is not an Act of Parliament. Check what a document is before you call it a law." }
+      - { text: "That every reported leak was in fact repaired within 48 hours", correct: false, why: "A policy states what is meant to happen. It does not record what did happen." }
+      - { text: "That the municipality has set itself a target for repair times", correct: true, why: "The policy shows an intention. Its section 4.2 says the first figure on repairs will appear in the 2026/27 report, so the results come later." }
+      - { text: "That the policy is a law that everyone must obey", correct: false, why: "A municipal policy is not an Act of Parliament. Check what a document is before you call it a law." }
   - type: tfr
-    q: "Every item in a peer-reviewed journal has been peer reviewed."
-    answer: false
-    whyTrue: "That is a common belief, but it is wrong, and it could make you trust an editorial as if it were a study."
-    whyFalse: "Correct. A journal that is peer reviewed still prints some items that are not reviewed."
+    q: "Not every item in a peer-reviewed journal has been peer reviewed."
+    answer: true
+    whyTrue: "Correct. A journal that is peer reviewed still prints some items, such as editorials and letters, that are not reviewed."
+    whyFalse: "That is a common belief, but it is wrong, and it could make you trust an editorial as if it were a study."
     reasons:
-      - { text: "Journals also print items such as editorials and letters, which are usually not reviewed.", correct: true, why: "Library guides warn that the label belongs to the research articles, not to everything in the journal." }
-      - { text: "Peer review means the author checked the article alone.", correct: false, why: "Peer review means experts other than the author judge the work before it is published." }
-      - { text: "Peer-reviewed articles are always wrong.", correct: false, why: "Peer review is a quality check, not a mark of error. It is also not a guarantee of accuracy." }
+      - { text: "Journals also print editorials and letters, which are usually not reviewed.", correct: true, why: "Library guides warn that the label belongs to the research articles, not to everything in the journal." }
+      - { text: "Peer review means the author checked the article alone, so other items skip it.", correct: false, why: "Peer review means experts other than the author judge the work before it is published." }
+      - { text: "Peer-reviewed articles are often wrong, which is why journals review only some items.", correct: false, why: "Peer review is a quality check, not a mark of error. It is also not a guarantee of accuracy." }
 exercises: [m4-sort-documents]
 ---
 Most public questions have a document behind them. How many households have water? What did the council plan to spend? What does the law require? Your job is to find the right kind of document, and to know what it cannot tell you.
@@ -39,7 +39,7 @@ Most public questions have a document behind them. How many households have wate
 
 ## Official statistics
 
-**Official statistics** are figures produced by a national statistics office using stated methods. Under the Statistics Act, the head of Statistics South Africa is responsible for producing and releasing them. They are good for counts, rates and trends over time.
+**Official statistics** are figures produced using stated methods that the Statistician-General, who heads Statistics South Africa, has designated as official. Under the Statistics Act, as changed by an amendment in force from 1 October 2025, that designation is what makes statistics official. They are good for counts, rates and trends over time.
 
 Limits: many are estimates from a sample, not a count of everyone, and definitions can change. Look for the notes. Where to look: the Statistics South Africa website, statssa.gov.za, under its publications.
 
@@ -83,7 +83,7 @@ Tabled on 24 June 2026. The auditor's site, agsa.co.za, offers a 12-page executi
 
 ## Peer-reviewed research
 
-In peer review, experts judge a study before a journal publishes it. It is a quality check, not a guarantee. SciELO South Africa (scielo.org.za), hosted by the Academy of Science of South Africa, gives free access to many South African journals. University websites are another place to look. Studies may cover a different place or year from your question.
+In peer review, experts judge a study before a journal publishes it. It is a quality check, not a guarantee. An open-access journal platform hosted by the Academy of Science of South Africa (scielo.org.za) gives free access to many South African journals. University websites are another place to look. Studies may cover a different place or year from your question.
 
 ## Archives
 
@@ -94,5 +94,5 @@ Reporters sometimes use the Promotion of Access to Information Act 2 of 2000. Un
 :::
 
 :::tryit
-Write three public questions about a town or school subject in the news. Next to each, write the kind of document that could answer it. Do not contact anyone.
+Write three public questions about a town or a topic in the news (not about your own school). Next to each, write the kind of document that could answer it. Do not contact anyone.
 :::

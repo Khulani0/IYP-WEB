@@ -25,9 +25,9 @@ export function mountFrontPage(ctx: Ctx): Hooks {
     const id = p.dataset.part as PartId;
     p.setAttribute('role', 'button');
     p.setAttribute('tabindex', '0');
-    const shown = (p.textContent || '').replace(/\s+/g, ' ').trim();
-    // The accessible name must contain the words shown on the part (WCAG 2.5.3), so short texts are read out first.
-    p.setAttribute('aria-label', shown && shown.length <= 80 ? `${shown}. Part of the front page, ${PARTS[id].look}` : `Part of the front page, ${PARTS[id].look}`);
+    // The name is the words shown on the part (WCAG 2.5.3, label in name); the look and place go in the description.
+    const desc = `Part of the front page, ${PARTS[id].look}`;
+    if ((p.textContent || '').trim()) p.setAttribute('aria-description', desc); else p.setAttribute('aria-label', desc); // a part with no words (the photograph) needs a name
     p.addEventListener('click', () => tap(id));
     p.addEventListener('keydown', (e) => {
       const k = e.key;

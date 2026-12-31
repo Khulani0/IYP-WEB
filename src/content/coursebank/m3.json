@@ -3,25 +3,25 @@
     "id": "m3-q01",
     "lesson": "the-core-duties",
     "type": "mc",
-    "q": "A reporter is offered a paid trip by an organisation she is about to write about. Which response fits the duty of independence?",
+    "q": "A reporter is offered a paid trip by an organisation the reporter is about to write about. Which response fits the duty of independence?",
     "options": [
       {
-        "text": "Accept it, because her facts will still be accurate.",
+        "text": "Accept it, because the facts in the story will still be accurate anyway.",
         "correct": false,
         "why": "Accurate facts do not remove the doubt. The Press Code says not to accept any benefit that may influence coverage."
       },
       {
-        "text": "Accept it, then write a slightly kinder story, since refusing could seem rude to the host who paid.",
+        "text": "Accept it, then write a slightly kinder story, since refusing could seem rude.",
         "correct": false,
         "why": "That is exactly the influence independence is meant to prevent."
       },
       {
-        "text": "Decline it, because a benefit that may influence coverage should not be accepted.",
+        "text": "Decline it, because a benefit that may influence coverage is not accepted.",
         "correct": true,
         "why": "This follows the Press Code and IYP's policy, which says gifts, payments or favours in exchange for coverage are not allowed."
       },
       {
-        "text": "Accept it only if the trip is cheap.",
+        "text": "Accept it only if the trip costs very little, such as a cheap bus ticket.",
         "correct": false,
         "why": "The rules set no price limit. The question is whether the benefit may influence coverage."
       }
@@ -31,23 +31,23 @@
     "id": "m3-q02",
     "lesson": "the-core-duties",
     "type": "tfr",
-    "q": "Presenting a rumour as if it were a fact breaks the duty of accuracy.",
+    "q": "The Press Code allows an unconfirmed claim to be reported if it is presented clearly as a rumour or an allegation.",
     "answer": true,
-    "whyTrue": "Correct. A rumour is not verified, so stating it as fact is a failure of accuracy.",
-    "whyFalse": "That is not right. A claim that has not been checked must not be stated as fact.",
+    "whyTrue": "Correct. The Code says opinions, allegations, rumours and suppositions must be presented clearly as such, and only what may reasonably be true as fact.",
+    "whyFalse": "That is not right. The Code does not ban every unconfirmed claim. It asks that such claims are presented clearly as what they are.",
     "reasons": [
       {
-        "text": "The Press Code asks that rumours and allegations be presented clearly as such, and that only what may reasonably be true be presented as fact.",
+        "text": "Only what may reasonably be true is presented as fact; the rest is labelled.",
         "correct": true,
-        "why": "This is the standard the Code sets for gathering and reporting news."
+        "why": "This is the standard the Code sets for gathering and reporting news. IYP's own rule is stricter: leave out what you cannot check."
       },
       {
-        "text": "Rumours are always false.",
+        "text": "Rumours are always false, so a writer never needs to label them at all.",
         "correct": false,
         "why": "A rumour may turn out true. The problem is that it has not been checked."
       },
       {
-        "text": "Accuracy only concerns numbers.",
+        "text": "Accuracy only concerns numbers, so labels apply only to figures.",
         "correct": false,
         "why": "Accuracy covers names, dates, places, claims and the difference between fact and opinion."
       }
@@ -62,9 +62,9 @@
       "Notice that the claim is doubtful",
       "Look for the original published document",
       "Check each name, date and figure against it",
-      "If you cannot confirm it, say so or leave it out"
+      "If you cannot confirm it, leave it out"
     ],
-    "why": "Verification starts with noticing doubt, then going to the primary document, then checking the details. If it cannot be confirmed, the Press Code says to state that, and IYP's policy asks that unverified claims are avoided."
+    "why": "Verification starts with noticing doubt, then going to the primary document, then checking the details. If it cannot be confirmed, the Press Code says to state that, and IYP's rule is to leave it out."
   },
   {
     "id": "m3-q04",
@@ -81,7 +81,7 @@
         "right": "Fairness"
       },
       {
-        "left": "Praising a project run by your sister without saying so",
+        "left": "Praising a project run by your brother without saying so",
         "right": "Independence"
       },
       {
@@ -98,24 +98,24 @@
     "q": "Which of these is a conflict of interest?",
     "options": [
       {
-        "text": "A writer disagrees strongly with a council policy and says so in an opinion column she writes.",
+        "text": "A writer disagrees with a council policy and says so in an opinion column.",
         "correct": false,
         "why": "Having a view is not a conflict. A conflict is a personal tie or interest that could affect judgment or trust."
       },
       {
-        "text": "A writer owns shares in a company that her story will praise.",
+        "text": "A writer owns shares in a company that the writer's story will praise.",
         "correct": true,
-        "why": "A financial interest in the subject could make her judgment, or readers' trust in it, less sound. IYP's policy lists financial interests among those to disclose."
+        "why": "A financial interest in the subject could make the writer's judgment, or readers' trust in it, less sound. IYP's policy lists financial interests among those to disclose."
       },
       {
-        "text": "A writer has read the whole report twice.",
+        "text": "A writer has read the whole report twice and checked each table.",
         "correct": false,
         "why": "Careful reading is a strength, not a conflict."
       },
       {
-        "text": "A writer is a learner.",
+        "text": "A writer's school is mentioned in the story, as one of several schools.",
         "correct": false,
-        "why": "Being a learner is not a conflict of interest."
+        "why": "Being mentioned in a story is not by itself a tie or interest that could sway the writer's judgment."
       }
     ]
   },
@@ -151,25 +151,25 @@
     "id": "m3-q07",
     "lesson": "privacy-and-children",
     "type": "tfr",
-    "q": "The right to privacy can never be overridden in a news story.",
+    "q": "According to the Press Code, a story may override a person's privacy whenever readers would find the detail interesting.",
     "answer": false,
-    "whyTrue": "That is not right. The Press Code accepts that privacy can give way to a legitimate public interest.",
-    "whyFalse": "Correct. The Code says privacy may be overridden by legitimate public interest, though only with care.",
+    "whyTrue": "That is not right. Curiosity is not public interest. Privacy may be overridden only by legitimate public interest.",
+    "whyFalse": "Correct. The Code allows privacy to be overridden only by legitimate public interest, and only with care.",
     "reasons": [
       {
-        "text": "The Press Code says the right to privacy may be overridden by legitimate public interest.",
+        "text": "The Code allows an override only for legitimate public interest, not curiosity.",
         "correct": true,
         "why": "That is the wording of clause 3.1, so privacy is weighed against the public need."
       },
       {
-        "text": "Public figures have no privacy at all.",
+        "text": "Public figures have no privacy at all, so any detail about them can be printed.",
         "correct": false,
         "why": "The Code asks for care with private lives. Only what is truly of public interest can override privacy."
       },
       {
-        "text": "A story may publish anything if readers will enjoy it.",
+        "text": "A story may publish anything about a person if the editor agrees to it.",
         "correct": false,
-        "why": "Enjoyment is not public interest. The Code looks for information of real importance to citizens."
+        "why": "Editorial approval does not decide it. The Code looks for information of real importance to citizens."
       }
     ]
   },
@@ -180,12 +180,12 @@
     "q": "Which is the best test for whether a personal detail belongs in a story?",
     "options": [
       {
-        "text": "Whether readers would be curious about it",
+        "text": "Whether many readers would be curious about it and want to read it",
         "correct": false,
         "why": "Curiosity is not the test. Many private details are interesting and unimportant."
       },
       {
-        "text": "Whether the detail is already online somewhere",
+        "text": "Whether the detail is already available online somewhere else",
         "correct": false,
         "why": "Repeating a detail spreads any harm it causes."
       },
@@ -195,7 +195,7 @@
         "why": "Upset matters, but the main test is the public's need for the information."
       },
       {
-        "text": "Whether the public needs it to understand something that matters",
+        "text": "Whether the public needs it to understand something that matters in the story",
         "correct": true,
         "why": "This is the idea of public interest: information of real importance to citizens. Details such as an address rarely pass it."
       }
@@ -208,22 +208,22 @@
     "q": "Under the Press Code, what is needed if coverage might harm a child and a reporter wants to interview, photograph or identify the child?",
     "options": [
       {
-        "text": "The child's own say-so is enough.",
+        "text": "The child's own consent alone is enough, if the child says yes clearly.",
         "correct": false,
         "why": "The Code asks for the consent of a legal guardian or similarly responsible adult as well as the child."
       },
       {
-        "text": "The editor's approval alone, given once the story has been checked for accuracy and tone.",
+        "text": "The editor's approval alone, once the story has been checked for accuracy.",
         "correct": false,
         "why": "Editorial approval does not replace consent."
       },
       {
-        "text": "The consent of a guardian or similarly responsible adult and of the child, and an evident public interest.",
+        "text": "Consent from a guardian or similar adult and the child, plus a public interest.",
         "correct": true,
         "why": "Clause 8.1 sets these requirements, taking the child's evolving capacity into account."
       },
       {
-        "text": "Nothing, if the child's name is already known.",
+        "text": "Nothing, if the child's name is already known from other published stories.",
         "correct": false,
         "why": "A name already circulating does not remove the duty of care."
       }
@@ -236,24 +236,24 @@
     "q": "Which of these is IYP's rule for learners?",
     "options": [
       {
-        "text": "Learners may interview adults but not children.",
+        "text": "Learners may use any source that a teacher suggests, even an unpublished one.",
         "correct": false,
-        "why": "The Student Agreement does not split interviews by age. Learners do not interview or contact anyone."
+        "why": "The Student Agreement says learners research only from published documents. A teacher's suggestion does not change that."
       },
       {
-        "text": "Learners do not interview or contact anyone for their article.",
+        "text": "Learners do not interview, contact or visit anyone to collect information.",
         "correct": true,
-        "why": "This is in the Student Agreement's safety rules, along with not going anywhere to collect information."
+        "why": "This is in the Student Agreement's safety rules, along with researching only from published documents."
       },
       {
-        "text": "Learners may visit public places to look around, as long as a teacher has agreed beforehand.",
+        "text": "Learners may use unpublished records they were given, if a parent agrees.",
         "correct": false,
-        "why": "They do not go anywhere to collect information."
+        "why": "Learners research only from published documents, so unpublished records are not allowed, whoever agrees."
       },
       {
-        "text": "Learners may email officials for quotes.",
+        "text": "Learners may use any online post, whether or not it is a published document.",
         "correct": false,
-        "why": "That would be contacting someone, which IYP's rule does not allow."
+        "why": "IYP means published documents such as official reports, statistics, budgets, laws, policies and research papers, not any post."
       }
     ]
   },
@@ -264,22 +264,22 @@
     "q": "Which of these is NOT one of the ways the Press Code lists for making amends for inaccurate information?",
     "options": [
       {
-        "text": "A retraction that states clearly what was wrong with the earlier article",
+        "text": "A retraction that says plainly what was wrong in the earlier article",
         "correct": false,
         "why": "A retraction is listed."
       },
       {
-        "text": "Quietly deleting the story without comment",
+        "text": "Quietly deleting the story and saying nothing to readers about it",
         "correct": true,
         "why": "The Code lists a retraction, correction, explanation or apology, and asks that changes to online content are indicated."
       },
       {
-        "text": "An apology",
+        "text": "An apology that names the mistake and says it is regretted",
         "correct": false,
         "why": "An apology is listed."
       },
       {
-        "text": "An explanation",
+        "text": "An explanation of how the error happened and what the facts are",
         "correct": false,
         "why": "An explanation is listed."
       }
@@ -305,21 +305,21 @@
     "type": "tfr",
     "q": "The Press Council's complaints route is meant to be quick and low in cost for the person complaining.",
     "answer": true,
-    "whyTrue": "Correct. The Council's constitution aims for a cost-effective, quick process and the complaints page says no lawyer is needed.",
-    "whyFalse": "That is not right. Speed and low cost are stated aims of the Council's mediation and adjudication process.",
+    "whyTrue": "Correct. The Council's constitution aims for a cost-effective, quick process, and complaining is free and informal.",
+    "whyFalse": "That is not right. Speed and low cost are stated aims of the Council's mediation and arbitration process.",
     "reasons": [
       {
-        "text": "Its constitution sets up a voluntary mediation and arbitration process to deal cost-effectively and quickly with complaints.",
+        "text": "Its constitution sets up a voluntary process that is cost-effective and quick.",
         "correct": true,
-        "why": "This is how the Council describes its purpose."
+        "why": "The constitution describes a voluntary mediation and arbitration process, and this is how the Council states its purpose."
       },
       {
-        "text": "It is a court, so formal pleadings are required.",
+        "text": "It is a court of law, so formal court papers are required to complain.",
         "correct": false,
         "why": "The Council is not a court, and the process is informal."
       },
       {
-        "text": "It exists mainly to punish journalists with fines.",
+        "text": "It exists mainly to punish journalists with heavy fines and bans.",
         "correct": false,
         "why": "The Council says monetary fines are not imposed for content."
       }
@@ -332,7 +332,7 @@
     "q": "Within what time should a complaint to the Press Council normally be made?",
     "options": [
       {
-        "text": "Within 24 hours of publication",
+        "text": "Within 24 hours of publication, or the complaint lapses",
         "correct": false,
         "why": "The time limit is longer than that."
       },
@@ -342,12 +342,12 @@
         "why": "There is a limit, though late complaints may be considered if there is a good reason."
       },
       {
-        "text": "Within 20 working days of publication",
+        "text": "Within 20 working days of publication, which is about a month",
         "correct": true,
         "why": "This is the time stated on the Council's complaints page."
       },
       {
-        "text": "Within five years",
+        "text": "Within five years of publication, as for most legal claims",
         "correct": false,
         "why": "The limit is much shorter."
       }
@@ -385,22 +385,22 @@
     "q": "A true detail about someone's private health is published only to embarrass them. Why might the defence of truth fail?",
     "options": [
       {
-        "text": "True statements are never allowed to be published about anyone's private life.",
+        "text": "True statements are never allowed about someone's private life.",
         "correct": false,
         "why": "A true statement can be defended. The defence also needs public benefit."
       },
       {
-        "text": "Truth alone is not enough, and public benefit is missing.",
+        "text": "Truth alone is not enough, and public benefit is missing here.",
         "correct": true,
         "why": "The defence is truth together with public benefit, and embarrassment serves no public interest."
       },
       {
-        "text": "The statement was too short.",
+        "text": "The statement was too short to count as a proper news story.",
         "correct": false,
         "why": "Length is not the test."
       },
       {
-        "text": "The Constitution forbids writing about health.",
+        "text": "The Constitution forbids any writing about a person's health.",
         "correct": false,
         "why": "It does not. The question is whether publication was for the public benefit."
       }
@@ -416,17 +416,17 @@
     "whyFalse": "That is not right. The Court did recognise a reasonable publication defence for the press, though not a licence to lower standards.",
     "reasons": [
       {
-        "text": "The Court said such publication is not unlawful if it was reasonable to publish the particular facts in the particular way and at the particular time.",
+        "text": "The Court held that publishing a false claim is not unlawful if it was reasonable.",
         "correct": true,
-        "why": "This is the Court's own formulation of the defence."
+        "why": "This is the Court's own formulation of the defence: reasonable to publish the particular facts in the particular way and at the particular time."
       },
       {
-        "text": "The Court said false claims are lawful if the newspaper is sorry afterwards.",
+        "text": "The Court said false claims are lawful if the newspaper is sorry afterwards, whatever care it took.",
         "correct": false,
         "why": "An apology does not make an earlier publication lawful."
       },
       {
-        "text": "The Court said care is irrelevant, because only the facts matter.",
+        "text": "The Court said care is irrelevant, because only the truth of the claim matters at all.",
         "correct": false,
         "why": "Steps taken to verify the information were among the matters the Court listed."
       }
@@ -444,17 +444,17 @@
         "why": "The Court put the burden on the publisher, who knows how the information was gathered."
       },
       {
-        "text": "Nobody, because the judge decides alone",
+        "text": "Nobody, because the judge decides the whole matter alone",
         "correct": false,
         "why": "The facts must be proved by a party."
       },
       {
-        "text": "The newspaper's readers",
+        "text": "The newspaper's readers, who were misled by the claim",
         "correct": false,
         "why": "Readers play no part in the proof."
       },
       {
-        "text": "The publisher, who is the defendant in the case",
+        "text": "The publisher, who is the defendant being sued in the case",
         "correct": true,
         "why": "The Court said the defendant should ordinarily prove the facts that justify publication, because they are within its own knowledge."
       }
@@ -467,22 +467,22 @@
     "q": "Which of these was NOT among the matters the Court said count towards reasonable publication?",
     "options": [
       {
-        "text": "How reliable the source of the information was",
+        "text": "How reliable the source of the information was thought to be",
         "correct": false,
         "why": "This was listed."
       },
       {
-        "text": "The tone in which the allegations were made",
+        "text": "The tone in which the allegations were made and their extent",
         "correct": false,
         "why": "This was listed. Tone can add unnecessary sting."
       },
       {
-        "text": "The writer's personal dislike of the person written about",
+        "text": "The paper's circulation figures, meaning how many copies it sells",
         "correct": true,
-        "why": "This was not a factor in favour of the publisher, and personal dislike points the wrong way."
+        "why": "Not on the Court's list of factors."
       },
       {
-        "text": "The steps the writer took to check the information before it was published",
+        "text": "The steps taken to check the information before it was published",
         "correct": false,
         "why": "This was listed, and it is one of the most important."
       }
@@ -531,25 +531,25 @@
     "id": "m3-q22",
     "lesson": "copyright-and-attribution",
     "type": "mc",
-    "q": "A writer wants to report a figure from a municipal table. What does copyright mean for her?",
+    "q": "A writer wants to report a figure from a municipal table. What does copyright mean for the writer?",
     "options": [
       {
-        "text": "The figure is a fact and free to report. She should write her own sentence and name the table.",
+        "text": "The figure is a fact and free to report. Use your own sentence and name the table.",
         "correct": true,
-        "why": "Copyright protects the expression of a work, not the facts in it. She still credits the source."
+        "why": "Copyright protects the expression of a work, not the facts in it. The writer still credits the source."
       },
       {
-        "text": "She needs the author's permission to mention any figure, even a plain number from a published table.",
+        "text": "The writer needs the author's permission to mention any figure, even a plain number.",
         "correct": false,
         "why": "Facts are not protected."
       },
       {
-        "text": "She may copy the report's paragraph if she changes the font.",
+        "text": "The writer may copy the report's whole paragraph, provided that the font is changed.",
         "correct": false,
         "why": "Copying the paragraph copies the author's expression."
       },
       {
-        "text": "She may not mention the report at all.",
+        "text": "The writer may not mention the report, because it belongs to the municipality.",
         "correct": false,
         "why": "Mentioning a source is exactly what is expected."
       }
@@ -559,23 +559,23 @@
     "id": "m3-q23",
     "lesson": "copyright-and-attribution",
     "type": "tfr",
-    "q": "A photograph found on a web page is free to use because anyone can copy it.",
+    "q": "Under South African copyright law, a photograph on a web page can be reused without permission once it has been published.",
     "answer": false,
-    "whyTrue": "That is not right. Being easy to copy does not make a picture free to use.",
+    "whyTrue": "That is not right. Being published, or easy to copy, does not make a picture free to use.",
     "whyFalse": "Correct. A photograph is a protected work, and reuse needs permission or a licence that allows it.",
     "reasons": [
       {
-        "text": "Photographs count as artistic works under the Copyright Act, so reuse needs permission or a licence.",
+        "text": "Photographs are artistic works, so reuse needs permission or a licence.",
         "correct": true,
         "why": "The Act's definition of artistic work includes photographs."
       },
       {
-        "text": "Only paintings are protected by copyright.",
+        "text": "Only paintings and sculptures count as artistic works under the Act.",
         "correct": false,
         "why": "The Act lists drawings and photographs among artistic works."
       },
       {
-        "text": "Pictures are free once they have been published.",
+        "text": "Publication ends the owner's rights, so published pictures are free to use.",
         "correct": false,
         "why": "Publication does not end copyright."
       }
@@ -588,14 +588,14 @@
     "q": "Which conditions does the Copyright Act attach to quotation from a work lawfully available to the public?",
     "options": [
       {
-        "text": "Any length is fine as long as the author is named somewhere in the piece.",
+        "text": "Any length is fine, as long as the author is named somewhere in the piece.",
         "correct": false,
         "why": "The quotation must not go beyond what its purpose justifies."
       },
       {
-        "text": "It must fit fair practice, go no further than the purpose justifies, and mention the source and the author's name if it appears on the work.",
+        "text": "It must fit fair practice, stay within its purpose, and name the source and author.",
         "correct": true,
-        "why": "This is the outline of section 12(3)."
+        "why": "This is the outline of section 12(3). The author is named if the name appears on the work."
       },
       {
         "text": "It needs the owner's written permission each time a writer wants to quote a work.",
@@ -657,22 +657,22 @@
     "q": "A learner asks why IYP only allows research from published documents. Which answer fits what the course says?",
     "options": [
       {
-        "text": "Because the law forbids learners from speaking to people, which is why IYP has this rule.",
+        "text": "The law forbids learners from speaking to people, so IYP has to have this rule in place.",
         "correct": false,
         "why": "No such law is cited. It is IYP's own rule."
       },
       {
-        "text": "Documents can be checked by anyone, which supports accuracy, and the rule avoids the risks of contacting people.",
+        "text": "Documents can be checked by anyone, which supports accuracy, and no contact avoids risk.",
         "correct": true,
         "why": "IYP's rule links to accuracy and to minimising harm for the learner and for others."
       },
       {
-        "text": "Because learners are not good at writing.",
+        "text": "Learners are not yet good enough at writing to be trusted with interviews.",
         "correct": false,
         "why": "The rule is about safety and checking, not skill."
       },
       {
-        "text": "Because documents are always right.",
+        "text": "Documents are always right, so nothing else is ever needed in research.",
         "correct": false,
         "why": "Documents can contain errors. The point is that they can be checked."
       }
@@ -707,25 +707,25 @@
     "id": "m3-q29",
     "lesson": "why-iyp-has-safety-rules",
     "type": "tfr",
-    "q": "IYP's Student Agreement allows a learner to interview an adult if a parent agrees.",
+    "q": "IYP's Student Agreement lets learners use unpublished records, such as papers they were given, if a parent agrees.",
     "answer": false,
-    "whyTrue": "That is not right. The Agreement does not make an exception for adults or for parental agreement.",
-    "whyFalse": "Correct. The Agreement says learners will not interview or contact anyone for their article.",
+    "whyTrue": "That is not right. The Agreement makes no exception for unpublished records or for a parent's agreement.",
+    "whyFalse": "Correct. The Agreement says learners research only from published documents.",
     "reasons": [
       {
-        "text": "The Student Agreement says learners will not interview or contact anyone for their article, and will not go anywhere to collect information.",
+        "text": "The Agreement says learners research only from published documents.",
         "correct": true,
-        "why": "This is the wording of its safety rules."
+        "why": "This is the wording of its safety rules, which also say learners do not interview or contact anyone."
       },
       {
-        "text": "Parents cannot agree to anything about IYP.",
+        "text": "A teacher's approval is enough to make any record safe to use in an article.",
         "correct": false,
-        "why": "Parental consent is required for participation, but it does not change this rule."
+        "why": "No approval changes the rule. Learners research only from published documents."
       },
       {
-        "text": "The Agreement says nothing about interviews.",
+        "text": "The Agreement allows unpublished records only for learners aged 16 or over.",
         "correct": false,
-        "why": "It states the rule directly."
+        "why": "There is no age exception."
       }
     ]
   },
@@ -736,22 +736,22 @@
     "q": "Which statement separates IYP's rules from the law correctly?",
     "options": [
       {
-        "text": "IYP's rules come from IYP's own documents. The law comes from the Constitution, Acts and courts.",
+        "text": "IYP's rules come from IYP's documents. Law comes from the Constitution, Acts and courts.",
         "correct": true,
         "why": "The course labels rules as IYP's and law with its source."
       },
       {
-        "text": "IYP's rules are laws because IYP is a registered organisation with its own constitution.",
+        "text": "IYP's rules are laws because IYP is a registered organisation with a constitution of its own.",
         "correct": false,
         "why": "An organisation's rules are not laws."
       },
       {
-        "text": "The law is whatever the Press Council says.",
+        "text": "The law is whatever the Press Council says, because it keeps the Press Code.",
         "correct": false,
         "why": "The Press Code is a professional code, not a statute."
       },
       {
-        "text": "Professional practice is always legally required.",
+        "text": "Professional practice is always legally required, because it is written in codes.",
         "correct": false,
         "why": "Practice and ethics codes can go beyond the law."
       }

@@ -1,5 +1,11 @@
 [
   {
+    "id": "journalism",
+    "term": "journalism",
+    "def": "The work of collecting information about what is happening, checking it, and publishing it to the public.",
+    "lesson": "what-journalism-is-for"
+  },
+  {
     "id": "public-interest",
     "term": "public interest",
     "def": "Information of legitimate interest or importance to citizens. It is not the same as what is merely popular or curious.",
@@ -70,5 +76,29 @@
     "term": "sub-editor",
     "def": "A newsroom worker who checks and corrects stories before publication and often writes or checks the headlines. Also called a copy editor.",
     "lesson": "how-a-newsroom-works"
+  },
+  {
+    "id": "news-diary",
+    "term": "news diary",
+    "def": "The list of stories a newsroom plans for the day, managed by the news editor, with who is working on each one.",
+    "lesson": "how-a-newsroom-works"
+  },
+  {
+    "id": "home-page",
+    "term": "home page",
+    "def": "The first page of a website. On a news site it introduces the site and links to many stories and sections.",
+    "lesson": "parts-of-a-newspaper"
+  },
+  {
+    "id": "article-page",
+    "term": "article page",
+    "def": "A page on a news website that holds one story, with its headline, byline and date.",
+    "lesson": "parts-of-a-newspaper"
+  },
+  {
+    "id": "navigation",
+    "term": "navigation",
+    "def": "A bar or menu of links to a website's main sections. It usually looks the same on every page so visitors do not get lost.",
+    "lesson": "parts-of-a-newspaper"
   }
 ]

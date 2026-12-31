@@ -62,11 +62,13 @@ function gate() {
   } else if (kind === 'test') {
     open = testOpen(s, n);
   }
-  if (open) { box.dataset.open = '1'; return true; }
+  const lock0 = $('[data-lock]');
+  if (open) { box.dataset.open = '1'; lock0?.removeAttribute('data-pending'); return true; }
   box.dataset.locked = '1';
   const lock = $('[data-lock]');
   if (lock) {
-    lock.hidden = false;
+    lock.removeAttribute('data-pending'); lock.dataset.show = '1';
+    const ttl = $('[data-lock-title]', lock); if (ttl) ttl.textContent = ttl.getAttribute('data-lock-title') || '';
     const r = resume(s);
     const txt = $('[data-lock-text]', lock);
     if (txt) txt.textContent = lockedText(s, kind as 'lesson' | 'test', n, index) + ' Your next step is waiting for you.';
@@ -256,6 +258,7 @@ function initGlossary() {
 function start() {
   if (!storageOk()) { const n = $('[data-storage-note]'); if (n) n.hidden = false; }
   const open = gate();
+  document.documentElement.classList.add('c-ready'); // the footer stays hidden until the gate has decided, so nothing jumps
   if (open) {
     // Remember where she is, and (for a lesson) that she has opened it: the glossary uses that to mark words as learned.
     update((s) => {

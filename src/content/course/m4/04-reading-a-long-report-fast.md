@@ -13,24 +13,24 @@ checks:
   - type: mc
     q: "A statistics table has the heading \"Thousand\" and shows 17 055 for employment. How many people is that?"
     options:
-      - { text: "17 055 people", correct: false, why: "The heading gives the unit. Ignoring it makes the number a thousand times too small." }
+      - { text: "Exactly 17 055 people in total", correct: false, why: "The heading gives the unit. Ignoring it makes the number a thousand times too small." }
       - { text: "About 17 million people", correct: true, why: "17 055 thousand is 17 055 000, about 17 million. Always write down the unit with the figure." }
       - { text: "About 170 000 people", correct: false, why: "That moves the decimal the wrong way. The unit is thousands, so you multiply by 1 000." }
   - type: mc
     q: "In the Tinderwood Water Services Report, which part tells you that households are counted from billing and housing lists?"
     options:
       - { text: "The note on method under Table 1", correct: true, why: "Notes on method say what was counted and how. They are where limits are often stated." }
-      - { text: "The title of the report", correct: false, why: "The title names the report. It does not describe how the counts were made." }
-      - { text: "The mayor's press release", correct: false, why: "The press release does not explain the method. That is one reason to go back to the report." }
+      - { text: "The title on the cover of the report", correct: false, why: "The title names the report. It does not describe how the counts were made." }
+      - { text: "The mayor's press release about water", correct: false, why: "The press release does not explain the method. That is one reason to go back to the report." }
   - type: tfr
     q: "If the executive summary of a report says something, you can safely quote it without checking the tables."
     answer: false
     whyTrue: "A summary is shorter than the report. Quoting it without checking risks repeating a gap or a slip."
     whyFalse: "Correct. A summary chooses what to show, so you check its claims against the tables and notes."
     reasons:
-      - { text: "A summary chooses and shortens, so the detail that limits a claim can be left out.", correct: true, why: "Tables, definitions and notes show the unit, the period and the method." }
+      - { text: "A summary shortens, so the detail that limits a claim can be left out.", correct: true, why: "Tables, definitions and notes show the unit, the period and the method." }
       - { text: "Executive summaries are written by people who do not know the report.", correct: false, why: "Authors usually write them. The risk is shortening, not ignorance." }
-      - { text: "Tables are always more reliable than text.", correct: false, why: "A table can also be wrong. The point is to compare the two." }
+      - { text: "Tables are always more reliable than text, so only tables can be quoted.", correct: false, why: "A table can also be wrong. The point is to compare the two." }
 exercises: [m4-spot-press-release]
 ---
 A government report can run to hundreds of pages. You do not read it like a novel. You read it like a map: you find where you are, then go to the part you need. Here are seven stops.

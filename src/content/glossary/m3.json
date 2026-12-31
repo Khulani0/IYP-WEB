@@ -32,7 +32,7 @@
   {
     "id": "defamation",
     "term": "defamation",
-    "def": "In outline, publishing a statement about a person or organisation that would probably lower its standing in the eyes of right-thinking members of society.",
+    "def": "In outline, publishing a statement about a person or a business that would probably lower their standing in the eyes of right-thinking people, meaning fair-minded, ordinary people.",
     "lesson": "defamation-in-outline"
   },
   {
@@ -50,7 +50,7 @@
   {
     "id": "protected-comment",
     "term": "protected comment",
-    "def": "Opinion on a matter of public interest, also called fair comment, that rests on true facts, is without malice and clearly reads as comment. The law protects it even if it is harsh.",
+    "def": "In outline, opinion on a matter of public interest, also called fair comment, that the Press Code and the law protect even if it is harsh, if it rests on true or reasonably true facts, is without malice and reads clearly as comment.",
     "lesson": "defamation-in-outline"
   },
   {
@@ -62,7 +62,7 @@
   {
     "id": "fair-dealing",
     "term": "fair dealing",
-    "def": "Use of part of a protected work without permission for purposes the Copyright Act lists, such as criticism, review or reporting current events, if it is fair and the source is mentioned.",
+    "def": "Use of part of a protected work without permission for purposes the Copyright Act lists, such as criticism, review or reporting current events in a newspaper or similar periodical, if it is fair and the source is mentioned.",
     "lesson": "copyright-and-attribution"
   },
   {

@@ -12,7 +12,7 @@
       { "id": "novelty", "label": "Novelty", "hint": "It is rare or surprising" }
     ],
     "cards": [
-      { "text": "The Tinderwood council votes on its budget on Thursday.", "bucket": "timeliness", "why": "The vote is about to happen, and that is what makes it worth reporting now. It also has impact, but the strongest reason is the date." },
+      { "text": "The council will vote tomorrow morning on moving its monthly meeting to evenings.", "bucket": "timeliness", "why": "The vote is about to happen, and that is what makes it worth reporting now. The change affects fewer people than a budget would, so the date is the strongest reason." },
       { "text": "Water figures for 2025/26 were published this morning.", "bucket": "timeliness", "why": "The word that matters is 'this morning'. A report that has just appeared is fresh, and the same figures a year later would be old." },
       { "text": "A national report on school libraries has a section on Tinderwood's libraries.", "bucket": "proximity", "why": "The national story becomes close to home because it names the readers' own town. That local link is its strongest quality." },
       { "text": "A bridge closes on the road Tinderwood's learners use to reach the high school.", "bucket": "proximity", "why": "The story is about a place and a route that the audience knows well. That closeness is its strongest quality." },
@@ -35,7 +35,7 @@
       { "text": "The public interest just means anything that the public finds interesting.", "error": true, "why": "The Press Code describes it as information of legitimate interest or importance to citizens. Curiosity alone is not enough." },
       { "text": "A story on the budget for school libraries affects many households, even if it is not dramatic.", "error": false, "why": "Importance and drama are different things. A budget can matter to many people without being exciting." },
       { "text": "Because the mayor is famous, anything about the mayor is in the public interest.", "error": true, "why": "Prominence is a news value, but it does not make private details important to citizens." },
-      { "text": "My audience is anyone who already knows as much about the subject as I do.", "error": true, "why": "That is far too narrow. A story should be written for readers who do not already know the subject." },
+      { "text": "My audience is everyone, so I will not decide who it is for.", "error": true, "why": "A story needs a named audience. Without one you cannot tell what readers already know or what they need to decide, so the story ends up fitting nobody well." },
       { "text": "Before a story criticises an identifiable person or organisation, IYP's policy is to give them a reasonable chance to respond.", "error": false, "why": "This follows IYP's Editorial Ethics Policy. IYP does this, and learners never contact anyone." }
     ]
   },
@@ -57,7 +57,7 @@
       { "text": "Bus fares in Tinderwood doubled in five years.", "bucket": "claim", "why": "It states a fact about a change. It is a claim to test, not an open question." },
       { "text": "Tinderwood no longer has a water problem.", "bucket": "claim", "why": "A statement of what someone believes. It also hides a judgement, since 'a problem' has no measure." },
       { "text": "How many days with a water cut did Tinderwood record in each year from 2021/22 to 2025/26?", "bucket": "question", "why": "It asks for something countable, for a place and a period, which a report can answer." },
-      { "text": "What target does the Tinderwood Council Water Plan set for water lost before it reaches a tap?", "bucket": "question", "why": "A published plan can answer it, and you will know when you have the answer." },
+      { "text": "What target does the Tinderwood Council Water Plan set for water lost before it reaches a tap?", "bucket": "question", "why": "It asks what a published plan commits to, so the plan itself is the finding. You will know when you have the answer." },
       { "text": "How did Tinderwood's budget for pipe repairs change between 2021/22 and 2025/26?", "bucket": "question", "why": "It names a measure, a place and a period, and budgets are published documents." }
     ]
   },
@@ -71,9 +71,9 @@
     "items": [
       { "text": "How did Tinderwood's budget for pipe repairs change in each year from 2021/22 to 2025/26, according to its Water Services Reports?", "why": "It has a measure, a place, a period and a source type, and it shows change over five years." },
       { "text": "Did Tinderwood spend more on pipe repairs in 2025/26 than in 2021/22, according to its Water Services Report?", "why": "It is answerable and safe, but it compares only two years and has a yes-or-no answer, so it is thinner." },
-      { "text": "How has Tinderwood's budget changed over the years?", "why": "It has no clear measure. Which budget, and which years? It could be answered in many ways." },
+      { "text": "How has Tinderwood's budget changed over the years?", "why": "It names a place but no measure and no years, so it could be answered in many ways. Adding both would repair it." },
       { "text": "Is Tinderwood spending enough on its pipes?", "why": "'Enough' needs a standard, and no document gives one by itself. It asks for a judgement, not a finding." },
-      { "text": "Why did Tinderwood's council decide to spend more on pipes?", "why": "A budget table shows amounts, not reasons. Without a document that states the reason, the question cannot be answered." },
+      { "text": "Why did Tinderwood's council decide to spend more on pipes? (No document is named.)", "why": "A budget table shows amounts, not reasons, and no document that states the reason is named. With nothing to read, the question cannot be answered from documents." },
       { "text": "Water", "why": "A topic only. It asks nothing, so you could never say when it had been answered." }
     ]
   },
@@ -84,7 +84,6 @@
     "prompt": "Work down this list on paper or in the boxes. Choose a topic you care about and write each step in your own words. Use a place that is not your own school. Your notes stay on this device.",
     "prompts": [
       { "id": "m2-topic", "label": "My topic (a subject)", "hint": "For example: libraries, buses, energy." },
-      { "id": "m2-category", "label": "The IYP category it fits", "hint": "Pick one of the twenty categories from lesson 5." },
       { "id": "m2-angle", "label": "My angle (what I will focus on)", "hint": "Who is affected? How is it changing? What was promised?" },
       { "id": "m2-measure", "label": "The measure (what I will count or read)", "hint": "A share, a number of days, rand spent." },
       { "id": "m2-place", "label": "The place", "hint": "One town, province or country." },
@@ -106,7 +105,7 @@
     ],
     "cards": [
       { "text": "How Tinderwood's budget for bus services changed over five years, from its published budgets.", "bucket": "fine", "why": "A budget is a published document, and it compares years. It needs no contact with anyone." },
-      { "text": "What the Tinderwood Pipe Repair Policy says about repair times.", "bucket": "fine", "why": "A policy is a published document anyone can read. The question is clear and narrow." },
+      { "text": "What the Tinderwood Pipe Repair Policy says about repair times.", "bucket": "fine", "why": "A policy is a published document anyone can read. What it commits to is the finding, so a single document can be enough." },
       { "text": "How many public libraries Tinderwood's yearly reports listed in 2020 and in 2025.", "bucket": "fine", "why": "It has a measure, two dates and a source type, and can be done at a desk." },
       { "text": "When Tinderwood's first public library opened, using a published history of the town.", "bucket": "fine", "why": "A published history is a document. The question has one answer you can check, and no one needs to be asked." },
       { "text": "Electricity", "bucket": "change", "why": "A topic, not a question. Add a place, a measure and a period." },

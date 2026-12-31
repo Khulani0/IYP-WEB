@@ -14,9 +14,9 @@ checks:
   - type: mc
     q: "What is a jump line?"
     options:
-      - { text: "A line giving the writer's name", correct: false, why: "That is the byline." }
-      - { text: "A line telling the reader that a story continues on, or comes from, another page", correct: true, why: "The jump line (for example 'Continued on page 4') tells readers where the rest of the story is." }
-      - { text: "The smaller headline under the main headline", correct: false, why: "That is the deck." }
+      - { text: "A line that names the writer of the story", correct: false, why: "That is the byline." }
+      - { text: "A line saying a story continues on another page", correct: true, why: "The jump line (for example 'Continued on page 4') tells readers where the rest of the story is." }
+      - { text: "A smaller headline set under the main headline", correct: false, why: "That is the deck." }
       - { text: "The newspaper's name at the top of the front page", correct: false, why: "That is the masthead." }
   - type: mc
     q: "Which part sits on inside pages and gives the newspaper's name, the date and the page number?"
@@ -26,14 +26,14 @@ checks:
       - { text: "The folio", correct: true, why: "The folio is the line at the top or bottom of an inside page with the newspaper's name, the date and the page number." }
       - { text: "The pull quote", correct: false, why: "A pull quote is a line from the story shown in larger type." }
   - type: tfr
-    q: "A headline may promise more than the story delivers, because its job is only to get attention."
-    answer: false
-    whyTrue: "Headlines are meant to attract readers, but not by promising what the story does not hold."
-    whyFalse: "Right. The Press Code says headlines and captions must not mislead and must give a reasonable reflection of what the report or photograph contains."
+    q: "The Press Code says a headline must not mislead readers about the story."
+    answer: true
+    whyTrue: "Right. Clause 10.1 says headlines and captions must not mislead and must give a reasonable reflection of the report or photograph."
+    whyFalse: "That is not right. The Press Code covers headlines directly, and a headline that misleads breaks its rule."
     reasons:
-      - { text: "A headline must give a fair picture of what the story says.", correct: true, why: "Correct. A headline that misleads breaks the Press Code's rule on headlines and captions." }
+      - { text: "A headline is published content, so the code applies to it.", correct: true, why: "Correct. Headlines and captions are named in the Press Code, which asks for a reasonable reflection of the story." }
       - { text: "Headlines are not part of the story, so they have no rules.", correct: false, why: "Headlines are published content, and the Press Code covers them directly." }
-      - { text: "Only long stories need accurate headlines.", correct: false, why: "A short story needs one as much as a long one." }
+      - { text: "Only the headlines on long stories need to be accurate.", correct: false, why: "A short story needs an accurate headline as much as a long one." }
   - type: mc
     q: "On a news website, which page usually introduces the site and links to many stories and sections?"
     options:
@@ -50,7 +50,7 @@ Look at any newspaper front page for three seconds and your eyes will visit the 
 
 **Masthead.** The newspaper's title, usually with its logo, across the top of the front page. Some publications, mostly in the United States, also use the word for a box listing the staff, so check how a source uses it.
 
-**Folio.** The line on inside pages with the newspaper's name, the date and the page number.
+**Folio.** The line on inside pages with the newspaper's name, the date and the page number. A front page also has a date strip, with details such as the date and issue number, which is also called a folio line.
 
 **Headline.** A line of large type that sums up the story. **Deck.** A smaller headline under the main one, adding a key detail.
 

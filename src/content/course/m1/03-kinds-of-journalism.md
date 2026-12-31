@@ -20,26 +20,26 @@ checks:
   - type: mc
     q: "Which of these is a legal risk that reporters face?"
     options:
-      - { text: "Feeling distressed after covering a violent event", correct: false, why: "That is trauma. It is a real risk, but it is a risk to health, not a legal one." }
-      - { text: "Being threatened by someone who dislikes a story", correct: false, why: "That is intimidation, a risk to safety." }
-      - { text: "Being sued for defamation over a false claim that harmed someone's reputation", correct: true, why: "Defamation is a legal matter. A publisher can end up in court if it publishes a damaging claim it cannot defend." }
-      - { text: "Making a mistake because a deadline is close", correct: false, why: "That is the risk of being wrong in a hurry. It can lead to legal trouble, but it is a different risk." }
+      - { text: "Feeling distressed for weeks after covering a violent event", correct: false, why: "That is trauma. It is a real risk, but it is a risk to health, not a legal one." }
+      - { text: "Being threatened by someone who dislikes a published story", correct: false, why: "That is intimidation, a risk to safety." }
+      - { text: "Being sued for defamation over a claim that harmed someone", correct: true, why: "Defamation is a legal matter. A publisher can end up in court if it publishes a damaging claim it cannot defend." }
+      - { text: "Making a serious mistake because a deadline is close", correct: false, why: "That is the risk of being wrong in a hurry. It can lead to legal trouble, but it is a different risk." }
   - type: tfr
     q: "Journalism done from published documents is not real journalism because the reporter never meets anyone."
     answer: false
     whyTrue: "Journalism is defined by collecting, checking and publishing information for the public, not by whether the reporter travels."
     whyFalse: "Right. What makes work journalism is the checking and the service to the public. Many important stories begin or end in documents."
     reasons:
-      - { text: "Documents are always accurate, so no checking is needed.", correct: false, why: "Documents can be wrong, outdated or one-sided. Checking them is part of the work." }
-      - { text: "Journalism is about collecting, checking and publishing information, and documents are a source of information.", correct: true, why: "Correct. Where the information comes from does not change whether the work is journalism." }
-      - { text: "Reporters who work from documents are only allowed to write about government.", correct: false, why: "Documents exist about many subjects. There is no rule that limits the topic to government." }
+      - { text: "Documents are correct, so the reporter has nothing to check.", correct: false, why: "Documents can be wrong, outdated or one-sided. Checking them is part of the work." }
+      - { text: "Journalism is about checking and publishing, not meeting people.", correct: true, why: "Correct. Where the information comes from does not change whether the work is journalism." }
+      - { text: "Reporters who work from documents may write only about government.", correct: false, why: "Documents exist about many subjects. There is no rule that limits the topic to government." }
   - type: mc
     q: "What is the main benefit of reporting from a published document?"
     options:
-      - { text: "A reader can open the same document and check your work", correct: true, why: "Evidence that anyone can look up makes the work open to checking, which is central to journalism." }
-      - { text: "It always gives the whole story", correct: false, why: "A document only tells what its author chose to publish. Some things are never written down." }
+      - { text: "Any reader can open the document and check your work", correct: true, why: "Evidence that anyone can look up makes the work open to checking, which is central to journalism." }
+      - { text: "It gives the whole story, with nothing left out", correct: false, why: "A document only tells what its author chose to publish. Some things are never written down." }
       - { text: "It is faster than every other kind of journalism", correct: false, why: "Reading a long report closely can take a long time. Speed is not the main benefit." }
-      - { text: "It removes the need to write clearly", correct: false, why: "A reader still needs to understand what you found. Clear writing matters for every kind." }
+      - { text: "It saves the writer from having to explain things clearly", correct: false, why: "A reader still needs to understand what you found. Clear writing matters for every kind." }
 ---
 :::practice
 A road to the Tinderwood clinic has been closed for a month. Five reporters set out to answer "why", and none of them does the same work.
@@ -51,16 +51,18 @@ One goes to the road. One looks for what the council has kept quiet. One builds 
 
 ## Field reporting
 
-The reporter goes to where the information is: events, scenes, people. **Skills:** observing, listening, asking good questions, taking accurate notes and writing quickly. **Benefit:** first-hand detail and the voices of the people affected, which no document contains.
+This is the kind of reporting that IYP learners do not do. A professional reporter might visit the site. The two boxes below describe it as knowledge.
 
 :::field{title="A day in the field"}
+Field reporting means the reporter goes to where the information is: events, scenes, people. **Skills:** observing, listening, asking good questions, taking accurate notes and writing quickly. **Benefit:** first-hand detail and the voices of the people affected, which no document contains.
+
 Professional reporters research stories, check facts and interview people in person, over the phone and online. They attend press conferences and events, work with photographers, and write up their reports for print and online. A reporter who stands on the closed road can describe what it looks like and hear how it affects the people who use it. Some stories cannot be told well without that first-hand view.
 :::
 
 :::field{title="What can go wrong in the field"}
-**Safety.** Reporters can be hurt at dangerous events. The Committee to Protect Journalists publishes a Safety Kit covering physical, digital and psychological safety, and UNESCO keeps a record of journalists who have been killed.
+**Safety.** Reporters can be hurt at dangerous events. Journalists' safety groups publish safety guides covering physical, digital and psychological safety, and UNESCO keeps a record of journalists who have been killed.
 
-**Intimidation.** The South African National Editors' Forum says journalists are frequently at risk of online harassment meant to intimidate them into silence.
+**Intimidation.** A South African editors' group says journalists are frequently at risk of online harassment meant to intimidate them into silence.
 
 **Consent.** The Press Code says that if coverage might harm a child, the child must not be interviewed, photographed or identified without the consent of a legal guardian or similarly responsible adult, and of the child.
 
@@ -70,7 +72,7 @@ Professional reporters research stories, check facts and interview people in per
 :::
 
 :::legal
-In South Africa a person can take a publisher to court for defamation, which is publishing something that damages their reputation. A 1998 Supreme Court of Appeal judgment held that the media may defend such a case by showing that publication was reasonable, which includes showing the steps taken to check the facts. Source: Press Council of South Africa, "Media and the law: defamation" (2024), and the Global Freedom of Expression summary of that judgment.
+In South Africa a person can take a publisher to court for defamation, which is publishing a statement that harms someone's reputation, unless a defence applies. A 1998 Supreme Court of Appeal judgment held that the media may defend such a case by showing that publication was reasonable, which includes showing the steps taken to check the facts. Source: Press Council of South Africa, "Media and the law: defamation" (2024), and the Supreme Court of Appeal judgment in National Media Ltd v Bogoshi (1998).
 :::
 
 ## Investigative journalism
@@ -78,7 +80,7 @@ In South Africa a person can take a publisher to court for defamation, which is 
 It uncovers what someone is hiding. UNESCO describes it as the unveiling of matters that are concealed, either deliberately by someone in a position of power or accidentally, behind a chaotic mass of facts. **Skills:** patience, close reading of records, planning and legal awareness. **Benefit:** the public learns what they would not otherwise know.
 
 :::field{title="Why investigative work is harder still"}
-UNESCO's manual for investigative reporters says that, from a legal point of view, this work is "a minefield", and that legal awareness is crucial. Investigators often work on matters where powerful people have a reason to resist, so they need to check each claim with great care.
+The preface to a UNESCO manual for investigative reporters says that, from a legal point of view, this work is "a minefield", and that legal awareness is crucial. Investigators often work on matters where powerful people have a reason to resist, so they need to check each claim with great care.
 :::
 
 ## Data journalism

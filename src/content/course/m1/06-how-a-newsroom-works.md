@@ -13,26 +13,26 @@ checks:
   - type: mc
     q: "In many newsrooms, who decides which stories to run, drop or hold for later?"
     options:
-      - { text: "The photographer", correct: false, why: "Photographers take pictures. They suggest and supply visuals, but they do not plan the story list." }
-      - { text: "The designer", correct: false, why: "A designer builds the pages from the stories chosen. The choice is made before that." }
-      - { text: "The news editor, with other senior editors", correct: true, why: "The news editor manages the daily news diary and, with senior editors, chooses what runs, what is dropped and what is held." }
-      - { text: "Whoever wrote the story", correct: false, why: "Writers suggest stories and write them, but editors decide what is published." }
+      - { text: "The photographer on duty that day", correct: false, why: "Photographers take pictures. They suggest and supply visuals, but they do not plan the story list." }
+      - { text: "The page designer who lays out the paper", correct: false, why: "A designer builds the pages from the stories chosen. The choice is made before that." }
+      - { text: "The news editor, with senior editors", correct: true, why: "The news editor manages the daily news diary and, with senior editors, chooses what runs, what is dropped and what is held." }
+      - { text: "The reporter who wrote the story", correct: false, why: "Writers suggest stories and write them, but editors decide what is published." }
   - type: mc
     q: "Why do newsrooms have someone other than the writer check a story before it is published?"
     options:
       - { text: "Because writers are not allowed to check their own work", correct: false, why: "Writers should check their own work first. A second check is added on top, not in place of that." }
-      - { text: "Because a writer can miss errors in their own text, and a fresh reader can catch them", correct: true, why: "Writers know what they meant, so they often read what they intended instead of what they wrote. A fresh reader sees what is actually on the page." }
-      - { text: "Because newsrooms like to make stories longer", correct: false, why: "Checking is about accuracy and clarity. Editors often cut stories rather than lengthen them." }
+      - { text: "Because a writer misses errors that a fresh reader catches", correct: true, why: "Writers know what they meant, so they often read what they intended instead of what they wrote. A fresh reader sees what is actually on the page." }
+      - { text: "Because newsrooms want to make every story a little longer", correct: false, why: "Checking is about accuracy and clarity. Editors often cut stories rather than lengthen them." }
       - { text: "Because the law says every story needs three readers", correct: false, why: "No law sets a number of readers. The point is a second human judgment." }
   - type: tfr
-    q: "At IYP, once an IYP editor has checked a learner's story, the learner can publish it herself."
+    q: "At IYP, once an IYP editor has checked a learner's story, the learner can publish it themselves."
     answer: false
     whyTrue: "That is not how IYP works. Checking does not give a learner publishing rights."
-    whyFalse: "Right. Only an IYP editor can publish a story. A learner cannot publish a story herself."
+    whyFalse: "Right. Only an IYP editor can publish a story. A learner cannot publish a story themselves."
     reasons:
-      - { text: "Only an IYP editor can publish, and a learner cannot upload anything to the website.", correct: true, why: "Correct. This is a rule that never changes at IYP." }
-      - { text: "Learners can publish only on weekends.", correct: false, why: "There is no such rule. The point is who is allowed to publish, not when." }
-      - { text: "The learner must first get a teacher's approval to publish.", correct: false, why: "A teacher may help a learner, but a teacher does not publish. Only an IYP editor does." }
+      - { text: "Only an IYP editor can publish stories on the website.", correct: true, why: "Correct. This is a rule that never changes at IYP." }
+      - { text: "Learners can publish their own stories on weekends.", correct: false, why: "There is no such rule. The point is who is allowed to publish, not when." }
+      - { text: "The learner publishes after a parent or guardian approves.", correct: false, why: "A parent or guardian knows about the project, but they do not publish. Only an IYP editor does." }
 ---
 :::practice
 7:30 at the Tinderwood Courier. The news editor, two reporters and a photographer gather round a list of the day's stories. By midday one story has changed, one has been dropped because it could not be confirmed, and one has been held for tomorrow. By 17:00 the pages are built and the website is updated.
@@ -78,13 +78,13 @@ A professional reporter does the reporting and writing, and the checking is shar
 
 - You do the reporter's work, using published documents only, and you write in your own words.
 - You check your own work first, because every writer should.
-- An IYP editor then reads the story, checks the facts and reviews the writing. If something is unclear, it comes back to you for correction. A teacher may also review your draft if they wish.
-- Only an IYP editor can publish. A learner cannot publish a story herself.
+- An IYP editor then reads the story, checks the facts and reviews the writing. If something is unclear, it comes back to you for correction.
+- Only an IYP editor can publish. A learner cannot publish a story themselves.
 
 This is IYP's process, and it follows the same logic as a newsroom: no story goes out checked only by the person who wrote it. An editor may ask for changes, and publication is the editor's decision.
 
 :::keyidea
-A story is checked by more than one person before it is published. That is not a lack of trust in the writer. Everyone makes mistakes that only another reader will see.
+A story is checked by more than one person before it is published, because everyone makes mistakes that only another reader will see.
 :::
 
 :::editor

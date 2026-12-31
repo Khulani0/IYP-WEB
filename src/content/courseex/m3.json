@@ -16,10 +16,10 @@
       { "text": "A draft says water cuts \"doubled this year\", but the report's table shows days with a water cut fell.", "bucket": "accuracy", "why": "The claim contradicts the source. Every claim must be checked against the document it relies on." },
       { "text": "A story quotes only the sentences that make the repair policy sound useless and leaves out the sentences that explain its limits.", "bucket": "fairness", "why": "Leaving out material facts distorts the picture, even when every quoted word is real." },
       { "text": "A story criticises a department but never says whether the department's view was sought, or that it could not be.", "bucket": "fairness", "why": "The Press Code asks that the subject of critical reporting gets a chance to respond, or that the story says one was not obtained." },
-      { "text": "A reporter praises a local project after the organisation gives her a gift.", "bucket": "independence", "why": "A benefit that may influence coverage is not to be accepted. IYP also bars gifts for coverage." },
-      { "text": "A writer covers a project run by her brother and tells nobody.", "bucket": "independence", "why": "A personal relationship is a conflict of interest and should be disclosed so that an editor can decide what to do." },
+      { "text": "A reporter praises a local project after the organisation gives the reporter a gift.", "bucket": "independence", "why": "A benefit that may influence coverage is not to be accepted. IYP also bars gifts for coverage." },
+      { "text": "A writer covers a project run by the writer's brother and tells nobody.", "bucket": "independence", "why": "A personal relationship is a conflict of interest and should be disclosed so that an editor can decide what to do." },
       { "text": "A draft prints a named official's home address, which adds nothing to the story.", "bucket": "harm", "why": "The Press Code says to disclose only enough personal information to identify the person. Addresses can invite intrusion." },
-      { "text": "A draft names a child who was a victim of a crime and says which school she attends.", "bucket": "harm", "why": "Identifying a child victim risks serious, lasting harm, and the law and the Press Code both restrict it." },
+      { "text": "A draft names a child who was a victim of a crime and says which school the child attends.", "bucket": "harm", "why": "Identifying a child victim risks serious, lasting harm, and the law and the Press Code both restrict it." },
       { "text": "A story describes a grieving family's home in detail, though the story is about a water budget.", "bucket": "harm", "why": "The detail serves no public need, and the Press Code gives special weight to the dignity of the bereaved." }
     ]
   },
@@ -34,7 +34,7 @@
       { "text": "Days with a water cut fell from 27 in 2022/23 to 9 in 2025/26.", "error": true, "why": "Fairness and accuracy. The figures are right, but the report says that from 2023/24 only cuts longer than 24 hours are counted, where before it was 12 hours. Leaving that out misleads readers." },
       { "text": "Experts say the repairs have made no difference.", "error": true, "why": "Attribution. No expert, document or date is named, so no reader can check it. The report's own figures also show a fall in water lost." },
       { "text": "The water services manager, who lives at 14 Mill Road, has failed the town.", "error": true, "why": "Privacy and fairness. A home address adds nothing and can put a person at risk. Also, \"has failed the town\" is a harsh claim stated as fact, with no document behind it." },
-      { "text": "A 13-year-old learner at Tinderwood Primary says the tap at her home has been dry for a week.", "error": true, "why": "Privacy and IYP's rules. It identifies a child by age and school, and it implies she was interviewed, which IYP learners never do. It cannot be checked in a published document." },
+      { "text": "A 13-year-old who lives next to the Tinderwood clinic says the clinic tap has been dry for a week.", "error": true, "why": "Privacy and IYP's rules. It identifies a child by age and home area, and it implies the child was interviewed, which IYP learners never do. It cannot be checked in a published document." },
       { "text": "The council's Water Plan, agreed in 2024, sets a target of 90% of households with piped water inside the home or yard by 2027/28.", "error": false, "why": "Correct. The sentence puts the plan in the writer's own words and names the document." },
       { "text": "In 2025/26, 37,840 of 44,000 households had piped water inside the home or yard.", "error": false, "why": "Correct. The figures match Table 1 of the report." }
     ]
@@ -45,7 +45,7 @@
     "title": "Run a defamation risk check on one sentence",
     "prompt": "This is a made-up sentence: \"The Tinderwood water manager is stealing repair money.\" Work through the risk check from lesson 4 on paper or here. Your notes stay on this device. Nothing is sent anywhere.",
     "prompts": [
-      { "id": "points-to", "label": "Does the sentence point to a person or organisation? Who?", "hint": "Look at who a reader would think it is about." },
+      { "id": "points-to", "label": "Does the sentence point to a person or group? Who?", "hint": "Look at who a reader would think it is about." },
       { "id": "standing", "label": "Could it lower that person's standing in the eyes of right-thinking people? Why?", "hint": "Think about what it accuses them of." },
       { "id": "fact-or-comment", "label": "Is it a fact or a comment?", "hint": "A comment rests on stated facts. Does this one?" },
       { "id": "document", "label": "Could a published document show it is true? Which one?", "hint": "Check the Tinderwood Water Services Report 2025/26 and the pack's other documents." },
@@ -64,14 +64,14 @@
       { "id": "plagiarism", "label": "Plagiarism or uncredited copying", "hint": "Not acceptable" }
     ],
     "cards": [
-      { "text": "A writer restates a table's figure in her own sentence and names the report and its date.", "bucket": "paraphrase", "why": "The wording is her own and the source is named, so readers can check it." },
+      { "text": "A writer restates a table's figure in their own sentence and names the report and its date.", "bucket": "paraphrase", "why": "The wording is the writer's own and the source is named, so readers can check it." },
       { "text": "A writer puts one short phrase from a council report in quotation marks and names the report.", "bucket": "quote", "why": "A short quotation, marked and with the source mentioned, fits the conditions for quotation in the Copyright Act." },
-      { "text": "A writer pastes a paragraph from a website into her draft and says nothing about where it came from.", "bucket": "plagiarism", "why": "The words are someone else's and are presented as hers. IYP's policy also forbids copying and pasting." },
-      { "text": "A writer pastes a paragraph and names the source at the end, with no quotation marks.", "bucket": "plagiarism", "why": "Without quotation marks, the words still look like her own. Either use quotation marks for a short passage or put the idea in her own words." },
+      { "text": "A writer pastes a paragraph from a website into their draft and says nothing about where it came from.", "bucket": "plagiarism", "why": "The words are someone else's and are presented as the writer's own. IYP's policy also forbids copying and pasting." },
+      { "text": "A writer pastes a paragraph and names the source at the end, with no quotation marks.", "bucket": "plagiarism", "why": "Without quotation marks, the words still look like the writer's own. Either use quotation marks for a short passage or put the idea in your own words." },
       { "text": "A writer changes three words in a sentence from another article and gives no source.", "bucket": "plagiarism", "why": "Light rewording leaves the author's sentence in place, and no source is credited." },
       { "text": "A writer quotes a line from an Act in quotation marks and names the Act and section.", "bucket": "quote", "why": "A short, marked quotation with the source named is acknowledged use." },
       { "text": "A writer uses a picture from a web page with no credit and no check on who owns it.", "bucket": "plagiarism", "why": "A picture is a protected work. IYP's policy asks for sources of images to be credited, and permission or a licence is needed to reuse it." },
-      { "text": "A writer explains a policy's main point in her own sentences and says which document and section it is from.", "bucket": "paraphrase", "why": "Own words plus a precise source is the standard approach." }
+      { "text": "A writer explains a policy's main point in their own sentences and says which document and section it is from.", "bucket": "paraphrase", "why": "Own words plus a precise source is the standard approach." }
     ]
   }
 ]

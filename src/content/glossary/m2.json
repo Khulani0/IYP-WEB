@@ -7,8 +7,9 @@
   { "id": "audience", "term": "audience", "def": "The group of people a story is written for. Thinking about what they already know and what they need to decide or do helps you choose and shape a story.", "lesson": "audience-and-public-interest" },
   { "id": "public-interest", "term": "public interest", "def": "Information of real importance to citizens, which they need to judge how their society and services are run. It is not the same as whatever the public is curious about.", "lesson": "audience-and-public-interest" },
   { "id": "topic", "term": "topic", "def": "A subject area, such as water or public transport. A topic tells you what a piece is about but not what to find out.", "lesson": "topic-story-question" },
+  { "id": "story-idea", "term": "story idea", "def": "In this course, a sentence that says something specific happened or is true, also called a claim. Many newsrooms use the term differently.", "lesson": "topic-story-question" },
   { "id": "claim", "term": "claim", "def": "A sentence that says something specific is true or has happened. A claim is not proof until it has been checked against evidence.", "lesson": "topic-story-question" },
   { "id": "research-question", "term": "research question", "def": "A question that evidence can answer. A good one has a measure, a place, a period and a source type, so you know where to look and when you are done.", "lesson": "topic-story-question" },
   { "id": "angle", "term": "angle", "def": "The particular focus you choose on a subject. One subject can have many angles, and each one leads to different documents.", "lesson": "angles-and-answerable-questions" },
-  { "id": "topic-proposal", "term": "topic proposal", "def": "The question a learner sends to IYP for approval before starting research. IYP's process says research starts only after IYP approves the question.", "lesson": "iyp-topics-and-categories" }
+  { "id": "topic-proposal", "term": "topic proposal", "def": "A question a learner will propose to IYP for approval before starting research. IYP's process says research starts only after IYP approves the question.", "lesson": "iyp-topics-and-categories" }
 ]

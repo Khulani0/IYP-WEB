@@ -18,20 +18,20 @@ checks:
       - { text: "Tech & Media", correct: false, why: "Tech & Media holds the digital divide, media literacy and misinformation, and science and African innovation." }
       - { text: "Inside IYP", correct: false, why: "Inside IYP is for IYP's own news, plans and how it works. It does not hold competition categories." }
   - type: tfr
-    q: "Once you have written a good question, you may start your research while you wait to hear from IYP."
-    answer: false
-    whyTrue: "That is not right. IYP's published process says the learner waits for IYP to approve the question before starting research."
-    whyFalse: "Correct. The question is a proposal first. Research starts only after IYP approves it."
+    q: "IYP's rule is that you wait for IYP to approve your question before you start researching."
+    answer: true
+    whyTrue: "Right. IYP's published process says the learner waits for IYP to approve the question before starting research."
+    whyFalse: "That is not right. Research starts only after IYP approves the question."
     reasons:
-      - { text: "IYP's 'How we publish' page says you wait for IYP to approve the question before you start researching.", correct: true, why: "That is the order IYP sets out: pitch the question, wait for approval, then research." }
-      - { text: "Research is only allowed on weekends.", correct: false, why: "There is no such rule. The rule is about the order of the steps, not the day." }
-      - { text: "Questions never need approval if they are short.", correct: false, why: "Length makes no difference. Every question goes to IYP as a topic proposal and waits for approval." }
+      - { text: "IYP's 'How we publish' page puts approval before research.", correct: true, why: "That is the order IYP sets out: propose the question, wait for approval, then research." }
+      - { text: "Research can start at once, because approval comes later.", correct: false, why: "No. The order is approval first, then research." }
+      - { text: "Short questions do not need approval before research.", correct: false, why: "Length makes no difference. Every question waits for IYP's approval." }
   - type: mc
     q: "What does IYP's writing competition page say about entries?"
     options:
-      - { text: "Entries are not open yet, and IYP will announce the categories, rules and dates before anything starts.", correct: true, why: "That is what the page says now. It is why the course teaches the skills first and does not take entries." }
-      - { text: "Entries are open and close at the end of the term.", correct: false, why: "The page says entries are not open. No closing date has been announced." }
-      - { text: "Every entry will be published.", correct: false, why: "The page says entries will be reviewed by IYP editors and that the best work will be published. It does not say that every entry will be." }
+      - { text: "Entries are not open yet, and IYP will announce the details", correct: true, why: "That is what the page says now. It is why the course teaches the skills first and does not take entries." }
+      - { text: "Entries are open now and close at the end of this term.", correct: false, why: "The page says entries are not open. No closing date has been announced." }
+      - { text: "Every entry that is sent in will be published online.", correct: false, why: "The page says IYP editors will review entries. It does not promise publication of any entry." }
 exercises: [m2-sort-fine-or-not]
 ---
 You now know what makes a good question. The next job is to choose where to aim it. This lesson describes how IYP organises its topics and the competition categories, and helps you pick one. It describes only what IYP's own pages say today. Check those pages for the latest.
@@ -54,7 +54,7 @@ IYP's site has five sections. Four of them follow the topics of the IYP writing 
 
 ## What the competition page says
 
-IYP's writing competition page says that entries are not open yet. IYP will announce the categories, rules and dates on that page before anything starts, so the lists above may be updated. The page says that the competition will use safe, desk-based reporting categories, so no learner needs to go out and investigate. It also says entries will be reviewed by IYP editors, and that the best work will be published with the writer's byline. The page does not say that any particular entry will be accepted.
+IYP's writing competition page says that entries are not open yet. IYP will announce the categories, rules and dates on that page before anything starts, so the lists above may be updated. The page says that the competition will use safe, desk-based reporting categories, so no learner needs to go out and investigate. It also says IYP editors will review entries. The page does not promise publication of any entry.
 
 :::example{source="Independent Youth Press, Writing competition page" url="https://www.independentyouthpress.org.za/writing-competition/" date="2026-12-31"}
 IYP's own page describes the competition as 'on its way' and lists what to expect. It points learners to this free course to get ready. Read the page itself for the latest news.
@@ -68,10 +68,10 @@ Use what you have learned in this module.
 2. **Choose an angle.** Use the news values: who is affected, and how close is it to readers?
 3. **Write a question** with a measure, a place, a period and a source type.
 4. **Run the four checks.** Is it answerable from documents, narrow enough, does it matter, and is it safe?
-5. **Tell a parent or guardian,** and send IYP your question as a topic proposal.
+5. **Tell a parent or guardian** about your question.
 6. **Wait for IYP to approve it before you start researching.**
 
-IYP's 'How we publish' page sets out steps 5 and 6. A teacher may help you choose a question that is suitable and safe, but you write it yourself, in your own words.
+IYP's 'How we publish' page sets out steps 5 and 6. When IYP opens entries, its page will say how to send a proposal. Until then, practise on paper. You write the question yourself, in your own words.
 
 :::practice
 Here is one made-up question for each section. They all use Tinderwood.

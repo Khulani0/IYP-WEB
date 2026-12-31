@@ -3,7 +3,7 @@
   "id": "m4-sort-source-types",
   "type": "sort",
   "title": "Primary, secondary or tertiary?",
-  "prompt": "Sort each item by the kind of source it is for the question: How many households in Tinderwood used piped water in 2025/26? These items are made up for practice.",
+  "prompt": "Sort each item by the kind of source it is, judging each one for what it is. These items are made up for practice.",
   "buckets": [
    {
     "id": "primary",
@@ -54,8 +54,8 @@
    },
    {
     "text": "A school project that sums up three news stories about water cuts",
-    "bucket": "secondary",
-    "why": "It reports on news stories, which are themselves secondary."
+    "bucket": "tertiary",
+    "why": "It sums up other sources, here news stories. A source that gathers and sums up other sources is tertiary."
    },
    {
     "text": "An encyclopedia entry on municipal water supply",
