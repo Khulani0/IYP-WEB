@@ -3,6 +3,8 @@
    container-query units so the preview and the printed sheet look the same (1 mm = 100 / 297 cqw). */
 @page { size: A4 landscape; margin: 0; }
 
+.cert-page .c-gated { max-width: 68rem; }
+.cert-name { max-width: 39rem; }
 .cert-name form { max-width: 34rem; }
 .cert-err { margin: 6px 0 0; color: #a3071f; font: 600 var(--step-0)/1.35 var(--label); min-height: 1.35em; }
 .cert-err:empty { min-height: 0; margin: 0; }

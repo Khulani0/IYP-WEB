@@ -43,7 +43,7 @@
     "id": "m3-notes-risk-check",
     "type": "notes",
     "title": "Run a defamation risk check on one sentence",
-    "prompt": "This is a made-up sentence: \"The Tinderwood water manager is stealing repair money.\" Work through the risk check from lesson 4 on paper or here. Your notes stay on this device. Nothing is sent anywhere.",
+    "prompt": "This is a made-up sentence: \"The Tinderwood water manager is stealing repair money.\" Work through the risk check from lesson 4 on paper or here. Your notes stay on this device. Nothing you write is sent anywhere.",
     "prompts": [
       { "id": "points-to", "label": "Does the sentence point to a person or group? Who?", "hint": "Look at who a reader would think it is about." },
       { "id": "standing", "label": "Could it lower that person's standing in the eyes of right-thinking people? Why?", "hint": "Think about what it accuses them of." },

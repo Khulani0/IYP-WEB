@@ -3,7 +3,7 @@
   "id": "m7-notes-finding",
   "type": "notes",
   "title": "Say your finding in one sentence",
-  "prompt": "Work on your own question and your own research record, not on a made-up one. Write in your own words. Your answers are saved on this device only, and nothing is sent anywhere.",
+  "prompt": "Work on your own question and your own research record, not on a made-up one. Write in your own words. Your answers are saved on this device only, and nothing you write is sent anywhere.",
   "prompts": [
    {
     "id": "reader",
@@ -421,7 +421,7 @@
   "id": "m7-notes-own-paragraph",
   "type": "notes",
   "title": "Check one of your own paragraphs",
-  "prompt": "Use a paragraph from your own plan or draft, in your own words. Your answers are saved on this device only. Nothing is sent anywhere.",
+  "prompt": "Use a paragraph from your own plan or draft, in your own words. Your answers are saved on this device only. Nothing you write is sent anywhere.",
   "prompts": [
    {
     "id": "para",

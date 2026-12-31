@@ -66,6 +66,10 @@ Here is how the main rules connect. The links between rule and duty are this cou
 - **No anonymous content.** Duty: accountability. A byline lets readers see who answers for the story.
 - **Edit, delay or remove if a child's safety could be at risk.** Duty: minimising harm and the child's best interests (Constitution, section 28(2)).
 
+:::legal
+Two duties above point to the Constitution of the Republic of South Africa (sections 10, 14 and 28). They are named only to show where a duty comes from. The Constitution is law. The rules in the list are IYP's rules, not the law.
+:::
+
 :::field{title="How reporters use confidential and anonymous sources"}
 Professional reporters sometimes rely on sources who ask not to be named. The Press Code says the media should protect confidential sources and avoid anonymous sources unless there is no other way to handle a story, and then take care to corroborate what they say. IYP learners use published documents, so they never need an anonymous source.
 :::

@@ -77,7 +77,7 @@ The safest way to meet this item is to describe what a document shows and say wh
 
 **A parent or guardian knows I am doing this project.** IYP's rule is that every participant has parental consent, and a parent or guardian knows about the work.
 
-**I understand that an IYP editor decides whether anything is published.** Nothing is sent from this course, and nothing is published unless an IYP editor decides so. The next lesson explains how.
+**I understand that an IYP editor decides whether anything is published.** Nothing you write in this course is sent anywhere, and nothing is published unless an IYP editor decides so. The next lesson explains how.
 
 :::keyidea
 Tick an item only when you have checked it in the text. A tick that says "I think so" is a guess.

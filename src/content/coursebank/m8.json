@@ -547,7 +547,7 @@
    {
     "text": "Never, because the course does not publish anything",
     "correct": false,
-    "why": "The course sends nothing, but IYP's rules apply to any real entry or story."
+    "why": "The course sends none of your work, but IYP's rules apply to any real entry or story."
    }
   ]
  },
@@ -591,7 +591,7 @@
     "why": "The judging guide is a self-check, not a route to publication."
    },
    {
-    "text": "That is not right. Nothing is sent, and only an IYP editor decides what is published",
+    "text": "That is not right. Your work is not sent to IYP, and only an IYP editor decides what is published",
     "correct": true,
     "why": "The course makes no promise of publication, and a real entry would go through IYP's own process."
    }
@@ -720,7 +720,7 @@
    {
     "text": "It opens only after IYP approves your capstone, which usually takes some days.",
     "correct": false,
-    "why": "Nothing is sent to IYP, so there is no approval step."
+    "why": "Your capstone is not sent to IYP, so there is no approval step."
    },
    {
     "text": "It opens after the first four modules, because they hold most of the material.",

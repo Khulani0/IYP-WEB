@@ -14,7 +14,7 @@ const cats = SECTIONS.filter((s) => s.fromCompetition).flatMap((s) => s.covers).
 const LEVELS = ['Needs work', 'Solid', 'Strong'];
 const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) => j.id), checklist: guide.checklist.map((c) => c.id), minSources: 2, cats };
 ---
-<CourseLayout title="The capstone article" description={`The last project of the free course ${COURSE.name}: choose a question, keep a research record, write your article and check it. Nothing is sent anywhere.`} path={FINISH.capstone.url} kind="capstone" course={course} noindex>
+<CourseLayout title="The capstone article" description={`The last project of the free course ${COURSE.name}: choose a question, keep a research record, write your article and check it. Nothing you write is sent anywhere.`} path={FINISH.capstone.url} kind="capstone" course={course} noindex>
   <header class="c-band">
     <div class="wrap c-band-in">
       <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Capstone</nav>
@@ -34,7 +34,7 @@ const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) 
         <section class="cap-intro" aria-labelledby="cap-how">
           <h2 id="cap-how">How this works</h2>
           <ul class="c-learn">
-            <li><b>Nothing is sent anywhere.</b> What you write is saved on this device only, as you type. IYP never sees it. If you clear this browser's data or use another device, it is gone, so copy anything you want to keep onto paper.</li>
+            <li><b>Nothing you write is sent anywhere.</b> What you write is saved on this device only, as you type. IYP never sees it. If you clear this browser's data or use another device, it is gone, so copy anything you want to keep onto paper.</li>
             <li><b>You write every word yourself.</b> No AI tools, no copying and pasting from a document. The same safety rules as the rest of the course apply: documents only, never contact anyone, never go anywhere to collect information, nothing about problems at your own school, no private information about anyone.</li>
             <li><b>It is finished when three things are true:</b> your word count is in range, every part of the research record is filled in, and every "Are you sure?" box is ticked. Then the final exam opens.</li>
             <li><b>This is practice.</b> An IYP editor does not read it. If you want to enter the real competition when it opens, IYP will say how. A real competition entry needs IYP's approval first.</li>

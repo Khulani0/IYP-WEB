@@ -66,10 +66,10 @@ So treat metadata as a clue. A date in the file is something to check, not somet
 
 ## Looking for earlier copies
 
-A **reverse image search** takes a picture and looks for other places the same picture appears, often showing an earlier copy. If it finds the picture online before the event it supposedly shows, that is a warning sign. If it finds nothing, you still know nothing.
+A picture that is old, or from another place, is often passed off as new. Finding its earliest appearance is a check that belongs to professional reporters and editors, and the box below describes it as knowledge only.
 
 :::field{title="How reporters trace a photo to its first posting"}
-Professional reporters use reverse image search, study clues inside the picture such as signs and weather, and sometimes contact the person who first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it, and you write in your research record that it could not be confirmed.
+A **reverse image search** takes a picture and looks for other places the same picture appears, often showing an earlier copy. If it finds the picture online before the event it supposedly shows, that is a warning sign. If it finds nothing, you still know nothing. Professional reporters use it, study clues inside the picture such as signs and weather, and sometimes contact the person who first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it, and you write in your research record that it could not be confirmed.
 :::
 
 ## AI-made pictures and video
@@ -95,5 +95,5 @@ Made up for practice. On 14 October 2026 a Tinderwood community page posts a pic
 :::
 
 :::watchout
-"I have seen this picture before" is a good reason to look for its first appearance, not a reason to be sure it is old.
+"I have seen this picture before" is a good reason to ask when it first appeared, not a reason to be sure it is old.
 :::

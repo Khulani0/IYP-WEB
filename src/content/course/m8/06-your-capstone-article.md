@@ -14,7 +14,7 @@ checks:
     q: "The capstone page marks your project complete when which three things are true?"
     options:
       - { text: "The word count is in your band, every research record row is filled and every checklist item is ticked", correct: true, why: "These are the three conditions. The page can check them without sending your work anywhere." }
-      - { text: "An IYP editor has read the article, approved it and told you it will be published", correct: false, why: "Nothing is sent to IYP from this course, so no editor reads the capstone here." }
+      - { text: "An IYP editor has read the article, approved it and told you it will be published", correct: false, why: "Your capstone is not sent to IYP, so no editor reads the capstone here." }
       - { text: "The article is as long as possible and uses as many sources as you can find", correct: false, why: "Length has a band, and a longer article is not a better one. More sources are not the target either." }
   - type: tfr
     q: "The capstone word count includes the headline, the standfirst and the source list."

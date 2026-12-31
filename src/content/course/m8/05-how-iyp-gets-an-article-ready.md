@@ -22,7 +22,7 @@ checks:
     whyTrue: "Nothing in IYP's pages promises publication, and this course does not send your capstone anywhere."
     whyFalse: "Correct. Finishing the course gives a certificate of completion for this free course. It does not promise publication, and the capstone stays on your device."
     reasons:
-      - { text: "Publication is an IYP editor's decision, and the course sends nothing to IYP.", correct: true, why: "The capstone is practice. A real entry would go through IYP's own process, once it is open." }
+      - { text: "Publication is an IYP editor's decision, and the course sends none of your work to IYP.", correct: true, why: "The capstone is practice. A real entry would go through IYP's own process, once it is open." }
       - { text: "IYP publishes only articles about water.", correct: false, why: "IYP has no such rule. It is open to many topics that published documents can answer." }
       - { text: "An article must first win a prize before it can be published.", correct: false, why: "Publication does not depend on prizes." }
   - type: mc

@@ -435,7 +435,7 @@
   "id": "m8-notes-edit-plan",
   "type": "notes",
   "title": "Plan your edit",
-  "prompt": "Use this worksheet to plan how you will edit your capstone article. Your notes stay on this device. Nothing is sent anywhere.",
+  "prompt": "Use this worksheet to plan how you will edit your capstone article. Your notes stay on this device. Nothing you write is sent anywhere.",
   "prompts": [
    {
     "id": "finding",
