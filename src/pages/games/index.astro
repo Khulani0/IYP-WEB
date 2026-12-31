@@ -10,11 +10,11 @@ const jsonLd = [{
   hasPart: GAMES.map((g) => ({ '@type': 'WebApplication', name: g.name, url: `${SITE.url}/games/${g.slug}/` })),
 }];
 ---
-<Base title="Games" description="Free games from Independent Youth Press: a daily word puzzle, the traditional board game Morabaraba, and a quiz about South Africa." path="/games/" strip {jsonLd}>
+<Base title="Games" description="Free games from Independent Youth Press: a daily word puzzle, the traditional board game Morabaraba, and a true-or-false quiz of facts." path="/games/" strip {jsonLd}>
   <header class="s-open wrap">
     <p class="cap kicker" style="margin:0">Independent Youth Press</p>
     <h1>Games</h1>
-    <p class="blurb">A daily puzzle, a board game and a quiz about South Africa. Free to play, with no sign-up.</p>
+    <p class="blurb">A daily puzzle, a board game and a true-or-false quiz about South Africa and the world. Free to play, with no sign-up.</p>
   </header>
   <div class="wrap hub-list">
     <ul class="g-grid">{GAMES.map((g) => <GameTile game={g} level={2} />)}</ul>

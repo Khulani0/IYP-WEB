@@ -51,14 +51,14 @@ export const GAMES: Game[] = [
   {
     slug: 'fact-or-fib',
     name: 'Fact or Fib',
-    hook: 'Ten statements about South Africa. Which are true?',
+    hook: 'Ten statements about South Africa and the world. Which are true?',
     how: [
-      'Ten statements about South Africa. Tap True or False for each.',
+      'Ten statements, many about South Africa. Tap True or False for each.',
       'After each answer you see a one-line explanation and a source.',
       'A new round every day at midnight.',
       'Practice rounds as often as you like.',
     ],
-    description: 'Fact or Fib is a free daily quiz of ten statements about South Africa. Tap True or False, learn the source and share your score.',
+    description: 'Fact or Fib is a free daily quiz of ten statements about South Africa and the world. Tap True or False, learn the source and share your score.',
     daily: true, store: 'fib', accent: '#ff7a59', kind: 'Daily quiz',
   },
 ];

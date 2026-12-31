@@ -1,4 +1,4 @@
-// Fact or Fib: ten statements about South Africa, tap True or False, then see a one-line explanation and one Source link.
+// Fact or Fib: ten statements about South Africa and the world, tap True or False, then see a one-line explanation and one Source link.
 // Daily round: the same ten for everyone, switching at midnight South African time. Practice: random rounds, no streak.
 // Results are kept only in this device's localStorage ("iyp-games-v1:fib"). Nothing is sent anywhere.
 import BANK from '../../data/fib-bank.json';
@@ -42,16 +42,25 @@ function build(order: string[], rnd: () => number): Item[] {
   const vs = shuffle<'t' | 'f'>(['t', 't', 't', 't', 't', 'f', 'f', 'f', 'f', 'f'], rnd);
   return order.slice(0, ROUND).map((id, i) => ({ id, v: vs[i] }));
 }
-/** The daily ten: facts are shuffled once a week and dealt out ten a day, so nothing repeats within a week. */
+/**
+ * One fixed order for the whole bank, with the topics spread evenly so a round is a mix.
+ * The daily round is the next ten along that order, wrapping round at the end, so a fact
+ * comes back only after the whole bank has been used: with 300 facts or more, never within 30 days.
+ */
+const ORDER: string[] = (() => {
+  const rnd = seeded(20260101);
+  const topics = new Map<string, string[]>();
+  for (const f of shuffle(facts, rnd)) topics.set(f.topic, [...(topics.get(f.topic) ?? []), f.id]);
+  const keyed: { id: string; k: number }[] = [];
+  for (const ids of topics.values()) ids.forEach((id, i) => keyed.push({ id, k: (i + rnd()) / ids.length }));
+  return keyed.sort((a, b) => a.k - b.k).map((x) => x.id);
+})();
+/** The daily ten, the same for everyone; each is shown as its true statement or its false twin by a seeded coin. */
 export function dailyItems(day: string): Item[] {
-  const n = dayNumber(day);
-  const week = Math.floor(n / 7), slot = ((n % 7) + 7) % 7;
-  const ids = shuffle(facts.map((f) => f.id), seeded(week * 7919 + 11));
-  const per = Math.min(ROUND, Math.floor(ids.length / 7));
-  const start = slot * per;
-  let pick = ids.slice(start, start + per);
-  if (pick.length < ROUND) pick = pick.concat(ids.filter((x) => !pick.includes(x))).slice(0, ROUND);
-  return build(pick, seeded(n * 104729 + 5));
+  const n = Math.max(0, dayNumber(day));
+  const start = (n * ROUND) % ORDER.length;
+  const pick = Array.from({ length: ROUND }, (_, i) => ORDER[(start + i) % ORDER.length]);
+  return build(shuffle(pick, seeded(n * 104729 + 5)), seeded(n * 7919 + 3));
 }
 function practiceItems(): Item[] {
   const rnd = Math.random;

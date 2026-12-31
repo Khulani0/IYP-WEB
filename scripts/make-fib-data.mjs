@@ -1,6 +1,6 @@
 // Builds the Fact or Fib bank from scripts/fib-facts.json (the master file).
 //  - checks every fact has two sources from two different websites, a check date, a figure date
-//  - checks the rules in the brief (no em-dashes, at least 150 statements, about half true)
+//  - checks the rules in the brief (no em-dashes, at least 300 facts, no topic over 15%, about half true)
 //  - writes src/data/fib-bank.json (what the game ships) and the table in docs/games-facts.md
 // Run by hand after editing the master file:  node scripts/make-fib-data.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ const master = JSON.parse(readFileSync(join(root, 'scripts/fib-facts.json'), 'ut
 const src = master.sources;
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const problems = [];
+const DRAFT = process.argv.includes('--draft'); // while the bank is still growing: size rules become warnings
 const ids = new Set();
 
 const bank = [];
@@ -32,7 +33,12 @@ for (const f of master.facts) {
 }
 
 const statements = bank.length * 2;
-if (statements < 150) problems.push(`only ${statements} statements`);
+if (bank.length < 300) problems.push(`only ${bank.length} facts, the bank needs at least 300`);
+const perTopic = {};
+for (const f of bank) perTopic[f.topic] = (perTopic[f.topic] || 0) + 1;
+for (const [k, v] of Object.entries(perTopic)) if (v > bank.length * 0.15) problems.push(`topic ${k} has ${v} facts, more than 15% of ${bank.length}`);
+for (const f of bank) if (/UNESCO/.test(f.t + f.f + f.yes + f.no)) problems.push(`${f.id}: names an organisation in the copy`);
+if (DRAFT) { const keep = problems.filter((x) => !/^only \d+ facts|^topic /.test(x)); if (keep.length !== problems.length) console.warn('draft: ' + (problems.length - keep.length) + ' size warnings'); problems.length = 0; problems.push(...keep); }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 writeFileSync(join(root, 'src/data/fib-bank.json'), JSON.stringify(bank));
