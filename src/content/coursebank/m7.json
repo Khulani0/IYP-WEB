@@ -11,7 +11,7 @@
     "why": "A topic with a promise. It says what the piece is about and nothing the evidence showed."
    },
    {
-    "text": "How many collection days Tinderwood listed in 2025 and in 2026",
+    "text": "How many collection days Tinderwood listed in its municipal schedule for 2025 and for 2026",
     "correct": false,
     "why": "A question. It says what she wants to find out, not what she found."
    },
@@ -21,7 +21,7 @@
     "why": "It gives figures with their periods, the change and a limit. A document could prove it wrong."
    },
    {
-    "text": "Refuse collection is badly run in the town",
+    "text": "Refuse collection in Tinderwood is badly run, and households deserve a better service from the council",
     "correct": false,
     "why": "A judgement with no document or figure behind it."
    }
@@ -74,17 +74,17 @@
   "q": "A Grade 9 learner's finding needs about 900 words to explain properly. The course target for her grade is 350 to 600. What is the best response?",
   "options": [
    {
-    "text": "Write 900 words and hope the editor does not mind",
+    "text": "Write 900 words anyway and hope that the editor does not mind the extra length",
     "correct": false,
     "why": "The target is part of the work. A long draft is not a finished one."
    },
    {
-    "text": "Cut the figures until the article fits, whatever is lost",
+    "text": "Cut the figures and the limits until the article fits in 600 words, whatever is lost",
     "correct": false,
     "why": "Cutting evidence to hit a number can leave a claim with nothing under it."
    },
    {
-    "text": "Write 600 words of general remarks and add the findings later",
+    "text": "Write 600 words of general remarks about the topic and add the findings later if there is room",
     "correct": false,
     "why": "General remarks fill space and leave the question unanswered."
    },
@@ -138,12 +138,12 @@
     "why": "The finding does not appear in these sentences. The reader must wait."
    },
    {
-    "text": "What will the clinic's new hours mean for patients?",
+    "text": "What will the clinic's new hours mean for the many patients who rely on it every week?",
     "correct": false,
     "why": "This is the fault of a question, not of burying. The finding is withheld, though not behind other sentences."
    },
    {
-    "text": "Big changes are coming to the clinic.",
+    "text": "Big changes are coming to the clinic, a municipal notice says, and patients should expect to be affected.",
     "correct": false,
     "why": "This is vague, not buried. It does give the reader a little, but nothing she can use."
    }
@@ -254,17 +254,17 @@
     "why": "It is specific, matches the notice and takes no side."
    },
    {
-    "text": "Route 4 slashed in shock cut",
+    "text": "Route 4 slashed in shock timetable cut as commuters are left stranded",
     "correct": false,
     "why": "\"Slashed\" and \"shock\" are loaded and add a judgement."
    },
    {
-    "text": "Changes to buses",
+    "text": "Changes to the bus timetable are coming, the municipal bus service says",
     "correct": false,
     "why": "It is true but so vague that it tells the reader nothing."
    },
    {
-    "text": "Commuters left stranded",
+    "text": "Commuters left stranded as the bus service cuts back on its trips",
     "correct": false,
     "why": "It claims a result the notice does not report."
    }
@@ -291,7 +291,7 @@
   "q": "A paragraph in a made-up draft gives the pool's opening hours, then its 2025/26 budget, then a comment about its cleanliness. What is wrong?",
   "options": [
    {
-    "text": "It is too short to be a paragraph at all",
+    "text": "It is too short to count as a paragraph, so it should be joined to the one before it",
     "correct": false,
     "why": "Length is not the fault. A short paragraph can be perfectly good."
    },
@@ -301,12 +301,12 @@
     "why": "One job per paragraph. The comment also needs a document behind it."
    },
    {
-    "text": "It should have been written in the passive voice",
+    "text": "It should be rewritten in the passive voice so that the actor is not named",
     "correct": false,
     "why": "Voice is not the fault here, and the passive would hide who did what."
    },
    {
-    "text": "Nothing is wrong, because all three facts are about the pool",
+    "text": "Nothing is wrong, because all three facts are about the pool and a paragraph may cover one subject",
     "correct": false,
     "why": "Being on one subject is not the same as one job."
    }
@@ -370,17 +370,17 @@
   "q": "A made-up article on a municipal pool has said everything the report shows. Which ending is the best?",
   "options": [
    {
-    "text": "A promise that the pool will always be loved by Tinderwood",
+    "text": "A promise that the pool will always be loved by the people of Tinderwood and their children",
     "correct": false,
     "why": "It is a sermon with a new claim about the future."
    },
    {
-    "text": "A summary that repeats the lead in other words",
+    "text": "A summary that repeats the lead in other words and adds a closing remark about the pool",
     "correct": false,
     "why": "It repeats and adds nothing. A reader does not need it."
    },
    {
-    "text": "A call for readers to demand better from their council",
+    "text": "A call for readers to demand better from their council and to keep a close eye on repairs",
     "correct": false,
     "why": "It is an opinion and a campaign. IYP is non-partisan and the article reports findings."
    },
@@ -398,7 +398,7 @@
   "q": "An editor has room only for the first two paragraphs of a made-up article. In which draft does the reader still get the main finding?",
   "options": [
    {
-    "text": "A draft that gives the history of the topic first and the finding last",
+    "text": "A draft that gives the history of the topic first and, only in its last paragraph, the finding",
     "correct": false,
     "why": "The cut removes the finding."
    },
@@ -413,7 +413,7 @@
     "why": "The main finding and its support survive the cut."
    },
    {
-    "text": "A draft that opens with a question and answers it in the last paragraph",
+    "text": "A draft that opens with a question to draw readers in and answers it in the last paragraph",
     "correct": false,
     "why": "A question first delays the answer, and the cut removes it."
    }
@@ -431,17 +431,17 @@
     "why": "The actor is named from the document, and the verb is active."
    },
    {
-    "text": "The reading room will be closed on Mondays in terms of a decision.",
+    "text": "The reading room will be closed on Mondays in terms of a decision that was taken.",
     "correct": false,
     "why": "The passive hides the decision-maker, and the phrase adds padding."
    },
    {
-    "text": "A closure of the reading room on Mondays is to take place.",
+    "text": "A closure of the reading room on Mondays is to take place in due course.",
     "correct": false,
     "why": "\"Closure ... take place\" is a hidden verb and a passive."
    },
    {
-    "text": "Someone has decided to close the reading room on Mondays.",
+    "text": "Someone has decided to close the reading room on Mondays, according to the notice.",
     "correct": false,
     "why": "The notice names the library service, so \"someone\" hides what the document says."
    }
@@ -502,25 +502,25 @@
   "id": "m7-q21",
   "lesson": "plain-precise-sentences",
   "type": "mc",
-  "q": "A made-up writer first mentions \"the TMBS\" in a paragraph and uses it only once more in the whole article. What is the best way to handle it?",
+  "q": "A made-up writer uses the initials \"TMBS\" once in the whole article and never explains them. What is the best way to handle it?",
   "options": [
    {
-    "text": "Use the short form both times, because it saves space",
+    "text": "Keep the initials, because they save space and readers will soon work them out",
     "correct": false,
-    "why": "A reader who does not know the short form is lost, and the saving is tiny."
+    "why": "A reader who does not know the initials is lost, and the saving is tiny."
    },
    {
-    "text": "Write the full name both times and drop the short form",
+    "text": "Write out the full name and leave out the initials, since they are not used again",
     "correct": true,
-    "why": "The short form is used only twice, so it is not needed."
+    "why": "The short form earns its place only if the name comes back later in the article."
    },
    {
-    "text": "Explain it in a note after the article",
+    "text": "Explain it in a note after the article, so that the main text stays short",
     "correct": false,
     "why": "The reader would have to look away from the sentence."
    },
    {
-    "text": "Assume that local readers know it and move on",
+    "text": "Assume that local readers know the initials and move on to the next point",
     "correct": false,
     "why": "A writer cannot assume this, and an editor may not know it either."
    }
@@ -575,17 +575,17 @@
   "q": "A made-up council report says its new recycling scheme \"will reduce waste\" and gives no results. Which sentence is fair?",
   "options": [
    {
-    "text": "The new recycling scheme reduces waste.",
+    "text": "The new recycling scheme reduces waste in Tinderwood, according to the council's report.",
     "correct": false,
     "why": "It states an expectation as if it were a result."
    },
    {
-    "text": "The new recycling scheme has already cut waste.",
+    "text": "The new recycling scheme has already cut the amount of waste that Tinderwood produces.",
     "correct": false,
     "why": "It claims a result the report does not report."
    },
    {
-    "text": "Waste was too high before the scheme.",
+    "text": "Waste was too high before the scheme, which is why the council introduced it.",
     "correct": false,
     "why": "No figure is given for waste before the scheme, so this is unsupported."
    },
@@ -687,7 +687,7 @@
     "why": "A short, credited quotation is allowed when the exact wording carries the point."
    },
    {
-    "text": "When you want the article to sound more official",
+    "text": "When you want the article to sound more official and more serious to the reader",
     "correct": false,
     "why": "Style is not a reason. Your own plain words are better."
    },
@@ -831,17 +831,17 @@
   "q": "A made-up article draws on a government report about a school feeding programme. Which detail should stay out?",
   "options": [
    {
-    "text": "The programme's name as the report gives it",
+    "text": "The programme's name, written exactly as the government report gives it",
     "correct": false,
     "why": "A public programme's name helps the reader find the source."
    },
    {
-    "text": "The programme's yearly budget from the report",
+    "text": "The programme's yearly budget, taken from the table in the government report",
     "correct": false,
     "why": "It is a published figure and part of the evidence."
    },
    {
-    "text": "The number of schools in the programme from the report",
+    "text": "The number of schools in the programme, as the government report counts them",
     "correct": false,
     "why": "It is a published count and part of the evidence."
    },

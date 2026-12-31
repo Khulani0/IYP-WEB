@@ -18,7 +18,7 @@ const pct = (a, b) => r1((a / b) * 100);
 const say = (k, v) => console.log(`${k}: ${v}`);
 
 // ---- Library (made up): visits to the main library
-const v24 = 48000, v25 = 54000;
+const v24 = 80000, v25 = 86000;
 say('library visits rise', v25 - v24);
 say('library visits rise %', pct(v25 - v24, v24));
 

@@ -64,6 +64,11 @@ say('QLFS Q3 2025: LU3 recomputed from the thousands in Table A (%)', r1(((unemp
 say('QLFS Q3 2025: LU1 recomputed from the thousands in Table A', Math.round((unemployed / labourForce) * 1000) / 10);
 say('QLFS Q3 2025: number of labour underutilisation measures in Table A', Object.keys(lu).length);
 
+// ---- Made-up library card share used for the forecast method example (lesson 6, bank q35) ----
+say('library card share: points a year from 20% to 26% in four years', (26 - 20) / 4);
+say('library card share: points a year needed for 30% in two more years', (30 - 26) / 2);
+say('library card share: level in two years at the same pace', 26 + 2 * ((26 - 20) / 4));
+
 // ---- Real figures: Press Code and ruling dates (no calculation, listed so the dates are in one place) ----
 say('Press Code effective date', '1 September 2022');
 

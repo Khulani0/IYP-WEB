@@ -43,7 +43,7 @@ If you choose a real question, a parent or guardian must know. A real competitio
 
 ## The research record
 
-The page has a research record with the lines you met in Module 4. Fill in the category, your question and your main finding. Then add each source with its organisation, title, date and link. Write how you checked your numbers, what the evidence cannot show, and the help you received. Help from a parent, guardian or teacher is fine, and you record it. Every row must be filled.
+The page has a research record with the lines you met in Module 4. Fill in the category, your question and your main finding. Then add each source with its organisation, title, date and link. The page asks for at least two sources, so that a number in one can be checked against another. Write how you checked your numbers, what the evidence cannot show, and the help you received. Help from a parent, guardian or teacher is fine, and you record it. Every row must be filled.
 
 ## Write the article
 

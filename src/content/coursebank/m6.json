@@ -161,7 +161,7 @@
   "id": "m6-q08",
   "lesson": "counts-shares-and-rates",
   "type": "match",
-  "q": "Match each term to its meaning.",
+  "q": "Match each term about counts, shares and rates to its meaning.",
   "pairs": [
    {
     "left": "Count",
@@ -341,7 +341,7 @@
   "id": "m6-q16",
   "lesson": "change-over-time",
   "type": "match",
-  "q": "Match each term to what it means.",
+  "q": "Match each term about change and prices to what it means.",
   "pairs": [
    {
     "left": "Percent change",

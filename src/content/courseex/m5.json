@@ -145,9 +145,9 @@
     "why": "Shares measure attention. A false picture can be shared widely."
    },
    {
-    "text": "Since I cannot be sure, I will not use the picture and I will tell IYP.",
+    "text": "Since I cannot be sure, I will not use the picture and I will write down why in my research record.",
     "error": false,
-    "why": "Correct. When a picture cannot be confirmed you leave it out and tell your editor."
+    "why": "Correct. When a picture cannot be confirmed you leave it out and record why."
    },
    {
     "text": "I will upload a photo of the people in the picture to a website to find out who they are.",
@@ -246,7 +246,7 @@
   "type": "headline",
   "title": "Write a headline that does not overclaim",
   "prompt": "Build a headline from the brief. Pick the best option in each part. Choose wording the documents can support.",
-  "brief": "Made up for practice. The Tinderwood Library Services Annual Summary 2025/26 (July 2026) shows items borrowed rose in each of five years, from 158,000 in 2021/22 to 201,300 in 2025/26, a rise of 27.4%. It gives no reason for the rise.",
+  "brief": "Made up for practice. The Tinderwood Library Services Annual Summary 2025/26 (July 2026) shows items borrowed rose every year, from 158,000 in 2021/22 to 201,300 in 2025/26, a rise of 27.4%. It gives no reason for the rise.",
   "maxWords": 16,
   "slots": [
    {

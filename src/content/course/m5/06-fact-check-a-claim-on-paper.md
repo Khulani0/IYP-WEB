@@ -27,7 +27,7 @@ checks:
       - { text: "Fact-checks are never allowed to end without a clear true or false, so you must guess.", correct: false, why: "The Press Code itself asks the media to say when information cannot be verified." }
       - { text: "Any claim without a document is true by default, because nobody has shown it false.", correct: false, why: "That is the mirror error. Without evidence you do not know." }
   - type: mc
-    q: "A claim says 'spending on pipes is up 50%'. A table shows the budget rose from 18.0 to 27.0 million rand and its note says the amounts are not adjusted for price rises. Which step has the writer reached by reading the note?"
+    q: "A claim says 'spending on parks is up 50%'. A made-up table shows the parks budget rose from 20.0 to 30.0 million rand and its note says the amounts are not adjusted for price rises. Which step has the writer reached by reading the note?"
     options:
       - { text: "Finding the claim, which is the first step and was done long before the note", correct: false, why: "The claim was found at the start. The note belongs to checking the evidence." }
       - { text: "Writing the finding, because the note itself is the finding for this claim", correct: false, why: "The note helps you decide the finding. It is not the finding." }
@@ -58,7 +58,7 @@ The Tinderwood mayor's release ends: "Tinderwood is on track to give every house
 
 - **"Every household."** The Council Water Plan sets a target of at least 90% of households with piped water inside the home or yard by 2027/28. The plan does not promise every household. *Not supported as a description of the plan.*
 - **"Clean, reliable."** No document in the pack measures water quality. The only reliability measure, days with a water cut, changed its definition in 2023/24. *Cannot be checked from my documents.*
-- **"On track."** This is a forecast. Past figures cannot prove it. You can test it, though. The piped share went from 80.0% in 2021/22 to 86.0% in 2025/26, which is 1.5 percentage points a year. Reaching 90% by 2027/28 needs 2.0 a year. Water lost went from 41% to 33%, which is 2.0 points a year. Reaching 30% needs 1.5 a year. *If the same pace simply continued, the water-loss target would be met and the piped target would just miss, at 89%. That is a guess about the future, so I label "on track" as cannot be checked, and I report the pace.*
+- **"On track."** This is a forecast. Past figures cannot prove it, but you can test it. Work out how many points a year each measure has moved so far, and how many a year its target needs. If the pace so far would reach the target, that supports the forecast. If not, the forecast is in doubt. Either way it is a guess about the future, so I label "on track" as cannot be checked from my documents, and I report the pace. The Practice Pack has the figures for both measures, so work them out yourself. A made-up example of the method: a share that rose from 20% to 26% in four years has moved 1.5 points a year. A target of 30% in two more years needs 2.0 a year, and the same pace would reach about 29%.
 
 Note the step you did not take: you did not phone anyone to ask. A fact-check on paper uses what is published.
 

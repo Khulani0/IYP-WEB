@@ -28,7 +28,7 @@ checks:
   - type: mc
     q: "What belongs in the entry for a source in your source list?"
     options:
-      - { text: "The organisation, the title, the date it was published and a link to the document", correct: true, why: "With these four, an editor can find the exact document. Your research record has the rest." }
+      - { text: "The organisation, the title, the date it was published, a link to the document and the day you read it", correct: true, why: "With these, an editor can find the exact document and see when you read it. Your other notes stay in the research record." }
       - { text: "The name of the person you spoke to and the day you phoned them", correct: false, why: "Learners never contact anyone, so a source is always a document, never a conversation." }
       - { text: "A short phrase from the document that proves the point", correct: false, why: "A phrase may sit in your article, with its source. The list says where the document is." }
 exercises: [m8-headline-package]

@@ -36,7 +36,7 @@ checks:
       - { text: "The first facts she found, because they came first in her research", correct: false, why: "Research order is not reader order. When she found a fact says nothing about how much it matters to the answer." }
 exercises: [m7-notes-finding]
 ---
-You have a question, a pile of notes and a research record. None of that is an article yet. An article is what a stranger reads, in a few minutes, to learn what you found. This module shows how to turn evidence into that. It never gives you sentences to copy. It shows how good writing works, on made-up topics, and then asks you to apply each idea to your own material in your own words.
+You have a question, a pile of notes and a research record. None of that is an article yet. An article is what a stranger reads, in a few minutes, to learn what you found. This module shows how to turn evidence into that. The examples use made-up topics that are not yours, to show how good writing works. Each lesson then asks you to apply the idea to your own material, in your own words. Nothing here is written for you to paste into your article.
 
 ## Who is reading
 
@@ -53,7 +53,7 @@ Clause 1.2 asks the media to present news in context and in a balanced manner, w
 Module 2 separated a topic, a story idea and a question. This module adds the last step. A **finding** is the answer your evidence supports, put into one sentence.
 
 :::practice
-Made up for a Tinderwood public library. Topic: the main library. Question: how did visits to the main library change between 2024/25 and 2025/26, according to the Library Services Report? Finding: the report counts 54,000 visits in 2025/26, up from 48,000 the year before, a rise of 6,000 or 12.5%, and it does not say why.
+Made up for a Tinderwood public library. Topic: the main library. Question: how did visits to the main library change between 2024/25 and 2025/26, according to the Library Services Report? Finding: the report counts 86,000 visits in 2025/26, up from 80,000 the year before, a rise of 6,000 or 7.5%, and it does not say why.
 :::
 
 Look at what the finding contains: a figure with its unit, a period, the size of the change and a limit. Now two weaker attempts. "Libraries matter to the community" needs no document, so it is an opinion. "The report has many figures about visits" describes the document and says nothing it found. Neither gives a reader something she could repeat to a friend.

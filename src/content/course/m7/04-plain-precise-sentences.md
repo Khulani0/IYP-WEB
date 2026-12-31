@@ -30,7 +30,7 @@ checks:
   - type: mc
     q: "Which change makes this sentence more precise? \"A significant increase in footfall was observed at the facility.\""
     options:
-      - { text: "Visits to the main library rose from 48,000 to 54,000, the report says.", correct: true, why: "It replaces vague words with a place, two figures and a source." }
+      - { text: "Visits to the main library rose from 80,000 to 86,000, the report says.", correct: true, why: "It replaces vague words with a place, two figures and a source." }
       - { text: "A really big increase in footfall was observed at the facility.", correct: false, why: "A louder adjective makes the sentence stronger on the surface and no more exact." }
       - { text: "Footfall was seen to increase significantly at the facility.", correct: false, why: "It rewords the vagueness and keeps it, and the passive still hides who saw it." }
   - type: mc
@@ -61,7 +61,7 @@ Use the passive when the actor is unknown or does not matter. Avoid it when your
 
 A **hidden verb** is a verb turned into a noun, which then needs a weak verb beside it. "The report makes a comparison of visits in the two years" becomes "The report compares visits in the two years." Shorter, and the action is clear.
 
-Concrete nouns name things a reader can picture. "The facility" becomes "the library". "A significant increase in footfall" becomes "visits rose from 48,000 to 54,000". If you cannot replace a vague word with a figure or a name, ask whether your evidence really supports the claim.
+Concrete nouns name things a reader can picture. "The facility" becomes "the library". "A significant increase in footfall" becomes "visits rose from 80,000 to 86,000". If you cannot replace a vague word with a figure or a name, ask whether your evidence really supports the claim.
 
 ## Padding and jargon
 
@@ -89,7 +89,7 @@ Always give a number its unit and its period. "R27 million" is clear and "27" is
 
 Choose a tense and keep it. A convention that works: say what a document says in the present tense, "the report says", and what it measured in the past, "visits rose".
 
-Use South African English spelling, which follows British spelling. IYP's own pages write organisation, programme and summarise, and the Press Code uses the same British spellings, such as organisation and summarisation. Choose one style for numbers, such as the comma in 54,000, and keep to it. When you copy a figure from a document, change its layout if you wish, never its value.
+Use South African English spelling, which follows British spelling. IYP's own pages write organisation, programme and summarise, and the Press Code uses the same British spellings, such as organisation and summarisation. Choose one style for numbers, such as the comma in 86,000, and keep to it. When you copy a figure from a document, change its layout if you wish, never its value.
 
 :::keyidea
 Say who did what, pick exact words over general ones, give every number a unit and a period, and stop a sentence when its idea is finished.

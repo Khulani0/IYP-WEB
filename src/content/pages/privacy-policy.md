@@ -32,4 +32,4 @@ Under POPIA you may ask us what personal information we hold about you, ask us t
 
 ## Changes
 
-If we add features that collect personal information, such as analytics, forms or a newsletter, we will update this notice first.
+If we add features that collect personal information, such as accounts, forms or a newsletter, we will update this notice first.

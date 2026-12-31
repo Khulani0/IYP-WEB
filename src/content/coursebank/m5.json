@@ -99,7 +99,7 @@
   "id": "m5-q05",
   "lesson": "check-before-you-believe",
   "type": "match",
-  "q": "Match each term to its meaning.",
+  "q": "Match each term about claims and evidence to its meaning.",
   "pairs": [
    {
     "left": "Claim",
@@ -180,15 +180,15 @@
   "id": "m5-q08",
   "lesson": "trace-it-to-the-original",
   "type": "order",
-  "q": "Put these steps for tracing a claim to its original in order, first to last.",
+  "q": "You are sent a screenshot of a notice. Put these steps in order, first to last.",
   "items": [
-   "Note the claim and where you saw it",
-   "Find the earlier version it says it came from",
-   "Open the original document or recording",
-   "Compare the wording and the dates with the claim, word for word",
-   "Record the title, date and link in your research record"
+   "Note what the screenshot says and where it was posted",
+   "Look for the notice in the body's own published documents",
+   "Open the notice and compare its wording and date with the screenshot",
+   "Write in your research record what you found, or that you could not find it",
+   "Use the claim only if the original supports it"
   ],
-  "why": "You start from the version in front of you, move back one step at a time, read the original, compare, and then record what you found."
+  "why": "The screenshot is a lead, so you note it first and then look for the original. You compare it with the original, record the result, and only then decide whether the claim can be used."
  },
  {
   "id": "m5-q09",
@@ -378,7 +378,7 @@
   "id": "m5-q16",
   "lesson": "pictures-video-and-screenshots",
   "type": "match",
-  "q": "Match each term to its meaning.",
+  "q": "Match each term about pictures and video to its meaning.",
   "pairs": [
    {
     "left": "Metadata",
@@ -403,7 +403,7 @@
   "id": "m5-q17",
   "lesson": "pictures-video-and-screenshots",
   "type": "mc",
-  "q": "You are doing the course exercises and a picture on a post looks doubtful: no date, no source. What should you do?",
+  "q": "While reading for your own research, you see a picture on a post that looks doubtful: no date, no source. What should you do?",
   "options": [
    {
     "text": "Upload it to a website that can identify the people in it",
@@ -421,9 +421,9 @@
     "why": "A hedge does not make a doubtful picture safe to use."
    },
    {
-    "text": "Leave it out and tell IYP why",
+    "text": "Leave it out and write down why in your research record",
     "correct": true,
-    "why": "IYP's rule: if a picture cannot be confirmed you do not use it, and your editor can decide what to do."
+    "why": "IYP's rule: if a picture cannot be confirmed you do not use it, and you note why."
    }
   ]
  },
@@ -862,7 +862,7 @@
   "id": "m5-q35",
   "lesson": "fact-check-a-claim-on-paper",
   "type": "mc",
-  "q": "The share of households with piped water went from 80.0% to 86.0% in four years. A target is 90% in two more years. Which statement is fair?",
+  "q": "A made-up report says the share of households holding a library card went from 20% to 26% in four years. The council's target is 30% in two more years. Which statement is fair?",
   "options": [
    {
     "text": "The target will certainly be met, because the share has risen every year so far",
@@ -870,14 +870,14 @@
     "why": "A rise does not guarantee the target. It is a forecast."
    },
    {
-    "text": "At 1.5 points a year the share would reach about 89%, short of 90%, but that is a guess",
+    "text": "At 1.5 points a year the share would reach about 29%, short of 30%, but that is a guess",
     "correct": true,
     "why": "The pace is a fact about the past. The projection is a guess, and it should say so."
    },
    {
-    "text": "The target is already met, because 86.0% is close enough to 90%",
+    "text": "The target is already met, because 26% is close enough to 30%",
     "correct": false,
-    "why": "86.0% is below 90%."
+    "why": "26% is below 30%."
    },
    {
     "text": "The share will fall back before then, because shares cannot keep rising",

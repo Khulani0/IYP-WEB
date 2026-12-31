@@ -4,7 +4,7 @@
    1. Pages: network first, so a reader online always gets the newest page (a new story shows on the next visit).
       Each page that loads is kept. With no connection, or no answer for 6 seconds, the kept copy opens instead.
       A page that was never opened shows /offline/, which lists what is saved on this device.
-   2. The free course: opening any course page saves every lesson, test, module page, the glossary and the Practice Pack (read from the links on /course/), so the whole course works offline.
+   2. The free course: opening any course page saves every lesson, test, module page, the glossary and the Practice Pack (read from the links on /course/), so the whole course works offline. It also keeps the scripts and styles those pages need (read from each page and from the files they import), so exercises, tests, the capstone and the certificate work offline even on pages never opened online.
    3. CSS, JavaScript and fonts: cache first. Their file names change when the file changes, so a kept copy is never stale.
    4. Pictures: kept as they are seen, newest 60 only. A kept picture shows at once and is refreshed in the background.
       The logo and app icons are kept when the worker is installed. On the very first visit the page's own pictures loaded
@@ -27,7 +27,7 @@ const COURSE = 'iyp-course-v2';       // the free course and the Practice Pack (
 const IMAGES = 'iyp-images-v1';       // pictures (at most IMAGES_MAX)
 const PAGES_MAX = 80;
 const IMAGES_MAX = 60;
-const ASSET_FILES_MAX = 24;           // old CSS and JS files kept for saved pages. Fonts are never counted: there are only a few.
+const ASSET_FILES_MAX = 60;           // old CSS and JS files kept for saved pages. Fonts are never counted: there are only a few.
 const WAIT_MS = 6000;                 // how long a saved page waits for the network before it is shown instead
 
 const NEVER = /^\/(admin|api|cdn-cgi|cms|_cms)(\/|$)/;      // never touched
@@ -139,17 +139,37 @@ async function saveCourse() {
   const home = await fetch('/course/', { cache: 'reload' });
   if (!home.ok || !isHtml(home)) return;
   const course = await caches.open(COURSE);
-  const links = [...(await home.clone().text()).matchAll(/href="(\/course\/[^"#?]*)"/g)].map((m) => m[1]);
+  const homeHtml = await home.clone().text();
+  const links = [...homeHtml.matchAll(/href="(\/course\/[^"#?]*)"/g)].map((m) => m[1]);
   await course.put(key(new URL('/course/', self.location.origin)), home);
   const todo = [];
   for (const path of new Set(links)) if (!(await course.match(path, { ignoreVary: true }))) todo.push(path);
   let failed = false;
+  const files = new Set(assetsIn(homeHtml));
   await Promise.all(Array.from({ length: 4 }, async () => { // four at a time, kind to a slow connection
     for (let path; (path = todo.shift()); ) {
-      try { const res = await fetch(path); if (res.ok && isHtml(res)) await course.put(path, res); else failed = true; } catch { failed = true; }
+      try { const res = await fetch(path); if (res.ok && isHtml(res)) { assetsIn(await res.clone().text()).forEach((f) => files.add(f)); await course.put(path, res); } else failed = true; } catch { failed = true; }
     }
   }));
+  await saveAssets(files);
   if (!failed) await statics.put(mark, new Response(String(Date.now())));
+}
+
+// The scripts and styles a saved page needs. A lesson, test, capstone, exam or certificate page that was never opened online has not
+// loaded its own script yet, so the worker reads each page for its /_astro/ files (and the files those scripts import) and keeps them.
+const assetsIn = (html) => [...html.matchAll(/\/_astro\/[A-Za-z0-9_.\-]+\.(?:js|css)/g)].map((m) => m[0]);
+async function saveAssets(files) {
+  const cache = await caches.open(ASSETS);
+  const queue = [...files], seen = new Set();
+  for (let f; (f = queue.shift()); ) {
+    if (seen.has(f) || seen.size > 120) continue;
+    seen.add(f);
+    try {
+      let res = await cache.match(f, { ignoreVary: true });
+      if (!res) { res = await fetch(f); if (!res.ok) continue; await cache.put(f, res.clone()); }
+      if (f.endsWith('.js')) for (const m of (await res.clone().text()).matchAll(/["']\.\/([A-Za-z0-9_.\-]+\.js)["']/g)) queue.push('/_astro/' + m[1]);
+    } catch { /* one missing file is not worth stopping for */ }
+  }
 }
 
 // ---------- Files and pictures ----------

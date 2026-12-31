@@ -69,7 +69,7 @@ So treat metadata as a clue. A date in the file is something to check, not somet
 A **reverse image search** takes a picture and looks for other places the same picture appears, often showing an earlier copy. If it finds the picture online before the event it supposedly shows, that is a warning sign. If it finds nothing, you still know nothing.
 
 :::field{title="How reporters trace a photo to its first posting"}
-Professional reporters use reverse image search, study clues inside the picture such as signs and weather, and sometimes contact the person who first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it and you tell IYP.
+Professional reporters use reverse image search, study clues inside the picture such as signs and weather, and sometimes contact the person who first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it, and you write in your research record that it could not be confirmed.
 :::
 
 ## AI-made pictures and video

@@ -73,7 +73,7 @@
   "id": "m8-rank-edit-order",
   "type": "rank",
   "title": "What to fix first when you edit",
-  "prompt": "You have a draft with all of these problems and not much time. Put them in the order you should fix them, first at the top.",
+  "prompt": "You have a draft with all of these problems and very little time. Put them in the order you would fix them if time runs out, first at the top: harm to a person, then facts, then structure, then the headline and wording. (In the lessons you work from the whole article down to single words, and run the safety check last. This exercise is about what you cannot afford to leave.)",
   "top": "Fix first",
   "bottom": "Fix last",
   "items": [

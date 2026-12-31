@@ -39,14 +39,14 @@
   "id": "m7-fixlead-library",
   "type": "fixlead",
   "title": "Fix a buried lead",
-  "prompt": "Made up for practice. The Tinderwood Library Services Report 2025/26 counts 54,000 visits to the main library in 2025/26 and 48,000 in 2024/25. It does not say why visits changed. Choose the opening that does a lead's job best.",
+  "prompt": "Made up for practice. The Tinderwood Library Services Report 2025/26 counts 86,000 visits to the main library in 2025/26 and 80,000 in 2024/25. It does not say why visits changed. Choose the opening that does a lead's job best.",
   "weak": "Libraries are a cornerstone of any community, and in Tinderwood the main library has long been a place where people meet, read and learn. This week the municipality published its annual library report.",
   "problem": "The finding is missing, and the first sentence is a general remark that no document is needed to support.",
   "options": [
    {
-    "text": "Visits to Tinderwood's main library rose by 6,000, or 12.5%, to 54,000 in 2025/26, the municipality's Library Services Report says. It does not explain why.",
+    "text": "Visits to Tinderwood's main library rose by 6,000, or 7.5%, to 86,000 in 2025/26, the municipality's Library Services Report says. It does not explain why.",
     "good": true,
-    "why": "It states the finding with its unit, period and size (6,000 on a base of 48,000 is 12.5%), credits the report, and says honestly what the report does not show."
+    "why": "It states the finding with its unit, period and size (6,000 on a base of 80,000 is 7.5%), credits the report, and says honestly what the report does not show."
    },
    {
     "text": "How popular is the main library in Tinderwood, and why are more people using it?",
@@ -361,7 +361,7 @@
   ],
   "cards": [
    {
-    "text": "The Library Services Report counts 54,000 visits to the main library in 2025/26.",
+    "text": "The Library Services Report counts 86,000 visits to the main library in 2025/26.",
     "bucket": "fact",
     "why": "A document can confirm or contradict this, and it names the document."
    },
@@ -406,7 +406,7 @@
     "why": "\"Claims\" hints at doubt the writer has not shown. \"Reports\" is neutral."
    },
    {
-    "text": "Visits rose by 6,000, or 12.5%. This suggests the library is reaching more people, but the report counts visits, not visitors, and does not say why.",
+    "text": "Visits rose by 6,000, or 7.5%. This suggests the library is reaching more people, but the report counts visits, not visitors, and does not say why.",
     "bucket": "analysis",
     "why": "It gives the figures, labels the reading as a suggestion, and states the limit."
    },

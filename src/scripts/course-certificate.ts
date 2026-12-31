@@ -173,10 +173,10 @@ function init(root: HTMLElement) {
 
   const when = () => { const t = getState().tests['final']; return zaDate(t?.passedAt ?? Date.now()); };
   async function render(name: string) {
+    nameBox.hidden = true; show.hidden = false; // the empty sheet already has its size, so nothing jumps when it is drawn
     await fonts();
     current = layout(name, when(), colours);
     drawDom(cert, current);
-    nameBox.hidden = true; show.hidden = false;
   }
 
   const saved = getState().cert?.name;

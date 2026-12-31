@@ -23,7 +23,7 @@ checks:
       - { text: "About 2.5 points, because four times the people halves the margin", correct: true, why: "The margin shrinks with the square root of the sample size. Four times the sample gives half the margin." }
       - { text: "About 4.9 points, because the margin depends on the question, not the sample size", correct: false, why: "Sample size is one of the main things that sets the margin of error." }
   - type: tfr
-    q: "A made-up village's street light faults rose from 2 to 4 reports. So a rate that has doubled proves that things are getting worse."
+    q: "In a made-up village, street light faults rose from 2 reports to 4. That doubling proves things are getting worse."
     answer: false
     whyTrue: "A doubling from 2 to 4 is two more reports. Chance alone can move such a small count by that much."
     whyFalse: "Correct. When the counts are very small, a doubling can be a change of only a few events, and chance can cause it."

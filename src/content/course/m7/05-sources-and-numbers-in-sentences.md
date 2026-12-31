@@ -19,7 +19,7 @@ checks:
       - { text: "The notice says the change aims to improve punctuality, and it gives no results.", correct: true, why: "It credits the aim to the notice and says honestly what the notice does not show." }
       - { text: "Buses on Route 4 were late too often before the change.", correct: false, why: "The notice gives no figures on lateness, so this is an unsupported claim." }
   - type: tfr
-    q: "If a table in a report says visits were 54,000, you may write that visits were 54,000 without saying where the figure comes from."
+    q: "If a table in a report says visits were 86,000, you may write that visits were 86,000 without saying where the figure comes from."
     answer: false
     whyTrue: "That leaves the reader unable to check the figure, and the figure may rest on how the report counted."
     whyFalse: "Correct. A figure is the report's count, and the reader should know whose count it is."

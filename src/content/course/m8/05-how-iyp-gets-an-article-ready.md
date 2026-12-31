@@ -29,7 +29,7 @@ checks:
     q: "An IYP editor asks you to change a paragraph that is unclear. What is the right way to see this?"
     options:
       - { text: "As a normal step: IYP's page says learners are sometimes asked to make changes", correct: true, why: "Editor review includes sending a story back for correction if something is unclear. It is part of the process." }
-      - { text: "As proof that your article has been rejected", correct: false, why: "A request for a change is not a rejection. It is how stories become clear and accurate." }
+      - { text: "As proof that your article has been rejected", correct: false, why: "Asking for a change is part of the process, and it helps a story become clear and accurate." }
       - { text: "As a reason to let an AI tool rewrite the paragraph for you", correct: false, why: "IYP's rule is that you write every word yourself. You make the change in your own words." }
 exercises: [m8-sort-who-does-what]
 ---
@@ -77,7 +77,7 @@ The note says a correction to an online article should be labelled as a correcti
 
 ## What is not promised
 
-IYP promises no learner publication or a prize. Its pages say editors review the work, and only an editor publishes it. The writing competition is not open yet. IYP will announce its categories, rules and dates on its Writing competition page before anything starts. If a learner wants to enter then, IYP will say how, and a real question needs IYP's approval before she researches it.
+IYP does not promise any learner that her work will be published or will win a prize. Its pages say editors review the work, and only an editor publishes it. The writing competition is not open yet. IYP will announce its categories, rules and dates on its Writing competition page before anything starts. If a learner wants to enter then, IYP will say how, and a real question needs IYP's approval before she researches it.
 
 The certificate you can earn here is a certificate of completion for this free course. It is not an accredited qualification, and it does not promise publication.
 

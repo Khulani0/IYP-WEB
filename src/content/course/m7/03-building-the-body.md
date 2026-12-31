@@ -39,7 +39,7 @@ exercises: [m7-rank-body-order]
 Once the lead is written, every paragraph that follows has to earn its place. This lesson gives you a way to decide what goes where, using a made-up community garden report.
 
 :::practice
-Made up for practice. The Tinderwood Community Garden Progress Report, June 2026, says: the garden opened in March 2025 with 24 beds, and by May 2026 it had 40. Of the 40 beds, 31 are let, and 18 households are on a waiting list. The council granted R85,000 for 2025/26 and R79,500 has been spent. The report says bed fees will be reviewed in 2027.
+Made up for practice. The Tinderwood Community Garden Progress Report, June 2026, says: the garden opened in March 2025 with 24 beds, and by May 2026 it had 40. Of the 40 beds, 31 are let, and the other 9 were finished in May 2026 and are not yet let. 18 households are on a waiting list. The council granted R85,000 for 2025/26 and R79,500 has been spent. The report says bed fees will be reviewed in 2027.
 :::
 
 ## The inverted pyramid
