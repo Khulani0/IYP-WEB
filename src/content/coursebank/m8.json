@@ -1,0 +1,751 @@
+[
+ {
+  "id": "m8-q01",
+  "lesson": "edit-your-own-draft",
+  "type": "mc",
+  "q": "A learner finishes her first draft at 9 pm. What is the best next step?",
+  "options": [
+   {
+    "text": "Leave it until the next day, then print it and read it aloud",
+    "correct": true,
+    "why": "Distance helps her see the page as a reader would, and paper and aloud reading slow her down enough to notice slips."
+   },
+   {
+    "text": "Edit it straight away, while the details are still fresh in her mind and she knows what she meant",
+    "correct": false,
+    "why": "Fresh is the problem. Straight after writing she reads what she meant, not what is on the page."
+   },
+   {
+    "text": "Ask an AI tool to tidy it, then check what it gives back",
+    "correct": false,
+    "why": "IYP's rule is that learners write every word themselves, and that includes tidying and shortening."
+   }
+  ]
+ },
+ {
+  "id": "m8-q02",
+  "lesson": "edit-your-own-draft",
+  "type": "mc",
+  "q": "A draft has a paragraph making two different points. At which pass should that be fixed?",
+  "options": [
+   {
+    "text": "The paragraph pass, by splitting it",
+    "correct": true,
+    "why": "Each paragraph should make one main point, so this is exactly what the paragraph pass is for."
+   },
+   {
+    "text": "The word pass, by cutting padding",
+    "correct": false,
+    "why": "Padding is a small-scale problem. Two points in one paragraph is a problem of structure."
+   },
+   {
+    "text": "The proofreading pass, by checking punctuation",
+    "correct": false,
+    "why": "Proofreading deals with small slips. It cannot repair a paragraph that does two jobs."
+   }
+  ]
+ },
+ {
+  "id": "m8-q03",
+  "lesson": "edit-your-own-draft",
+  "type": "mc",
+  "q": "Which edit improves this sentence without losing any evidence? \"It is worth mentioning that loans rose from 118,400 to 129,300 between 2024/25 and 2025/26, as the report says.\"",
+  "options": [
+   {
+    "text": "Loans rose over the two years, as the report says, but by how much is left out.",
+    "correct": false,
+    "why": "It drops both figures and both years, which is the evidence."
+   },
+   {
+    "text": "It is worth mentioning that loans rose, as the report says, over those two years.",
+    "correct": false,
+    "why": "It keeps the padding and drops the evidence. It is worse on both counts."
+   },
+   {
+    "text": "Loans rose from 118,400 in 2024/25 to 129,300 in 2025/26, says the report.",
+    "correct": true,
+    "why": "It cuts the throat-clearing and the repeated \"between\", and keeps the figures, the years and the source."
+   }
+  ]
+ },
+ {
+  "id": "m8-q04",
+  "lesson": "edit-your-own-draft",
+  "type": "tfr",
+  "q": "The shortest version of your article is always the best version.",
+  "answer": false,
+  "whyTrue": "Shorter is not always better. Cutting evidence or limits makes an article weaker.",
+  "whyFalse": "Correct. The aim is to cut padding. Figures, periods, sources and limits stay, even if the draft gets longer than you hoped.",
+  "reasons": [
+   {
+    "text": "Editing cuts padding, not evidence, and a short draft may have lost what the reader needs.",
+    "correct": true,
+    "why": "The test of a cut is what the reader loses. Cut words that carry no information."
+   },
+   {
+    "text": "Readers always prefer long articles, so cutting should be avoided whenever a draft is already close to its word band.",
+    "correct": false,
+    "why": "Cutting padding helps readers. The point is what you cut, not whether you cut."
+   },
+   {
+    "text": "The word band is the only thing that matters, so the length is all you should check before you finish.",
+    "correct": false,
+    "why": "The band is a target. A well-edited article also has to be accurate and clear."
+   }
+  ]
+ },
+ {
+  "id": "m8-q05",
+  "lesson": "edit-your-own-draft",
+  "type": "order",
+  "q": "Put the four editing passes in order, first to last.",
+  "items": [
+   "The whole: does it answer the question?",
+   "Each paragraph: one point, in a clear order",
+   "Each sentence: one idea, easy to say aloud",
+   "Each word: cut padding, then fix spelling"
+  ],
+  "why": "You edit from the largest unit to the smallest. Work on a sentence too early and you may polish what you later cut."
+ },
+ {
+  "id": "m8-q06",
+  "lesson": "edit-your-own-draft",
+  "type": "match",
+  "q": "Match each kind of padding to an example.",
+  "pairs": [
+   {
+    "left": "Throat-clearing",
+    "right": "\"It should be noted that\""
+   },
+   {
+    "left": "Doubling",
+    "right": "\"really significant and quite substantial\""
+   },
+   {
+    "left": "Filler time phrase",
+    "right": "\"in the current period of time\""
+   }
+  ],
+  "why": "Throat-clearing opens a sentence with nothing, doubling says one thing twice, and a filler time phrase uses many words where \"now\" or an exact year would do."
+ },
+ {
+  "id": "m8-q07",
+  "lesson": "the-fact-check-pass",
+  "type": "mc",
+  "q": "The report gives registered members as 9,500 in 2024/25 and 10,640 in 2025/26. A draft says membership \"rose by about a quarter\". What should the learner do?",
+  "options": [
+   {
+    "text": "Keep it, because 1,140 sounds like a lot of people to add in a single year",
+    "correct": false,
+    "why": "How big a number sounds is not a check. The sum decides."
+   },
+   {
+    "text": "Leave it but add \"about\" in front of it to be safe, as it is already close",
+    "correct": false,
+    "why": "\"About\" does not make a wrong figure right. 25% is far from the real change."
+   },
+   {
+    "text": "Work out 1,140 divided by 9,500, which is 12.0%, and change the sentence",
+    "correct": true,
+    "why": "The rise is 12.0%, about an eighth, not a quarter. The article changes, not the figures."
+   }
+  ]
+ },
+ {
+  "id": "m8-q08",
+  "lesson": "the-fact-check-pass",
+  "type": "mc",
+  "q": "A learner works out loans per member for the made-up library: 118,400 loans and 9,500 members in 2024/25, and 129,300 loans and 10,640 members in 2025/26. Her draft says each member borrowed more. What do the figures show?",
+  "options": [
+   {
+    "text": "Loans per member rose, from 12.2 to 12.5, because the total number of loans rose",
+    "correct": false,
+    "why": "The two figures are the wrong way round. The 2024/25 figure is the higher one."
+   },
+   {
+    "text": "Loans per member stayed the same, because both totals went up",
+    "correct": false,
+    "why": "They went up by different amounts, so the average changed."
+   },
+   {
+    "text": "Loans per member fell, from 12.5 to 12.2, so the sentence is wrong",
+    "correct": true,
+    "why": "118,400 divided by 9,500 is 12.5. 129,300 divided by 10,640 is 12.2. The total rose because membership rose faster."
+   }
+  ]
+ },
+ {
+  "id": "m8-q09",
+  "lesson": "the-fact-check-pass",
+  "type": "mc",
+  "q": "A learner's draft says a made-up Tinderwood report \"proves\" that a new bus route brought more shoppers to the town centre. The report only shows both figures rising in the same year. What is the best fix?",
+  "options": [
+   {
+    "text": "Say that both figures rose and that the report does not say why",
+    "correct": true,
+    "why": "It reports what the document shows and states a limit. A table of two things rising together is not proof of cause."
+   },
+   {
+    "text": "Replace \"proves\" with \"strongly suggests\", so that the claim sounds careful",
+    "correct": false,
+    "why": "It still gives a cause that the document does not state."
+   },
+   {
+    "text": "Leave it as it is, because the report is an official document and so it must be right",
+    "correct": false,
+    "why": "An official source can still be misread. The article must match what the document says."
+   }
+  ]
+ },
+ {
+  "id": "m8-q10",
+  "lesson": "the-fact-check-pass",
+  "type": "tfr",
+  "q": "If three websites give the same figure, you have checked it three times.",
+  "answer": false,
+  "whyTrue": "Three copies of one claim are not three checks. They may all come from the same source.",
+  "whyFalse": "Correct. Websites that repeat one press release are copies of one source. You need to find where the figure comes from.",
+  "reasons": [
+   {
+    "text": "Websites are not allowed to publish figures that come from documents, so all three must be wrong.",
+    "correct": false,
+    "why": "They are allowed to. The point is that repeating is not checking."
+   },
+   {
+    "text": "A figure can only be checked if it is shown in a chart or a table in the document.",
+    "correct": false,
+    "why": "A figure can be checked in any form. The test is whether it matches the original source."
+   },
+   {
+    "text": "They may all copy one original, so repeating a mistake is not the same as checking it.",
+    "correct": true,
+    "why": "A check goes back to the primary document, not to how many places repeat the figure."
+   }
+  ]
+ },
+ {
+  "id": "m8-q11",
+  "lesson": "the-fact-check-pass",
+  "type": "order",
+  "q": "Put the steps of checking one claim in order, first to last.",
+  "items": [
+   "Pick the claim in the draft",
+   "Find its row in the research record",
+   "Open the source and compare names, dates, units and figures",
+   "Redo any calculation yourself",
+   "Change the article if it does not match"
+  ],
+  "why": "You start from the claim, go to your record and then to the source itself, recompute, and only then decide whether the article must change."
+ },
+ {
+  "id": "m8-q12",
+  "lesson": "the-fact-check-pass",
+  "type": "match",
+  "q": "Match each kind of claim to the check it needs.",
+  "pairs": [
+   {
+    "left": "A figure you worked out yourself",
+    "right": "Redo the sum from the source figures"
+   },
+   {
+    "left": "A \"because\" in a sentence",
+    "right": "Find the page where a document gives that cause"
+   },
+   {
+    "left": "The title of a report",
+    "right": "Compare it with the title page"
+   },
+   {
+    "left": "A year such as 2025/26",
+    "right": "Check which dates the source says it covers"
+   }
+  ],
+  "why": "Each kind of claim has its own test. A calculation is redone, a cause needs a document that states it, a name is matched to the source, and a period is read as the source defines it."
+ },
+ {
+  "id": "m8-q13",
+  "lesson": "headline-standfirst-and-sources",
+  "type": "mc",
+  "q": "Which headline would the Press Code's headline clause most likely be used against?",
+  "options": [
+   {
+    "text": "Pipe repair budget rose to R27.0 million, the report shows",
+    "correct": false,
+    "why": "It names the figure and the source, and it matches what a document says."
+   },
+   {
+    "text": "What the Tinderwood water report says about cuts",
+    "correct": false,
+    "why": "It is a plain description of the content and states no claim."
+   },
+   {
+    "text": "Water manager is wasting millions, say sources",
+    "correct": true,
+    "why": "It states an accusation as fact, which the Council's guide calls the commonest headline mistake, and the \"sources\" cannot be checked."
+   }
+  ]
+ },
+ {
+  "id": "m8-q14",
+  "lesson": "headline-standfirst-and-sources",
+  "type": "mc",
+  "q": "A learner has finished an article. When should she write the headline?",
+  "options": [
+   {
+    "text": "After the article is checked, so it fits the evidence",
+    "correct": true,
+    "why": "The headline must give a reasonable reflection of the article, so it is written from the finished text."
+   },
+   {
+    "text": "Before she starts, so that the article can be written to follow it",
+    "correct": false,
+    "why": "The headline should reflect what she found. Written first, it may promise what the evidence cannot deliver."
+   },
+   {
+    "text": "After a classmate has chosen one for her, so that she has a second opinion",
+    "correct": false,
+    "why": "The learner works alone and must check the headline against her own evidence."
+   }
+  ]
+ },
+ {
+  "id": "m8-q15",
+  "lesson": "headline-standfirst-and-sources",
+  "type": "mc",
+  "q": "Which entry is the best source-list line for a made-up document?",
+  "options": [
+   {
+    "text": "A library report that I think was published some time last year, found online.",
+    "correct": false,
+    "why": "It has no organisation, date or link, so nobody could find it."
+   },
+   {
+    "text": "Tinderwood Local Municipality. Library Services Report 2025/26. July 2026. Link. Read 14 August 2026.",
+    "correct": true,
+    "why": "It has the organisation, title, date published, link and the day it was read, which is what an editor needs."
+   },
+   {
+    "text": "The librarian at the desk told me the figures when I asked in person.",
+    "correct": false,
+    "why": "Learners never contact anyone, and a source must be a document."
+   }
+  ]
+ },
+ {
+  "id": "m8-q16",
+  "lesson": "headline-standfirst-and-sources",
+  "type": "tfr",
+  "q": "A caption may add a detail to a picture, such as when it was taken, if it makes the story stronger.",
+  "answer": false,
+  "whyTrue": "A caption must be true to what is known. Adding a detail you cannot show misleads readers.",
+  "whyFalse": "Correct. A caption says what the picture shows and must not claim more. Press Code clause 10.1 covers captions as well as headlines.",
+  "reasons": [
+   {
+    "text": "A caption that claims more than is known can mislead, which the Code forbids.",
+    "correct": true,
+    "why": "The Council's guide describes a caption that called an old event recent, which is the kind of mistake this rule is for."
+   },
+   {
+    "text": "Captions are not covered by any rule, because only the headline is mentioned anywhere.",
+    "correct": false,
+    "why": "Clause 10.1 of the Press Code covers headlines and captions."
+   },
+   {
+    "text": "Only the editor may write captions, so a learner adding one breaks the rule.",
+    "correct": false,
+    "why": "The point is accuracy, not who writes it. IYP chooses any picture and credits it."
+   }
+  ]
+ },
+ {
+  "id": "m8-q17",
+  "lesson": "headline-standfirst-and-sources",
+  "type": "match",
+  "q": "Match each part of the package to its job.",
+  "pairs": [
+   {
+    "left": "Headline",
+    "right": "Says what the article found, in few words"
+   },
+   {
+    "left": "Standfirst",
+    "right": "Adds a fact, period or limit the headline had no room for"
+   },
+   {
+    "left": "Byline",
+    "right": "Names the writer"
+   },
+   {
+    "left": "Source list",
+    "right": "Gives an editor the details to find every document"
+   }
+  ],
+  "why": "Each part has its own job. A standfirst that repeats the headline, or a source list with no links, fails at it."
+ },
+ {
+  "id": "m8-q18",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "mc",
+  "q": "A draft says: \"A woman who works at the town library, and who asked not to be named, says the figures are wrong.\" What is the main problem?",
+  "options": [
+   {
+    "text": "It is anonymous, so it breaks IYP's byline rule and must have a name added",
+    "correct": false,
+    "why": "The byline rule concerns the writer. The bigger problem is elsewhere."
+   },
+   {
+    "text": "It should have named her and her workplace as well, to be more specific",
+    "correct": false,
+    "why": "Naming more would add private detail and still involve contact."
+   },
+   {
+    "text": "It relies on an unnamed person, which means contact, and a claim nobody can check",
+    "correct": true,
+    "why": "A learner never contacts anyone, and a claim from an unnamed person cannot be checked against a document."
+   }
+  ]
+ },
+ {
+  "id": "m8-q19",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "mc",
+  "q": "Which sentence is best, if a published report says 33% of treated water was lost?",
+  "options": [
+   {
+    "text": "Treated water losses were a scandal, and the officials in charge should resign at once.",
+    "correct": false,
+    "why": "It is an opinion about people, with nothing that shows wrongdoing."
+   },
+   {
+    "text": "The report shows 33% of treated water was lost before reaching a tap.",
+    "correct": true,
+    "why": "It states what the document shows and whose document it is."
+   },
+   {
+    "text": "The water department is clearly lying about leaks, as everyone in town knows.",
+    "correct": false,
+    "why": "It accuses people of dishonesty as fact, with nothing to back it."
+   }
+  ]
+ },
+ {
+  "id": "m8-q20",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "mc",
+  "q": "A learner writes about a problem she saw at her own school library, using a school report. What does IYP's rule say?",
+  "options": [
+   {
+    "text": "It is fine if the school report is public, since anyone can read it",
+    "correct": false,
+    "why": "The rule is about the subject, whether or not the report is public. Learners do not write about problems at their own school."
+   },
+   {
+    "text": "It is fine if she names no one in the article",
+    "correct": false,
+    "why": "Not naming people does not change the rule. The subject is still her own school."
+   },
+   {
+    "text": "Choose another question, answered by published documents",
+    "correct": true,
+    "why": "IYP's rule is that learners do not write about problems at their own school. A different question keeps everyone safe."
+   }
+  ]
+ },
+ {
+  "id": "m8-q21",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "tfr",
+  "q": "A short quotation, in quotation marks with the source named, can be fine in your article.",
+  "answer": true,
+  "whyTrue": "Correct. Short, credited quotation is allowed, and IYP asks you to credit sources.",
+  "whyFalse": "That is not right. Short, credited quotation is allowed. What is not allowed is pasting passages as your own work.",
+  "reasons": [
+   {
+    "text": "Module 3 said short quotation with the source named is allowed, and IYP asks you to credit sources.",
+    "correct": true,
+    "why": "It must stay short and fair, and the source must be named."
+   },
+   {
+    "text": "Quotation is banned, because every word in the article must be your own, with no exceptions at all.",
+    "correct": false,
+    "why": "Your own words is the rule for your writing. A short credited quotation is not copying it as your own."
+   },
+   {
+    "text": "A long quotation is fine too, as long as you add the source.",
+    "correct": false,
+    "why": "Copyright law and IYP's rules both set limits on length. Long extracts are not short quotation."
+   }
+  ]
+ },
+ {
+  "id": "m8-q22",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "tfr",
+  "q": "If a sentence names a private person, it is safe as long as the information is true.",
+  "answer": false,
+  "whyTrue": "Truth alone is not enough. A true statement about a private person can still intrude on their privacy or lack public benefit.",
+  "whyFalse": "Correct. IYP's rule is that learners do not name or accuse private people. Truth does not settle whether it is safe or needed.",
+  "reasons": [
+   {
+    "text": "Private people have no rights in a story because they are not public figures.",
+    "correct": false,
+    "why": "The Constitution protects dignity and privacy for everyone."
+   },
+   {
+    "text": "The article should not need a private name, and truth does not remove the risk.",
+    "correct": true,
+    "why": "Privacy, safety and public benefit still matter once a statement is true."
+   },
+   {
+    "text": "True sentences are never defamatory, so they cannot cause harm.",
+    "correct": false,
+    "why": "Module 3 explained that truth is only part of the defence, and harm can come from other sources, such as privacy."
+   }
+  ]
+ },
+ {
+  "id": "m8-q23",
+  "lesson": "the-last-safety-and-legal-check",
+  "type": "match",
+  "q": "Match each checklist item to the reason behind it.",
+  "pairs": [
+   {
+    "left": "I used no AI tool",
+    "right": "IYP's rule: you write every word yourself"
+   },
+   {
+    "left": "I did not contact anyone",
+    "right": "Student Agreement: published documents only"
+   },
+   {
+    "left": "There is no private information in it",
+    "right": "Press Code clause 3.5 and IYP's privacy rules"
+   },
+   {
+    "left": "I label any opinion",
+    "right": "Press Code: opinion must be presented clearly as such"
+   }
+  ],
+  "why": "Each item has a source: IYP's rule on own words, the Student Agreement, the Press Code on personal information, and the Code's rule on fact and opinion."
+ },
+ {
+  "id": "m8-q24",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "mc",
+  "q": "At what point does a learner under 18 need a parent or guardian's consent?",
+  "options": [
+   {
+    "text": "Before anything of hers is published",
+    "correct": true,
+    "why": "IYP's rule is that every participant has parental consent, and it comes before publication."
+   },
+   {
+    "text": "Only after the article has been published",
+    "correct": false,
+    "why": "Consent after the fact would not protect anyone."
+   },
+   {
+    "text": "Never, because the course does not publish anything",
+    "correct": false,
+    "why": "The course sends nothing, but IYP's rules apply to any real entry or story."
+   }
+  ]
+ },
+ {
+  "id": "m8-q25",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "mc",
+  "q": "An editor reads a learner's article and cannot tell where a figure comes from. What is the most likely outcome?",
+  "options": [
+   {
+    "text": "The article is published as it is, because the editor trusts the learner and the figure looks reasonable",
+    "correct": false,
+    "why": "IYP's editor checks facts before publication. A figure that cannot be traced will be queried."
+   },
+   {
+    "text": "It goes back for correction, and the research record helps answer the question",
+    "correct": true,
+    "why": "IYP's page says that if something is unclear, it goes back for correction."
+   },
+   {
+    "text": "The learner must contact the document's publisher to ask",
+    "correct": false,
+    "why": "Learners never contact anyone. The answer must be in the published document."
+   }
+  ]
+ },
+ {
+  "id": "m8-q26",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "mc",
+  "q": "A friend says: \"If I finish the course, IYP will publish my capstone.\" What is the correct response?",
+  "options": [
+   {
+    "text": "That is right, because the capstone is sent to IYP",
+    "correct": false,
+    "why": "The capstone is saved on your device and sent nowhere."
+   },
+   {
+    "text": "That is right if the article scores 3 on every criterion in the judging guide",
+    "correct": false,
+    "why": "The judging guide is a self-check, not a route to publication."
+   },
+   {
+    "text": "That is not right. Nothing is sent, and only an IYP editor decides what is published",
+    "correct": true,
+    "why": "The course makes no promise of publication, and a real entry would go through IYP's own process."
+   }
+  ]
+ },
+ {
+  "id": "m8-q27",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "tfr",
+  "q": "If IYP finds a significant mistake in something it has published, its rule is to correct it promptly and clearly.",
+  "answer": true,
+  "whyTrue": "Correct. That is IYP's rule in its Editorial Ethics Policy.",
+  "whyFalse": "That is not right. IYP's Editorial Ethics Policy says it will correct a significant error promptly and clearly.",
+  "reasons": [
+   {
+    "text": "Corrections are only needed if the Press Council orders them, because IYP has no policy of its own.",
+    "correct": false,
+    "why": "IYP's own policy commits it to correct significant errors itself."
+   },
+   {
+    "text": "Corrections are never made once a story is online.",
+    "correct": false,
+    "why": "IYP says it will make them, and the Press Code asks for corrections to be clearly labelled."
+   },
+   {
+    "text": "IYP's Editorial Ethics Policy sets this rule.",
+    "correct": true,
+    "why": "It is IYP's rule and part of its commitment to accuracy."
+   }
+  ]
+ },
+ {
+  "id": "m8-q28",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "order",
+  "q": "Put the steps of IYP's path in order, first to last.",
+  "items": [
+   "The learner proposes a question and IYP approves it",
+   "The learner researches from published documents",
+   "The learner writes the draft in her own words",
+   "An IYP editor reads, checks and may ask for changes",
+   "An IYP editor publishes the story"
+  ],
+  "why": "IYP's How we publish page puts approval before research, writing after research, then editor review, and publication last, by an editor only."
+ },
+ {
+  "id": "m8-q29",
+  "lesson": "how-iyp-gets-an-article-ready",
+  "type": "match",
+  "q": "Match each person to what they can do.",
+  "pairs": [
+   {
+    "left": "The learner",
+    "right": "Writes the article in her own words"
+   },
+   {
+    "left": "A teacher",
+    "right": "May review the draft if they wish"
+   },
+   {
+    "left": "A parent or guardian",
+    "right": "Knows about the project and gives consent"
+   },
+   {
+    "left": "An IYP editor",
+    "right": "Checks the facts and decides whether to publish"
+   }
+  ],
+  "why": "Each has a distinct role. Only an IYP editor can publish, and consent from a parent or guardian is part of IYP's rules."
+ },
+ {
+  "id": "m8-q30",
+  "lesson": "your-capstone-article",
+  "type": "mc",
+  "q": "A Grade 9 learner has written 640 words of article text, plus a headline and a source list. What should she do?",
+  "options": [
+   {
+    "text": "Nothing, because the headline and the source list count towards her total",
+    "correct": false,
+    "why": "They are not counted. The count covers article text only."
+   },
+   {
+    "text": "Cut padding to bring the text to 600 words or fewer",
+    "correct": true,
+    "why": "Her article text is 40 words over the band for Grades 8 and 9, so she should cut padding, not evidence."
+   },
+   {
+    "text": "Move to the Grades 10 to 12 band instead, because her text is long enough for it",
+    "correct": false,
+    "why": "The band depends on her grade, not on her word count."
+   }
+  ]
+ },
+ {
+  "id": "m8-q31",
+  "lesson": "your-capstone-article",
+  "type": "mc",
+  "q": "A learner chooses her own real question for the capstone. Which is a sensible first step?",
+  "options": [
+   {
+    "text": "Phone the council to ask which documents exist and where to find them",
+    "correct": false,
+    "why": "Learners never contact anyone. She would look for published documents herself or ask a parent, guardian or IYP."
+   },
+   {
+    "text": "Tell a parent or guardian, and check that documents can answer it",
+    "correct": true,
+    "why": "A parent or guardian must know, and the question must be answerable from documents."
+   },
+   {
+    "text": "Start writing, then decide where the figures come from",
+    "correct": false,
+    "why": "Evidence comes first. The research record is filled in as she works."
+   }
+  ]
+ },
+ {
+  "id": "m8-q32",
+  "lesson": "your-capstone-article",
+  "type": "tfr",
+  "q": "The final exam opens as soon as you have passed the eight module tests.",
+  "answer": false,
+  "whyTrue": "The module tests are not enough on their own. The capstone must also be done.",
+  "whyFalse": "Correct. The final exam needs all eight module tests passed and the capstone complete.",
+  "reasons": [
+   {
+    "text": "It opens only after IYP approves your capstone, which usually takes some days.",
+    "correct": false,
+    "why": "Nothing is sent to IYP, so there is no approval step."
+   },
+   {
+    "text": "It opens after the first four modules, because they hold most of the material.",
+    "correct": false,
+    "why": "All eight module tests are needed."
+   },
+   {
+    "text": "It also needs the capstone to be complete.",
+    "correct": true,
+    "why": "The course asks for the tests and the capstone before the exam."
+   }
+  ]
+ },
+ {
+  "id": "m8-q33",
+  "lesson": "your-capstone-article",
+  "type": "order",
+  "q": "Put the capstone steps in order, first to last.",
+  "items": [
+   "Choose a question and fill in the research record",
+   "Write the article in the box, in your own words",
+   "Edit it in four passes and run the fact-check pass",
+   "Assess it with the judging guide",
+   "Tick every item of the \"Are you sure?\" checklist"
+  ],
+  "why": "You research and write before you edit, edit before you assess, and tick the checklist last, once the article is final."
+ }
+]

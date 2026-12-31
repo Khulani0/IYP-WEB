@@ -1,0 +1,484 @@
+[
+ {
+  "id": "m8-sort-padding",
+  "type": "sort",
+  "title": "Padding or evidence?",
+  "prompt": "These phrases come from made-up drafts about the Tinderwood library report. Sort each one: is it padding you would cut, or evidence you would keep?",
+  "buckets": [
+   {
+    "id": "cut",
+    "label": "Padding: cut it",
+    "hint": "Adds words, no information"
+   },
+   {
+    "id": "keep",
+    "label": "Evidence: keep it",
+    "hint": "A figure, period, unit, source or limit"
+   }
+  ],
+  "cards": [
+   {
+    "text": "It should be noted that",
+    "bucket": "cut",
+    "why": "Throat-clearing. The sentence says the same without it."
+   },
+   {
+    "text": "from 118,400 in 2024/25 to 129,300 in 2025/26",
+    "bucket": "keep",
+    "why": "These are the two figures and their periods. Without them there is no evidence."
+   },
+   {
+    "text": "really significant and quite substantial",
+    "bucket": "cut",
+    "why": "A doubled description. Replace it with the figure itself, such as 9.2%."
+   },
+   {
+    "text": "according to the municipality's Library Services Report 2025/26",
+    "bucket": "keep",
+    "why": "This is attribution. It tells the reader where the figure comes from and lets an editor check it."
+   },
+   {
+    "text": "in the current period of time",
+    "bucket": "cut",
+    "why": "Filler. Say \"now\", or better, give the exact year."
+   },
+   {
+    "text": "the report counts loans, not readers",
+    "bucket": "keep",
+    "why": "This states what the evidence cannot show. Cutting it would make the claim stronger than the data."
+   },
+   {
+    "text": "a report that was published by the municipality, which is called",
+    "bucket": "cut",
+    "why": "A long way round. \"The municipality's Library Services Report 2025/26\" does the same job."
+   },
+   {
+    "text": "a rise of 9.2%, worked out from Table 1",
+    "bucket": "keep",
+    "why": "It gives the size of the change and how it was found."
+   },
+   {
+    "text": "As everyone knows,",
+    "bucket": "cut",
+    "why": "It adds nothing and claims agreement that you cannot show."
+   },
+   {
+    "text": "in rand million, not adjusted for rising prices",
+    "bucket": "keep",
+    "why": "A unit and a limit. A reader needs both to read the figure correctly."
+   }
+  ]
+ },
+ {
+  "id": "m8-rank-edit-order",
+  "type": "rank",
+  "title": "What to fix first when you edit",
+  "prompt": "You have a draft with all of these problems and not much time. Put them in the order you should fix them, first at the top.",
+  "top": "Fix first",
+  "bottom": "Fix last",
+  "items": [
+   {
+    "text": "A sentence that gives a private person's home address",
+    "why": "Safety comes first. If a sentence must come out, any work done on it is wasted, and some risks cannot be undone once published."
+   },
+   {
+    "text": "A figure in the article that does not match the source",
+    "why": "An error of fact makes the whole article unreliable. Fix it before you polish how it is said."
+   },
+   {
+    "text": "A claim with no row in your research record to back it",
+    "why": "A claim you cannot trace is not evidence. Find the source or cut the claim."
+   },
+   {
+    "text": "A paragraph that does not help answer your question and sits in the wrong place",
+    "why": "Structure decides what stays. Do it before you improve sentences that might be cut or moved."
+   },
+   {
+    "text": "A headline that claims more than the article shows",
+    "why": "The headline is written from the finished article, so fix it once the content is settled."
+   },
+   {
+    "text": "Wordy sentences and padding",
+    "why": "Cutting padding is worth doing, but only on the sentences that remain after the earlier fixes."
+   },
+   {
+    "text": "Spelling and punctuation slips",
+    "why": "Proofreading comes last, because you may change or delete the sentences before then."
+   }
+  ]
+ },
+ {
+  "id": "m8-spot-fact-check",
+  "type": "spot",
+  "title": "Fact-check the learner's paragraph",
+  "prompt": "Made up for practice. The Tinderwood Public Library Services Report 2025/26 (each year runs from 1 July to 30 June) gives, for 2024/25: 118,400 books borrowed, 9,500 registered members, 30,600 residents. For 2025/26: 129,300 books, 10,640 members, 31,300 residents. The report gives no reasons for any change. Tap each sentence in the learner's paragraph that does not match the report.",
+  "segments": [
+   {
+    "text": "Books borrowed from Tinderwood's libraries rose from 118,400 in 2024/25 to 129,300 in 2025/26.",
+    "error": false,
+    "why": "Both figures and both years match the report."
+   },
+   {
+    "text": "That is a rise of almost a fifth.",
+    "error": true,
+    "why": "The rise is 10,900 books, which is 9.2% of 118,400. A fifth is 20%. Change the article."
+   },
+   {
+    "text": "Registered members rose by 1,140, to 10,640.",
+    "error": false,
+    "why": "10,640 minus 9,500 is 1,140, so this is correct."
+   },
+   {
+    "text": "The share of residents who are members went up 3%, from 31% to 34%.",
+    "error": true,
+    "why": "The shares are 9,500 divided by 30,600 (31%) and 10,640 divided by 31,300 (34%). The difference between two percentages is 3 percentage points, not 3%."
+   },
+   {
+    "text": "Each member borrowed more books on average, so readers are reading more.",
+    "error": true,
+    "why": "Loans per member fell, from 12.5 (118,400 divided by 9,500) to 12.2 (129,300 divided by 10,640). The report also counts loans, not readers."
+   },
+   {
+    "text": "The library extended its opening hours, which explains the rise.",
+    "error": true,
+    "why": "Nothing in the report says this. The report gives no reasons, so the sentence invents a cause."
+   },
+   {
+    "text": "The report does not say why loans rose, and it counts books borrowed, not people reading.",
+    "error": false,
+    "why": "This states a limit of the evidence honestly. Keep sentences like this."
+   }
+  ]
+ },
+ {
+  "id": "m8-sort-check-result",
+  "type": "sort",
+  "title": "When a check fails, what do you do?",
+  "prompt": "Each card is a result from a fact-check pass on made-up Tinderwood library drafts. Sort each result by what you should do next.",
+  "buckets": [
+   {
+    "id": "change",
+    "label": "Change the article",
+    "hint": "The article is wrong"
+   },
+   {
+    "id": "again",
+    "label": "Check again",
+    "hint": "You cannot tell yet"
+   },
+   {
+    "id": "leave",
+    "label": "Leave it",
+    "hint": "It matches the evidence"
+   }
+  ],
+  "cards": [
+   {
+    "text": "The article says 129,000 books were borrowed. Table 1 says 129,300.",
+    "bucket": "change",
+    "why": "The source is clear and the article is wrong. Change the article to 129,300."
+   },
+   {
+    "text": "The article says loans rose \"about 9%\". Your own sum gives 9.2%.",
+    "bucket": "leave",
+    "why": "\"About 9%\" is a fair rounding of 9.2% and it says it is approximate. Say 9.2% if you have room, but it is not an error."
+   },
+   {
+    "text": "Your sum for a membership share gives 34%. Your notes say you got 43% last week.",
+    "bucket": "again",
+    "why": "Two results disagree, so redo the sum from the source figures. Do not pick the one you like."
+   },
+   {
+    "text": "A sentence says loans rose \"because the library bought new books\". The report gives no reason.",
+    "bucket": "change",
+    "why": "The cause is not in any document. Remove it, or say that the report does not give a reason."
+   },
+   {
+    "text": "Your record says the report is dated July 2026. Your source list says August 2026.",
+    "bucket": "again",
+    "why": "Open the report's title page and read the date. Then correct whichever entry is wrong."
+   },
+   {
+    "text": "The article says loans rose \"in 2025\". The table says 2025/26, a year from 1 July to 30 June.",
+    "bucket": "change",
+    "why": "A financial year is not the same as a calendar year. Use the period the source uses."
+   },
+   {
+    "text": "A four-word quotation is in quotation marks, credited to Table 1, and matches the report.",
+    "bucket": "leave",
+    "why": "It is short, credited and accurate. Nothing needs to change."
+   },
+   {
+    "text": "You cannot find which row in your record supports a sentence about opening hours.",
+    "bucket": "again",
+    "why": "Look again in the documents you used first. If you still cannot find it, cut the sentence."
+   }
+  ]
+ },
+ {
+  "id": "m8-headline-package",
+  "type": "headline",
+  "title": "Build an honest headline",
+  "prompt": "Pick one option for each part. The headline appears as you choose. Choose the words that the evidence supports.",
+  "brief": "Made up for practice. The Tinderwood Public Library Services Report 2025/26 shows registered members rose from 9,500 in 2024/25 to 10,640 in 2025/26, a rise of 1,140 or 12.0%. The report does not say why.",
+  "maxWords": 12,
+  "slots": [
+   {
+    "label": "Subject and verb",
+    "options": [
+     {
+      "text": "Tinderwood library membership rose",
+      "good": true,
+      "why": "It states the finding in plain words that the report supports."
+     },
+     {
+      "text": "Reading boom in Tinderwood as membership soared",
+      "good": false,
+      "why": "\"Boom\" and \"soared\" are labels, and \"reading\" claims something the report does not count. It counts members."
+     },
+     {
+      "text": "New library card drive lifted membership",
+      "good": false,
+      "why": "It names a cause. The report gives no reason for the change."
+     }
+    ]
+   },
+   {
+    "label": "The measure and period",
+    "options": [
+     {
+      "text": "12.0% in 2025/26,",
+      "good": true,
+      "why": "1,140 divided by 9,500 is 12.0%, and 2025/26 is the period the report covers."
+     },
+     {
+      "text": "12% in five years,",
+      "good": false,
+      "why": "The report gives two years, not five, so the period is wrong."
+     },
+     {
+      "text": "12 percentage points,",
+      "good": false,
+      "why": "The change is in a count of members, so it is a rise of 12.0%. Percentage points are for the difference between two percentages."
+     }
+    ]
+   },
+   {
+    "label": "Source or limit",
+    "options": [
+     {
+      "text": "report shows",
+      "good": true,
+      "why": "It names the source and does not claim more than a report can show."
+     },
+     {
+      "text": "thanks to a new reading drive",
+      "good": false,
+      "why": "It invents a cause, and no document in the pack mentions one."
+     },
+     {
+      "text": "as the town finally wakes up to books",
+      "good": false,
+      "why": "It is a flourish that claims a change in attitudes that nothing here measures."
+     },
+     {
+      "text": "experts say",
+      "good": false,
+      "why": "No expert is named, and IYP learners never ask anyone. The only source here is a document."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m8-sort-safety",
+  "type": "sort",
+  "title": "The last safety check",
+  "prompt": "These sentences come from a made-up draft about Tinderwood's libraries. Sort each one for the last safety check.",
+  "buckets": [
+   {
+    "id": "out",
+    "label": "Take it out",
+    "hint": "Breaks a rule"
+   },
+   {
+    "id": "rewrite",
+    "label": "Rewrite it",
+    "hint": "Fixable with a better sentence"
+   },
+   {
+    "id": "fine",
+    "label": "Fine as it is"
+   }
+  ],
+  "cards": [
+   {
+    "text": "The head librarian, who lives at 9 Quarry Street, signed off the budget.",
+    "bucket": "out",
+    "why": "The address is private information and adds nothing. The job title already identifies her role."
+   },
+   {
+    "text": "A Grade 9 girl who uses the library told me the books are old.",
+    "bucket": "out",
+    "why": "It means contact with a child, a private person and your own interview. IYP learners never do this."
+   },
+   {
+    "text": "Library loans rose 9.2%, according to the Library Services Report 2025/26.",
+    "bucket": "fine",
+    "why": "It states a calculated figure, names the document and the year."
+   },
+   {
+    "text": "The council is a disgrace and should be ashamed of its library.",
+    "bucket": "rewrite",
+    "why": "It is an insult with no facts under it. Say what the documents show, and label any opinion as opinion."
+   },
+   {
+    "text": "The library manager is hiding the real figures.",
+    "bucket": "out",
+    "why": "It accuses a person of wrongdoing as fact, with no document behind it. That is a defamation risk."
+   },
+   {
+    "text": "Three long paragraphs copied from the report, with the report named.",
+    "bucket": "rewrite",
+    "why": "Naming the source does not make copying acceptable. Put the findings in your own words and keep any quotation short."
+   },
+   {
+    "text": "I went to the library last Saturday and counted forty people waiting at the door.",
+    "bucket": "out",
+    "why": "Going somewhere to collect information is against IYP's rule. Use published documents only."
+   },
+   {
+    "text": "The report counts loans at the counter and at self-service machines.",
+    "bucket": "fine",
+    "why": "It describes the method as the document states it."
+   },
+   {
+    "text": "Our school library has no librarian, which proves the town's libraries are failing.",
+    "bucket": "out",
+    "why": "It is about a problem at your own school, and it claims more than one case can prove."
+   },
+   {
+    "text": "In my view the rise is encouraging, but the report cannot show why loans rose.",
+    "bucket": "fine",
+    "why": "The opinion is labelled and rests on a stated fact, and the limit of the evidence is stated."
+   }
+  ]
+ },
+ {
+  "id": "m8-sort-who-does-what",
+  "type": "sort",
+  "title": "Who does what at IYP?",
+  "prompt": "Sort each job by who does it, following IYP's published steps.",
+  "buckets": [
+   {
+    "id": "you",
+    "label": "You"
+   },
+   {
+    "id": "adult",
+    "label": "A parent, guardian or teacher"
+   },
+   {
+    "id": "iyp",
+    "label": "IYP (an editor)"
+   }
+  ],
+  "cards": [
+   {
+    "text": "Write the first draft in your own words",
+    "bucket": "you",
+    "why": "IYP's rule is that learners write every word themselves."
+   },
+   {
+    "text": "Keep a research record while you work",
+    "bucket": "you",
+    "why": "The learner keeps the record as she researches."
+   },
+   {
+    "text": "Know about your project and give consent before anything of yours is published",
+    "bucket": "adult",
+    "why": "IYP's rule is that every participant has parental consent, and a parent or guardian knows about the work."
+   },
+   {
+    "text": "Help you choose a question that is suitable and safe",
+    "bucket": "adult",
+    "why": "A teacher may help a learner choose a question. The choice and the writing are still the learner's."
+   },
+   {
+    "text": "Review your draft, if they wish",
+    "bucket": "adult",
+    "why": "IYP's page says a teacher may review the draft."
+   },
+   {
+    "text": "Approve your question before you start researching",
+    "bucket": "iyp",
+    "why": "A learner waits for IYP to approve the question before she researches."
+   },
+   {
+    "text": "Read the article, check the facts and review the writing before it goes online",
+    "bucket": "iyp",
+    "why": "This is the editor review step."
+   },
+   {
+    "text": "Decide whether the article is published",
+    "bucket": "iyp",
+    "why": "Only an IYP editor can publish a story. A learner cannot publish alone."
+   },
+   {
+    "text": "Correct the article if a significant error is found after publication",
+    "bucket": "iyp",
+    "why": "IYP's Editorial Ethics Policy says it will correct a significant error promptly and clearly."
+   }
+  ]
+ },
+ {
+  "id": "m8-notes-edit-plan",
+  "type": "notes",
+  "title": "Plan your edit",
+  "prompt": "Use this worksheet to plan how you will edit your capstone article. Your notes stay on this device. Nothing is sent anywhere.",
+  "prompts": [
+   {
+    "id": "finding",
+    "label": "Your question and your main finding, one sentence each.",
+    "hint": "If the finding takes more than a sentence, you may not be sure of it yet."
+   },
+   {
+    "id": "whole",
+    "label": "Whole pass: does the opening answer the question? What is missing, off the point or out of order?",
+    "hint": "Read it once without a pencil."
+   },
+   {
+    "id": "paragraphs",
+    "label": "Paragraph pass: write the main point of each paragraph in five words. Which paragraphs make two points, or none?"
+   },
+   {
+    "id": "sentences",
+    "label": "Sentence pass: copy your three longest sentences. How would you split or shorten each?",
+    "hint": "Say them aloud."
+   },
+   {
+    "id": "padding",
+    "label": "Word pass: list five words or phrases you will cut. Write your word count before and after.",
+    "hint": "Keep every name, figure, unit, period and limit."
+   },
+   {
+    "id": "figures",
+    "label": "Fact-check pass: list the five figures you will recompute, and where each one is in your research record."
+   },
+   {
+    "id": "limits",
+    "label": "Write the sentence in which you say what your evidence cannot show."
+   },
+   {
+    "id": "names",
+    "label": "Safety pass: list every proper name in your draft. Which ones does the article need?",
+    "hint": "A job title is often enough."
+   },
+   {
+    "id": "headline",
+    "label": "Write two headlines. Underline any word that goes beyond the evidence.",
+    "hint": "Check the winner against your research record."
+   }
+  ]
+ }
+]

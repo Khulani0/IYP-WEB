@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450" font-family="system-ui, sans-serif">
+<rect x="20" y="10" width="290" height="56" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<circle cx="46" cy="38" r="14" fill="#22c7e0"/><text x="46" y="44" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">1</text>
+<text x="68" y="44" font-size="18" font-weight="700" fill="#0e2240">Choose a question</text>
+<rect x="320" y="10" width="140" height="56" rx="12" fill="#1b3a6b"/>
+<text x="390" y="35" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">You, then IYP<tspan x="390" dy="18">approves it</tspan></text>
+<polygon points="157,68 173,68 165,78" fill="#0e2240"/>
+<rect x="20" y="82" width="290" height="56" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<circle cx="46" cy="110" r="14" fill="#22c7e0"/><text x="46" y="116" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">2</text>
+<text x="68" y="116" font-size="18" font-weight="700" fill="#0e2240">Research the documents</text>
+<rect x="320" y="82" width="140" height="56" rx="12" fill="#1b3a6b"/>
+<text x="390" y="116" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">You</text>
+<polygon points="157,140 173,140 165,150" fill="#0e2240"/>
+<rect x="20" y="154" width="290" height="56" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<circle cx="46" cy="182" r="14" fill="#22c7e0"/><text x="46" y="188" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">3</text>
+<text x="68" y="188" font-size="18" font-weight="700" fill="#0e2240">Write in your own words</text>
+<rect x="320" y="154" width="140" height="56" rx="12" fill="#1b3a6b"/>
+<text x="390" y="179" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">You (a teacher<tspan x="390" dy="18">may review)</tspan></text>
+<polygon points="157,212 173,212 165,222" fill="#0e2240"/>
+<rect x="20" y="226" width="290" height="56" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<circle cx="46" cy="254" r="14" fill="#22c7e0"/><text x="46" y="260" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">4</text>
+<text x="68" y="260" font-size="18" font-weight="700" fill="#0e2240">Editor review and checks</text>
+<rect x="320" y="226" width="140" height="56" rx="12" fill="#0e2240"/>
+<text x="390" y="260" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">IYP editor</text>
+<polygon points="157,284 173,284 165,294" fill="#0e2240"/>
+<rect x="20" y="298" width="290" height="56" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<circle cx="46" cy="326" r="14" fill="#22c7e0"/><text x="46" y="332" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">5</text>
+<text x="68" y="332" font-size="18" font-weight="700" fill="#0e2240">Publication</text>
+<rect x="320" y="298" width="140" height="56" rx="12" fill="#0e2240"/>
+<text x="390" y="332" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">IYP editor only</text>
+<rect x="20" y="378" width="440" height="62" rx="12" fill="#0e2240"/>
+<text x="240" y="404" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A parent or guardian knows and agrees<tspan x="240" dy="24">Nothing goes online without an IYP editor</tspan></text>
+<circle cx="36" cy="409" r="7" fill="#ff5a4d"/>
+</svg>

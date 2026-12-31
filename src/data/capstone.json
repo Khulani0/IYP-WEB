@@ -1,0 +1,130 @@
+{
+ "judging": [
+  {
+   "id": "question-and-answer",
+   "title": "The question and the answer",
+   "ask": "Does my article ask one clear question and answer it?",
+   "levels": [
+    "The question is vague or has more than one part, or the article drifts away from it. The main finding is hard to find.",
+    "The question is clear, with a place, a measure and a period. The article answers it, though the answer may come late or be hard to spot.",
+    "The question is narrow and clear. The opening gives the main finding in a sentence, and every paragraph helps to support it."
+   ]
+  },
+  {
+   "id": "evidence-and-sources",
+   "title": "Evidence and sources",
+   "ask": "Can a reader see where every fact came from?",
+   "levels": [
+    "Some facts have no source, or I rely on posts or copies of one claim. My source list is missing entries or links.",
+    "Most facts name their document. My source list has the organisation, title, date and link for each one, though a few details are thin.",
+    "Every fact can be traced to a published document I name. My source list is complete, and I use primary documents where I can."
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "ask": "Is every figure right, and does the reader know what it counts?",
+   "levels": [
+    "I have figures with no unit or period, or I have not recalculated my sums. A change may be described in the wrong unit.",
+    "My figures match the sources and I have checked my sums, but some comparisons are loose or a period is not clear.",
+    "I recalculated every sum. Each figure has its unit and period, comparisons are like for like, and I show what the numbers cannot tell the reader."
+   ]
+  },
+  {
+   "id": "fairness-and-safety",
+   "title": "Fairness and safety",
+   "ask": "Is it fair, and does it follow every safety rule?",
+   "levels": [
+    "It contains an opinion stated as fact, a private detail, a named private person, or something I got from contact with a person.",
+    "It follows the rules, and opinion is mostly labelled. A sentence or two may still go further than the evidence.",
+    "Fact and opinion are clearly separated, nothing goes beyond what documents show, and there is no private information. I say what the evidence cannot show."
+   ]
+  },
+  {
+   "id": "writing-and-structure",
+   "title": "Writing and structure",
+   "ask": "Is it clear, in my own words, and easy to follow?",
+   "levels": [
+    "Paragraphs make several points, sentences are long, or there is padding. Some parts sound copied.",
+    "The order makes sense and most sentences are clear. A few places could be cut or tightened.",
+    "Each paragraph makes one point in a clear order. Sentences are short enough to say aloud, padding is gone, and every word is my own."
+   ]
+  },
+  {
+   "id": "headline-and-package",
+   "title": "Headline and package",
+   "ask": "Does the headline say no more than the article shows?",
+   "levels": [
+    "The headline claims more than the article proves, names a cause that no document gives, or is missing. There is no standfirst or source list.",
+    "The headline is accurate but plain or vague. The standfirst repeats it, or the source list has gaps.",
+    "The headline reflects the article fairly, using words I could defend with a page number. The standfirst adds a fact or limit, and the source list is complete."
+   ]
+  }
+ ],
+ "checklist": [
+  {
+   "id": "own-words",
+   "text": "I wrote every word of this article myself."
+  },
+  {
+   "id": "no-ai",
+   "text": "I did not use any AI tool to research, write, summarise, translate or check it."
+  },
+  {
+   "id": "sources-named",
+   "text": "Every fact in it comes from a published document that I have named on my source list, with the organisation, title, date and link."
+  },
+  {
+   "id": "numbers-checked",
+   "text": "I checked every number against its source and worked out every calculation again."
+  },
+  {
+   "id": "units-periods",
+   "text": "Every figure has its unit and the period it covers."
+  },
+  {
+   "id": "limits-stated",
+   "text": "I say what my evidence cannot show."
+  },
+  {
+   "id": "no-contact",
+   "text": "I did not contact, interview, message or visit anyone, and I did not photograph anyone or anywhere."
+  },
+  {
+   "id": "no-private-info",
+   "text": "It has no private information about anyone, such as addresses, phone numbers, ID numbers or family details."
+  },
+  {
+   "id": "not-my-school",
+   "text": "It is not about problems at my own school."
+  },
+  {
+   "id": "no-private-person",
+   "text": "It does not name or accuse any private person."
+  },
+  {
+   "id": "fair-neutral",
+   "text": "It is fair and neutral, and it does not campaign for or against any party or person."
+  },
+  {
+   "id": "opinion-labelled",
+   "text": "Anything that is my opinion is clearly labelled as opinion, and rests on facts I have stated."
+  },
+  {
+   "id": "quotes-short",
+   "text": "Any quotation is short, is in quotation marks and has its source named."
+  },
+  {
+   "id": "headline-matches",
+   "text": "My headline says no more than my article and my evidence show."
+  },
+  {
+   "id": "parent-knows",
+   "text": "A parent or guardian knows I am doing this project."
+  },
+  {
+   "id": "editor-decides",
+   "text": "I understand that nothing is published unless an IYP editor decides to publish it, and that nothing is sent anywhere from this course."
+  }
+ ]
+}
