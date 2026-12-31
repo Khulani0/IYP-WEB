@@ -1,0 +1,763 @@
+[
+  {
+    "id": "m2-q01",
+    "lesson": "news-values",
+    "type": "mc",
+    "q": "A report is published today about a council vote that will take place tomorrow. Which news value does it show most clearly?",
+    "options": [
+      {
+        "text": "Timeliness",
+        "correct": true,
+        "why": "The story is tied to now: something has just been published and something is about to happen. That is the core of timeliness."
+      },
+      {
+        "text": "Novelty",
+        "correct": false,
+        "why": "Novelty is about the rare or the surprising. A routine council vote is neither."
+      },
+      {
+        "text": "Conflict",
+        "correct": false,
+        "why": "Nothing in the description suggests a disagreement. A vote can be uncontested."
+      },
+      {
+        "text": "Prominence",
+        "correct": false,
+        "why": "No famous person or institution is mentioned. Prominence would need one."
+      }
+    ]
+  },
+  {
+    "id": "m2-q02",
+    "lesson": "news-values",
+    "type": "tfr",
+    "q": "Every textbook gives exactly the same list of news values.",
+    "answer": false,
+    "whyTrue": "That is not right. Researchers have proposed different lists over the years, and they keep changing them.",
+    "whyFalse": "Correct. Lists differ, and the researchers who built them say that no list can explain everything.",
+    "reasons": [
+      {
+        "text": "Different authors have proposed different lists, so the values are a model and not a law.",
+        "correct": true,
+        "why": "Researchers who studied news selection have offered longer and shorter lists, and some of them say their own lists can be contested."
+      },
+      {
+        "text": "There is only one list, but newspapers ignore it.",
+        "correct": false,
+        "why": "There is no single official list. The lists come from researchers and teachers, and they differ."
+      },
+      {
+        "text": "News values were fixed by law in 1965.",
+        "correct": false,
+        "why": "No law sets news values. An important 1965 study proposed a list, but it was research, not legislation."
+      }
+    ]
+  },
+  {
+    "id": "m2-q03",
+    "lesson": "news-values",
+    "type": "order",
+    "q": "Put these made-up water events in order of impact, from the most households affected to the fewest.",
+    "items": [
+      "A water cut across the whole of Tinderwood, all 44,000 households",
+      "A water cut in one ward of 2,000 households",
+      "A burst pipe that cuts water to one street of 40 homes",
+      "A leak at a single house"
+    ],
+    "why": "Impact asks how many people are affected. The order runs from the whole town, to one ward, to one street, to one house."
+  },
+  {
+    "id": "m2-q04",
+    "lesson": "news-values",
+    "type": "match",
+    "q": "Match each news value to the question it asks.",
+    "pairs": [
+      {
+        "left": "Timeliness",
+        "right": "Is it new, or about to happen?"
+      },
+      {
+        "left": "Proximity",
+        "right": "Is it close to the audience?"
+      },
+      {
+        "left": "Prominence",
+        "right": "Does it involve well-known people or important institutions?"
+      },
+      {
+        "left": "Conflict",
+        "right": "Is there a struggle between people or groups?"
+      },
+      {
+        "left": "Novelty",
+        "right": "Is it rare or surprising?"
+      }
+    ],
+    "why": "Each value is a different reason to choose a story. Learning the question that goes with each one makes them easier to use."
+  },
+  {
+    "id": "m2-q05",
+    "lesson": "news-values",
+    "type": "mc",
+    "q": "Which statement best describes how editors use news values?",
+    "options": [
+      {
+        "text": "They add up scores on a fixed formula and publish the highest.",
+        "correct": false,
+        "why": "There is no fixed formula. The values are reasons to think about a story, not a scoring sheet."
+      },
+      {
+        "text": "They weigh the values together, along with practical limits such as space, time and what else happened that day.",
+        "correct": true,
+        "why": "This matches what researchers describe. A story with one strong value can be chosen, and several together make a stronger case."
+      },
+      {
+        "text": "They choose only stories with a famous person in them.",
+        "correct": false,
+        "why": "Prominence is one value among several. Many chosen stories have no famous person in them."
+      },
+      {
+        "text": "They ignore the audience and choose what they find interesting.",
+        "correct": false,
+        "why": "The audience is one of the things editors weigh. Proximity and impact are both about the audience."
+      }
+    ]
+  },
+  {
+    "id": "m2-q06",
+    "lesson": "news-values",
+    "type": "mc",
+    "q": "Which is the best reason for an editor to run a story that has no drama at all?",
+    "options": [
+      {
+        "text": "It has a high impact on a large number of people.",
+        "correct": true,
+        "why": "Importance and drama are different. A quiet story can change many lives, and that is a strong reason to report it."
+      },
+      {
+        "text": "It is shorter than other stories.",
+        "correct": false,
+        "why": "Length is not a news value. A short story is no more or less important."
+      },
+      {
+        "text": "Quiet stories are always cheaper to produce.",
+        "correct": false,
+        "why": "Cost may matter to a newsroom, but it is not a reason that a story deserves readers' time."
+      },
+      {
+        "text": "Readers like to be bored sometimes.",
+        "correct": false,
+        "why": "Nobody chooses a story because it is boring. The reason is what it means for readers."
+      }
+    ]
+  },
+  {
+    "id": "m2-q07",
+    "lesson": "audience-and-public-interest",
+    "type": "mc",
+    "q": "According to the South African Press Code, what guides the media's work at all times?",
+    "options": [
+      {
+        "text": "The number of readers a story attracts",
+        "correct": false,
+        "why": "Readership matters to a newsroom, but the code does not say it guides the media's work."
+      },
+      {
+        "text": "The wishes of the most powerful people in a story",
+        "correct": false,
+        "why": "The code says the media serve society. It does not ask them to follow the powerful."
+      },
+      {
+        "text": "The public interest",
+        "correct": true,
+        "why": "The code's preamble says the media's work is guided at all times by the public interest, which it describes as information of legitimate interest or importance to citizens."
+      },
+      {
+        "text": "The speed at which a story can be published",
+        "correct": false,
+        "why": "Speed can help, but the code does not name it as the guide."
+      }
+    ]
+  },
+  {
+    "id": "m2-q08",
+    "lesson": "audience-and-public-interest",
+    "type": "tfr",
+    "q": "Prominence alone is enough to make any detail about a well-known person worth publishing.",
+    "answer": false,
+    "whyTrue": "That is not right. A famous name draws attention, but it does not make private details important to citizens.",
+    "whyFalse": "Correct. Prominence is a news value, not a test of the public interest.",
+    "reasons": [
+      {
+        "text": "Being well known does not give the public a stake in a person's private details.",
+        "correct": true,
+        "why": "The public interest is about information that matters to citizens, such as how public roles are carried out. Private details usually do not."
+      },
+      {
+        "text": "Famous people have no right to privacy.",
+        "correct": false,
+        "why": "They do. The Press Code asks the media to take care with the private lives of individuals."
+      },
+      {
+        "text": "Only politicians count as well-known people.",
+        "correct": false,
+        "why": "Many kinds of people are well known. The point is that fame does not decide the public interest."
+      }
+    ]
+  },
+  {
+    "id": "m2-q09",
+    "lesson": "audience-and-public-interest",
+    "type": "mc",
+    "q": "Which question is the most useful for working out who a story is for?",
+    "options": [
+      {
+        "text": "How many words should it be?",
+        "correct": false,
+        "why": "Word count affects planning, but it says nothing about the audience."
+      },
+      {
+        "text": "What do these readers need to know to decide or act?",
+        "correct": true,
+        "why": "This question links the story to something readers will do or think, which is the best way to define an audience."
+      },
+      {
+        "text": "Which headline will get the most clicks?",
+        "correct": false,
+        "why": "Clicks measure curiosity, not need. They are not a test of the audience."
+      },
+      {
+        "text": "What is my favourite part of the subject?",
+        "correct": false,
+        "why": "Your interest matters for staying motivated, but it does not describe readers."
+      }
+    ]
+  },
+  {
+    "id": "m2-q10",
+    "lesson": "audience-and-public-interest",
+    "type": "match",
+    "q": "Match each term to what it means.",
+    "pairs": [
+      {
+        "left": "Audience",
+        "right": "The people a story is written for"
+      },
+      {
+        "left": "Public interest",
+        "right": "Information of real importance to citizens"
+      },
+      {
+        "left": "What interests the public",
+        "right": "Whatever people happen to be curious about"
+      },
+      {
+        "left": "Right of reply",
+        "right": "A chance for someone criticised in a story to respond"
+      }
+    ],
+    "why": "The first two terms are easy to mix up. The public interest is about what people need, and what interests the public is about curiosity. Right of reply is part of fairness."
+  },
+  {
+    "id": "m2-q11",
+    "lesson": "audience-and-public-interest",
+    "type": "mc",
+    "q": "Which of these may a learner publish about a person mentioned in a published budget?",
+    "options": [
+      {
+        "text": "Their home address",
+        "correct": false,
+        "why": "IYP's Editorial Ethics Policy says that learners may not publish private personal information such as addresses."
+      },
+      {
+        "text": "Their ID number",
+        "correct": false,
+        "why": "ID numbers are private personal information, and the policy rules them out."
+      },
+      {
+        "text": "Their phone number",
+        "correct": false,
+        "why": "Contact details are private information and may not be published."
+      },
+      {
+        "text": "The public role the budget gives them, in the document's own words",
+        "correct": true,
+        "why": "A public role shown in a published document is what a story is built on. It is not private information."
+      }
+    ]
+  },
+  {
+    "id": "m2-q12",
+    "lesson": "audience-and-public-interest",
+    "type": "mc",
+    "q": "A story makes a critical claim about an identifiable organisation. In IYP's process, who gives the organisation a chance to respond?",
+    "options": [
+      {
+        "text": "The learner, by phoning the organisation",
+        "correct": false,
+        "why": "Learners never interview or contact anyone, so this is ruled out."
+      },
+      {
+        "text": "IYP, before publication",
+        "correct": true,
+        "why": "IYP's Editorial Ethics Policy says that IYP will give the person or organisation a reasonable opportunity to respond before publication, unless there is a compelling safety or legal reason not to."
+      },
+      {
+        "text": "The learner's teacher, by email",
+        "correct": false,
+        "why": "The policy puts this duty on IYP. A teacher may help a learner choose a question, but does not take this role."
+      },
+      {
+        "text": "Nobody, because published documents are public anyway",
+        "correct": false,
+        "why": "The policy asks for a reasonable chance to respond when a story is critical. That is part of fairness."
+      }
+    ]
+  },
+  {
+    "id": "m2-q13",
+    "lesson": "topic-story-question",
+    "type": "mc",
+    "q": "Which of these is a topic?",
+    "options": [
+      {
+        "text": "How much did Tinderwood spend on bus services in 2025/26?",
+        "correct": false,
+        "why": "This asks for a number from a document. It is a question."
+      },
+      {
+        "text": "Tinderwood's buses are late more often than they used to be.",
+        "correct": false,
+        "why": "This says something specific is true. It is a claim."
+      },
+      {
+        "text": "Public transport",
+        "correct": true,
+        "why": "A subject area with no place, period or claim is a topic."
+      },
+      {
+        "text": "Which document sets Tinderwood's bus fares?",
+        "correct": false,
+        "why": "This asks for something a document can answer, so it is a question."
+      }
+    ]
+  },
+  {
+    "id": "m2-q14",
+    "lesson": "topic-story-question",
+    "type": "order",
+    "q": "Put these in order, from the widest to the narrowest.",
+    "items": [
+      "Water",
+      "Water in Tinderwood",
+      "Water lost in Tinderwood's pipes",
+      "How much treated water did Tinderwood lose before it reached a tap in each year from 2021/22 to 2025/26?"
+    ],
+    "why": "Each step adds a limit: first a place, then a part of the subject, then a measure and a period phrased as a question."
+  },
+  {
+    "id": "m2-q15",
+    "lesson": "topic-story-question",
+    "type": "match",
+    "q": "Match each example to what it is.",
+    "pairs": [
+      {
+        "left": "Libraries",
+        "right": "A topic"
+      },
+      {
+        "left": "Tinderwood closed a library last year.",
+        "right": "A claim"
+      },
+      {
+        "left": "How many libraries did Tinderwood list in 2020 and in 2025?",
+        "right": "A question"
+      }
+    ],
+    "why": "A topic names a subject. A claim says something is true. A question asks for something evidence can show."
+  },
+  {
+    "id": "m2-q16",
+    "lesson": "topic-story-question",
+    "type": "tfr",
+    "q": "If the documents do not answer your question, your research has failed.",
+    "answer": false,
+    "whyTrue": "That is not right. A gap in the published record is itself something worth knowing.",
+    "whyFalse": "Correct. 'The documents do not say' is a finding, as long as you checked the right documents.",
+    "reasons": [
+      {
+        "text": "A missing answer tells readers what is not published, and that can be a finding.",
+        "correct": true,
+        "why": "A question lets the documents decide. Sometimes they show what was expected, sometimes a surprise, and sometimes nothing."
+      },
+      {
+        "text": "You should then ask someone directly.",
+        "correct": false,
+        "why": "Learners do not contact anyone. Without an answer in the documents, you report that, or you change the question."
+      },
+      {
+        "text": "You should invent the most likely answer.",
+        "correct": false,
+        "why": "Never invent anything. Inventing an answer is the opposite of research."
+      }
+    ]
+  },
+  {
+    "id": "m2-q17",
+    "lesson": "topic-story-question",
+    "type": "mc",
+    "q": "Which question already has its answer built in?",
+    "options": [
+      {
+        "text": "Why is Tinderwood failing to fix its pipes?",
+        "correct": true,
+        "why": "It assumes that the town is failing, and that is the thing to be found out."
+      },
+      {
+        "text": "What did Tinderwood plan for pipe repairs, and what do its reports show it did?",
+        "correct": false,
+        "why": "It asks for a plan and for what was done, and it does not decide the result in advance."
+      },
+      {
+        "text": "How did Tinderwood's repair budget change from 2021/22 to 2025/26?",
+        "correct": false,
+        "why": "It asks for a change over time and leaves the direction open."
+      },
+      {
+        "text": "What does the Pipe Repair Policy say about repair times?",
+        "correct": false,
+        "why": "It asks what a document says, so it is open."
+      }
+    ]
+  },
+  {
+    "id": "m2-q18",
+    "lesson": "topic-story-question",
+    "type": "mc",
+    "q": "A press release says, 'Tinderwood has halved its water leaks.' What should you do first?",
+    "options": [
+      {
+        "text": "Quote it, because a mayor's office is a reliable source.",
+        "correct": false,
+        "why": "A press release states what an office wants known. You still need to check it against the original report."
+      },
+      {
+        "text": "Turn it into a question and look for the original figures.",
+        "correct": true,
+        "why": "A claim becomes a question such as 'What share of water did Tinderwood lose in each year?', which the original reports can answer."
+      },
+      {
+        "text": "Ignore it, because press releases are always wrong.",
+        "correct": false,
+        "why": "Press releases are not always wrong. They are claims to check."
+      },
+      {
+        "text": "Ask the mayor's office for proof.",
+        "correct": false,
+        "why": "Learners do not contact anyone. Published documents are the route."
+      }
+    ]
+  },
+  {
+    "id": "m2-q19",
+    "lesson": "angles-and-answerable-questions",
+    "type": "mc",
+    "q": "Which of these is an angle rather than a topic?",
+    "options": [
+      {
+        "text": "School meals",
+        "correct": false,
+        "why": "A subject area. It does not say what to focus on."
+      },
+      {
+        "text": "How a school meal budget changed over five years",
+        "correct": true,
+        "why": "This picks one part of the subject to focus on, and leads to specific documents."
+      },
+      {
+        "text": "Education",
+        "correct": false,
+        "why": "A very wide topic."
+      },
+      {
+        "text": "Food",
+        "correct": false,
+        "why": "A very wide topic."
+      }
+    ]
+  },
+  {
+    "id": "m2-q20",
+    "lesson": "angles-and-answerable-questions",
+    "type": "order",
+    "q": "Put these steps in order, to turn an angle into a question.",
+    "items": [
+      "Choose one angle on the subject",
+      "Decide what you will measure",
+      "Add a place and a period",
+      "Name the type of document that could answer it",
+      "Run the four checks"
+    ],
+    "why": "You start with a direction, then add the measure, the limits and the source, and test the question last."
+  },
+  {
+    "id": "m2-q21",
+    "lesson": "angles-and-answerable-questions",
+    "type": "match",
+    "q": "Match each weak question to the part it is missing.",
+    "pairs": [
+      {
+        "left": "Is Tinderwood's water good?",
+        "right": "A measure"
+      },
+      {
+        "left": "How much did Tinderwood spend on pipes?",
+        "right": "A period"
+      },
+      {
+        "left": "How many households had piped water across the whole world in 2020?",
+        "right": "A narrow place"
+      },
+      {
+        "left": "Do residents like the council's water plan?",
+        "right": "A source type documents can supply"
+      }
+    ],
+    "why": "Each question fails in a different way. Spotting the missing part tells you how to repair it."
+  },
+  {
+    "id": "m2-q22",
+    "lesson": "angles-and-answerable-questions",
+    "type": "tfr",
+    "q": "A question that can only be answered with 'yes' or 'no' is always the strongest kind.",
+    "answer": false,
+    "whyTrue": "That is not right. Yes-or-no questions are often thin, because they hide the size and shape of a change.",
+    "whyFalse": "Correct. Questions about how much, how many or how something changed usually give richer answers.",
+    "reasons": [
+      {
+        "text": "A yes-or-no answer often hides how much something changed.",
+        "correct": true,
+        "why": "'Did spending rise?' can be answered in one word. 'How did spending change each year?' shows the pattern."
+      },
+      {
+        "text": "Yes-or-no questions are not allowed.",
+        "correct": false,
+        "why": "There is no such rule. They are just often too thin."
+      },
+      {
+        "text": "Documents never contain yes-or-no answers.",
+        "correct": false,
+        "why": "They sometimes do. The problem is how little the answer tells a reader."
+      }
+    ]
+  },
+  {
+    "id": "m2-q23",
+    "lesson": "angles-and-answerable-questions",
+    "type": "mc",
+    "q": "A learner wants to ask a water engineer why pipes burst in her town. What is wrong with this plan?",
+    "options": [
+      {
+        "text": "It would mean contacting someone, and learners research only from published documents.",
+        "correct": true,
+        "why": "IYP's Student Agreement says the learner will not interview or contact anyone, and will research only from published documents."
+      },
+      {
+        "text": "Engineers are always too busy to answer.",
+        "correct": false,
+        "why": "Whether someone is busy is not the issue. Learners do not contact anyone."
+      },
+      {
+        "text": "Pipes never burst.",
+        "correct": false,
+        "why": "Pipes do burst. The plan fails because of how the information would be gathered."
+      },
+      {
+        "text": "Nothing, as long as she asks politely.",
+        "correct": false,
+        "why": "Politeness does not change the rule. Learners do not contact people."
+      }
+    ]
+  },
+  {
+    "id": "m2-q24",
+    "lesson": "angles-and-answerable-questions",
+    "type": "mc",
+    "q": "Which question is too narrow to make a good article?",
+    "options": [
+      {
+        "text": "How much was Tinderwood's pipe repair budget in 2025/26?",
+        "correct": true,
+        "why": "It asks for one number with nothing to compare. Adding other years would make it a question about change."
+      },
+      {
+        "text": "How did Tinderwood's pipe repair budget change from 2021/22 to 2025/26?",
+        "correct": false,
+        "why": "It covers five years and shows a change."
+      },
+      {
+        "text": "What does the Council Water Plan say Tinderwood will do by 2027/28?",
+        "correct": false,
+        "why": "It asks about a plan and a date, and there is enough in the plan to write about."
+      },
+      {
+        "text": "How did water losses in Tinderwood compare with the plan's target over five years?",
+        "correct": false,
+        "why": "It compares two things over a period."
+      }
+    ]
+  },
+  {
+    "id": "m2-q25",
+    "lesson": "angles-and-answerable-questions",
+    "type": "mc",
+    "q": "Which of these is a kind of published document IYP's 'How we publish' page names for research?",
+    "options": [
+      {
+        "text": "A survey you run among your friends",
+        "correct": false,
+        "why": "Running your own survey means asking people, which learners do not do."
+      },
+      {
+        "text": "A rumour that is going round",
+        "correct": false,
+        "why": "A rumour is not a published document."
+      },
+      {
+        "text": "A budget",
+        "correct": true,
+        "why": "IYP's page lists official reports, statistics, budgets, laws, policies and research papers."
+      },
+      {
+        "text": "A voice note from a neighbour",
+        "correct": false,
+        "why": "A voice note from a person is not a published document."
+      }
+    ]
+  },
+  {
+    "id": "m2-q26",
+    "lesson": "iyp-topics-and-categories",
+    "type": "mc",
+    "q": "How many competition categories do the four competition sections on IYP's site list between them?",
+    "options": [
+      {
+        "text": "Twelve",
+        "correct": false,
+        "why": "The four sections list more than twelve between them."
+      },
+      {
+        "text": "Sixteen",
+        "correct": false,
+        "why": "Sixteen is close but too low. Counting the categories in all four sections gives a higher number."
+      },
+      {
+        "text": "Twenty",
+        "correct": true,
+        "why": "Environment lists four, Education & Careers five, Tech & Media three and Society eight, which makes twenty."
+      },
+      {
+        "text": "Twenty-five",
+        "correct": false,
+        "why": "Twenty-five is more than the sections list."
+      }
+    ]
+  },
+  {
+    "id": "m2-q27",
+    "lesson": "iyp-topics-and-categories",
+    "type": "match",
+    "q": "Match each category to the IYP section that holds it.",
+    "pairs": [
+      {
+        "left": "Water",
+        "right": "Environment"
+      },
+      {
+        "left": "Libraries and reading",
+        "right": "Education & Careers"
+      },
+      {
+        "left": "The digital divide",
+        "right": "Tech & Media"
+      },
+      {
+        "left": "Food prices",
+        "right": "Society"
+      },
+      {
+        "left": "IYP's own news",
+        "right": "Inside IYP"
+      }
+    ],
+    "why": "IYP's site lists the categories under four sections that follow the competition. Inside IYP is separate and holds IYP's own news."
+  },
+  {
+    "id": "m2-q28",
+    "lesson": "iyp-topics-and-categories",
+    "type": "order",
+    "q": "Put these steps in the order IYP describes, from first to last.",
+    "items": [
+      "Choose one question that published documents can answer",
+      "Make sure a parent or guardian knows",
+      "Send the question to IYP as a topic proposal",
+      "Wait for IYP to approve it",
+      "Begin researching from published documents"
+    ],
+    "why": "IYP's 'How we publish' page puts the pitch first and says the learner waits for approval before starting to research."
+  },
+  {
+    "id": "m2-q29",
+    "lesson": "iyp-topics-and-categories",
+    "type": "tfr",
+    "q": "Inside IYP is one of the topics of the IYP writing competition.",
+    "answer": false,
+    "whyTrue": "That is not right. Inside IYP holds IYP's own news and does not come from the competition.",
+    "whyFalse": "Correct. Four sections follow the competition's topics, and Inside IYP is for IYP's own news.",
+    "reasons": [
+      {
+        "text": "Inside IYP holds IYP's own news, plans and how it works, and not competition categories.",
+        "correct": true,
+        "why": "On IYP's site, Inside IYP is marked as not coming from the competition."
+      },
+      {
+        "text": "Inside IYP holds the largest number of categories.",
+        "correct": false,
+        "why": "It holds none. Society holds the most, with eight."
+      },
+      {
+        "text": "The competition has only one topic.",
+        "correct": false,
+        "why": "IYP's site lists four sections of competition topics and twenty categories."
+      }
+    ]
+  },
+  {
+    "id": "m2-q30",
+    "lesson": "iyp-topics-and-categories",
+    "type": "mc",
+    "q": "A friend says, 'If IYP approves my question, my story will definitely be published.' Which reply is correct?",
+    "options": [
+      {
+        "text": "Yes, approval means publication.",
+        "correct": false,
+        "why": "Approval only lets you begin research. It is not a promise of publication."
+      },
+      {
+        "text": "No. Approval lets you begin research, and an IYP editor still checks every story and decides whether to publish.",
+        "correct": true,
+        "why": "IYP's 'How we publish' page says the editor reads, checks and decides, and that only an editor can publish."
+      },
+      {
+        "text": "No. Learners can publish their own story once the question is approved.",
+        "correct": false,
+        "why": "IYP says a learner cannot publish a story herself."
+      },
+      {
+        "text": "Yes, as long as the story is long enough.",
+        "correct": false,
+        "why": "Length has nothing to do with it. Every story goes through editor review."
+      }
+    ]
+  }
+]

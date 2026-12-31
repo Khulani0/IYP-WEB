@@ -1,0 +1,209 @@
+[
+  {
+    "id": "m1-spot-report",
+    "type": "spot",
+    "title": "Spot what is not a checked fact",
+    "prompt": "This made-up news item has three sentences that a careful journalist would not state as checked fact. Tap each one.",
+    "segments": [
+      {
+        "text": "The Tinderwood Local Municipality said on Monday that it will close the Ridge Road pump station for repairs on 14 February.",
+        "error": false,
+        "why": "This is a fact attributed to a named body, and it can be checked against the municipality's notice."
+      },
+      {
+        "text": "The closure will start at 08:00 and is planned to last two days, the municipality said in its notice.",
+        "error": false,
+        "why": "The source is named (the notice), so a reader can check it."
+      },
+      {
+        "text": "Many people think the pump station is falling apart because the council does not care.",
+        "error": true,
+        "why": "This is a supposition and a judgment. It names no evidence and no one who holds the view, so it cannot be checked."
+      },
+      {
+        "text": "A neighbour of the pump station says it will run dry for a month.",
+        "error": true,
+        "why": "This is a rumour from one unnamed person. It contradicts the notice, and nothing shows how the neighbour knows. It should not be presented as fact."
+      },
+      {
+        "text": "The municipality's 2025/26 water report records nine days with a water cut last year, down from 12 the year before.",
+        "error": false,
+        "why": "This is a figure from a named published report. A reader can open the report and check it."
+      },
+      {
+        "text": "Water cuts will certainly be worse this year.",
+        "error": true,
+        "why": "This is a prediction stated as fact. Nothing in the item gives evidence for it."
+      }
+    ]
+  },
+  {
+    "id": "m1-sort-kinds",
+    "type": "sort",
+    "title": "Sort the messages by kind",
+    "prompt": "Each card is a made-up message from Tinderwood. Put it in the bucket that fits best. Use the three questions: who pays, who is speaking, what does it ask of you?",
+    "buckets": [
+      {
+        "id": "news",
+        "label": "News report",
+        "hint": "Checkable facts, sources named, no side taken"
+      },
+      {
+        "id": "opinion",
+        "label": "Opinion",
+        "hint": "The writer's or the publication's view"
+      },
+      {
+        "id": "advert",
+        "label": "Advertising",
+        "hint": "A seller pays and asks you to buy"
+      },
+      {
+        "id": "pr",
+        "label": "Public relations",
+        "hint": "An organisation presents itself well"
+      },
+      {
+        "id": "false",
+        "label": "False or one-sided",
+        "hint": "Misinformation, disinformation or propaganda"
+      }
+    ],
+    "cards": [
+      {
+        "text": "The municipality's 2025/26 water report records nine days with a water cut, down from 12 the year before.",
+        "bucket": "news",
+        "why": "It reports a figure from a named published document that a reader can check, and it takes no side."
+      },
+      {
+        "text": "A burst main on Ridge Road left some streets without water on Tuesday, the water department said in a notice.",
+        "bucket": "news",
+        "why": "It states what happened, names the source and can be checked against the notice."
+      },
+      {
+        "text": "The library should open on Sundays. Anyone who disagrees has never tried to study in a crowded home.",
+        "bucket": "opinion",
+        "why": "'Should' marks a view, and the second sentence is the writer's argument, not a checkable fact."
+      },
+      {
+        "text": "Our editorial: the council's repair budget is far too small, and it is time it said so.",
+        "bucket": "opinion",
+        "why": "An editorial is the publication's own view. 'Far too small' is a judgment."
+      },
+      {
+        "text": "Review: the new bus shelter looks smart, but the seats are cold and much too small.",
+        "bucket": "opinion",
+        "why": "A review gives the writer's informed opinion about something. The words 'smart' and 'too small' are judgments."
+      },
+      {
+        "text": "Tinderwood Tyres: buy two, get the third half price. This weekend only!",
+        "bucket": "advert",
+        "why": "A seller pays for the message and asks you to buy something."
+      },
+      {
+        "text": "Never worry about water again. Fit a Tinderwood Tank today and call now!",
+        "bucket": "advert",
+        "why": "The seller is speaking and the message asks you to buy. 'Never worry' is a promise, not a checked fact."
+      },
+      {
+        "text": "The Mayor's office is proud to announce a record year for service delivery in Tinderwood.",
+        "bucket": "pr",
+        "why": "An organisation is describing itself in the best light. A reporter would check 'record year' before using it."
+      },
+      {
+        "text": "Press release from Tinderwood Water Services: 'Our dedicated teams have worked tirelessly to keep you supplied.'",
+        "bucket": "pr",
+        "why": "A press release is written by the organisation about itself, and it praises its own staff."
+      },
+      {
+        "text": "URGENT: the dam wall will burst tonight. No one will tell you. Forward to everyone you know!",
+        "bucket": "false",
+        "why": "It has no named source, creates fear and asks you to share. Whoever sends it, it is false or unchecked information."
+      },
+      {
+        "text": "Our great leader alone keeps Tinderwood safe. Those who question him are enemies of the town. Stand with us!",
+        "bucket": "false",
+        "why": "It shows only one side, attacks anyone who disagrees and asks you to join a side. That is how propaganda works."
+      },
+      {
+        "text": "A 'municipal notice' that looks real says the clinic is closed. The clinic is open, and the notice was made by someone pretending to be the municipality.",
+        "bucket": "false",
+        "why": "It is false, and the maker knows it, because they copied the look of a real notice on purpose. That is disinformation."
+      }
+    ]
+  },
+  {
+    "id": "m1-frontpage",
+    "type": "frontpage",
+    "title": "Find the parts of a front page",
+    "prompt": "Tap the part of the made-up front page that matches each task.",
+    "tasks": [
+      {
+        "ask": "Tap the masthead, the newspaper's name across the top of the front page.",
+        "part": "masthead",
+        "why": "The masthead is the title of the newspaper, printed at the top of the front page."
+      },
+      {
+        "ask": "Tap the deck, the smaller headline under the main headline.",
+        "part": "deck",
+        "why": "A deck adds a key detail to the main headline and sits below it."
+      },
+      {
+        "ask": "Tap the byline, the line that says who wrote the story.",
+        "part": "byline",
+        "why": "The byline names the writer."
+      },
+      {
+        "ask": "Tap the caption, the short text that describes the photograph.",
+        "part": "caption",
+        "why": "A caption sits with a picture and says what it shows."
+      },
+      {
+        "ask": "Tap the line that tells readers where the story continues.",
+        "part": "jump",
+        "why": "A jump line, such as 'Continued on page 3', tells readers where the rest of the story is."
+      }
+    ]
+  },
+  {
+    "id": "m1-notes-questions",
+    "type": "notes",
+    "title": "Questions a document could answer",
+    "prompt": "Write three questions about public life that a published document could answer. For each, say what kind of document would hold the answer. Your notes stay on this device.",
+    "prompts": [
+      {
+        "id": "question-1",
+        "label": "Question 1",
+        "hint": "Choose a public matter such as a budget, a policy or a set of figures. Do not choose a person, or a problem at your own school."
+      },
+      {
+        "id": "document-1",
+        "label": "What kind of document would answer question 1?",
+        "hint": "For example an annual report, a budget, a law or a statistical release."
+      },
+      {
+        "id": "question-2",
+        "label": "Question 2",
+        "hint": "Try to start with 'What do the published figures show about...'."
+      },
+      {
+        "id": "document-2",
+        "label": "What kind of document would answer question 2?"
+      },
+      {
+        "id": "question-3",
+        "label": "Question 3",
+        "hint": "Make it narrow enough that one or two documents could answer it."
+      },
+      {
+        "id": "document-3",
+        "label": "What kind of document would answer question 3?"
+      },
+      {
+        "id": "limits",
+        "label": "What could your documents not tell you?",
+        "hint": "Think of something a document would leave out, such as how people feel."
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "m2-sort-news-values",
+    "type": "sort",
+    "title": "Which news value is strongest?",
+    "prompt": "Each card is a made-up Tinderwood news idea. Drop it under the news value that is the strongest reason an editor would pick it. Many ideas have more than one value, so choose the strongest.",
+    "buckets": [
+      { "id": "timeliness", "label": "Timeliness", "hint": "It is new or about to happen" },
+      { "id": "proximity", "label": "Proximity", "hint": "It is close to the audience" },
+      { "id": "impact", "label": "Impact", "hint": "It affects many people a lot" },
+      { "id": "conflict", "label": "Conflict", "hint": "People or groups disagree" },
+      { "id": "novelty", "label": "Novelty", "hint": "It is rare or surprising" }
+    ],
+    "cards": [
+      { "text": "The Tinderwood council votes on its budget on Thursday.", "bucket": "timeliness", "why": "The vote is about to happen, and that is what makes it worth reporting now. It also has impact, but the strongest reason is the date." },
+      { "text": "Water figures for 2025/26 were published this morning.", "bucket": "timeliness", "why": "The word that matters is 'this morning'. A report that has just appeared is fresh, and the same figures a year later would be old." },
+      { "text": "A national report on school libraries has a section on Tinderwood's libraries.", "bucket": "proximity", "why": "The national story becomes close to home because it names the readers' own town. That local link is its strongest quality." },
+      { "text": "A bridge closes on the road Tinderwood's learners use to reach the high school.", "bucket": "proximity", "why": "The story is about a place and a route that the audience knows well. That closeness is its strongest quality." },
+      { "text": "A new fee will apply to every household in Tinderwood.", "bucket": "impact", "why": "Every household is affected, and the effect is a cost. The number of people and the size of the effect make this impact." },
+      { "text": "Piped water reaches 2,000 more households in Tinderwood.", "bucket": "impact", "why": "It changes daily life for thousands of people. It is not dramatic, but the effect on those households is large." },
+      { "text": "Two ward committees disagree about where to spend the pipe repair budget.", "bucket": "conflict", "why": "Two sides disagree about the same money. That clash is what makes it a conflict story." },
+      { "text": "A taxi association and the council argue over route changes.", "bucket": "conflict", "why": "A dispute between two groups is the heart of this story. Impact is there too, but the argument is what draws readers in." },
+      { "text": "A water pipe laid in 1931 is dug up and found still working.", "bucket": "novelty", "why": "It is unusual, and surprise is the main reason anyone would read it. It affects hardly anyone." },
+      { "text": "A Tinderwood library starts lending out garden tools.", "bucket": "novelty", "why": "It is out of the ordinary for a library. The unusual idea, rather than the number of people affected, makes it newsworthy." }
+    ]
+  },
+  {
+    "id": "m2-spot-public-interest",
+    "type": "spot",
+    "title": "Spot the faulty reasoning",
+    "prompt": "A made-up learner wrote these planning notes about public interest and fairness. Tap the sentences that contain a mistake in reasoning.",
+    "segments": [
+      { "text": "I want to write about a celebrity's new car, because lots of people would click on it.", "error": true, "why": "How many people would click shows curiosity, not public interest. The test is whether people need to know it to decide or act." },
+      { "text": "A reader deciding whether to store water at home would want to know how often Tinderwood has cut off the water.", "error": false, "why": "This gives a real reader and a real decision, which is the kind of audience thinking that makes a story useful." },
+      { "text": "The public interest just means anything that the public finds interesting.", "error": true, "why": "The Press Code describes it as information of legitimate interest or importance to citizens. Curiosity alone is not enough." },
+      { "text": "A story on the budget for school libraries affects many households, even if it is not dramatic.", "error": false, "why": "Importance and drama are different things. A budget can matter to many people without being exciting." },
+      { "text": "Because the mayor is famous, anything about the mayor is in the public interest.", "error": true, "why": "Prominence is a news value, but it does not make private details important to citizens." },
+      { "text": "My audience is anyone who already knows as much about the subject as I do.", "error": true, "why": "That is far too narrow. A story should be written for readers who do not already know the subject." },
+      { "text": "Before a story criticises an identifiable person or organisation, IYP's policy is to give them a reasonable chance to respond.", "error": false, "why": "This follows IYP's Editorial Ethics Policy. IYP does this, and learners never contact anyone." }
+    ]
+  },
+  {
+    "id": "m2-sort-topic-story-question",
+    "type": "sort",
+    "title": "Topic, story idea or question?",
+    "prompt": "Drop each made-up card under the right heading. A topic is a subject. A story idea is a claim that something is true. A question can be answered from evidence.",
+    "buckets": [
+      { "id": "topic", "label": "Topic", "hint": "A subject area" },
+      { "id": "claim", "label": "Story idea (a claim)", "hint": "Says something specific is true" },
+      { "id": "question", "label": "Question", "hint": "Evidence can answer it" }
+    ],
+    "cards": [
+      { "text": "Libraries in Tinderwood", "bucket": "topic", "why": "It names a subject and says nothing about what to find out." },
+      { "text": "Public transport", "bucket": "topic", "why": "It is a very wide subject with no place, no period and no claim." },
+      { "text": "School food", "bucket": "topic", "why": "A subject area. You would still need to decide what to ask about it." },
+      { "text": "Tinderwood has cut its water losses to a record low.", "bucket": "claim", "why": "It says something specific is true. You could not report it until you had checked it." },
+      { "text": "Bus fares in Tinderwood doubled in five years.", "bucket": "claim", "why": "It states a fact about a change. It is a claim to test, not an open question." },
+      { "text": "Tinderwood no longer has a water problem.", "bucket": "claim", "why": "A statement of what someone believes. It also hides a judgement, since 'a problem' has no measure." },
+      { "text": "How many days with a water cut did Tinderwood record in each year from 2021/22 to 2025/26?", "bucket": "question", "why": "It asks for something countable, for a place and a period, which a report can answer." },
+      { "text": "What target does the Tinderwood Council Water Plan set for water lost before it reaches a tap?", "bucket": "question", "why": "A published plan can answer it, and you will know when you have the answer." },
+      { "text": "How did Tinderwood's budget for pipe repairs change between 2021/22 and 2025/26?", "bucket": "question", "why": "It names a measure, a place and a period, and budgets are published documents." }
+    ]
+  },
+  {
+    "id": "m2-rank-question-versions",
+    "type": "rank",
+    "title": "Rank the versions of a question",
+    "prompt": "All six are attempts to ask about Tinderwood's pipe repair spending. Put them in order from the strongest question to the weakest.",
+    "top": "Strongest question",
+    "bottom": "Weakest",
+    "items": [
+      { "text": "How did Tinderwood's budget for pipe repairs change in each year from 2021/22 to 2025/26, according to its Water Services Reports?", "why": "It has a measure, a place, a period and a source type, and it shows change over five years." },
+      { "text": "Did Tinderwood spend more on pipe repairs in 2025/26 than in 2021/22, according to its Water Services Report?", "why": "It is answerable and safe, but it compares only two years and has a yes-or-no answer, so it is thinner." },
+      { "text": "How has Tinderwood's budget changed over the years?", "why": "It has no clear measure. Which budget, and which years? It could be answered in many ways." },
+      { "text": "Is Tinderwood spending enough on its pipes?", "why": "'Enough' needs a standard, and no document gives one by itself. It asks for a judgement, not a finding." },
+      { "text": "Why did Tinderwood's council decide to spend more on pipes?", "why": "A budget table shows amounts, not reasons. Without a document that states the reason, the question cannot be answered." },
+      { "text": "Water", "why": "A topic only. It asks nothing, so you could never say when it had been answered." }
+    ]
+  },
+  {
+    "id": "m2-notes-topic-to-question",
+    "type": "notes",
+    "title": "Turn a topic into a question",
+    "prompt": "Work down this list on paper or in the boxes. Choose a topic you care about and write each step in your own words. Use a place that is not your own school. Your notes stay on this device.",
+    "prompts": [
+      { "id": "m2-topic", "label": "My topic (a subject)", "hint": "For example: libraries, buses, energy." },
+      { "id": "m2-category", "label": "The IYP category it fits", "hint": "Pick one of the twenty categories from lesson 5." },
+      { "id": "m2-angle", "label": "My angle (what I will focus on)", "hint": "Who is affected? How is it changing? What was promised?" },
+      { "id": "m2-measure", "label": "The measure (what I will count or read)", "hint": "A share, a number of days, rand spent." },
+      { "id": "m2-place", "label": "The place", "hint": "One town, province or country." },
+      { "id": "m2-period", "label": "The period", "hint": "For example: 2020 to 2025." },
+      { "id": "m2-source", "label": "The source type", "hint": "A report, statistics, a budget, a law, a policy or a research paper." },
+      { "id": "m2-question", "label": "My question, in one sentence", "hint": "Put the four parts together." },
+      { "id": "m2-check", "label": "Does it pass all four checks? Which one needs work?", "hint": "Answerable from documents, narrow enough, matters, safe for a learner." }
+    ]
+  },
+  {
+    "id": "m2-sort-fine-or-not",
+    "type": "sort",
+    "title": "Fine, needs changing or not allowed?",
+    "prompt": "These ideas are made up. Sort each one. Fine means you could start on it as it stands. Needs changing means the subject is fine but the question or method must change. Not allowed means the idea itself breaks a safety rule.",
+    "buckets": [
+      { "id": "fine", "label": "Fine" },
+      { "id": "change", "label": "Needs changing" },
+      { "id": "no", "label": "Not allowed" }
+    ],
+    "cards": [
+      { "text": "How Tinderwood's budget for bus services changed over five years, from its published budgets.", "bucket": "fine", "why": "A budget is a published document, and it compares years. It needs no contact with anyone." },
+      { "text": "What the Tinderwood Pipe Repair Policy says about repair times.", "bucket": "fine", "why": "A policy is a published document anyone can read. The question is clear and narrow." },
+      { "text": "How many public libraries Tinderwood's yearly reports listed in 2020 and in 2025.", "bucket": "fine", "why": "It has a measure, two dates and a source type, and can be done at a desk." },
+      { "text": "When Tinderwood's first public library opened, using a published history of the town.", "bucket": "fine", "why": "A published history is a document. The question has one answer you can check, and no one needs to be asked." },
+      { "text": "Electricity", "bucket": "change", "why": "A topic, not a question. Add a place, a measure and a period." },
+      { "text": "Climate change", "bucket": "change", "why": "Far too wide. Choose one place, one measure and one period, and make it a question." },
+      { "text": "Whether Tinderwood children are healthier than they used to be.", "bucket": "change", "why": "'Healthier' has no measure. Choose something a published report counts." },
+      { "text": "Why the taxi fare in Tinderwood went up, found out by asking drivers.", "bucket": "change", "why": "The subject is fine, but asking drivers means contacting people. Published fare notices or transport reports could answer a similar question." },
+      { "text": "Bullying at my school.", "bucket": "no", "why": "It is about your own school. IYP's rule is to leave your own school out." },
+      { "text": "Whether a named Tinderwood councillor took a bribe.", "bucket": "no", "why": "It accuses a named person of wrongdoing. Questions about one person's wrongdoing are not allowed in this course." },
+      { "text": "How learners in my class feel about the school menu.", "bucket": "no", "why": "It is about your own school and means asking people. Both are ruled out." },
+      { "text": "A photo essay of the bus stops in Tinderwood.", "bucket": "no", "why": "It means going somewhere to take photographs. IYP learners do not collect information by going anywhere." }
+    ]
+  }
+]
