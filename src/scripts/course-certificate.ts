@@ -54,8 +54,21 @@ function wrap(text: string, size: number, weight: number, fam: Fam, maxW: number
     if (cur && measure(next, size, weight, fam) > maxW) { out.push(cur); cur = w; } else cur = next;
   }
   if (cur) out.push(cur);
+  // Keep the same number of lines but make them even, so a single word never sits alone on the last line.
+  if (out.length > 1) {
+    let lo = 0, hi = maxW;
+    while (hi - lo > 0.5) { const mid = (lo + hi) / 2; if (wrapN(text, size, weight, fam, mid) <= out.length) hi = mid; else lo = mid; }
+    return wrapLines(text, size, weight, fam, hi);
+  }
   return out;
 }
+const wrapLines = (text: string, size: number, weight: number, fam: Fam, maxW: number): string[] => {
+  const out: string[] = []; let cur = '';
+  for (const w of text.split(' ')) { const next = cur ? `${cur} ${w}` : w; if (cur && measure(next, size, weight, fam) > maxW) { out.push(cur); cur = w; } else cur = next; }
+  if (cur) out.push(cur);
+  return out;
+};
+const wrapN = (text: string, size: number, weight: number, fam: Fam, maxW: number) => wrapLines(text, size, weight, fam, maxW).length;
 function fit(text: string, size: number, min: number, weight: number, fam: Fam, maxW: number): number {
   let s = size;
   while (s > min && measure(text, s, weight, fam) > maxW) s -= 0.25;
@@ -78,8 +91,8 @@ export function layout(name: string, date: string, colours: string[]): Layout {
   const rects: Rect[] = [
     { x: 8, y: 8, w: W - 16, h: H - 16, stroke: NAVY, sw: 1.2 },
     { x: 12.5, y: 12.5, w: W - 25, h: H - 25, stroke: NAVY, sw: 0.35 },
-    { x: CX - 11, y: 70.5, w: 22, h: 1.4, fill: RED },
-    { x: CX - 90, y: 107.5, w: 180, h: 0.35, fill: NAVY },
+    { x: CX - 11, y: 74, w: 22, h: 1.4, fill: RED },
+    { x: CX - 90, y: 109.5, w: 180, h: 0.35, fill: NAVY },
   ];
   const bw = 120;
   return { rects, lines, logo: { x: CX - 69, y: 24, w: 138, h: 138 * (1962 / 19376) }, band: { x: CX - bw / 2, y: 168, w: bw, h: 1.6, colours } };

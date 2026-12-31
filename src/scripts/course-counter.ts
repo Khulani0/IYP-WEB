@@ -3,7 +3,7 @@
 //
 // What is sent: {"event":"module-3-passed"} and nothing else. No name, no answers, no ID, no cookie. The server keeps only the
 // event and the day. Each event is sent once per device: a flag in this device's saved course state ("sent") remembers it.
-// The flag is set only after the server answers, so an event that could not be sent (offline, blocked) is tried again on a later
+// The flag is cleared again if the request fails, so an event that could not be sent (offline, blocked) is tried again on a later
 // page. Every failure is ignored: the course never shows an error because of the counter.
 import { getState, update, storageOk } from './course-store';
 import { liveModules, testPassed } from './course-core';
@@ -27,11 +27,13 @@ export async function sendPending(): Promise<void> {
   try {
     for (const ev of earned()) {
       if (getState().sent?.[ev]) continue;
+      // The flag goes on before the request, and "keepalive" lets the request finish even if she moves to another page at once,
+      // so an event is not counted twice. If the request fails, the flag comes off again and a later page tries once more.
+      update((x) => { (x.sent ??= {})[ev] = true; });
       try {
-        const res = await fetch(URL_, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: ev }), credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
-        if (!res.ok) break; // 4xx or 5xx: stop for now, try again on a later page
-        update((s) => { (s.sent ??= {})[ev] = true; });
-      } catch { break; /* offline or blocked: ignore */ }
+        const res = await fetch(URL_, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: ev }), credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true });
+        if (!res.ok) { if (res.status >= 500) update((x) => { delete x.sent?.[ev]; }); break; } // a server fault is tried again later; a 4xx (no counter here) is not
+      } catch { update((x) => { delete x.sent?.[ev]; }); break; /* offline or blocked: ignore */ }
     }
   } finally { busy = false; }
 }
