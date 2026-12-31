@@ -60,6 +60,15 @@
     requestAnimationFrame(prog); window.addEventListener('scroll', prog, { passive: true });
   }
 
+  // Share links are built with the real domain; on any other address (a preview, iyp-web.pages.dev) they point at the page being read.
+  d.querySelectorAll('.share[data-origin]').forEach(function (box) {
+    var from = box.getAttribute('data-origin'), to = location.origin;
+    if (!from || from === to) return;
+    var swap = function (t) { return t.split(from).join(to).split(encodeURIComponent(from)).join(encodeURIComponent(to)); };
+    box.querySelectorAll('a[href]').forEach(function (a) { a.setAttribute('href', swap(a.getAttribute('href'))); });
+    box.querySelectorAll('[data-copy]').forEach(function (b) { b.setAttribute('data-copy', swap(b.getAttribute('data-copy'))); });
+  });
+
   d.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var u = b.getAttribute('data-copy');

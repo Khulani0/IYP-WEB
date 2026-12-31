@@ -18,7 +18,18 @@ const jsonLd = [{
   <div class="wrap g-head" style={`--accent:${game.accent}`}>
     <p class="cap kicker" style="margin:0"><a href="/games/">Games</a> · {game.kind}</p>
     <h1>{game.name}</h1>
-    <details class="g-how"><summary>How to play</summary><div class="g-how-body"><ul class="g-how-list">{game.how.map((r) => <li>{r}</li>)}</ul></div></details>
+    <details class="g-how"><summary>How to play</summary><div class="g-how-body"><ul class="g-how-list">{game.how.map((r) => <li>{r}</li>)}</ul>
+      {slug === 'fivefold' && (
+        <div class="ff-colourkey">
+          <h2>What the colours mean</h2>
+          <ul>
+            <li><span class="ff-tile has ok" aria-hidden="true">R</span><span><b>Right letter, right place.</b> Blue, with a tick.</span></li>
+            <li><span class="ff-tile has in" aria-hidden="true">A</span><span><b>In the word, wrong place.</b> Orange stripes, with a diamond.</span></li>
+            <li><span class="ff-tile has no" aria-hidden="true">N</span><span><b>Not in the word.</b> Grey, with a dash.</span></li>
+          </ul>
+        </div>
+      )}
+    </div></details>
   </div>
   <div class="wrap g-stage" style={`--accent:${game.accent}`}>
     <noscript>

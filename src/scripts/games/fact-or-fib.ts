@@ -3,7 +3,7 @@
 // Results are kept only in this device's localStorage ("iyp-games-v1:fib"). Nothing is sent anywhere.
 import BANK from '../../data/fib-bank.json';
 import { load, save, dayKey, dayNumber, liveStreak, recordWin, type Streak } from './store';
-import { shareRow, prettyDay, GAMES_URL } from './share';
+import { shareRow, prettyDay, gamesUrl } from './share';
 
 interface Fact { id: string; topic: string; t: string; f: string; yes: string; no: string; p: [string, string]; s: [string, string] }
 /** One statement in a round: which fact, and whether we show its true wording or its false twin. */
@@ -154,7 +154,7 @@ function start(root: HTMLElement) {
 
   function shareTextFor(): string {
     const squares = items.map((it, i) => (answers[i] === truthOf(it) ? '\u{1F7E9}' : '\u{1F7E5}')).join('');
-    return `Fact or Fib ${prettyDay(day)} ${score()}/${items.length}\n${squares}\nPlay: ${GAMES_URL}`;
+    return `Fact or Fib ${prettyDay(day)} ${score()}/${items.length}\n${squares}\nPlay: ${gamesUrl()}`;
   }
 
   function statsHtml(): string {

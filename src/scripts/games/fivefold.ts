@@ -3,11 +3,11 @@
 // Everything is saved only in this device's localStorage ("iyp-games-v1:fivefold").
 import { VALID, ANSWERS, ANSWER_COUNT } from '../../data/fivefold-words';
 import { load, save, dayKey, dayNumber, liveStreak, recordWin, recordLoss, type Streak } from './store';
-import { shareRow, prettyDay, GAMES_URL } from './share';
+import { shareRow, prettyDay, gamesUrl } from './share';
 
 type Mark = 'ok' | 'in' | 'no';
 interface Saved {
-  today: { day: string; guesses: string[]; done: boolean; won: boolean };
+  today: { day: string; guesses: string[]; done: boolean; won: boolean; hint?: number };
   stats: { played: number; wins: number; dist: number[]; streak: Streak };
 }
 const FRESH: Saved = {
@@ -61,6 +61,8 @@ function start(root: HTMLElement) {
   let current = '';
   let over = false, won = false, busy = false;
   let lastPractice = '';
+  let hintPos: number | null = null;   // the place of the letter shown by "Show a letter" (once a puzzle)
+  let tick = 0;                        // the countdown timer after the daily puzzle
 
   root.innerHTML = `
     <div class="ff">
@@ -71,12 +73,13 @@ function start(root: HTMLElement) {
       <p class="ff-note cap" id="ff-note"></p>
       <p class="ff-msg" id="ff-msg" role="status" aria-live="polite"></p>
       <ol class="ff-board" id="ff-board" aria-label="Your guesses"></ol>
+      <p class="ff-hintbar"><button type="button" class="btn-line cap" id="ff-hint" hidden>Show a letter</button></p>
       <div class="ff-keys" id="ff-keys"></div>
       <div class="ff-result" id="ff-result" tabindex="-1" hidden></div>
       <details class="g-how ff-stats" id="ff-stats"><summary>Your stats</summary><div class="g-how-body" id="ff-stats-body"></div></details>
     </div>`;
   const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
-  const board = $('ff-board'), keys = $('ff-keys'), msg = $('ff-msg'), note = $('ff-note'), result = $('ff-result');
+  const board = $('ff-board'), keys = $('ff-keys'), msg = $('ff-msg'), note = $('ff-note'), result = $('ff-result'), hintBtn = $<HTMLButtonElement>('ff-hint');
   const say = (m: string) => { msg.textContent = ''; setTimeout(() => (msg.textContent = m), 30); };
 
   for (let r = 0; r < ROWS; r++) {
@@ -125,17 +128,32 @@ function start(root: HTMLElement) {
     if (over) return;
     const r = guesses.length;
     if (r >= ROWS) return;
-    for (let c = 0; c < COLS; c++) { const t = tileEl(r, c); t.textContent = current[c] || ''; t.className = 'ff-tile' + (current[c] ? ' has' : ''); }
+    for (let c = 0; c < COLS; c++) {
+      const t = tileEl(r, c);
+      if (!current[c] && hintPos === c) { t.textContent = answer[c]; t.className = 'ff-tile hint'; }
+      else { t.textContent = current[c] || ''; t.className = 'ff-tile' + (current[c] ? ' has' : ''); }
+    }
   }
+  /** Places where no guess has put the right letter yet: only these can be shown. */
+  const hidden = () => [0, 1, 2, 3, 4].filter((i) => !guesses.some((g) => g[i] === answer[i]));
+  function updateHint() { hintBtn.hidden = over || hintPos !== null || guesses.length < 3 || hidden().length === 0; }
+  hintBtn.addEventListener('click', () => {
+    if (over || busy || hintPos !== null || guesses.length < 3) return;
+    const pool = hidden(); if (!pool.length) return;
+    hintPos = pool[Math.floor(Math.random() * pool.length)];
+    if (mode === 'daily') { saved.today = { ...saved.today, hint: hintPos }; save(NAME, saved); }
+    paintCurrent(); updateHint();
+    say(`Hint: the letter in place ${hintPos + 1} is ${answer[hintPos].toUpperCase()}.`);
+  });
   function resetBoard() {
     for (let r = 0; r < ROWS; r++) { rowEl(r).removeAttribute('aria-label'); for (let c = 0; c < COLS; c++) { const t = tileEl(r, c); t.textContent = ''; t.className = 'ff-tile'; } }
     keys.querySelectorAll<HTMLElement>('.ff-key').forEach((k) => { k.classList.remove('ok', 'in', 'no'); const c = k.dataset.key!; if (c.length === 1) k.setAttribute('aria-label', c.toUpperCase()); });
-    result.hidden = true; result.innerHTML = '';
+    result.hidden = true; result.innerHTML = ''; clearInterval(tick);
   }
 
   function shareTextFor(): string {
     const lines = guesses.map((g) => score(g, answer).map((m) => SQUARE[m]).join(''));
-    return `Fivefold ${prettyDay(day)} ${won ? guesses.length : 'X'}/${ROWS}\n${lines.join('\n')}\nPlay: ${GAMES_URL}`;
+    return `Fivefold ${prettyDay(day)} ${won ? guesses.length : 'X'}/${ROWS}${hintPos !== null ? ' \u{1F4A1}' : ''}\n${lines.join('\n')}\nPlay: ${gamesUrl()}`;
   }
 
   function statsHtml(): string {
@@ -143,7 +161,8 @@ function start(root: HTMLElement) {
     const pct = s.played ? Math.round((s.wins / s.played) * 100) : 0;
     const live = liveStreak(s.streak, dayKey());
     const max = Math.max(1, ...s.dist);
-    const lastRow = mode === 'daily' && over && won ? guesses.length - 1 : -1;
+    // Today's win is marked in the bars whichever puzzle is on screen.
+    const lastRow = saved.today.day === dayKey() && saved.today.done && saved.today.won ? saved.today.guesses.length - 1 : -1;
     return `
       <ul class="ff-nums">
         <li><b>${s.played}</b><span>Played</span></li>
@@ -152,7 +171,7 @@ function start(root: HTMLElement) {
         <li><b>${s.streak.best}</b><span>Best streak</span></li>
       </ul>
       <h3>How many guesses you needed</h3>
-      <ul class="ff-dist">${s.dist.map((n, i) => `<li><span class="ff-dl">${i + 1}</span><span class="ff-bar${i === lastRow ? ' now' : ''}" style="width:${Math.max(8, Math.round((n / max) * 100))}%">${n}</span></li>`).join('')}</ul>`;
+      <ul class="ff-dist">${s.dist.map((n, i) => `<li${i === lastRow ? ' class="now"' : ''}><span class="ff-dl">${i + 1}</span><span class="ff-track"><span class="ff-bar${i === lastRow ? ' now' : ''}" style="${n ? `width:${Math.max(6, Math.round((n / max) * 100))}%` : 'width:3px'}"></span></span><span class="ff-count">${n}${i === lastRow ? '<span class="sr"> (today)</span>' : ''}</span></li>`).join('')}</ul>${lastRow >= 0 ? '<p class="ff-fine">The highlighted bar is today\u2019s win.</p>' : ''}`;
   }
   const refreshStats = () => { $('ff-stats-body').innerHTML = statsHtml(); };
 
@@ -167,6 +186,15 @@ function start(root: HTMLElement) {
       grid.textContent = shareTextFor();
       result.appendChild(grid);
       result.appendChild(shareRow(shareTextFor, say));
+      const next = document.createElement('div');
+      next.className = 'ff-next';
+      next.innerHTML = '<p class="ff-count-line">Next word in <b data-countdown></b></p>';
+      const pb = document.createElement('button');
+      pb.type = 'button'; pb.className = 'btn-red cap ff-practice'; pb.textContent = 'Play a practice word';
+      pb.addEventListener('click', () => { begin('practice'); window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' }); });
+      next.appendChild(pb);
+      result.appendChild(next);
+      runCountdown(next.querySelector<HTMLElement>('[data-countdown]')!);
     } else {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn-red cap'; b.textContent = 'Another word';
@@ -175,6 +203,22 @@ function start(root: HTMLElement) {
     }
     refreshStats();
     if (mode === 'daily') ($('ff-stats') as HTMLDetailsElement).open = true;
+  }
+
+  /** Hours and minutes to the next midnight in South Africa (UTC plus two, no daylight saving). */
+  function untilNext(): string {
+    const ms = 86400000 - ((Date.now() + 2 * 3600000) % 86400000);
+    const mins = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    const part = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    return h ? `${part(h, 'hour')} ${part(m, 'minute')}` : part(m, 'minute');
+  }
+  function runCountdown(el: HTMLElement) {
+    clearInterval(tick);
+    el.textContent = untilNext();
+    tick = window.setInterval(() => {
+      if (mode === 'daily' && dayKey() !== day) { clearInterval(tick); begin('daily'); return; }
+      el.textContent = untilNext();
+    }, 20000);
   }
 
   async function reveal(r: number, g: string, marks: Mark[]) {
@@ -195,7 +239,7 @@ function start(root: HTMLElement) {
     s.played++;
     if (won) { s.wins++; s.dist[guesses.length - 1]++; s.streak = recordWin(s.streak, day); }
     else s.streak = recordLoss(s.streak, day);
-    saved.today = { day, guesses: [...guesses], done: true, won };
+    saved.today = { day, guesses: [...guesses], done: true, won, ...(hintPos !== null ? { hint: hintPos } : {}) };
     save(NAME, saved);
   }
 
@@ -205,7 +249,7 @@ function start(root: HTMLElement) {
     if (!valid.has(current)) { rowEl(guesses.length).classList.remove('shake'); void rowEl(guesses.length).offsetWidth; rowEl(guesses.length).classList.add('shake'); say(`${current.toUpperCase()} is not in the word list.`); return; }
     const g = current, r = guesses.length, marks = score(g, answer);
     guesses.push(g); current = '';
-    if (mode === 'daily') { saved.today = { day, guesses: [...guesses], done: false, won: false }; save(NAME, saved); }
+    if (mode === 'daily') { saved.today = { day, guesses: [...guesses], done: false, won: false, ...(hintPos !== null ? { hint: hintPos } : {}) }; save(NAME, saved); }
     await reveal(r, g, marks);
     paintKeys();
     if (g === answer) { over = true; won = true; }
@@ -215,7 +259,11 @@ function start(root: HTMLElement) {
       showResult();
       say(won ? `You found ${answer.toUpperCase()} in ${guesses.length}.` : `The word was ${answer.toUpperCase()}.`);
       result.focus({ preventScroll: false });
-    } else say(`Guess ${guesses.length} of ${ROWS}: ${marks.filter((m) => m === 'ok').length} in the right place.`);
+    } else {
+      say(`Guess ${guesses.length} of ${ROWS}: ${marks.filter((m) => m === 'ok').length} in the right place.`);
+      paintCurrent();
+    }
+    updateHint();
   }
 
   function press(k: string) {
@@ -245,7 +293,7 @@ function start(root: HTMLElement) {
   });
 
   function begin(m: 'daily' | 'practice') {
-    mode = m; busy = false; current = '';
+    mode = m; busy = false; current = ''; hintPos = null;
     root.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     resetBoard();
     if (m === 'daily') {
@@ -253,6 +301,7 @@ function start(root: HTMLElement) {
       const t = saved.today;
       guesses = t.day === day ? [...t.guesses] : [];
       over = t.day === day && t.done; won = over && t.won;
+      hintPos = t.day === day && typeof t.hint === 'number' ? t.hint : null;
       note.textContent = '';
     } else {
       let a = answers[Math.floor(Math.random() * answers.length)];
@@ -261,7 +310,7 @@ function start(root: HTMLElement) {
       note.textContent = '';
     }
     guesses.forEach((g, r) => paintRowNow(r, g, score(g, answer)));
-    paintKeys(); paintCurrent(); refreshStats();
+    paintKeys(); paintCurrent(); updateHint(); refreshStats();
     ($('ff-stats') as HTMLDetailsElement).open = false;
     msg.textContent = '';
     if (over) showResult();
@@ -270,6 +319,11 @@ function start(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => begin(b.dataset.mode as 'daily' | 'practice')));
   // If the page was left open past midnight, the daily puzzle moves on when the reader comes back.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'daily' && dayKey() !== day) begin('daily'); });
+
+  // The "How to play" panel opens by itself on a player's first visit only, then stays closed.
+  const how = document.querySelector<HTMLDetailsElement>('.g-head .g-how');
+  const seen = load<{ how?: boolean }>('fivefold-how', {});
+  if (how && !seen.how) { how.open = true; save('fivefold-how', { how: true }); }
 
   begin('daily');
 }

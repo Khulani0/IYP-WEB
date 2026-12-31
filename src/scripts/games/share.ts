@@ -1,6 +1,7 @@
 // Sharing a result. The text holds only squares and a link to /games/, never the answer. Three ways out, none of them
 // sends anything by itself: the phone's own share sheet, a plain WhatsApp link (wa.me, opened by the player's tap), or copy.
-export const GAMES_URL = 'https://www.independentyouthpress.org.za/games/';
+/** The games page on the address the player is on now (iyp-web.pages.dev today, the real domain later), never a fixed domain. */
+export const gamesUrl = () => location.origin + '/games/';
 
 export const whatsappUrl = (text: string) => 'https://wa.me/?text=' + encodeURIComponent(text);
 

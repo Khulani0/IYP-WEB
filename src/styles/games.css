@@ -98,6 +98,17 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .ff-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .ff-tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px solid #0e224040; background: var(--white); color: var(--navy); font: 700 clamp(1.6rem, 8vw, 2.1rem)/1 var(--label); text-transform: uppercase; user-select: none; }
 .ff-tile.has { border-color: var(--navy); }
+.ff-tile.hint { border: 2px dashed var(--ff-ok); background: #eaf2fb; color: var(--ff-ok); }
+.ff-hintbar { margin: 0; min-height: 0; text-align: center; }
+.ff-hintbar[hidden], .ff-hintbar:has(button[hidden]) { display: none; }
+.ff-next { margin: 14px 0 12px; }
+.ff-count-line { margin: 0 0 10px !important; font: 600 var(--step-0)/1.4 var(--label); }
+.ff-practice { width: 100%; min-height: 56px; font-size: var(--step-1); }
+.ff-colourkey { margin-top: 14px; }
+.ff-colourkey ul { list-style: none; margin: 8px 0 0; padding: 0 !important; display: grid; gap: 10px; }
+.ff-colourkey li { display: flex; align-items: center; gap: 14px; }
+.ff-colourkey .ff-tile { flex: none; width: 48px; font-size: 1.5rem; }
+.ff-colourkey h2 { font-family: var(--label); font-size: var(--step-0); margin: 0; }
 .ff-tile.ok { background: var(--ff-ok); border-color: var(--ff-ok); color: var(--white); }
 .ff-tile.in { background: repeating-linear-gradient(135deg, var(--ff-in) 0 7px, var(--ff-in2) 7px 14px); border-color: #a86700; color: var(--navy); }
 .ff-tile.no { background: var(--ff-no); border-color: var(--ff-no); color: var(--white); }
@@ -136,9 +147,12 @@ button.btn-line, button.btn-red { font: inherit; font-family: var(--label); font
 .ff-nums b { display: block; font: 700 var(--step-2)/1.1 var(--label); }
 .ff-nums span { font: 600 .75rem/1.2 var(--label); color: var(--grey); }
 .ff-dist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
-.ff-dist li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: center; font: 600 .875rem/1 var(--label); }
-.ff-bar { display: block; background: var(--navy); color: var(--white); padding: 4px 8px; text-align: right; min-width: 24px; }
+.ff-dist li { display: grid; grid-template-columns: 18px 1fr 3.2em; gap: 8px; align-items: center; font: 600 .875rem/1 var(--label); }
+.ff-track { display: block; }
+.ff-bar { display: block; height: 22px; background: var(--navy); min-width: 3px; }
 .ff-bar.now { background: var(--ff-ok); }
+.ff-count { text-align: left; }
+.ff-dist li.now .ff-dl, .ff-dist li.now .ff-count { color: var(--ff-ok); font-weight: 800; }
 /* A small key to the shapes, used on the page and in How to play */
 
 @media (prefers-reduced-motion: no-preference) {
