@@ -1,0 +1,454 @@
+[
+ {
+  "id": "m7-notes-finding",
+  "type": "notes",
+  "title": "Say your finding in one sentence",
+  "prompt": "Work on your own question and your own research record, not on a made-up one. Write in your own words. Your answers are saved on this device only, and nothing is sent anywhere.",
+  "prompts": [
+   {
+    "id": "reader",
+    "label": "Who is my reader, and what does she already know?",
+    "hint": "Think of someone in your audience who has not read your documents."
+   },
+   {
+    "id": "question",
+    "label": "My question, with its measure, place, period and source type"
+   },
+   {
+    "id": "finding",
+    "label": "My finding, in one plain sentence",
+    "hint": "If it has a number, give its unit and period. If you need \"and also\" twice, choose the finding that answers your question."
+   },
+   {
+    "id": "evidence",
+    "label": "The two or three facts from my research record that support it",
+    "hint": "Name the document for each."
+   },
+   {
+    "id": "limit",
+    "label": "What my evidence cannot show"
+   },
+   {
+    "id": "range",
+    "label": "The word range for my article, and whether my finding fits in it",
+    "hint": "350 to 600 words for Grades 8 and 9. 500 to 800 words for Grades 10 to 12."
+   }
+  ]
+ },
+ {
+  "id": "m7-fixlead-library",
+  "type": "fixlead",
+  "title": "Fix a buried lead",
+  "prompt": "Made up for practice. The Tinderwood Library Services Report 2025/26 counts 54,000 visits to the main library in 2025/26 and 48,000 in 2024/25. It does not say why visits changed. Choose the opening that does a lead's job best.",
+  "weak": "Libraries are a cornerstone of any community, and in Tinderwood the main library has long been a place where people meet, read and learn. This week the municipality published its annual library report.",
+  "problem": "The finding is missing, and the first sentence is a general remark that no document is needed to support.",
+  "options": [
+   {
+    "text": "Visits to Tinderwood's main library rose by 6,000, or 12.5%, to 54,000 in 2025/26, the municipality's Library Services Report says. It does not explain why.",
+    "good": true,
+    "why": "It states the finding with its unit, period and size (6,000 on a base of 48,000 is 12.5%), credits the report, and says honestly what the report does not show."
+   },
+   {
+    "text": "How popular is the main library in Tinderwood, and why are more people using it?",
+    "good": false,
+    "why": "A question holds back an answer the writer already has, and the report gives no reason, so the second half cannot be answered."
+   },
+   {
+    "text": "Tinderwood's library is booming as readers flock back in record numbers.",
+    "good": false,
+    "why": "\"Booming\", \"flock\" and \"record\" are judgements. The report gives two years of counts, so it cannot show a record."
+   },
+   {
+    "text": "The main library had more visits last year than the year before, according to a report.",
+    "good": false,
+    "why": "It is true, but vague. It gives no figures, no period and no name for the report, so a reader cannot use or check it."
+   }
+  ]
+ },
+ {
+  "id": "m7-headline-garden",
+  "type": "headline",
+  "title": "Build an honest headline",
+  "prompt": "Made up for practice. Pick one option for each part. The headline appears as you choose. A good headline is specific, matches the facts below, and makes no bigger claim than they do.",
+  "brief": "The Tinderwood Community Garden Progress Report (June 2026) says the garden opened in March 2025 with 24 beds and had 40 by May 2026. Of the 40 beds, 31 are let, and 18 households are on a waiting list. The report does not say why demand is what it is.",
+  "maxWords": 16,
+  "slots": [
+   {
+    "label": "Who or what",
+    "options": [
+     {
+      "text": "Tinderwood's community garden",
+      "good": true,
+      "why": "It names the subject exactly and matches the report."
+     },
+     {
+      "text": "Green dreams",
+      "good": false,
+      "why": "It is a cute label that tells the reader nothing about the subject or the finding."
+     },
+     {
+      "text": "Everyone in Tinderwood",
+      "good": false,
+      "why": "The report is about one garden and its beds, not the whole town."
+     },
+     {
+      "text": "The council",
+      "good": false,
+      "why": "The report is about the garden's beds and waiting list. The council is not the subject of the finding."
+     }
+    ]
+   },
+   {
+    "label": "What happened",
+    "options": [
+     {
+      "text": "grew from 24 beds to 40,",
+      "good": true,
+      "why": "It reports the change the report documents, with both figures."
+     },
+     {
+      "text": "is booming like never before,",
+      "good": false,
+      "why": "\"Booming\" and \"like never before\" are loaded and the report offers no such comparison."
+     },
+     {
+      "text": "has ended hunger,",
+      "good": false,
+      "why": "The report has no data on hunger, so this claims far more than the evidence shows."
+     },
+     {
+      "text": "faces a crisis,",
+      "good": false,
+      "why": "\"Crisis\" is a judgement. The report reports a waiting list, not a crisis."
+     }
+    ]
+   },
+   {
+    "label": "The detail",
+    "options": [
+     {
+      "text": "and 18 households wait for a bed",
+      "good": true,
+      "why": "It adds the second main fact from the report and stays inside it."
+     },
+     {
+      "text": "and nobody can stop it now",
+      "good": false,
+      "why": "This predicts the future with no evidence."
+     },
+     {
+      "text": "as residents celebrate",
+      "good": false,
+      "why": "The report says nothing about how residents feel."
+     },
+     {
+      "text": "and it was all worth it",
+      "good": false,
+      "why": "\"Worth it\" is an opinion that no figure in the report can settle."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m7-rank-body-order",
+  "type": "rank",
+  "title": "Put the body paragraphs in order",
+  "prompt": "Made up for practice. These are the paragraphs of a short article on the garden report from lesson 3, in a jumbled order. Rank them from most important to least important, as an editor cutting from the bottom would want.",
+  "top": "Most important, keep first",
+  "bottom": "Least important, first to cut",
+  "items": [
+   {
+    "text": "Tinderwood's community garden has 40 beds, up from 24 when it opened in March 2025, and 31 of the 40 are let, its June 2026 progress report says.",
+    "why": "This is the main finding with its figures and source. It must come first so that a reader who stops here still has it."
+   },
+   {
+    "text": "The report lists 18 households on a waiting list for a bed. It does not say how long they have waited.",
+    "why": "Demand is the next thing the reader needs after the size of the garden, and the limit sits beside the figure it limits."
+   },
+   {
+    "text": "The garden grew by 16 beds between March 2025 and May 2026. The report does not give a reason for adding them.",
+    "why": "This is context and a limit. It helps the reader understand the finding, and an editor could shorten it without losing the main facts."
+   },
+   {
+    "text": "The council granted R85,000 for 2025/26, and R79,500 of it, or 93.5%, has been spent, according to the report.",
+    "why": "The money is a documented fact but it answers a different question from the main finding, so it comes after the main facts."
+   },
+   {
+    "text": "The report says bed fees will be reviewed in 2027.",
+    "why": "A documented next step is a good last fact. It adds the least to the main finding, and the article stands without it."
+   },
+   {
+    "text": "Community gardens are the future of Tinderwood, and everyone should support them.",
+    "why": "This is a sermon and a new claim. No document says it. It should not be ranked at all, which is why it comes last: cut it."
+   }
+  ]
+ },
+ {
+  "id": "m7-sort-sentence-faults",
+  "type": "sort",
+  "title": "What is wrong with this sentence?",
+  "prompt": "Made up for practice. Drop each sentence under the fault it shows. Some sentences have no fault. Choose the main fault.",
+  "buckets": [
+   {
+    "id": "hidden-actor",
+    "label": "Passive hides who did it",
+    "hint": "The reader cannot tell who acted"
+   },
+   {
+    "id": "padding",
+    "label": "Padding",
+    "hint": "Words that add length, not meaning"
+   },
+   {
+    "id": "jargon",
+    "label": "Jargon or vague word",
+    "hint": "The reader must translate"
+   },
+   {
+    "id": "hidden-verb",
+    "label": "Hidden verb",
+    "hint": "A verb turned into a noun"
+   },
+   {
+    "id": "fine",
+    "label": "Fine as it is",
+    "hint": "Clear, active and exact"
+   }
+  ],
+  "cards": [
+   {
+    "text": "A decision was made to close the reading room on Mondays.",
+    "bucket": "hidden-actor",
+    "why": "The passive leaves out who decided. If the document names the decider, write that. If it does not, say what the document does say."
+   },
+   {
+    "text": "Mistakes were made in counting the beds.",
+    "bucket": "hidden-actor",
+    "why": "The sentence does not say who made them. A reader cannot judge responsibility."
+   },
+   {
+    "text": "It should be noted that the library opens at 08:30.",
+    "bucket": "padding",
+    "why": "\"It should be noted that\" adds nothing. The library opens at 08:30 says it all."
+   },
+   {
+    "text": "At this point in time the notice is not yet in force.",
+    "bucket": "padding",
+    "why": "\"At this point in time\" means \"now\". Delete it, or write \"now\"."
+   },
+   {
+    "text": "In order to reduce costs, the bus service will cut trips.",
+    "bucket": "padding",
+    "why": "\"In order to\" can nearly always be \"to\"."
+   },
+   {
+    "text": "The library offers a range of facilities for utilisation by patrons.",
+    "bucket": "jargon",
+    "why": "\"Facilities\", \"utilisation\" and \"patrons\" are vague or official. Name the things: it has a reading room and 12 computers, if the document says so."
+   },
+   {
+    "text": "Stakeholders are encouraged to engage with the process.",
+    "bucket": "jargon",
+    "why": "Nobody can picture who or what this means. Name who may do what."
+   },
+   {
+    "text": "The report makes a comparison of the two years.",
+    "bucket": "hidden-verb",
+    "why": "\"Makes a comparison of\" is a hidden verb. \"The report compares the two years\" is shorter and clearer."
+   },
+   {
+    "text": "The bus service carried out a review of its timetable.",
+    "bucket": "hidden-verb",
+    "why": "\"Carried out a review of\" hides the verb \"reviewed\"."
+   },
+   {
+    "text": "The bus service will cut weekday trips from 36 to 30.",
+    "bucket": "fine",
+    "why": "The actor is named, the verb is active and the figures are exact."
+   },
+   {
+    "text": "The report lists 18 households on the garden's waiting list.",
+    "bucket": "fine",
+    "why": "It names the document and gives a plain figure with its meaning."
+   },
+   {
+    "text": "The notice gives no punctuality figures.",
+    "bucket": "fine",
+    "why": "It says plainly what the notice does not show."
+   }
+  ]
+ },
+ {
+  "id": "m7-spot-overclaim",
+  "type": "spot",
+  "title": "Spot the overclaims and loaded words",
+  "prompt": "Made up for practice. This paragraph about the garden report was written by a made-up learner. Tap each sentence that overclaims, uses a loaded word, adds an unsupported motive or cause, or leaves out its source.",
+  "segments": [
+   {
+    "text": "Tinderwood's community garden grew from 24 beds to 40 between March 2025 and May 2026, its June 2026 progress report says.",
+    "error": false,
+    "why": "This gives a figure with its periods, and credits the report."
+   },
+   {
+    "text": "Thanks to this, hunger in Tinderwood is falling fast.",
+    "error": true,
+    "why": "The report has no data on hunger. \"Thanks to this\" claims a cause and \"falling fast\" claims a trend, and neither is in the evidence."
+   },
+   {
+    "text": "Of the 40 beds, 31 are let, which is 77.5%.",
+    "error": false,
+    "why": "31 divided by 40 is 0.775. The sentence gives the whole, the share and a clear unit."
+   },
+   {
+    "text": "The council clearly cares deeply about the garden, having spent a huge R79,500 on it.",
+    "error": true,
+    "why": "\"Clearly cares deeply\" assigns a motive no document shows. \"Huge\" is a judgement. The plain fact is R79,500 of an R85,000 grant."
+   },
+   {
+    "text": "The report lists 18 households on a waiting list.",
+    "error": false,
+    "why": "It states a fact from the document and names the document."
+   },
+   {
+    "text": "That proves demand for gardens will keep growing.",
+    "error": true,
+    "why": "\"Proves\" is far too strong, and the sentence predicts the future. One waiting list cannot prove a trend."
+   },
+   {
+    "text": "The garden is the best in the province.",
+    "error": true,
+    "why": "It is an unsupported superlative with no source. No document in the example makes this comparison."
+   },
+   {
+    "text": "The report does not say how many people use the beds that are let.",
+    "error": false,
+    "why": "This is an honest limit, placed next to the facts it limits."
+   },
+   {
+    "text": "Sadly, the fees may be raised in 2027.",
+    "error": true,
+    "why": "\"Sadly\" is opinion creep, and the report only says the fees will be reviewed, not raised."
+   }
+  ]
+ },
+ {
+  "id": "m7-sort-fact-opinion",
+  "type": "sort",
+  "title": "Fact, opinion, loaded or analysis?",
+  "prompt": "Made up for practice. Drop each sentence under the heading that fits it best.",
+  "buckets": [
+   {
+    "id": "fact",
+    "label": "Fact from a document",
+    "hint": "A document could confirm or contradict it"
+   },
+   {
+    "id": "opinion",
+    "label": "Opinion",
+    "hint": "A view no document can settle"
+   },
+   {
+    "id": "loaded",
+    "label": "Loaded wording",
+    "hint": "A fact with a judgement inside"
+   },
+   {
+    "id": "analysis",
+    "label": "Labelled analysis",
+    "hint": "A reading of figures, with its evidence and limit"
+   }
+  ],
+  "cards": [
+   {
+    "text": "The Library Services Report counts 54,000 visits to the main library in 2025/26.",
+    "bucket": "fact",
+    "why": "A document can confirm or contradict this, and it names the document."
+   },
+   {
+    "text": "The bus service's notice says the last weekday bus will leave at 21:00.",
+    "bucket": "fact",
+    "why": "It reports what the notice says, and the notice can be checked."
+   },
+   {
+    "text": "The garden's progress report lists 18 households on a waiting list.",
+    "bucket": "fact",
+    "why": "It is attributed, checkable and plain."
+   },
+   {
+    "text": "The main library is the best place in Tinderwood to study.",
+    "bucket": "opinion",
+    "why": "\"Best\" is a view. No document can settle it."
+   },
+   {
+    "text": "The new timetable is a mistake.",
+    "bucket": "opinion",
+    "why": "It is a verdict with no evidence shown, so it is an opinion."
+   },
+   {
+    "text": "Gardeners will be thrilled.",
+    "bucket": "opinion",
+    "why": "It predicts feelings. No document shows how anyone feels."
+   },
+   {
+    "text": "The library's visits jumped by a staggering 6,000.",
+    "bucket": "loaded",
+    "why": "The fact is a rise of 6,000. \"Jumped\" and \"staggering\" tell the reader what to feel."
+   },
+   {
+    "text": "The bus service has dumped its daytime riders with fewer buses.",
+    "bucket": "loaded",
+    "why": "The fact is fewer weekday trips. \"Dumped\" assigns blame."
+   },
+   {
+    "text": "The council claims that 31 of 40 beds are let.",
+    "bucket": "loaded",
+    "why": "\"Claims\" hints at doubt the writer has not shown. \"Reports\" is neutral."
+   },
+   {
+    "text": "Visits rose by 6,000, or 12.5%. This suggests the library is reaching more people, but the report counts visits, not visitors, and does not say why.",
+    "bucket": "analysis",
+    "why": "It gives the figures, labels the reading as a suggestion, and states the limit."
+   },
+   {
+    "text": "Because the notice cuts weekday trips from 36 to 30, waits may be longer for some riders. The notice gives no waiting times.",
+    "bucket": "analysis",
+    "why": "It reasons from a figure in the notice, says \"may\", and names what the notice does not show."
+   }
+  ]
+ },
+ {
+  "id": "m7-notes-own-paragraph",
+  "type": "notes",
+  "title": "Check one of your own paragraphs",
+  "prompt": "Use a paragraph from your own plan or draft, in your own words. Your answers are saved on this device only. Nothing is sent anywhere.",
+  "prompts": [
+   {
+    "id": "para",
+    "label": "My paragraph",
+    "hint": "Write it here, in your own words."
+   },
+   {
+    "id": "job",
+    "label": "The job this paragraph does, in three words or fewer"
+   },
+   {
+    "id": "source",
+    "label": "For each fact: which document, and which table or page?"
+   },
+   {
+    "id": "cut",
+    "label": "Words I can cut without changing a fact",
+    "hint": "Padding, vague nouns, adjectives and adverbs."
+   },
+   {
+    "id": "loaded",
+    "label": "Any word that judges or any verb that suggests doubt, and what I will write instead"
+   },
+   {
+    "id": "limit",
+    "label": "What this paragraph cannot show, and where I say so"
+   }
+  ]
+ }
+]

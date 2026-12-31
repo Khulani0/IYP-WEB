@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304" font-family="system-ui, sans-serif">
+<rect x="19" y="14" width="6" height="248" rx="3" fill="#ff4fa3"/>
+<polygon points="9,258 35,258 22,284" fill="#ff4fa3"/>
+<text transform="translate(52 140) rotate(-90)" font-size="16" font-weight="700" fill="#0e2240" text-anchor="middle">Most important first</text>
+<rect x="80" y="14" width="380" height="60" rx="12" fill="#1b3a6b"/>
+<text x="270" y="40" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">The finding<tspan x="270" dy="22" font-size="16" font-weight="400">the answer to your question</tspan></text>
+<rect x="100" y="86" width="340" height="60" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="270" y="112" font-size="20" font-weight="700" fill="#0e2240" text-anchor="middle">The evidence for it<tspan x="270" dy="22" font-size="16" font-weight="400">facts, each with its source</tspan></text>
+<rect x="120" y="158" width="300" height="60" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="270" y="184" font-size="20" font-weight="700" fill="#0e2240" text-anchor="middle">The context<tspan x="270" dy="22" font-size="16" font-weight="400">what helps a reader understand</tspan></text>
+<rect x="140" y="230" width="260" height="60" rx="12" fill="#ff4fa3"/>
+<text x="270" y="256" font-size="20" font-weight="700" fill="#0e2240" text-anchor="middle">What it cannot show<tspan x="270" dy="22" font-size="16" font-weight="400">limits, beside the claim</tspan></text>
+</svg>

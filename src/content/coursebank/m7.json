@@ -1,0 +1,881 @@
+[
+ {
+  "id": "m7-q01",
+  "lesson": "what-your-article-must-do",
+  "type": "mc",
+  "q": "A made-up learner is writing about Tinderwood's refuse collection. Which of her sentences is a finding?",
+  "options": [
+   {
+    "text": "Refuse collection in Tinderwood and why it matters to every household",
+    "correct": false,
+    "why": "A topic with a promise. It says what the piece is about and nothing the evidence showed."
+   },
+   {
+    "text": "How many collection days Tinderwood listed in 2025 and in 2026",
+    "correct": false,
+    "why": "A question. It says what she wants to find out, not what she found."
+   },
+   {
+    "text": "The municipal schedule lists 104 collection days in 2025 and 100 in 2026, and does not say why",
+    "correct": true,
+    "why": "It gives figures with their periods, the change and a limit. A document could prove it wrong."
+   },
+   {
+    "text": "Refuse collection is badly run in the town",
+    "correct": false,
+    "why": "A judgement with no document or figure behind it."
+   }
+  ]
+ },
+ {
+  "id": "m7-q02",
+  "lesson": "what-your-article-must-do",
+  "type": "tfr",
+  "q": "If a topic is narrow enough, it counts as a finding.",
+  "answer": false,
+  "whyTrue": "Narrow does not mean answered. A narrow topic is still only a subject.",
+  "whyFalse": "Correct. A finding is an answer that the evidence supports, however narrow or wide the topic.",
+  "reasons": [
+   {
+    "text": "A finding says what the evidence showed, and a topic only names a subject.",
+    "correct": true,
+    "why": "You can tell them apart by asking whether the sentence says something a document could confirm."
+   },
+   {
+    "text": "A topic that is narrow enough becomes a finding after the writer adds a date.",
+    "correct": false,
+    "why": "A date makes a topic more exact. It does not make it an answer."
+   },
+   {
+    "text": "Findings are always numbers, and topics are always words.",
+    "correct": false,
+    "why": "A finding can be a plain statement about what a document says. What matters is that it answers the question."
+   }
+  ]
+ },
+ {
+  "id": "m7-q03",
+  "lesson": "what-your-article-must-do",
+  "type": "order",
+  "q": "Put these steps in order, from your notes to the first lines of your article.",
+  "items": [
+   "Reread your question and your research record",
+   "Say your finding in one plain sentence",
+   "Choose the facts that support the finding and show its limits",
+   "Put those facts in order of importance",
+   "Write the lead, then the body"
+  ],
+  "why": "The finding comes before the writing, and the order of facts comes from what the reader needs. You cannot choose facts well until you know what they must support."
+ },
+ {
+  "id": "m7-q04",
+  "lesson": "what-your-article-must-do",
+  "type": "mc",
+  "q": "A Grade 9 learner's finding needs about 900 words to explain properly. The course target for her grade is 350 to 600. What is the best response?",
+  "options": [
+   {
+    "text": "Write 900 words and hope the editor does not mind",
+    "correct": false,
+    "why": "The target is part of the work. A long draft is not a finished one."
+   },
+   {
+    "text": "Cut the figures until the article fits, whatever is lost",
+    "correct": false,
+    "why": "Cutting evidence to hit a number can leave a claim with nothing under it."
+   },
+   {
+    "text": "Write 600 words of general remarks and add the findings later",
+    "correct": false,
+    "why": "General remarks fill space and leave the question unanswered."
+   },
+   {
+    "text": "Check whether her question is too wide and narrow it so the finding fits",
+    "correct": true,
+    "why": "A finding that cannot fit its range usually means a question with too many measures, places or periods."
+   }
+  ]
+ },
+ {
+  "id": "m7-q05",
+  "lesson": "what-your-article-must-do",
+  "type": "tfr",
+  "q": "Telling the reader where your evidence is limited makes an article weaker.",
+  "answer": false,
+  "whyTrue": "Hiding a limit is what weakens trust. A reader who finds the limit later stops believing the rest.",
+  "whyFalse": "Correct. A stated limit helps the reader, and the Press Code asks the media to say where a report rests on limited information.",
+  "reasons": [
+   {
+    "text": "Honest limits help the reader judge the finding and protect her trust in the article.",
+    "correct": true,
+    "why": "The Press Code, clause 1.9, asks for this."
+   },
+   {
+    "text": "An article should never say what it does not know.",
+    "correct": false,
+    "why": "A writer who hides gaps is likely to overclaim."
+   },
+   {
+    "text": "Limits belong only in the research record and never in the article.",
+    "correct": false,
+    "why": "The reader needs the limit next to the claim it limits."
+   }
+  ]
+ },
+ {
+  "id": "m7-q06",
+  "lesson": "lead-and-headline",
+  "type": "mc",
+  "q": "A made-up article reports that Tinderwood's clinic hours will change from 1 April 2027, according to a municipal notice. Which opening has a fault of burying?",
+  "options": [
+   {
+    "text": "From 1 April 2027 the clinic will close at 16:00 instead of 17:00, the municipality's notice says.",
+    "correct": false,
+    "why": "This states the change, the date and the source at once. It is the lead that works."
+   },
+   {
+    "text": "Healthcare is a cornerstone of every community, and Tinderwood is no exception. The municipality has published a notice.",
+    "correct": true,
+    "why": "The finding does not appear in these sentences. The reader must wait."
+   },
+   {
+    "text": "What will the clinic's new hours mean for patients?",
+    "correct": false,
+    "why": "This is the fault of a question, not of burying. The finding is withheld, though not behind other sentences."
+   },
+   {
+    "text": "Big changes are coming to the clinic.",
+    "correct": false,
+    "why": "This is vague, not buried. It does give the reader a little, but nothing she can use."
+   }
+  ]
+ },
+ {
+  "id": "m7-q07",
+  "lesson": "lead-and-headline",
+  "type": "match",
+  "q": "Match each made-up opening to its main fault.",
+  "pairs": [
+   {
+    "left": "\"Will the council's new budget help families?\"",
+    "right": "A question"
+   },
+   {
+    "left": "\"A new notice has been published about the budget.\"",
+    "right": "Vague"
+   },
+   {
+    "left": "\"Council splurges in a shock budget shake-up.\"",
+    "right": "Cliche and overclaim"
+   },
+   {
+    "left": "\"Local government is a vital part of our lives, and budgets matter. This week, the council published its budget.\"",
+    "right": "Buried"
+   }
+  ],
+  "why": "Each fault has a different cause: a question holds back the answer, vague words say nothing, loaded words claim more than the evidence, and a general opening delays the finding."
+ },
+ {
+  "id": "m7-q08",
+  "lesson": "lead-and-headline",
+  "type": "mc",
+  "q": "A writer's lead says visits to a made-up library rose to a record high. The report gives only two years of counts. Which of the four lead questions does it fail?",
+  "options": [
+   {
+    "text": "Is the most important fact first?",
+    "correct": false,
+    "why": "The fact may well be first. The problem is not the order."
+   },
+   {
+    "text": "Could a reader who stops here repeat it?",
+    "correct": false,
+    "why": "She could repeat it. The trouble is that it is not supported."
+   },
+   {
+    "text": "Is every word true to the evidence?",
+    "correct": true,
+    "why": "\"Record high\" needs a long run of years, and the report offers two. The wording goes beyond the evidence."
+   },
+   {
+    "text": "Does it say what you found?",
+    "correct": false,
+    "why": "It does say something. The fault is that part of it is not what the evidence found."
+   }
+  ]
+ },
+ {
+  "id": "m7-q09",
+  "lesson": "lead-and-headline",
+  "type": "tfr",
+  "q": "A headline may claim somewhat more than the article proves, provided it makes readers curious.",
+  "answer": false,
+  "whyTrue": "Curiosity is not a defence. The Press Code asks that headlines do not mislead.",
+  "whyFalse": "Correct. The Press Code, clause 10.1, says headlines shall not mislead and shall reasonably reflect the report.",
+  "reasons": [
+   {
+    "text": "A headline is judged against the article, and it must not mislead or claim more than the body shows.",
+    "correct": true,
+    "why": "This is the Press Code's test for headlines."
+   },
+   {
+    "text": "Headlines are not part of the article, so no rules apply to them.",
+    "correct": false,
+    "why": "The Press Code names headlines specifically."
+   },
+   {
+    "text": "Headlines must repeat the first sentence of the article word for word.",
+    "correct": false,
+    "why": "They do not have to. They have to reflect the article truthfully."
+   }
+  ]
+ },
+ {
+  "id": "m7-q10",
+  "lesson": "lead-and-headline",
+  "type": "order",
+  "q": "Put these steps in order to improve a weak lead.",
+  "items": [
+   "Say the finding in one plain sentence",
+   "Put the most important fact first",
+   "Add whose document it comes from",
+   "Remove any word that goes beyond the evidence",
+   "Read it once more with the four questions"
+  ],
+  "why": "The finding comes first because everything else depends on it. The check against the evidence comes after the wording is settled, so you test the lead you will actually use."
+ },
+ {
+  "id": "m7-q11",
+  "lesson": "lead-and-headline",
+  "type": "mc",
+  "q": "A made-up bus notice reports that weekday trips will fall from 36 to 30. Which headline best reflects it?",
+  "options": [
+   {
+    "text": "Weekday trips on Route 4 to fall from 36 to 30",
+    "correct": true,
+    "why": "It is specific, matches the notice and takes no side."
+   },
+   {
+    "text": "Route 4 slashed in shock cut",
+    "correct": false,
+    "why": "\"Slashed\" and \"shock\" are loaded and add a judgement."
+   },
+   {
+    "text": "Changes to buses",
+    "correct": false,
+    "why": "It is true but so vague that it tells the reader nothing."
+   },
+   {
+    "text": "Commuters left stranded",
+    "correct": false,
+    "why": "It claims a result the notice does not report."
+   }
+  ]
+ },
+ {
+  "id": "m7-q12",
+  "lesson": "building-the-body",
+  "type": "order",
+  "q": "Put the paragraphs of a made-up article on a municipal pool in the order an editor would want.",
+  "items": [
+   "The main finding, with its figure, period and source",
+   "The next most important facts",
+   "Context that explains what was counted",
+   "Smaller details",
+   "A documented next step"
+  ],
+  "why": "Descending importance protects the finding when a reader stops early or an editor cuts from the bottom. A next step with a date is a good last fact because the article still stands without it."
+ },
+ {
+  "id": "m7-q13",
+  "lesson": "building-the-body",
+  "type": "mc",
+  "q": "A paragraph in a made-up draft gives the pool's opening hours, then its 2025/26 budget, then a comment about its cleanliness. What is wrong?",
+  "options": [
+   {
+    "text": "It is too short to be a paragraph at all",
+    "correct": false,
+    "why": "Length is not the fault. A short paragraph can be perfectly good."
+   },
+   {
+    "text": "It does three jobs, so it should be split, and the comment needs evidence or removal",
+    "correct": true,
+    "why": "One job per paragraph. The comment also needs a document behind it."
+   },
+   {
+    "text": "It should have been written in the passive voice",
+    "correct": false,
+    "why": "Voice is not the fault here, and the passive would hide who did what."
+   },
+   {
+    "text": "Nothing is wrong, because all three facts are about the pool",
+    "correct": false,
+    "why": "Being on one subject is not the same as one job."
+   }
+  ]
+ },
+ {
+  "id": "m7-q14",
+  "lesson": "building-the-body",
+  "type": "tfr",
+  "q": "The fact you found first in your research should open your article.",
+  "answer": false,
+  "whyTrue": "Finding order is not reader order. The first fact you found may matter least.",
+  "whyFalse": "Correct. What opens the article is the most important fact for the reader.",
+  "reasons": [
+   {
+    "text": "Your research order says nothing about how much a fact matters to the reader.",
+    "correct": true,
+    "why": "The article follows the reader's need, not the writer's path."
+   },
+   {
+    "text": "Articles must always begin with the oldest fact in the documents.",
+    "correct": false,
+    "why": "No such rule exists, and an old fact may matter least."
+   },
+   {
+    "text": "Journalists are not allowed to reorder facts from a source.",
+    "correct": false,
+    "why": "Reordering is allowed. What you may not do is distort the meaning."
+   }
+  ]
+ },
+ {
+  "id": "m7-q15",
+  "lesson": "building-the-body",
+  "type": "match",
+  "q": "Match each transition word to the relationship it claims between two facts.",
+  "pairs": [
+   {
+    "left": "However",
+    "right": "Contrast"
+   },
+   {
+    "left": "Because",
+    "right": "Cause"
+   },
+   {
+    "left": "For example",
+    "right": "An instance"
+   },
+   {
+    "left": "Later",
+    "right": "Time order"
+   }
+  ],
+  "why": "Every transition is a small claim. \"Because\" needs evidence of a cause, and \"however\" needs a true contrast."
+ },
+ {
+  "id": "m7-q16",
+  "lesson": "building-the-body",
+  "type": "mc",
+  "q": "A made-up article on a municipal pool has said everything the report shows. Which ending is the best?",
+  "options": [
+   {
+    "text": "A promise that the pool will always be loved by Tinderwood",
+    "correct": false,
+    "why": "It is a sermon with a new claim about the future."
+   },
+   {
+    "text": "A summary that repeats the lead in other words",
+    "correct": false,
+    "why": "It repeats and adds nothing. A reader does not need it."
+   },
+   {
+    "text": "A call for readers to demand better from their council",
+    "correct": false,
+    "why": "It is an opinion and a campaign. IYP is non-partisan and the article reports findings."
+   },
+   {
+    "text": "The date by which, the report says, the pool's repair work will be reviewed",
+    "correct": true,
+    "why": "It is a documented fact and a useful next step, and the article stands without it."
+   }
+  ]
+ },
+ {
+  "id": "m7-q17",
+  "lesson": "building-the-body",
+  "type": "mc",
+  "q": "An editor has room only for the first two paragraphs of a made-up article. In which draft does the reader still get the main finding?",
+  "options": [
+   {
+    "text": "A draft that gives the history of the topic first and the finding last",
+    "correct": false,
+    "why": "The cut removes the finding."
+   },
+   {
+    "text": "A draft that gives the writer's search steps in order, ending with the answer",
+    "correct": false,
+    "why": "The answer is at the end, so the cut removes it."
+   },
+   {
+    "text": "A draft whose first paragraph states the finding and whose second gives the evidence",
+    "correct": true,
+    "why": "The main finding and its support survive the cut."
+   },
+   {
+    "text": "A draft that opens with a question and answers it in the last paragraph",
+    "correct": false,
+    "why": "A question first delays the answer, and the cut removes it."
+   }
+  ]
+ },
+ {
+  "id": "m7-q18",
+  "lesson": "plain-precise-sentences",
+  "type": "mc",
+  "q": "A made-up notice from a library service says it \"will\" close the reading room on Mondays. Which sentence is best?",
+  "options": [
+   {
+    "text": "The library service will close the reading room on Mondays, its notice says.",
+    "correct": true,
+    "why": "The actor is named from the document, and the verb is active."
+   },
+   {
+    "text": "The reading room will be closed on Mondays in terms of a decision.",
+    "correct": false,
+    "why": "The passive hides the decision-maker, and the phrase adds padding."
+   },
+   {
+    "text": "A closure of the reading room on Mondays is to take place.",
+    "correct": false,
+    "why": "\"Closure ... take place\" is a hidden verb and a passive."
+   },
+   {
+    "text": "Someone has decided to close the reading room on Mondays.",
+    "correct": false,
+    "why": "The notice names the library service, so \"someone\" hides what the document says."
+   }
+  ]
+ },
+ {
+  "id": "m7-q19",
+  "lesson": "plain-precise-sentences",
+  "type": "match",
+  "q": "Match each phrase to the fault it shows.",
+  "pairs": [
+   {
+    "left": "In order to",
+    "right": "Padding"
+   },
+   {
+    "left": "Utilisation of the facility",
+    "right": "Jargon"
+   },
+   {
+    "left": "Makes a comparison of",
+    "right": "A hidden verb"
+   },
+   {
+    "left": "Mistakes were made",
+    "right": "A passive that hides the actor"
+   }
+  ],
+  "why": "Each phrase can be fixed in a different way: cut it, replace it, turn the noun back into a verb, or name who did it."
+ },
+ {
+  "id": "m7-q20",
+  "lesson": "plain-precise-sentences",
+  "type": "tfr",
+  "q": "Every sentence of more than 25 words must be split.",
+  "answer": false,
+  "whyTrue": "The guide asks you to check long sentences, not to split them all. A long sentence is sometimes right.",
+  "whyFalse": "Correct. The style guide's advice is to check a sentence over 25 words to see whether it can be split.",
+  "reasons": [
+   {
+    "text": "A long sentence is a prompt to look at it, and it stays if all its parts belong together.",
+    "correct": true,
+    "why": "The point is one main idea per sentence, not a word count."
+   },
+   {
+    "text": "Short sentences are always better than long ones.",
+    "correct": false,
+    "why": "Rhythm needs variety, and a run of very short sentences reads badly."
+   },
+   {
+    "text": "The rule applies only to headlines.",
+    "correct": false,
+    "why": "The advice applies to any sentence you write."
+   }
+  ]
+ },
+ {
+  "id": "m7-q21",
+  "lesson": "plain-precise-sentences",
+  "type": "mc",
+  "q": "A made-up writer first mentions \"the TMBS\" in a paragraph and uses it only once more in the whole article. What is the best way to handle it?",
+  "options": [
+   {
+    "text": "Use the short form both times, because it saves space",
+    "correct": false,
+    "why": "A reader who does not know the short form is lost, and the saving is tiny."
+   },
+   {
+    "text": "Write the full name both times and drop the short form",
+    "correct": true,
+    "why": "The short form is used only twice, so it is not needed."
+   },
+   {
+    "text": "Explain it in a note after the article",
+    "correct": false,
+    "why": "The reader would have to look away from the sentence."
+   },
+   {
+    "text": "Assume that local readers know it and move on",
+    "correct": false,
+    "why": "A writer cannot assume this, and an editor may not know it either."
+   }
+  ]
+ },
+ {
+  "id": "m7-q22",
+  "lesson": "plain-precise-sentences",
+  "type": "mc",
+  "q": "A made-up writer copies \"R27 million\" from a budget table and types \"27\" in the article to save space. What is wrong?",
+  "options": [
+   {
+    "text": "Nothing, because the reader can tell from the topic what 27 means",
+    "correct": false,
+    "why": "A reader cannot know whether it is thousands, millions or a count of something else."
+   },
+   {
+    "text": "The writer should have typed \"27 000 000\" without the rand sign",
+    "correct": false,
+    "why": "The figure needs its unit. Removing the rand sign makes it less clear, not more."
+   },
+   {
+    "text": "The unit is missing, so the reader cannot tell what 27 stands for",
+    "correct": true,
+    "why": "A number without its unit and period is easy to misread by a factor of a million."
+   },
+   {
+    "text": "The writer should round it to \"about 30\"",
+    "correct": false,
+    "why": "Rounding changes the figure, and the problem here is the missing unit."
+   }
+  ]
+ },
+ {
+  "id": "m7-q23",
+  "lesson": "plain-precise-sentences",
+  "type": "order",
+  "q": "Put these steps in order to tighten a clumsy sentence.",
+  "items": [
+   "Find who did what",
+   "Put the actor first with a strong verb",
+   "Cut the padding words",
+   "Replace vague nouns with names or figures",
+   "Read it aloud and split it if you run out of breath"
+  ],
+  "why": "You need to know who did what before you can write an active sentence. Cutting and replacing come after the structure is right, and reading aloud is the final check."
+ },
+ {
+  "id": "m7-q24",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "mc",
+  "q": "A made-up council report says its new recycling scheme \"will reduce waste\" and gives no results. Which sentence is fair?",
+  "options": [
+   {
+    "text": "The new recycling scheme reduces waste.",
+    "correct": false,
+    "why": "It states an expectation as if it were a result."
+   },
+   {
+    "text": "The new recycling scheme has already cut waste.",
+    "correct": false,
+    "why": "It claims a result the report does not report."
+   },
+   {
+    "text": "Waste was too high before the scheme.",
+    "correct": false,
+    "why": "No figure is given for waste before the scheme, so this is unsupported."
+   },
+   {
+    "text": "The report says the scheme is meant to reduce waste and gives no results.",
+    "correct": true,
+    "why": "It credits the aim to the report and states what the report leaves out."
+   }
+  ]
+ },
+ {
+  "id": "m7-q25",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "mc",
+  "q": "A report says R79,500 of an R85,000 grant was spent in 2025/26. What share of the grant has been spent?",
+  "options": [
+   {
+    "text": "6.5%",
+    "correct": false,
+    "why": "This is the share that was not spent: 5,500 out of 85,000. The question asks for what was spent."
+   },
+   {
+    "text": "93.5%",
+    "correct": true,
+    "why": "79,500 divided by 85,000 is 0.935, so 93.5% of the grant was spent."
+   },
+   {
+    "text": "106.9%",
+    "correct": false,
+    "why": "This divides the grant by the amount spent, the wrong way round."
+   },
+   {
+    "text": "79.5%",
+    "correct": false,
+    "why": "This takes the thousands digits of the amount as if it were a percentage, and it ignores the size of the grant."
+   }
+  ]
+ },
+ {
+  "id": "m7-q26",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "tfr",
+  "q": "If you keep a source's sentence order and swap a few words, it is a paraphrase as long as you name the source.",
+  "answer": false,
+  "whyTrue": "A light rewording keeps the author's sentence and so it is still copying.",
+  "whyFalse": "Correct. A real paraphrase uses your own words and your own sentence shape.",
+  "reasons": [
+   {
+    "text": "The sentence is still the author's, and naming the source does not turn it into your own wording.",
+    "correct": true,
+    "why": "Module 3 treats this as copying. IYP asks you to write every word yourself."
+   },
+   {
+    "text": "Paraphrase is never allowed in a news article.",
+    "correct": false,
+    "why": "Paraphrase with credit is the normal way to report what a source says."
+   },
+   {
+    "text": "Naming the source makes any wording acceptable.",
+    "correct": false,
+    "why": "Naming the source credits it. It does not make copied wording yours."
+   }
+  ]
+ },
+ {
+  "id": "m7-q27",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "match",
+  "q": "Match each kind of evidence to the wording it supports.",
+  "pairs": [
+   {
+    "left": "A bus notice states a plan",
+    "right": "\"The notice says it plans...\""
+   },
+   {
+    "left": "A table counts visits at a door",
+    "right": "\"The report counts...\""
+   },
+   {
+    "left": "You divided two figures from a table",
+    "right": "\"Worked out from the table...\""
+   },
+   {
+    "left": "Two facts sit side by side with no stated cause",
+    "right": "\"The report does not say why\""
+   }
+  ],
+  "why": "The verb tells the reader how strong the evidence is. A source says, a table counts, you work out, and you do not claim a cause that nobody gave."
+ },
+ {
+  "id": "m7-q28",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "mc",
+  "q": "When is a short phrase in quotation marks the right choice?",
+  "options": [
+   {
+    "text": "When the exact words of the source matter, and you name the document and page",
+    "correct": true,
+    "why": "A short, credited quotation is allowed when the exact wording carries the point."
+   },
+   {
+    "text": "When you want the article to sound more official",
+    "correct": false,
+    "why": "Style is not a reason. Your own plain words are better."
+   },
+   {
+    "text": "When you are short of words and need the article to reach its range",
+    "correct": false,
+    "why": "Padding the length with quotation is not what quotation is for."
+   },
+   {
+    "text": "When the sentence is hard to understand and you do not want to explain it",
+    "correct": false,
+    "why": "Explain it in your own words, or leave it out."
+   }
+  ]
+ },
+ {
+  "id": "m7-q29",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "mc",
+  "q": "The Statistics South Africa release gave the unemployment rate as 33.2% in one quarter and 31.9% in the next. Which is the plain way to state the size of the fall, in the same unit as the two rates?",
+  "options": [
+   {
+    "text": "A fall of 1.3%",
+    "correct": false,
+    "why": "It uses the wrong unit. The change between two percentages is stated in percentage points."
+   },
+   {
+    "text": "A fall of 65.1",
+    "correct": false,
+    "why": "This adds the two rates and has no meaning here."
+   },
+   {
+    "text": "A fall of 1.3 percentage points",
+    "correct": true,
+    "why": "33.2 minus 31.9 is 1.3, and the two rates are both percentages."
+   },
+   {
+    "text": "A fall of 3.9 points",
+    "correct": false,
+    "why": "This is a relative change of about 3.9%, a different quantity from the gap between the two rates."
+   }
+  ]
+ },
+ {
+  "id": "m7-q30",
+  "lesson": "sources-and-numbers-in-sentences",
+  "type": "order",
+  "q": "Put these steps in order to put a figure into a sentence.",
+  "items": [
+   "Find the figure in the document, with its unit and period",
+   "Note what it is a share of and what it is compared with",
+   "Write it in your own words and name the document",
+   "Check the sentence against the document",
+   "State what the figure cannot show"
+  ],
+  "why": "You cannot explain a figure until you know its unit, period and comparison. Checking against the source comes before you add the limit, so the limit is also accurate."
+ },
+ {
+  "id": "m7-q31",
+  "lesson": "fair-and-neutral-writing",
+  "type": "mc",
+  "q": "Which sentence contains a loaded word?",
+  "options": [
+   {
+    "text": "The report lists 31 of the garden's 40 beds as let.",
+    "correct": false,
+    "why": "It states a figure and attributes it."
+   },
+   {
+    "text": "The council admits that 31 of the garden's 40 beds are let.",
+    "correct": true,
+    "why": "\"Admits\" suggests guilt or reluctance, and the fact needs no such word."
+   },
+   {
+    "text": "The garden's beds have risen from 24 to 40, the report says.",
+    "correct": false,
+    "why": "It states a change with its source."
+   },
+   {
+    "text": "The report gives no waiting time for the 18 households on the list.",
+    "correct": false,
+    "why": "It states a limit plainly."
+   }
+  ]
+ },
+ {
+  "id": "m7-q32",
+  "lesson": "fair-and-neutral-writing",
+  "type": "tfr",
+  "q": "Putting \"allegedly\" in front of a serious accusation makes it safe to publish without evidence.",
+  "answer": false,
+  "whyTrue": "The word does not turn an unsupported claim into a supported one.",
+  "whyFalse": "Correct. A writer needs documents behind a claim, and \"allegedly\" does not replace them.",
+  "reasons": [
+   {
+    "text": "Without evidence the claim should not be written, and a hedging word does not fix that.",
+    "correct": true,
+    "why": "IYP does not publish unverified allegations."
+   },
+   {
+    "text": "\"Allegedly\" is banned in all English writing.",
+    "correct": false,
+    "why": "The word is not banned. It simply does not protect a writer."
+   },
+   {
+    "text": "The accusation becomes safe only if it appears in the headline.",
+    "correct": false,
+    "why": "The headline carries the same risk as the body."
+   }
+  ]
+ },
+ {
+  "id": "m7-q33",
+  "lesson": "fair-and-neutral-writing",
+  "type": "match",
+  "q": "Match each made-up sentence to the kind of statement it is.",
+  "pairs": [
+   {
+    "left": "The notice says the last weekday bus will leave at 21:00.",
+    "right": "A fact from a document"
+   },
+   {
+    "left": "The new timetable is a mistake.",
+    "right": "An opinion"
+   },
+   {
+    "left": "Riders were dumped with fewer buses.",
+    "right": "Loaded wording"
+   },
+   {
+    "left": "The cut from 36 to 30 trips may mean longer waits, though the notice gives no waiting times.",
+    "right": "Labelled analysis"
+   }
+  ],
+  "why": "A fact can be checked in a document. An opinion cannot. Loaded wording hides a judgement in a fact. Analysis shows its figures and says what it cannot show."
+ },
+ {
+  "id": "m7-q34",
+  "lesson": "fair-and-neutral-writing",
+  "type": "mc",
+  "q": "A made-up article draws on a government report about a school feeding programme. Which detail should stay out?",
+  "options": [
+   {
+    "text": "The programme's name as the report gives it",
+    "correct": false,
+    "why": "A public programme's name helps the reader find the source."
+   },
+   {
+    "text": "The programme's yearly budget from the report",
+    "correct": false,
+    "why": "It is a published figure and part of the evidence."
+   },
+   {
+    "text": "The number of schools in the programme from the report",
+    "correct": false,
+    "why": "It is a published count and part of the evidence."
+   },
+   {
+    "text": "The name of one child that a newspaper article mentions as having benefited",
+    "correct": true,
+    "why": "The finding does not depend on any one child, and IYP's rule is to protect children and omit personal details that are not needed."
+   }
+  ]
+ },
+ {
+  "id": "m7-q35",
+  "lesson": "fair-and-neutral-writing",
+  "type": "tfr",
+  "q": "If you delete a word from a sentence and no fact changes, the word was probably opinion.",
+  "answer": true,
+  "whyTrue": "Correct. Words that judge, such as \"sadly\" or \"huge\", can be removed without losing any fact.",
+  "whyFalse": "That is not right. The deletion test is a quick way to find words that only judge.",
+  "reasons": [
+   {
+    "text": "A fact can be confirmed in a document, and words that carry only a judgement leave the facts untouched when removed.",
+    "correct": true,
+    "why": "This is why the test works."
+   },
+   {
+    "text": "Every adjective is opinion, so all adjectives should be deleted.",
+    "correct": false,
+    "why": "An adjective can carry a fact, such as a measured colour or a number of metres."
+   },
+   {
+    "text": "The test works only for adverbs and never for adjectives.",
+    "correct": false,
+    "why": "It works for any word that adds judgement."
+   }
+  ]
+ }
+]
