@@ -701,7 +701,8 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
 .credits p { margin: 0 0 4px; font-size: 1rem; }
 
 /* ---------- Motion: calm, CSS-first, off for reduced motion ---------- */
-@view-transition { navigation: auto; }
+/* Firefox logs a console error for every page change that uses a view transition, so the soft fade is left to the browsers that run it quietly. */
+@supports not (-moz-appearance: none) { @view-transition { navigation: auto; } }
 ::view-transition-old(root) { animation: .25s var(--ease) both vt-out; }
 ::view-transition-new(root) { animation: .45s var(--ease) both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }

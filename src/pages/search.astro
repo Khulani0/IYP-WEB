@@ -13,6 +13,7 @@ import Base from '../layouts/Base.astro';
     window.addEventListener('DOMContentLoaded', function () {
       if (!window.PagefindUI) return;
       var ui = new PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false });
+      var box = document.querySelector('#search input'); if (box) box.setAttribute('aria-label', 'Search all stories');
       var q = new URLSearchParams(location.search).get('q'); if (q) ui.triggerSearch(q);
     });
   </script>

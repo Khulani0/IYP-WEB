@@ -28,7 +28,7 @@ checks:
       - { text: "A reporter wrote it after checking the facts independently.", correct: false, why: "No. A press release comes from the organisation itself, not from a reporter who has checked it." }
       - { text: "It is printed in a newspaper, so it counts as a news report.", correct: false, why: "Publishing something does not change what it is. A press release is still written by the organisation about itself." }
   - type: mc
-    q: "A person shares a false post because they honestly believe it is true. Using the meanings in UNESCO's handbook, what is this?"
+    q: "A person shares a false post because they honestly believe it is true. Using the meanings in the handbook \"Journalism, Fake News and Disinformation\", what is this?"
     options:
       - { text: "Disinformation", correct: false, why: "In the handbook's terms, disinformation is false information shared by someone who knows it is false." }
       - { text: "Misinformation", correct: true, why: "The post is false, but the person sharing it believes it is true. That is how the handbook defines misinformation." }
@@ -71,7 +71,7 @@ The answers sort most things.
 
 **False information.** Researchers separate two kinds. **Misinformation** is false, but the person spreading it believes it is true. **Disinformation** is false, and the person spreading it knows it is false. It is a deliberate lie. One false post can be both: disinformation for the person who invented it, and misinformation for friends who share it in good faith.
 
-:::example{source="UNESCO, Journalism, 'Fake News' and Disinformation: Handbook for Journalism Education and Training, Module 2 (2018)" url="https://webarchive.unesco.org/web/20190620164132/https://en.unesco.org/sites/default/files/f._jfnd_handbook_module_2.pdf" date="2026-12-31"}
+:::example{source="Journalism, 'Fake News' and Disinformation: Handbook for Journalism Education and Training, Module 2 (2018)" url="https://webarchive.unesco.org/web/20190620164132/https://en.unesco.org/sites/default/files/f._jfnd_handbook_module_2.pdf" date="2026-12-31"}
 This module sets out the meanings used in this lesson. It also adds a third kind, mal-information: true information used to harm a person or group. It notes that the effects of all three on society can be similar. Dictionaries sometimes use "misinformation" more loosely, to cover false information given by mistake or on purpose. This course uses the researchers' meanings because they keep intention separate from truth.
 :::
 

@@ -60,7 +60,7 @@ Professional reporters research stories, check facts and interview people in per
 :::
 
 :::field{title="What can go wrong in the field"}
-**Safety.** Reporters can be hurt at dangerous events. Journalists' safety groups publish safety guides covering physical, digital and psychological safety, and UNESCO keeps a record of journalists who have been killed.
+**Safety.** Reporters can be hurt at dangerous events. Journalists' safety groups publish safety guides covering physical, digital and psychological safety, and press-freedom groups keep databases of journalists who have been killed.
 
 **Intimidation.** A South African editors' group says journalists are frequently at risk of online harassment meant to intimidate them into silence.
 
@@ -77,10 +77,10 @@ In South Africa a person can take a publisher to court for defamation, which is 
 
 ## Investigative journalism
 
-It uncovers what someone is hiding. UNESCO describes it as the unveiling of matters that are concealed, either deliberately by someone in a position of power or accidentally, behind a chaotic mass of facts. **Skills:** patience, close reading of records, planning and legal awareness. **Benefit:** the public learns what they would not otherwise know.
+It uncovers what someone is hiding. The manual *Story-Based Inquiry* describes it as the unveiling of matters that are concealed, either deliberately by someone in a position of power or accidentally, behind a chaotic mass of facts. **Skills:** patience, close reading of records, planning and legal awareness. **Benefit:** the public learns what they would not otherwise know.
 
 :::field{title="Why investigative work is harder still"}
-The preface to a UNESCO manual for investigative reporters says that, from a legal point of view, this work is "a minefield", and that legal awareness is crucial. Investigators often work on matters where powerful people have a reason to resist, so they need to check each claim with great care.
+The preface to *Story-Based Inquiry*, a manual for investigative reporters, says that, from a legal point of view, this work is "a minefield", and that legal awareness is crucial. Investigators often work on matters where powerful people have a reason to resist, so they need to check each claim with great care.
 :::
 
 ## Data journalism

@@ -24,7 +24,7 @@ Over time, one thing became very clear. Young people have voices, opinions, and 
 
 When that happens, people rely more on rumours, word of mouth, and social media. Sometimes the information is true. Sometimes it is not. This is the space where IYP found its purpose. The belief behind IYP is simple. High school learners are not just students preparing for the future. They are already part of their communities. They see what is happening around them every day. They notice the changes, the problems, the events, and the small victories that often go unreported.
 
-They are closer to local stories than most people realise. So the question became: what if learners could report on the questions that matter to their communities, but in a safe, guided, and structured way? Not just posting online. Not just sharing opinions. But learning how to gather facts, speak to people, and tell real stories. That is the thinking behind student-powered news.
+They are closer to local stories than most people realise. So the question became: what if learners could report on the questions that matter to their communities, but in a safe, guided, and structured way? Not just posting online. Not just sharing opinions. But learning how to find facts in published documents, check them, and tell real stories. That is the thinking behind student-powered news.
 
 This is not about turning learners into professional journalists overnight. It is about giving them a chance to learn practical skills while doing something meaningful. It is about helping them understand how information works, how stories are built, and why truth matters.
 

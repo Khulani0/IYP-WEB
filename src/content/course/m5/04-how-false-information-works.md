@@ -38,7 +38,7 @@ In Module 1 you learned to separate false information by intent: misinformation 
 
 ## Seven kinds, and what they do
 
-UNESCO's handbook for journalism teachers lists seven types of false or misleading content. Each one works in a different way.
+The 2018 handbook "Journalism, Fake News and Disinformation" lists seven types of false or misleading content. Each one works in a different way.
 
 - **Satire or parody:** humour used to criticise. It becomes a problem when someone shares it as if it were news.
 - **False connection:** a headline, caption or picture that does not support the text. A clickbait headline is the common case.
@@ -78,7 +78,7 @@ The check is simple. Find the figure in the release, find its name and definitio
 
 ## Your own bias
 
-**Confirmation bias** is the tendency to gather evidence that confirms what you already expect, while dismissing or not looking for evidence against it. UNESCO's handbook adds that it is not something that happens to other people. It happens to everyone.
+**Confirmation bias** is the tendency to gather evidence that confirms what you already expect, while dismissing or not looking for evidence against it. The handbook adds that it is not something that happens to other people. It happens to everyone.
 
 You cannot remove it, but you can work around it. Check the claims you like as hard as the ones you dislike. Before you search, write down what would change your mind.
 

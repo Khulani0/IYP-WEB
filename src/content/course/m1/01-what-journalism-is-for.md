@@ -59,7 +59,7 @@ The Press Code is the code of ethics that applies to the print and online public
 
 ## Public interest is not the same as popular
 
-A story about a celebrity's argument may be read by millions. A change to the taxi route that takes learners to school may be read by far fewer people, but it matters more to their lives. The first may interest the public. The second is in the public interest. The preface to a UNESCO manual for investigative reporters notes that few journalists can tell the public interest from the passing interests of the public. A story can be both, but you should know which one you are weighing.
+A story about a celebrity's argument may be read by millions. A change to the taxi route that takes learners to school may be read by far fewer people, but it matters more to their lives. The first may interest the public. The second is in the public interest. The preface to *Story-Based Inquiry*, a manual for investigative reporters, notes that few journalists can tell the public interest from the passing interests of the public. A story can be both, but you should know which one you are weighing.
 
 :::keyidea
 Journalism checks facts and tells them to the public so that people can decide well and so that people with power can be watched. Popular and important are not the same thing.

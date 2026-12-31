@@ -32,7 +32,7 @@ Neither reason had anything to do with the journalism course itself. They were o
 
 For a young organisation, it would be easy to leave this out. We could talk only about the workshops, the curriculum and what we hope to achieve. I think the more useful thing is to say what the delay has already taught us.
 
-The first lesson is that a programme can be well designed and still depend on things outside the design. Our course can explain how to find a story, speak to sources, check information and write an article. None of that helps if the person meant to teach it is suddenly unavailable, or if the room where it should happen cannot be used.
+The first lesson is that a programme can be well designed and still depend on things outside the design. Our course can explain how to find a story, read published sources, check information and write an article. None of that helps if the person meant to teach it is suddenly unavailable, or if the room where it should happen cannot be used.
 
 That sounds obvious when you say it afterwards. It was less obvious while we were building the programme. We had been thinking mainly about the quality of the journalism curriculum. The pilot reminded us to think just as seriously about the delivery system around it.
 

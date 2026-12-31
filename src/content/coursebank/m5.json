@@ -311,7 +311,7 @@
    {
     "text": "Wrong time and place",
     "correct": true,
-    "why": "An old picture is shown with a new caption. UNESCO's handbook calls this the most common kind."
+    "why": "An old picture is shown with a new caption. The handbook calls this the most common kind."
    },
    {
     "text": "Satire",
@@ -332,7 +332,7 @@
    {
     "text": "A search sees only some of what exists, so a blank result settles nothing",
     "correct": true,
-    "why": "UNESCO's handbook says no results does not mean the image is original."
+    "why": "The handbook says no results does not mean the image is original."
    },
    {
     "text": "Searches always find every copy of a picture that has ever been posted",
@@ -467,7 +467,7 @@
    {
     "text": "False connection: the headline is not backed by the text",
     "correct": true,
-    "why": "UNESCO's handbook gives this name to headlines that the content does not support."
+    "why": "The handbook gives this name to headlines that the content does not support."
    },
    {
     "text": "Fabricated content, because nothing in the article is real at all",
@@ -521,7 +521,7 @@
    {
     "text": "When shared as if it were news, satire can mislead people.",
     "correct": true,
-    "why": "UNESCO's handbook lists satire among the types in the information disorder."
+    "why": "The handbook lists satire among the types in the information disorder."
    },
    {
     "text": "Satire is always true, because it only exaggerates real events",
@@ -572,7 +572,7 @@
     "right": "Manipulated content"
    }
   ],
-  "why": "These are four of the seven types in UNESCO's handbook. The difference is what has been done: false identity, invention, wrong setting or editing."
+  "why": "These are four of the seven types in the handbook. The difference is what has been done: false identity, invention, wrong setting or editing."
  },
  {
   "id": "m5-q24",

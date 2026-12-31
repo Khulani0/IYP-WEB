@@ -39,7 +39,7 @@ These may sound like simple things, but they are important life skills. Each sto
 
 That work is the start of a portfolio. It shows effort and care, and it belongs to the learner. This is not about turning every student into a journalist. That is not the goal. Some learners may go on to study media. Others may not. The skills they gain can be used in many different paths.
 
-Writing clearly helps in almost any career. Knowing how to speak to people helps in almost any workplace. Learning how to check facts helps in everyday life. IYP simply creates a space where these skills can grow naturally. Another important part of this approach is mentorship. Learners are not left alone to figure things out.
+Writing clearly helps in almost any career. Knowing how to explain a point clearly helps in almost any workplace. Learning how to check facts helps in everyday life. IYP simply creates a space where these skills can grow naturally. Another important part of this approach is mentorship. Learners are not left alone to figure things out.
 
 Each story moves through a process. A learner drafts it. A teacher may review it if they wish. An IYP editor checks it and publishes it, because a learner cannot publish a story on their own. This helps maintain quality, but it also helps learners improve step by step.
 

@@ -38,7 +38,7 @@ A picture feels like proof. But someone made it, for a reason, and showed it wit
 
 ## Three ways a picture misleads
 
-UNESCO's handbook for journalism teachers names three common kinds of misleading visual content.
+The 2018 handbook "Journalism, Fake News and Disinformation" names three common kinds of misleading visual content.
 
 ::fig{name="verify-picture-checks" alt="A picture frame with the caption 'Main Road flooded this morning' above three boxes: wrong time or place, cropped or edited, and staged or made by software. A strip at the bottom says metadata can be edited or missing and is a clue, never proof."}
 
@@ -48,7 +48,7 @@ UNESCO's handbook for journalism teachers names three common kinds of misleading
 
 **Staged.** Original content made or shared in order to mislead.
 
-:::example{source="UNESCO, Journalism, 'Fake News' and Disinformation: Handbook for Journalism Education and Training (2018), Module 6, pages 99 to 101" url="https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf" date="2026-12-31"}
+:::example{source="Journalism, 'Fake News' and Disinformation: Handbook for Journalism Education and Training (2018), Module 6, pages 99 to 101" url="https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf" date="2026-12-31"}
 Module 6 lists the three kinds above and gives the questions to ask: is the content original or scraped from earlier reporting, has it been manipulated, and can the time and place be confirmed from its metadata or from clues inside it. It also warns that if a search for earlier copies finds nothing, that does not mean the picture is original.
 :::
 
@@ -60,7 +60,7 @@ A crop can mislead without any editing. Decoding the Code, the Press Council's c
 
 ## Metadata
 
-**Metadata** is information stored inside a file, such as the date, the device and sometimes the place. It can help. The Scientific Working Group on Digital Evidence says metadata may help identify the source and history of an image file but can be limited, absent or altered. UNESCO's handbook adds that social networks strip metadata from pictures, and that it can be edited.
+**Metadata** is information stored inside a file, such as the date, the device and sometimes the place. It can help. The Scientific Working Group on Digital Evidence says metadata may help identify the source and history of an image file but can be limited, absent or altered. The handbook adds that social networks strip metadata from pictures, and that it can be edited.
 
 
 ## Looking for earlier copies

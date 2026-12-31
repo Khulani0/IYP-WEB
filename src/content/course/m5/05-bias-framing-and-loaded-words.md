@@ -42,7 +42,7 @@ Module 4 said that bias is not the same as error. A source with a point of view 
 
 **Words.** A **loaded word** carries a judgement or a strong feeling as well as a meaning. "The council axed library hours" and "the council reduced library hours" can describe one decision. "Disgrace", "slammed" and "admitted" carry the writer's view. A plain verb such as "said" does not.
 
-**Omission.** Press Code clause 1.2 asks the media to present news in context and in a balanced manner, without departures from the facts by distortion, exaggeration or misrepresentation, material omissions or summarisation. Context is part of accuracy. UNESCO's handbook makes the same point: something can be 100% accurate and still leave out important context.
+**Omission.** Press Code clause 1.2 asks the media to present news in context and in a balanced manner, without departures from the facts by distortion, exaggeration or misrepresentation, material omissions or summarisation. Context is part of accuracy. The handbook "Journalism, Fake News and Disinformation" makes the same point: something can be 100% accurate and still leave out important context.
 
 **Headlines and captions.** Clause 10.1 says headlines and captions shall not mislead and shall give a reasonable reflection of the contents.
 

@@ -23,12 +23,13 @@ console.log(`Removed ${gone} unused image files (${(bytes / 1048576).toFixed(1)}
 
 // Content-Security-Policy: allow exactly the inline scripts the build produced, by hash. The hashes in
 // public/_headers are rewritten in dist/_headers on every build, so a changed inline script never breaks.
-// JSON-LD blocks are data, not scripts, and need no hash.
+// JSON blocks (JSON-LD, and the data the course pages read) are data, not scripts, and need no hash. Cloudflare Pages ignores any
+// _headers line longer than 2000 characters, so the policy must stay short: hashing data blocks made it 6000 characters long.
 import { createHash } from 'node:crypto';
 const hashes = new Set();
 for (const f of files.filter((x) => x.endsWith('.html'))) {
   for (const m of readFileSync(f, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-    if (/\bsrc=/.test(m[1]) || /application\/ld\+json/.test(m[1])) continue;
+    if (/\bsrc=/.test(m[1]) || /type=["']?application\/(ld\+)?json/.test(m[1])) continue; // data blocks are never run, so they need no hash
     hashes.add(`'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
   }
 }

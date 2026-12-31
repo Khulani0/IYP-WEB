@@ -27,7 +27,7 @@ Every part of the process has adult oversight. A parent or guardian must give pe
 
 Nothing is published without adult oversight. This system was created to protect everyone involved, the learners, the schools, and the people who may appear in the stories. It also helps prevent misunderstandings and ensures that the content stays respectful and appropriate.
 
-Privacy is taken seriously as well. If a story involves other learners or community members, permission is always considered before names or photos are shared. The goal is to create a space where young people can learn without putting themselves or others at risk.
+Privacy is taken seriously as well. A story never includes private information about anyone, and a name or photo is shared only with proper permission. The goal is to create a space where young people can learn without putting themselves or others at risk.
 
 There are also clear steps in place in case a concern ever comes up. If a story needs to be corrected or removed, the team can act quickly. Schools are kept informed, and communication remains open. This kind of readiness helps maintain confidence and keeps the project steady.
 

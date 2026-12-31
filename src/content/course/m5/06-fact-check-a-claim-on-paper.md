@@ -36,7 +36,7 @@ exercises: [m5-spot-fact-check, m5-notes-claim-card]
 ---
 You now have the tools: claims and evidence, tracing, pictures, patterns and framing. This lesson puts them together in one method, worked on paper from documents.
 
-UNESCO's handbook describes fact-checking as three phases: find a claim that can be checked, find the facts by looking for the best available evidence, and evaluate the claim in light of the evidence. The basic question is "How do we know that?" Here the phases become five steps.
+The handbook "Journalism, Fake News and Disinformation" describes fact-checking as three phases: find a claim that can be checked, find the facts by looking for the best available evidence, and evaluate the claim in light of the evidence. The basic question is "How do we know that?" Here the phases become five steps.
 
 ## Five steps
 
