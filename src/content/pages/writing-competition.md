@@ -17,6 +17,6 @@ We are preparing a national writing competition for South African learners. Entr
 
 Entries are not open. We will announce the categories, rules and dates on this page before anything starts.
 
-While you wait, you can get ready with our free self-study course, [Write Your First Story](/course/).
+While you wait, you can get ready with our free self-study course, [Journalism Foundations](/course/), about six hours long.
 
 To hear first, email [khulani@independentyouthpress.org.za](mailto:khulani@independentyouthpress.org.za) with "Competition" in the subject line.

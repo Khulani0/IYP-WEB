@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 352" font-family="system-ui, sans-serif" font-weight="700">
+<polygon points="10,10 470,10 428,104 52,104" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="240" y="65.4" font-size="24" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="240">Topic: water</tspan></text>
+<polygon points="54,108 426,108 384,222 96,222" fill="#ffb400" stroke="#0e2240" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="240" y="149.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="240">Story idea:</tspan><tspan x="240" dy="22">a claim about</tspan><tspan x="240" dy="22">Tinderwood's water</tspan></text>
+<polygon points="100,226 380,226 330,342 150,342" fill="#0e2240" stroke="#0e2240" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="240" y="268.3" font-size="18" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="240">Question:</tspan><tspan x="240" dy="22">a measure, a place,</tspan><tspan x="240" dy="22">a period, a source</tspan></text>
+</svg>

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Independent Youth Press",
   "short_name": "IYP",
-  "description": "A student-powered magazine for South African learners, with a free course on writing your first story.",
+  "description": "A student-powered magazine for South African learners, with a free course on journalism and writing a real article.",
   "lang": "en-ZA",
   "dir": "ltr",
   "start_url": "/",
@@ -23,7 +23,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Free course: Write Your First Story",
+      "name": "Free course: Journalism Foundations",
       "short_name": "Free course",
       "description": "Start the free course or carry on where you stopped",
       "url": "/course/",

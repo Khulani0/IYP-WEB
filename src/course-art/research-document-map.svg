@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 530" font-family="system-ui, sans-serif">
+<rect x="190" y="20" width="100" height="490" rx="20" fill="#00c2a8"/>
+<text x="240" y="260.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="middle">a public<tspan x="240" dy="24">question</tspan></text>
+<rect x="170" y="74.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="5" y="20" width="165" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="87.5" y="46.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">official<tspan x="87.5" dy="22">statistics</tspan></text>
+<text x="87.5" y="97.5" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">how many, and<tspan x="87.5" dy="21">how things change</tspan></text>
+<rect x="170" y="200.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="5" y="146" width="165" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="87.5" y="183.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">budgets</text>
+<text x="87.5" y="212.4" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what was planned<tspan x="87.5" dy="21">to be spent</tspan></text>
+<rect x="170" y="326.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="5" y="272" width="165" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="87.5" y="298.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">laws and<tspan x="87.5" dy="22">regulations</tspan></text>
+<text x="87.5" y="349.4" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what the rules<tspan x="87.5" dy="21">require</tspan></text>
+<rect x="170" y="452.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="5" y="398" width="165" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="87.5" y="435.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">policies</text>
+<text x="87.5" y="464.4" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what a body<tspan x="87.5" dy="21">means to do</tspan></text>
+<rect x="290" y="74.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="310" y="20.0" width="160" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="390.0" y="57.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">reports</text>
+<text x="390.0" y="86.5" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what a body says<tspan x="390.0" dy="21">it did</tspan></text>
+<rect x="290" y="263.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="310" y="209.0" width="160" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="390.0" y="235.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">peer-reviewed<tspan x="390.0" dy="22">research</tspan></text>
+<text x="390.0" y="286.4" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what experts<tspan x="390.0" dy="21">found, and how</tspan></text>
+<rect x="290" y="452.0" width="20" height="4" fill="#1b3a6b"/>
+<rect x="310" y="398.0" width="160" height="112" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="390.0" y="435.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle">archives</text>
+<text x="390.0" y="464.4" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle">what was said or<tspan x="390.0" dy="21">done in the past</tspan></text>
+</svg>

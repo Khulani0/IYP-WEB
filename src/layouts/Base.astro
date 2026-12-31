@@ -31,6 +31,7 @@ const { progress = false, home = false, strip = false, ...seo } = Astro.props;
     <meta name="apple-mobile-web-app-title" content="IYP" />
     <script is:inline>document.documentElement.className = 'js';</script>
     <Seo {...seo} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

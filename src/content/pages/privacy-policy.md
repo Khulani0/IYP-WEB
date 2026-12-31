@@ -12,7 +12,7 @@ This website does not have user accounts, comment sections or sign-up forms, and
 
 We use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies and does not build profiles of visitors.
 
-This website sets no cookies. The free course and the app save your progress, notes and settings only on your own device. We cannot see them. So that the site works without a connection, copies of pages you open are saved on your own device. You can remove them by clearing this site's data in your browser.
+This website sets no cookies. The free course and the app save your progress, your answers, your notes and your settings only on your own device, in your browser's local storage. We cannot see them. So that the site works without a connection, copies of pages you open are saved on your own device. You can remove them by clearing this site's data in your browser.
 
 Our hosting provider, Cloudflare, processes technical data such as IP addresses and browser details to deliver the site and protect it from attacks. We use this only to keep the website running securely.
 

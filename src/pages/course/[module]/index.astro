@@ -1,0 +1,63 @@
+---
+// One module: what it covers, its lessons with their state on this device, and its test.
+import CourseLayout from '../../../components/course/CourseLayout.astro';
+import Node from '../../../components/course/Node.astro';
+import StateIcon from '../../../components/course/StateIcon.astro';
+import { loadCourse } from '../../../lib/course';
+import { COURSE } from '../../../data/course';
+
+export async function getStaticPaths() {
+  const course = await loadCourse();
+  return course.modules.filter((m) => m.live).map((m) => ({ params: { module: m.slug }, props: { n: m.n } }));
+}
+const course = await loadCourse();
+const m = course.modules.find((x) => x.n === Astro.props.n)!;
+const prev = course.modules.find((x) => x.n === m.n - 1);
+const next = course.modules.find((x) => x.n === m.n + 1);
+const first = m.n === course.modules.find((x) => x.live)!.n;
+const s0 = first ? 'open' : 'locked';
+const desc = `Module ${m.n} of the free course ${COURSE.name}: ${m.hook} ${m.lessons.length} short lessons and a test, about ${m.minutes} minutes.`;
+const objectives = m.lessons.flatMap((l) => l.objectives.slice(0, 1).map((o) => ({ o, l })));
+---
+<CourseLayout title={`Module ${m.n}: ${m.title}`} description={desc} path={m.url} kind="module" n={m.n} course={course}>
+  <header class="c-band">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Module {m.n}</nav>
+      <div class="c-band-row">
+        <div data-mod={m.n} data-mod-node><Node n={m.n} state={s0} /></div>
+        <div>
+          <p class="cap c-band-k">Module {m.n} of 8 · about {m.minutes} minutes</p>
+          <h1>{m.title}</h1>
+          <p class="c-band-hook">{m.hook}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap c-home c-modpage" data-mod={m.n} data-state={s0}>
+    <p class="c-lockmsg" data-lock-note hidden role="status"></p>
+    <section aria-labelledby="by">
+      <h2 id="by">By the end of this module you can</h2>
+      <ul class="c-learn">{objectives.map(({ o }) => <li>{o}</li>)}</ul>
+    </section>
+    <section aria-labelledby="lessons">
+      <h2 id="lessons">Lessons and test</h2>
+      <ol class="c-lessons">
+        {m.lessons.map((l, i) => (
+          <li data-lesson={l.id} data-state={first && i === 0 ? 'open' : 'locked'}>
+            <a href={l.url}><span class="c-tick"><StateIcon /></span><span class="c-les-t"><b>{l.title}</b><span class="cap credit">About {l.minutes} min <span data-state-text>{first && i === 0 ? 'Open' : 'Locked'}</span></span></span></a>
+          </li>
+        ))}
+        <li data-test={m.n} data-state="locked">
+          <a href={m.testUrl}><span class="c-tick"><StateIcon /></span><span class="c-les-t"><b>Module {m.n} test</b><span class="cap credit">10 questions, 80 per cent to pass <span data-state-text>Locked</span></span></span></a>
+        </li>
+      </ol>
+      <p class="c-note">Lessons open in order. The test opens when you finish the last lesson. Passing it opens {next ? (next.live ? `Module ${next.n}` : `Module ${next.n}, which is coming in the next update`) : 'the end of the course'}.</p>
+    </section>
+    <p class="c-pn-simple">
+      <a class="c-btn c-btn-line" href="/course/">Back to the course map</a>
+      {prev && prev.live && <a class="c-btn c-btn-line" href={prev.url}>Module {prev.n}: {prev.title}</a>}
+      {next && next.live && <a class="c-btn c-btn-line" href={next.url}>Module {next.n}: {next.title}</a>}
+    </p>
+  </div>
+</CourseLayout>

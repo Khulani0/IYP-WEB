@@ -5,9 +5,9 @@ import Base from '../layouts/Base.astro';
 import { allArticles, fmtDate } from '../lib/articles';
 import { SECTIONS, sectionBySlug } from '../data/site';
 import { GAMES } from '../data/games';
-import { coursePages } from '../lib/course';
-import { COURSE, MODULES } from '../data/course';
-const course = await coursePages();
+import { loadCourse } from '../lib/course';
+import { COURSE } from '../data/course';
+const course = await loadCourse();
 const stories = await allArticles();
 const pages = (await getCollection('pages')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const more = [
@@ -31,11 +31,12 @@ const more = [
       <li><a href="/games/">All games</a></li>
       {GAMES.map((g) => <li><a href={`/games/${g.slug}/`}>{g.name}</a> <span class="cap credit">{g.hook}</span></li>)}
     </ul>
-    <h2>Free course: {COURSE.name}</h2>
+    <h2>Free course: {COURSE.full}</h2>
     <ul>
-      <li><a href="/course/">Course home</a></li>
+      <li><a href="/course/">Course home and map</a></li>
+      <li><a href="/course/glossary/">Glossary</a></li>
       <li><a href="/course/practice-pack/">The Practice Pack</a></li>
-      {MODULES.map((m) => <li>Module {m.n}: {m.title}<ul>{course.filter((c) => c.module.n === m.n).map((c) => <li><a href={c.url}>{c.e.data.title}</a></li>)}</ul></li>)}
+      {course.modules.map((m) => <li>{m.live ? <a href={m.url}>Module {m.n}: {m.title}</a> : <>Module {m.n}: {m.title} <span class="cap credit">coming in the next update</span></>}{m.live && <ul>{m.lessons.map((l) => <li><a href={l.url}>{l.title}</a></li>)}<li><a href={m.testUrl}>Module {m.n} test</a></li></ul>}</li>)}
     </ul>
     <h2>Pages</h2>
     <ul>

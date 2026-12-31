@@ -1,19 +1,21 @@
 ---
-// The Practice Pack: made-up documents the learner writes from. Figures are computed in docs/course-calc.mjs.
-import Base from '../../layouts/Base.astro';
+// The Practice Pack: made-up documents the learner practises with. Figures are computed in docs/course-calc.mjs.
+import CourseLayout from '../../components/course/CourseLayout.astro';
 import { Content as Pack } from '../../course/practice-pack.md';
+import { loadCourse } from '../../lib/course';
 import { COURSE } from '../../data/course';
+const course = await loadCourse();
 ---
-<Base title="The Practice Pack" description="Made-up documents for practice: a municipal water report with five years of figures, two policy statements and a press release to check." path="/course/practice-pack/">
-  <div class="course">
-    <header class="c-top wrap">
-      <p class="cap c-crumb"><a class="kicker" href="/course/">{COURSE.name}</a> <span class="credit">· Free course</span></p>
+<CourseLayout title="The Practice Pack" description="Made-up documents for practice: a municipal water report with five years of figures, two policy statements and a press release to check." path="/course/practice-pack/" kind="pack" course={course}>
+  <header class="c-band c-band-plain">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Practice Pack</nav>
       <h1>The Practice Pack</h1>
       <p class="c-made cap">Made up for practice</p>
-    </header>
-    <article class="c-body c-pack-page wrap" data-pagefind-body>
-      <div class="c-text"><Pack /></div>
-      <p><a class="read-link cap" href="/course/">← Back to the course</a></p>
-    </article>
-  </div>
-</Base>
+    </div>
+  </header>
+  <article class="wrap c-home c-pack-page" data-pagefind-body>
+    <div class="c-text"><Pack /></div>
+    <p><a class="c-btn c-btn-line" href="/course/">Back to the course</a></p>
+  </article>
+</CourseLayout>

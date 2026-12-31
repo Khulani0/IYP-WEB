@@ -1,0 +1,60 @@
+---
+// "Check your understanding": two to four questions at the end of a lesson (multiple choice, or true or false and then the reason).
+// The buttons and the explanations are driven by src/scripts/course.ts from the JSON block below. Without JavaScript the buttons are
+// hidden and the right answers are written out in a <noscript> block instead.
+import { jsonForScript } from '../../lib/course';
+interface Props { id: string; checks: any[] }
+const { id, checks } = Astro.props;
+const letters = 'ABCD';
+const data = checks.map((c) => c.type === 'mc'
+  ? { type: 'mc', options: c.options.map((o: any) => ({ correct: !!o.correct, why: o.why })) }
+  : { type: 'tfr', answer: c.answer, whyTrue: c.whyTrue, whyFalse: c.whyFalse, reasons: c.reasons.map((o: any) => ({ correct: !!o.correct, why: o.why })) });
+---
+<section class="c-checks" aria-labelledby="checks-h" data-checks={id} data-count={checks.length}>
+  <h2 id="checks-h">Check your understanding</h2>
+  <p class="c-note c-needs-js">Answer every question correctly to open the next page. If you choose a wrong answer, you will be told why, and you can try again at once.</p>
+  <ol class="c-qs">
+    {checks.map((c, i) => (
+      <li class="c-q" data-q={i} data-type={c.type} data-state="todo">
+        <p class="c-q-t" id={`q${i}-t`}><span class="sr">Question {i + 1} of {checks.length}. </span>{c.q}</p>
+        {c.type === 'mc' && (
+          <div class="c-opts" role="group" aria-labelledby={`q${i}-t`}>
+            {c.options.map((o: any, j: number) => (
+              <button type="button" class="c-opt" data-o={j}><span class="c-opt-l" aria-hidden="true">{letters[j]}</span><span class="c-opt-x">{o.text}</span><span class="c-opt-r" aria-hidden="true"></span></button>
+            ))}
+          </div>
+        )}
+        {c.type === 'tfr' && (
+          <>
+            <div class="c-opts c-opts-tf" role="group" aria-labelledby={`q${i}-t`} data-step="tf">
+              <button type="button" class="c-opt" data-o="true"><span class="c-opt-x">True</span><span class="c-opt-r" aria-hidden="true"></span></button>
+              <button type="button" class="c-opt" data-o="false"><span class="c-opt-x">False</span><span class="c-opt-r" aria-hidden="true"></span></button>
+            </div>
+            <div class="c-reasons" data-step="reason" hidden>
+              <p class="c-q-sub" id={`q${i}-r`}>Now choose the best reason.</p>
+              <div class="c-opts" role="group" aria-labelledby={`q${i}-r`}>
+                {c.reasons.map((o: any, j: number) => (
+                  <button type="button" class="c-opt" data-o={j}><span class="c-opt-l" aria-hidden="true">{letters[j]}</span><span class="c-opt-x">{o.text}</span><span class="c-opt-r" aria-hidden="true"></span></button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+        <div class="c-fb" data-fb aria-live="polite"></div>
+        <noscript>
+          <div class="c-nojs-ans">
+            {c.type === 'mc' && (<>
+              <p><b>Answer:</b> {c.options.find((o: any) => o.correct).text}</p>
+              <p>{c.options.find((o: any) => o.correct).why}</p>
+            </>)}
+            {c.type === 'tfr' && (<>
+              <p><b>Answer:</b> {c.answer ? 'True' : 'False'}. {c.answer ? c.whyTrue : c.whyFalse}</p>
+              <p><b>Reason:</b> {c.reasons.find((o: any) => o.correct).text} {c.reasons.find((o: any) => o.correct).why}</p>
+            </>)}
+          </div>
+        </noscript>
+      </li>
+    ))}
+  </ol>
+  <script type="application/json" data-checks-data set:html={jsonForScript(data)}></script>
+</section>

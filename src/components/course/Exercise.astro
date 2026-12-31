@@ -1,23 +1,33 @@
 ---
-// Boxes the learner types into. src/scripts/course.ts saves each one on this device as she types.
-// The model answer sits in a <details>, so it works with or without JavaScript.
-import { plainToHtml } from '../../lib/course';
-interface Props { prompts: { id: string; label: string; hint?: string; rows: number; model?: string }[] }
-const { prompts } = Astro.props;
+// One practice exercise: sort, spot, headline, rank, frontpage, fixlead or notes (formats: docs/course-engine.md).
+// Usage: <Exercise ex={dataObject} />. Put it inside an element that sets --accent and --ink (the module colours).
+// src/scripts/course-ex.ts (imported once on the page) finds every [data-ex] and makes it interactive.
+// Without JavaScript the "task and the answers" fallback below is shown instead. With JavaScript it is swapped out.
+import '../../styles/course-ex.css';
+import Fallback from './ex/Fallback.astro';
+import FrontPage from './ex/FrontPage.astro';
+
+interface Props { ex: any }
+const { ex } = Astro.props;
+const data = JSON.stringify(ex).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+const KIND: Record<string, string> = {
+  sort: 'Sort the cards', spot: 'Spot the error', headline: 'Build a headline', rank: 'Rank the sources',
+  frontpage: 'Find the parts', fixlead: 'Fix the lead', notes: 'Your notes',
+};
 ---
-<div class="ex-list">
-  {prompts.map((p) => (
-    <div class="ex">
-      <label class="ex-label" for={`n-${p.id}`}>{p.label}</label>
-      {p.hint && <p class="ex-hint" id={`h-${p.id}`}>{p.hint}</p>}
-      <textarea id={`n-${p.id}`} rows={p.rows} data-note={p.id} aria-describedby={p.hint ? `h-${p.id}` : undefined} spellcheck="true"></textarea>
-      <p class="ex-saved cap credit" data-saved-for={p.id} aria-live="polite"></p>
-      {p.model && (
-        <details class="ex-model">
-          <summary class="cap">Show a model answer</summary>
-          <div set:html={plainToHtml(p.model)} />
-        </details>
-      )}
-    </div>
-  ))}
-</div>
+<section class="xe" data-ex={ex.id} data-ex-type={ex.type} aria-labelledby={`${ex.id}-t`}>
+  <header class="xe-head">
+    <p class="xe-kicker">
+<span class="xe-kicker-word"><svg class="xe-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 13.5l.8-3.2L10.8 2.8a1.4 1.4 0 012 0l.4.4a1.4 1.4 0 010 2L5.7 12.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 4.2l2.3 2.3" stroke="currentColor" stroke-width="1.7"/></svg>Practice</span>
+      <span class="xe-kicker-sign">{KIND[ex.type] ?? 'Try it'}</span>
+    </p>
+    <h3 id={`${ex.id}-t`}>{ex.title}</h3>
+    <p class="xe-prompt">{ex.prompt}</p>
+  </header>
+  <p class="xe-loading" role="status">Getting the exercise ready...</p>
+  <div class="xe-live" data-ex-live>
+    {ex.type === 'frontpage' && <FrontPage />}
+  </div>
+  <Fallback ex={ex} />
+  <script type="application/json" data-ex-json is:inline set:html={data}></script>
+</section>

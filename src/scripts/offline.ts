@@ -1,7 +1,7 @@
 // The offline page: lists what is saved on this device by reading the browser's own saved copies (see public/sw.js).
 // Nothing is sent anywhere. Titles are read from the top of each saved page.
 
-const PAGES = 'iyp-pages-v1', COURSE = 'iyp-course-v1', IMAGES = 'iyp-images-v1';
+const PAGES = 'iyp-pages-v1', COURSE = 'iyp-course-v2', IMAGES = 'iyp-images-v1';
 const root = document.querySelector<HTMLElement>('[data-offline]');
 if (root) run(root);
 
@@ -56,7 +56,7 @@ async function run(root: HTMLElement) {
     fill('stories', stories);
     fill('pages', others);
     group('course').hidden = course === 0;
-    if (course) $('[data-course-text]').textContent = `${course} ${course === 1 ? 'page of the course is' : 'pages of the course are'} saved here, with the Practice Pack. Your progress and notes are saved on this device too.`;
+    if (course) $('[data-course-text]').textContent = `${course} ${course === 1 ? 'page of the course is' : 'pages of the course are'} saved here, with the glossary and the Practice Pack. Your progress and notes are saved on this device too.`;
     const any = stories.length + others.length + course > 0;
     $('[data-none]').hidden = any;
     $('[data-forget-wrap]').hidden = !any;

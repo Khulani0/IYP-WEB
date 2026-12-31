@@ -80,7 +80,7 @@ function init(card: HTMLElement) {
   // ----- What the page tells us about the reader's interest -----
   const isStory = !!document.querySelector('[data-article]');
   const onCourse = location.pathname.startsWith('/course/');
-  const courseDone = () => { try { return Object.keys(JSON.parse(localStorage.getItem('iyp-course-v1') || '{}').done ?? {}).length; } catch { return 0; } };
+  const courseDone = () => { try { const l = JSON.parse(localStorage.getItem('iyp-course-v2') || '{}').lessons ?? {}; return Object.values<any>(l).filter((x) => x && x.done).length; } catch { return 0; } };
   const readBefore = !!visit.read;   // reached the end of a story earlier in this visit
   let endReached = false;            // reached the end of this story
   const end = document.querySelector('[data-article-end]');

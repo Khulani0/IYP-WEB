@@ -4,7 +4,7 @@
    1. Pages: network first, so a reader online always gets the newest page (a new story shows on the next visit).
       Each page that loads is kept. With no connection, or no answer for 6 seconds, the kept copy opens instead.
       A page that was never opened shows /offline/, which lists what is saved on this device.
-   2. The free course: opening any course page saves every course page and the Practice Pack, so the whole course works offline.
+   2. The free course: opening any course page saves every lesson, test, module page, the glossary and the Practice Pack (read from the links on /course/), so the whole course works offline.
    3. CSS, JavaScript and fonts: cache first. Their file names change when the file changes, so a kept copy is never stale.
    4. Pictures: kept as they are seen, newest 60 only. A kept picture shows at once and is refreshed in the background.
       The logo and app icons are kept when the worker is installed. On the very first visit the page's own pictures loaded
@@ -23,7 +23,7 @@ const BUILD = '__BUILD__';
 const STATIC = `iyp-static-${BUILD}`; // files whose names stay the same (site.js, icons, logos, manifest, the offline page): new for every build
 const ASSETS = 'iyp-assets-v1';       // CSS, JS and fonts with a code in the name: kept across builds so saved pages still look right offline
 const PAGES = 'iyp-pages-v1';         // stories and other pages a reader opened (at most PAGES_MAX)
-const COURSE = 'iyp-course-v1';       // the free course and the Practice Pack
+const COURSE = 'iyp-course-v2';       // the free course and the Practice Pack (v1 was the old six-module course: deleted on activate)
 const IMAGES = 'iyp-images-v1';       // pictures (at most IMAGES_MAX)
 const PAGES_MAX = 80;
 const IMAGES_MAX = 60;
@@ -44,7 +44,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const current = [STATIC, ASSETS, PAGES, COURSE, IMAGES];
-    for (const name of await caches.keys()) if (name.startsWith('iyp-') && !current.includes(name)) await caches.delete(name);
+    for (const name of await caches.keys()) if (name.startsWith('iyp-') && !current.includes(name)) await caches.delete(name); // includes iyp-course-v1
     await self.clients.claim();
   })());
 });

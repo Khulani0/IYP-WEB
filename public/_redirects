@@ -85,3 +85,19 @@
 /tag/* / 301
 /author/* / 301
 /wp-login.php / 302
+
+# The free course was rebuilt as "Journalism Foundations" (eight modules). Every old "Write Your First Story" address goes to the closest new page.
+# Modules 5 to 8 of the new course do not exist yet, so the old writing, checking and numbers pages go to the course home for now.
+# When the later modules arrive, point /course/reading-numbers-fairly/, /course/writing-it/ and /course/check-it-like-a-judge/ at the new module pages.
+/course/what-the-competition-asks/ /course/what-journalism-is/ 301
+/course/what-the-competition-asks/* /course/what-journalism-is/ 301
+/course/choosing-a-question/ /course/news-judgement/ 301
+/course/choosing-a-question/* /course/news-judgement/ 301
+/course/finding-and-trusting-sources/ /course/research/ 301
+/course/finding-and-trusting-sources/* /course/research/ 301
+/course/reading-numbers-fairly/ /course/ 301
+/course/reading-numbers-fairly/* /course/ 301
+/course/writing-it/ /course/ 301
+/course/writing-it/* /course/ 301
+/course/check-it-like-a-judge/ /course/ 301
+/course/check-it-like-a-judge/* /course/ 301

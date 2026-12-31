@@ -1,0 +1,42 @@
+---
+// Every new word in the course, A to Z, with the lesson that teaches it. With JavaScript, words from lessons the learner has opened are marked "learned".
+import CourseLayout from '../../components/course/CourseLayout.astro';
+import { loadCourse } from '../../lib/course';
+import { COURSE } from '../../data/course';
+const course = await loadCourse();
+const groups = new Map<string, typeof course.terms>();
+for (const t of course.terms) {
+  const k = t.term[0].toUpperCase();
+  groups.set(k, [...(groups.get(k) ?? []), t]);
+}
+const letters = [...groups.keys()].sort();
+---
+<CourseLayout title="Glossary: the words in the course" description={`Every new word in the free course ${COURSE.name}, from A to Z, with a plain definition and the lesson that teaches it.`} path="/course/glossary/" kind="glossary" course={course}>
+  <header class="c-band c-band-plain">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Glossary</nav>
+      <h1>Glossary</h1>
+      <p class="c-band-hook">{course.terms.length} words, from A to Z. Each one links to the lesson that teaches it.</p>
+    </div>
+  </header>
+  <div class="wrap c-home c-gloss" data-pagefind-body>
+    <p class="c-toggle c-needs-js" data-gloss-toggle hidden><label><input type="checkbox" data-gloss-only /> Show only the words I have learned</label> <span class="cap credit" data-gloss-count role="status"></span></p>
+    <nav class="c-az" aria-label="Jump to a letter">
+      {letters.map((k) => <a href={`#letter-${k}`}>{k}</a>)}
+    </nav>
+    {groups.size === 0 && <p>The glossary fills as lessons are added.</p>}
+    {letters.map((k) => (
+      <section class="c-gl" aria-labelledby={`letter-${k}`} data-letter={k}>
+        <h2 id={`letter-${k}`}>{k}</h2>
+        <dl>
+          {groups.get(k)!.map((t) => (
+            <div class="c-term" data-lesson-id={`m${t.n}-${t.lesson}`} data-learned="no">
+              <dt>{t.term} <span class="c-learned cap" hidden>Learned</span></dt>
+              <dd>{t.def} <a class="cap" href={t.lessonUrl}>From the lesson: {t.lessonTitle}</a></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</CourseLayout>

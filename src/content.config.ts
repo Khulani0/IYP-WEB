@@ -1,5 +1,7 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { readDate } from './lib/dates.mjs';
 
 const sections = ['environment','education','tech-media','society','inside-iyp'] as const;
@@ -158,35 +160,78 @@ const pages = defineCollection({
   }),
 });
 
-// "Write Your First Story", the free self-study course. See src/data/course.ts and src/pages/course/.
+// "Journalism Foundations: research and write a real article", the free self-study course.
+// The file formats and rules are in docs/course-engine.md; scripts/validate-course.mjs checks the meaning of every file before the build.
+// src/data/course.ts holds the module list, src/lib/course.ts the loaders, src/pages/course/ the pages, src/scripts/course.ts the browser side.
+
+// A check question (in a lesson) or a test question (in a bank). The validator checks the details, so the shape here is loose on purpose.
 const option = z.object({ text: z.string(), correct: z.boolean().default(false), why: z.string() });
+export const QUESTION = z.object({
+  type: z.enum(['mc', 'tfr', 'order', 'match']),
+  q: z.string(),
+  options: z.array(option).optional(),                               // mc
+  answer: z.boolean().optional(), whyTrue: z.string().optional(),    // tfr
+  whyFalse: z.string().optional(), reasons: z.array(option).optional(),
+  items: z.array(z.string()).optional(),                             // order, written in the correct order
+  pairs: z.array(z.object({ left: z.string(), right: z.string() })).optional(), // match
+  why: z.string().optional(),                                        // order, match
+});
+export type QuestionData = z.infer<typeof QUESTION>;
+
 const course = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/course' }),
   schema: z.object({
-    module: z.number().int().min(1).max(6),
+    module: z.number().int().min(1).max(8),
     order: z.number().int().min(1),
-    kind: z.enum(['lesson', 'exercise', 'quiz', 'summary', 'storypack']),
-    title: z.string().max(52),
     page: z.string().regex(/^[a-z0-9-]+$/), // the last part of the URL (not "slug": the loader would use it as the id)
-    minutes: z.number().int().min(1).max(20),
+    title: z.string().max(60),
+    minutes: z.number().int().min(3).max(15),
     description: z.string().min(110).max(155),
-    // Quiz: five questions, each with exactly one right option and an explanation for every option.
-    questions: z.array(z.object({ q: z.string(), options: z.array(option).min(2).max(4) })).optional(),
-    // Exercise: boxes the learner types into. Each id is the key her note is saved under on her device.
-    prompts: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), hint: z.string().optional(), rows: z.number().int().default(4), model: z.string().optional() })).optional(),
-    // Special tools: the Module 5 writing page and the Module 6 checking page.
-    tool: z.enum(['writing', 'check']).optional(),
-    pack: z.boolean().default(false), // show the Practice Pack one tap away
-    // Summary: "What you can do now", three plain sentences.
-    cando: z.array(z.string()).length(3).optional(),
-  }).superRefine((d, ctx) => {
-    if (d.kind === 'quiz') {
-      if (!d.questions || d.questions.length !== 5) ctx.addIssue({ code: 'custom', path: ['questions'], message: 'A quiz needs exactly five questions.' });
-      d.questions?.forEach((q, i) => { if (q.options.filter((o) => o.correct).length !== 1) ctx.addIssue({ code: 'custom', path: ['questions', i], message: 'Each question needs exactly one right answer.' }); });
-    }
-    if (d.kind === 'summary' && !d.cando) ctx.addIssue({ code: 'custom', path: ['cando'], message: 'A summary needs three "What you can do now" sentences.' });
-    if (d.kind === 'exercise' && !d.prompts?.length && !d.tool) ctx.addIssue({ code: 'custom', path: ['prompts'], message: 'An exercise needs at least one box to type in.' });
+    objectives: z.array(z.string()).min(2).max(4),
+    checks: z.array(QUESTION).min(2).max(4),
+    exercises: z.array(z.string()).default([]),
   }),
 });
 
-export const collections = { articles, pages, course };
+// The three JSON collections hold one file per module (m1.json to m8.json), each an array of objects with an "id".
+// Ids only need to be unique inside their file, so each entry is stored as "m<N>/<id>" and carries its module number.
+const perModule = (dir: string): Loader => ({
+  name: `course-json-${dir}`,
+  load: async ({ store, parseData, generateDigest, logger, watcher }) => {
+    const root = resolve('src/content', dir);
+    const sync = async () => {
+      store.clear();
+      if (!existsSync(root)) return;
+      for (const f of readdirSync(root).filter((x) => /^m\d+\.json$/.test(x)).sort()) {
+        const n = Number(f.slice(1, -5));
+        let list: any[];
+        try { list = JSON.parse(readFileSync(join(root, f), 'utf8')); if (!Array.isArray(list)) throw new Error('not an array'); }
+        catch (e) { logger.error(`${dir}/${f}: ${(e as Error).message}`); continue; }
+        for (const item of list) {
+          if (!item || typeof item.id !== 'string') { logger.error(`${dir}/${f}: an entry has no id`); continue; }
+          const id = `m${n}/${item.id}`;
+          const data = await parseData({ id, data: { ...item, module: n } });
+          store.set({ id, data, digest: generateDigest(JSON.stringify(item)) });
+        }
+      }
+    };
+    await sync();
+    watcher?.add(root);
+    watcher?.on('change', (p: string) => { if (p.startsWith(root)) sync(); });
+  },
+});
+
+const coursebank = defineCollection({
+  loader: perModule('coursebank'),
+  schema: QUESTION.extend({ id: z.string(), module: z.number(), lesson: z.string() }),
+});
+const courseex = defineCollection({
+  loader: perModule('courseex'),
+  schema: z.object({ id: z.string(), module: z.number(), type: z.string(), title: z.string(), prompt: z.string() }).passthrough(),
+});
+const glossary = defineCollection({
+  loader: perModule('glossary'),
+  schema: z.object({ id: z.string(), module: z.number(), term: z.string(), def: z.string(), lesson: z.string() }),
+});
+
+export const collections = { articles, pages, course, coursebank, courseex, glossary };
