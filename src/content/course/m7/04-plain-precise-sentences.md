@@ -41,7 +41,7 @@ checks:
       - { text: "Put a footnote at the end of the article so the main text stays short", correct: false, why: "A reader should not have to look away from the sentence to understand it." }
 exercises: [m7-sort-sentence-faults]
 ---
-Your documents are often written in official language. Your reader should not have to translate it. This lesson shows what **plain language** looks like at the level of one sentence, using made-up library and bus material.
+Your documents are often written in official language, and your reader should not have to translate it. This lesson shows what **plain language** looks like at the level of one sentence, using made-up library and bus material.
 
 :::legal
 This lesson mentions one law only to show that plain language is a public expectation. It does not set rules for your article.
@@ -55,17 +55,17 @@ Section 22 gives consumers a right to notices and documents in plain and underst
 
 In an **active voice** sentence the subject does the action: "The bus service will cut weekday trips." In a **passive voice** sentence the subject receives it: "Weekday trips will be cut." The passive can leave the actor out altogether, which is why it can hide responsibility.
 
-Use the passive when the actor is unknown or does not matter. Avoid it when your document names the actor and the reader would want to know. If no document says who did something, do not guess. Write what the document does say.
+Use the passive when the actor is unknown or does not matter. Avoid it when your document names the actor. If no document says who did something, do not guess. Write what the document does say.
 
 ## Strong verbs, concrete nouns
 
 A **hidden verb** is a verb turned into a noun, which then needs a weak verb beside it. "The report makes a comparison of visits in the two years" becomes "The report compares visits in the two years." Shorter, and the action is clear.
 
-Concrete nouns name things a reader can picture or count. "The facility" becomes "the library". "A significant increase in footfall" becomes "visits rose from 48,000 to 54,000". If you cannot replace a vague word with a figure or a name, ask whether your evidence really supports the claim.
+Concrete nouns name things a reader can picture. "The facility" becomes "the library". "A significant increase in footfall" becomes "visits rose from 48,000 to 54,000". If you cannot replace a vague word with a figure or a name, ask whether your evidence really supports the claim.
 
 ## Padding and jargon
 
-**Padding** is words that add length and no meaning: "it should be noted that", "in order to", "due to the fact that", "at this point in time". Delete them and read the sentence again. If nothing is lost, they were padding.
+**Padding** is words that add length and no meaning: "it should be noted that", "in order to", "due to the fact that", "at this point in time". Delete them and read the sentence again. If nothing is lost, it was padding.
 
 **Jargon** is specialist language that readers outside the field do not know. A word like "utilisation" can nearly always become "use". If a technical term cannot be replaced, explain it the first time it appears, as this module does.
 
@@ -83,7 +83,7 @@ Made up for practice. A weak sentence: "The Tinderwood Library Services Report, 
 
 ## Acronyms, units, tense and spelling
 
-An **acronym** is a name shortened to initials. Spell out the full name on first use. Add the short form in brackets only if you use it again. A reader who does not know the short form cannot look it up in the middle of a sentence.
+An **acronym** is a name shortened to initials. Spell out the full name on first use. Add the short form in brackets only if you use it again. A reader cannot look up a short form in the middle of a sentence.
 
 Always give a number its unit and its period. "R27 million" is clear and "27" is not. Say how the document's year runs when it matters, for example from 1 July to 30 June.
 
@@ -100,5 +100,5 @@ Read your draft aloud. If you run out of breath in a sentence, the reader will t
 :::
 
 :::tryit
-Pick one paragraph you plan to write. List every noun that is vague, every passive verb and every acronym. Decide for each whether to fix it, and why.
+Pick one paragraph you plan to write. List every vague noun, passive verb and acronym, and decide how to fix each.
 :::

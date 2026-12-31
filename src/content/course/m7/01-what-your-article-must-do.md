@@ -40,7 +40,7 @@ You have a question, a pile of notes and a research record. None of that is an a
 
 ## Who is reading
 
-Your reader is someone in your audience, as Module 2 described it. She has not read your documents, she does not know your question and she has other things to do. She will read as far as the article is useful to her, and then stop. So the article has one job: to answer your question clearly, truthfully and early.
+Your reader is someone in your audience, as Module 2 described it. She has not read your documents, she does not know your question and she has other things to do. Assume she will read only as far as the article stays useful to her. So the article has one job: to answer your question clearly, truthfully and early.
 
 The same job protects her trust. The Press Code sets standards for how the media present news, and two of its clauses fit a short article built on documents.
 

@@ -57,7 +57,7 @@ Made up for practice. Three sentences about the same bus notice. "Buses will be 
 
 ## Paraphrase, and the short quotation
 
-Module 3 set the rule: use your own words, and credit the source. A paraphrase restates an idea in your own words and your own sentence shape. A reliable method is to read the passage, close the document, and write from your notes. Then compare, to check that you have not copied its shape or kept its words.
+Module 3 set the rule: use your own words, and credit the source. A paraphrase restates an idea in your own words and your own sentence shape. One method that helps is to read the passage, close the document, and write from your notes. Then compare, to check that you have not copied its shape or kept its words.
 
 If exact words matter, put a short phrase in quotation marks and name the document and page. Keep it short. A long quotation is pasted text, and IYP asks you to write every word yourself.
 

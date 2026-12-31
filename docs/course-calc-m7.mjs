@@ -33,6 +33,9 @@ say('garden grant unspent %', pct(grant - spent, grant));
 say('garden: spent % + unspent % = 100', r1(pct(spent, grant) + pct(grant - spent, grant)));
 say('garden waiting list households', wait);
 
+say('bank distractor: grant divided by spent, the wrong way round, %', r1((grant / spent) * 100));
+say('bank distractor: the digits 79,5 read as a percentage', 79.5);
+
 // ---- Bus (made up): weekday trips on Route 4
 const t0 = 36, t1 = 30;
 say('bus trips change', t1 - t0);
@@ -41,6 +44,7 @@ say('bus last bus: 20:00 to 21:00 is hours later', 21 - 20);
 
 // ---- Statistics South Africa, QLFS Q3 2025 media release (real): rate fell from 33,2% to 31,9%
 say('QLFS rate fall in percentage points', r1(33.2 - 31.9));
+say('QLFS bank distractor: the two rates added', r1(33.2 + 31.9));
 say('QLFS rate fall as a relative change %', r1(((33.2 - 31.9) / 33.2) * 100));
 
 // ---- Word counts of the example sentences (each must appear in the files above)
@@ -59,5 +63,5 @@ const S = {
 for (const [k, s] of Object.entries(S)) {
   const plain = s.replace(/\u2019/g, "'");
   const inFiles = corpus.includes(s) || corpus.includes(plain) || corpus.includes(s.replace(/\u2019/g, '\u0027'));
-  say(`words in "${k}"`, `${words(s)}${k === 'lead too long' ? ' (the lesson says 64: the sentence is described, not printed)' : inFiles ? '' : '   <-- NOT FOUND IN THE FILES'}`);
+  say(`words in "${k}"`, `${words(s)}${k === 'lead too long' ? ' (the lesson says 65: the sentence is described, not printed)' : inFiles ? '' : '   <-- NOT FOUND IN THE FILES'}`);
 }
