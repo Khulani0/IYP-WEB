@@ -1,0 +1,787 @@
+[
+  {
+    "id": "m1-q01",
+    "lesson": "what-journalism-is-for",
+    "type": "mc",
+    "q": "What does verification mean in journalism?",
+    "options": [
+      {
+        "text": "Testing a claim against evidence before presenting it as fact",
+        "correct": true,
+        "why": "Verification means checking a claim against something reliable, such as a document, a record or a trustworthy source."
+      },
+      {
+        "text": "Repeating a claim exactly as the person who made it said it",
+        "correct": false,
+        "why": "Repeating a claim is quoting. Quoting accurately is useful, but it does not test whether the claim is true."
+      },
+      {
+        "text": "Getting a senior person to approve the story before it goes out",
+        "correct": false,
+        "why": "Approval by a senior person is part of editing. Verification is about testing the claim itself."
+      },
+      {
+        "text": "Waiting until enough people have shared the claim",
+        "correct": false,
+        "why": "The number of people who share a claim says nothing about whether it is true."
+      }
+    ]
+  },
+  {
+    "id": "m1-q02",
+    "lesson": "what-journalism-is-for",
+    "type": "tfr",
+    "q": "If nobody has proved a claim false, a journalist may present it as fact.",
+    "answer": false,
+    "whyTrue": "Not proven false is not the same as true. A claim presented as fact needs evidence in its favour.",
+    "whyFalse": "Right. A journalist needs evidence that a claim is true before presenting it as fact, and not just a lack of proof against it.",
+    "reasons": [
+      {
+        "text": "Only claims made by officials or famous people need evidence",
+        "correct": false,
+        "why": "Every claim presented as fact needs evidence, whoever makes it."
+      },
+      {
+        "text": "A claim that nobody has disproved is still only a claim.",
+        "correct": true,
+        "why": "Correct. The Press Code asks media to present only what may reasonably be true as fact, and to label rumours and suppositions as such."
+      },
+      {
+        "text": "A journalist should leave out any claim they cannot prove",
+        "correct": false,
+        "why": "They can report a claim if they make clear it is a claim, and say who made it. What they must not do is present it as established fact."
+      }
+    ]
+  },
+  {
+    "id": "m1-q03",
+    "lesson": "what-journalism-is-for",
+    "type": "mc",
+    "q": "Which of these is an example of holding power to account?",
+    "options": [
+      {
+        "text": "Printing a council's announcement of a new project word for word",
+        "correct": false,
+        "why": "Passing on an announcement tells readers what the council says. It does not test it."
+      },
+      {
+        "text": "Comparing the council's promised repair spending with its report",
+        "correct": true,
+        "why": "This tests a promise against a result, using evidence. That is what accountability reporting does."
+      },
+      {
+        "text": "Writing a review of a new film that the council helped to fund",
+        "correct": false,
+        "why": "A review is opinion about a work. It does not examine how someone used power."
+      },
+      {
+        "text": "Forwarding a viral message about the council to friends and family",
+        "correct": false,
+        "why": "Forwarding an unchecked message is not accountability. It may spread a mistake."
+      }
+    ]
+  },
+  {
+    "id": "m1-q04",
+    "lesson": "what-journalism-is-for",
+    "type": "mc",
+    "q": "A photograph of a celebrity's holiday has been viewed a million times. What does that tell you about public interest?",
+    "options": [
+      {
+        "text": "That it is in the public interest, because so many people clearly want to see it",
+        "correct": false,
+        "why": "Popular and important are different. Many popular things have little to do with citizens' decisions."
+      },
+      {
+        "text": "That it must be false, because the most popular things online usually are",
+        "correct": false,
+        "why": "Popularity does not make something false. It is simply not a measure of public interest."
+      },
+      {
+        "text": "Nothing by itself, because views measure curiosity, not importance",
+        "correct": true,
+        "why": "Public interest is about what is of legitimate importance to citizens. A high number of views can come from simple curiosity."
+      },
+      {
+        "text": "That the Press Code forbids publishing it, because it is too popular",
+        "correct": false,
+        "why": "The Press Code does not ban popular stories. It guides how media should behave."
+      }
+    ]
+  },
+  {
+    "id": "m1-q05",
+    "lesson": "what-journalism-is-for",
+    "type": "order",
+    "q": "Put these steps in order for checking a surprising claim, first to last.",
+    "items": [
+      "Notice a surprising claim",
+      "Ask who is saying it and how they know",
+      "Look for a published document or record that confirms it",
+      "Compare what you find with the claim",
+      "Report only what the evidence supports"
+    ],
+    "why": "You start by noticing the claim and asking about its source. Then you look for evidence, compare it with the claim, and only then say what you can support."
+  },
+  {
+    "id": "m1-q06",
+    "lesson": "telling-content-apart",
+    "type": "mc",
+    "q": "Which clue most strongly suggests that a piece of content is public relations?",
+    "options": [
+      {
+        "text": "It contains numbers, tables and a date, as any serious report would",
+        "correct": false,
+        "why": "Numbers appear in news, analysis and advertising alike. They do not point to public relations."
+      },
+      {
+        "text": "It uses the word 'should' and ends with a call to act",
+        "correct": false,
+        "why": "'Should' is a sign of opinion, not of public relations."
+      },
+      {
+        "text": "A reporter wrote it after reading several documents and comparing the figures",
+        "correct": false,
+        "why": "That sounds like a news report or analysis, where the writer checks the evidence independently."
+      },
+      {
+        "text": "It is written by an organisation about itself and mentions only good news",
+        "correct": true,
+        "why": "Public relations presents an organisation in a good light. The organisation chooses what to include and what to leave out."
+      }
+    ]
+  },
+  {
+    "id": "m1-q07",
+    "lesson": "telling-content-apart",
+    "type": "match",
+    "q": "Match each kind of content to the clue that points to it.",
+    "pairs": [
+      {
+        "left": "News report",
+        "right": "Checkable facts, named sources, no side taken"
+      },
+      {
+        "left": "Opinion",
+        "right": "The writer's view, often marked by words such as 'should'"
+      },
+      {
+        "left": "Advertising",
+        "right": "A seller pays for it and asks you to buy"
+      },
+      {
+        "left": "Public relations",
+        "right": "An organisation presents itself in a good light"
+      }
+    ],
+    "why": "Each kind of content answers the three questions differently: who pays, who is speaking and what is asked of you."
+  },
+  {
+    "id": "m1-q08",
+    "lesson": "telling-content-apart",
+    "type": "tfr",
+    "q": "Propaganda can be made entirely of true facts.",
+    "answer": true,
+    "whyTrue": "Right. Propaganda is defined by its aim to influence, often by showing only one side, and not by whether each fact is false.",
+    "whyFalse": "That is not right. Propaganda can use true facts. What marks it is its aim to influence, and usually its one-sided picture.",
+    "reasons": [
+      {
+        "text": "Propaganda belongs to wartime and to countries with one party",
+        "correct": false,
+        "why": "Propaganda can appear at any time, in any place."
+      },
+      {
+        "text": "Anything that persuades someone to do something is propaganda",
+        "correct": false,
+        "why": "Advertising and opinion also persuade, and they are different kinds of content. The word propaganda fits when the picture is one-sided and aimed at winning people to a side."
+      },
+      {
+        "text": "Choosing only the facts that suit one side can mislead.",
+        "correct": true,
+        "why": "Correct. Selecting only the facts that suit one side can mislead even when each fact is true."
+      }
+    ]
+  },
+  {
+    "id": "m1-q09",
+    "lesson": "telling-content-apart",
+    "type": "mc",
+    "q": "A column says: 'The council should be ashamed of its pipes.' How is this best described?",
+    "options": [
+      {
+        "text": "A news report, because it is about the council and mentions its pipes",
+        "correct": false,
+        "why": "A news report tells what happened. This sentence gives a judgment."
+      },
+      {
+        "text": "Disinformation, because it is critical of a public body and may upset people",
+        "correct": false,
+        "why": "Criticism is not disinformation. Disinformation is false information shared knowing it is false."
+      },
+      {
+        "text": "Opinion, because it states the writer's view with a word such as 'should'",
+        "correct": true,
+        "why": "'Should' and 'ashamed' mark a view, and a column is a standard home for opinion."
+      },
+      {
+        "text": "An advertisement, because it is trying to persuade the reader",
+        "correct": false,
+        "why": "Advertising is paid for by a seller who wants you to buy. This is a writer giving a view."
+      }
+    ]
+  },
+  {
+    "id": "m1-q10",
+    "lesson": "telling-content-apart",
+    "type": "match",
+    "q": "Match each of the three questions for judging a message to what it tells you.",
+    "pairs": [
+      {
+        "left": "Who pays?",
+        "right": "Whether someone paid for the message to exist or to reach you"
+      },
+      {
+        "left": "Who is speaking?",
+        "right": "Whether it comes from a reporter, an organisation, a seller or a writer"
+      },
+      {
+        "left": "What does it ask of you?",
+        "right": "Whether it wants you to know, buy, agree, share or be afraid"
+      },
+      {
+        "left": "What kind of content is it?",
+        "right": "The answer you reach after asking the other three questions"
+      }
+    ],
+    "why": "Each question tells you something different about a message. Put together, they let you name the kind of content and decide how far to trust each claim in it."
+  },
+  {
+    "id": "m1-q11",
+    "lesson": "kinds-of-journalism",
+    "type": "match",
+    "q": "Match each kind of journalism to what it does.",
+    "pairs": [
+      {
+        "left": "Field reporting",
+        "right": "Goes to where events happen and speaks to people"
+      },
+      {
+        "left": "Investigative journalism",
+        "right": "Uncovers matters that someone is hiding"
+      },
+      {
+        "left": "Data journalism",
+        "right": "Uses datasets to find patterns and test claims"
+      },
+      {
+        "left": "Explanatory journalism",
+        "right": "Helps readers understand why and how"
+      },
+      {
+        "left": "Document-based research",
+        "right": "Finds answers in published reports, budgets and laws"
+      }
+    ],
+    "why": "The kinds differ in where the information comes from and what the work is for. Real stories often mix several."
+  },
+  {
+    "id": "m1-q12",
+    "lesson": "kinds-of-journalism",
+    "type": "mc",
+    "q": "Which is a real benefit of field reporting?",
+    "options": [
+      {
+        "text": "It can capture first-hand detail and voices that no document holds",
+        "correct": true,
+        "why": "Being there lets a reporter see and hear what was never written down."
+      },
+      {
+        "text": "It never needs checking afterwards, because the reporter saw it happen",
+        "correct": false,
+        "why": "First-hand accounts need checking too. People can be mistaken."
+      },
+      {
+        "text": "It is safer than reading documents",
+        "correct": false,
+        "why": "The opposite is true. Field reporting can carry risks to safety that document research does not."
+      },
+      {
+        "text": "It is the only kind of journalism that is real journalism",
+        "correct": false,
+        "why": "No kind is the only real one. Each answers some questions well."
+      }
+    ]
+  },
+  {
+    "id": "m1-q13",
+    "lesson": "kinds-of-journalism",
+    "type": "mc",
+    "q": "Which of these is a risk that is particular to data journalism?",
+    "options": [
+      {
+        "text": "Being threatened by an angry crowd at a public event",
+        "correct": false,
+        "why": "That is a risk of field reporting. A person working with data at a desk is not usually exposed to it."
+      },
+      {
+        "text": "Being badly distressed by seeing a violent event first-hand",
+        "correct": false,
+        "why": "That is a risk of reporting from the scene of an event. A data journalist works from datasets, not from the scene."
+      },
+      {
+        "text": "Spending too long speaking to people who do not want to answer",
+        "correct": false,
+        "why": "Data journalism mainly uses datasets as sources, not conversation."
+      },
+      {
+        "text": "Misreading figures or leaving out the context they need",
+        "correct": true,
+        "why": "Figures can mislead when taken alone. Data journalists must check the data and explain what it does and does not show."
+      }
+    ]
+  },
+  {
+    "id": "m1-q14",
+    "lesson": "kinds-of-journalism",
+    "type": "tfr",
+    "q": "Investigative journalism means any long story.",
+    "answer": false,
+    "whyTrue": "Length does not decide it. A short piece can be investigative, and a long one may simply be a feature.",
+    "whyFalse": "Right. Investigative journalism is defined by what it does, which is to uncover matters that someone is hiding, and not by how long it runs.",
+    "reasons": [
+      {
+        "text": "It takes at least a year of work by a large team",
+        "correct": false,
+        "why": "Some take a long time, but no fixed length defines it."
+      },
+      {
+        "text": "It is defined by uncovering what is hidden, not by length.",
+        "correct": true,
+        "why": "Correct. The manual's description centres on the unveiling of concealed matters."
+      },
+      {
+        "text": "It is the same thing as explanatory journalism, only longer",
+        "correct": false,
+        "why": "Explanatory work helps readers understand a subject. Investigative work uncovers something hidden. They are different aims."
+      }
+    ]
+  },
+  {
+    "id": "m1-q15",
+    "lesson": "kinds-of-journalism",
+    "type": "mc",
+    "q": "A reporter who covered a violent event later has trouble sleeping and feels constantly anxious. Which risk does this show?",
+    "options": [
+      {
+        "text": "Intimidation, because someone frightened the reporter into silence",
+        "correct": false,
+        "why": "Intimidation means someone deliberately threatens or frightens a reporter. Nothing in this scenario says that happened."
+      },
+      {
+        "text": "Trauma, which can affect reporters who cover violence or grief",
+        "correct": true,
+        "why": "Reporters can be affected by what they see and hear. This is one of the risks of field reporting."
+      },
+      {
+        "text": "Legal risk, because the reporter may be sued over what was reported",
+        "correct": false,
+        "why": "Legal risk is about courts and the law, not about health."
+      },
+      {
+        "text": "Being wrong in a hurry, because the story was rushed to meet a deadline",
+        "correct": false,
+        "why": "That risk is about publishing mistakes when a deadline is close."
+      }
+    ]
+  },
+  {
+    "id": "m1-q16",
+    "lesson": "why-iyp-uses-documents",
+    "type": "mc",
+    "q": "Which of these is NOT one of the reasons for IYP's rule to report from published documents?",
+    "options": [
+      {
+        "text": "It keeps learners safe from the risks of field work",
+        "correct": false,
+        "why": "Safety is one of the reasons for the rule."
+      },
+      {
+        "text": "It gives every learner the same chance, wherever they live",
+        "correct": false,
+        "why": "Fairness is one of the reasons for the rule."
+      },
+      {
+        "text": "Documents are more accurate than anything a person can say",
+        "correct": true,
+        "why": "This is not a reason, and it is not true. Documents can be wrong, and the rule does not claim they are better."
+      },
+      {
+        "text": "It gives readers and editors something they can check",
+        "correct": false,
+        "why": "Evidence that anyone can check is one of the reasons for the rule."
+      }
+    ]
+  },
+  {
+    "id": "m1-q17",
+    "lesson": "why-iyp-uses-documents",
+    "type": "order",
+    "q": "Put the steps of how a story reaches publication at IYP in order, first to last.",
+    "items": [
+      "The learner chooses a question that published documents can answer",
+      "IYP approves the question",
+      "The learner researches from published documents and keeps a research record",
+      "The learner writes the first draft in their own words",
+      "An IYP editor checks the facts and reviews the writing",
+      "An IYP editor publishes the story"
+    ],
+    "why": "This is the path described in how IYP publishes. The learner waits for approval before researching, and only an IYP editor can publish."
+  },
+  {
+    "id": "m1-q18",
+    "lesson": "why-iyp-uses-documents",
+    "type": "tfr",
+    "q": "A published document can contain mistakes, even when it is official.",
+    "answer": true,
+    "whyTrue": "Right. Official documents can contain errors, be out of date or leave things out. They are evidence, not proof.",
+    "whyFalse": "That is not right. A document is good evidence, but a careful writer still checks who published it, when and how the figures were made.",
+    "reasons": [
+      {
+        "text": "Only documents from newspapers and websites can be wrong",
+        "correct": false,
+        "why": "Documents from any publisher can contain mistakes."
+      },
+      {
+        "text": "Documents can be wrong or out of date, so they need checking.",
+        "correct": true,
+        "why": "Correct. Checking a document is part of using it."
+      },
+      {
+        "text": "A document is accurate if it is long and has many tables",
+        "correct": false,
+        "why": "Length says nothing about accuracy."
+      }
+    ]
+  },
+  {
+    "id": "m1-q19",
+    "lesson": "why-iyp-uses-documents",
+    "type": "mc",
+    "q": "In Tinderwood, a water report shows 86% of households with piped water inside the home or yard, and a press release says 95% 'have water'. What explains the gap?",
+    "options": [
+      {
+        "text": "The press release made up its figure to look good",
+        "correct": false,
+        "why": "The 95% can be reached from the report's own table, so it is not invented."
+      },
+      {
+        "text": "The press release also counts households on a communal tap",
+        "correct": true,
+        "why": "Piped water at home (86%) plus communal taps within 200 metres (9%) makes 95%. The press release's figure is correct but counts more than the report's headline measure."
+      },
+      {
+        "text": "The report is older than the press release, so it is out of date",
+        "correct": false,
+        "why": "Both describe the same year. Age does not explain the difference."
+      },
+      {
+        "text": "The report counts people, and the press release counts households",
+        "correct": false,
+        "why": "Both count households. The difference is which households are included."
+      }
+    ]
+  },
+  {
+    "id": "m1-q20",
+    "lesson": "parts-of-a-newspaper",
+    "type": "match",
+    "q": "Match each part of a newspaper page to its job.",
+    "pairs": [
+      {
+        "left": "Masthead",
+        "right": "The newspaper's name at the top of the front page"
+      },
+      {
+        "left": "Byline",
+        "right": "Names the person who wrote the story"
+      },
+      {
+        "left": "Deck",
+        "right": "A smaller headline under the main headline"
+      },
+      {
+        "left": "Caption",
+        "right": "Describes a photograph"
+      },
+      {
+        "left": "Pull quote",
+        "right": "A short extract from the story, set in larger type"
+      }
+    ],
+    "why": "Each part has its own job on the page, so readers know where to look for the name, the writer, the key detail and the picture."
+  },
+  {
+    "id": "m1-q21",
+    "lesson": "parts-of-a-newspaper",
+    "type": "mc",
+    "q": "What is the lead of a news story?",
+    "options": [
+      {
+        "text": "The story the newspaper thinks is the most important of the day",
+        "correct": false,
+        "why": "That is the 'lead story'. The lead of a story is something different."
+      },
+      {
+        "text": "The line naming the writer",
+        "correct": false,
+        "why": "That is the byline."
+      },
+      {
+        "text": "A short list of what is inside the paper and where to find it",
+        "correct": false,
+        "why": "That is the index."
+      },
+      {
+        "text": "The opening paragraph, with the most important facts",
+        "correct": true,
+        "why": "The lead is the first paragraph of the story. It tells the reader the key facts, and it is sometimes spelled 'lede'."
+      }
+    ]
+  },
+  {
+    "id": "m1-q22",
+    "lesson": "parts-of-a-newspaper",
+    "type": "mc",
+    "q": "On a news website, what is navigation?",
+    "options": [
+      {
+        "text": "A bar or menu of links to the main sections of the site",
+        "correct": true,
+        "why": "Navigation helps visitors find their way, and it usually looks the same on every page."
+      },
+      {
+        "text": "The writer's name, placed at the top of an article page",
+        "correct": false,
+        "why": "That is the byline."
+      },
+      {
+        "text": "The text under a photograph that says what it shows",
+        "correct": false,
+        "why": "That is the caption."
+      },
+      {
+        "text": "The newspaper's name, set in large type at the top",
+        "correct": false,
+        "why": "That is the masthead on the front page of a newspaper."
+      }
+    ]
+  },
+  {
+    "id": "m1-q23",
+    "lesson": "parts-of-a-newspaper",
+    "type": "tfr",
+    "q": "A sidebar is the main story on the page.",
+    "answer": false,
+    "whyTrue": "The main story has the main headline. A sidebar is a smaller item that sits beside it.",
+    "whyFalse": "Right. A sidebar is a small story or box that accompanies a bigger story and gives extra information on the same subject.",
+    "reasons": [
+      {
+        "text": "A sidebar is an advertisement placed beside the main story",
+        "correct": false,
+        "why": "Advertisements are paid messages. A sidebar is editorial content."
+      },
+      {
+        "text": "A sidebar is found only on websites and not in print",
+        "correct": false,
+        "why": "Sidebars appear in print as well as online."
+      },
+      {
+        "text": "A sidebar is a smaller item placed next to the main story.",
+        "correct": true,
+        "why": "Correct. It often adds background, a profile or a list."
+      }
+    ]
+  },
+  {
+    "id": "m1-q24",
+    "lesson": "parts-of-a-newspaper",
+    "type": "mc",
+    "q": "A news website changes a published story to correct an error. What does the Press Code say about this?",
+    "options": [
+      {
+        "text": "The change should be kept quiet so readers are not confused",
+        "correct": false,
+        "why": "The Press Code says the opposite. Readers should be told."
+      },
+      {
+        "text": "The original story should be deleted and replaced by the new one",
+        "correct": false,
+        "why": "The Press Code says the original content may stay online if a link to the amendment is included."
+      },
+      {
+        "text": "The change should be prominently shown, with a link to the correction",
+        "correct": true,
+        "why": "Clause 1.11 asks for amendments, retractions and apologies to be prominently indicated, so readers can see what changed."
+      },
+      {
+        "text": "Only the headline may be changed once a story is published",
+        "correct": false,
+        "why": "The Press Code does not limit corrections to headlines."
+      }
+    ]
+  },
+  {
+    "id": "m1-q25",
+    "lesson": "how-a-newsroom-works",
+    "type": "match",
+    "q": "Match each newsroom role to its job.",
+    "pairs": [
+      {
+        "left": "Reporter",
+        "right": "Finds news, checks the information and writes the story"
+      },
+      {
+        "left": "News editor",
+        "right": "Manages the news diary and gives out stories"
+      },
+      {
+        "left": "Sub-editor",
+        "right": "Checks and corrects stories and often headlines"
+      },
+      {
+        "left": "Editor",
+        "right": "Has overall charge and keeps standards high"
+      },
+      {
+        "left": "Designer",
+        "right": "Lays out the pages"
+      }
+    ],
+    "why": "Each role covers a different part of getting a story to readers. In small newsrooms one person may do several."
+  },
+  {
+    "id": "m1-q26",
+    "lesson": "how-a-newsroom-works",
+    "type": "order",
+    "q": "Put these steps in order for how a story moves through a newsroom, first to last.",
+    "items": [
+      "The team meets to plan the day's stories",
+      "Reporters find and check the facts",
+      "Reporters write the stories",
+      "A sub-editor checks and corrects them",
+      "The stories are published",
+      "A correction is published if an error is found"
+    ],
+    "why": "A newsroom plans the day first, then reports, writes and checks. Publication comes after the checks, and corrections come last if something goes wrong."
+  },
+  {
+    "id": "m1-q27",
+    "lesson": "how-a-newsroom-works",
+    "type": "mc",
+    "q": "What is a news diary?",
+    "options": [
+      {
+        "text": "A reporter's private notebook, kept in a desk drawer",
+        "correct": false,
+        "why": "A news diary is a shared plan, not a personal notebook."
+      },
+      {
+        "text": "A list of stories planned for the day",
+        "correct": true,
+        "why": "The news diary lists the day's stories, with who is working on each one and where it may be used."
+      },
+      {
+        "text": "The newspaper's record of every correction it has made",
+        "correct": false,
+        "why": "That is a corrections record. A news diary is a plan for coming stories."
+      },
+      {
+        "text": "The page where readers write letters to the editor",
+        "correct": false,
+        "why": "That is a letters page."
+      }
+    ]
+  },
+  {
+    "id": "m1-q28",
+    "lesson": "how-a-newsroom-works",
+    "type": "tfr",
+    "q": "A sub-editor checks facts, numbers and headlines as well as language.",
+    "answer": true,
+    "whyTrue": "Right. Sub-editors check names, ages, dates and calculations, and they often write or check the headlines.",
+    "whyFalse": "That is not right. Spelling is only part of the job. Sub-editors also check facts, numbers and headlines.",
+    "reasons": [
+      {
+        "text": "Sub-editors may not change what a reporter has written",
+        "correct": false,
+        "why": "They are allowed to change copy to fix errors and improve clarity."
+      },
+      {
+        "text": "Only the editor checks facts, and nobody else does",
+        "correct": false,
+        "why": "Reporters, sub-editors and editors all take part in checking."
+      },
+      {
+        "text": "They read as a fresh reader and catch errors the writer missed.",
+        "correct": true,
+        "why": "Correct. They look for errors of fact and language and make the story clear."
+      }
+    ]
+  },
+  {
+    "id": "m1-q29",
+    "lesson": "how-a-newsroom-works",
+    "type": "mc",
+    "q": "Which statement best describes how IYP's process differs from a professional newsroom?",
+    "options": [
+      {
+        "text": "Learners interview experts, and editors only fix the spelling and grammar",
+        "correct": false,
+        "why": "Learners do not interview anyone for IYP, and editors check facts as well as writing."
+      },
+      {
+        "text": "Learners publish their own work once a parent or guardian has approved it",
+        "correct": false,
+        "why": "A parent or guardian knows about the project, but a learner cannot publish a story themselves."
+      },
+      {
+        "text": "IYP has no editors, so learners check one another's work in pairs",
+        "correct": false,
+        "why": "IYP editors read, check and publish every story."
+      },
+      {
+        "text": "The learner works from documents, and an IYP editor checks and publishes",
+        "correct": true,
+        "why": "This is how IYP works. The learner researches and writes, an IYP editor checks and reviews, and only an IYP editor publishes."
+      }
+    ]
+  },
+  {
+    "id": "m1-q30",
+    "lesson": "how-a-newsroom-works",
+    "type": "mc",
+    "q": "A publication finds that it has printed an error. What does the Press Code ask it to do?",
+    "options": [
+      {
+        "text": "Publish a correction promptly and with fitting prominence",
+        "correct": true,
+        "why": "Clause 1.10 asks for a retraction, correction, explanation or apology to be published promptly and with appropriate prominence."
+      },
+      {
+        "text": "Wait for someone to complain before taking any action at all",
+        "correct": false,
+        "why": "The Press Code asks media to make amends, which is not limited to when someone complains."
+      },
+      {
+        "text": "Remove the story and say nothing about why it has gone",
+        "correct": false,
+        "why": "Silent removal hides the mistake. The Press Code asks for open correction."
+      },
+      {
+        "text": "Correct it only on the website where the error first appeared",
+        "correct": false,
+        "why": "The Press Code says on every platform where the original content was published."
+      }
+    ]
+  }
+]

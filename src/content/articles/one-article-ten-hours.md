@@ -1,14 +1,47 @@
 ---
 title: "One Article, Ten Hours"
 dek: "Ten one-hour sessions over five weeks. Each learner carries one real story from her own community to a full article of at least 300 words, written in the tenth hour."
+layout: "list-guide"
 section: inside-iyp
 publishDate: 2026-10-30T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["journalism course", "curriculum", "five checks"]
-featured: false
-verified: false
-editor: "IYP Editorial Desk"
+pullquote: "We would rather a learner do the real thing once than hear about it many times."
 draft: false
+keypoints:
+  - "Ten sessions of an hour each, two a week for five weeks."
+  - "Each learner chooses one real story from where she lives and keeps it for the whole course."
+  - "The full article, at least 300 words, is written in the tenth hour."
+  - "Every piece must pass five checks before it is published."
+  - "A tutor guides, but the story and the writing belong to the learner."
+parts:
+  - { title: "Sessions 1 and 2: choose a real story", start: "The first session asks what journalism" }
+  - { title: "Sessions 3 to 6: test it, find sources, open it, build it", start: "In the third session she tests" }
+  - { title: "Session 7: the right of reply", start: "The seventh session turns to the" }
+  - { title: "Sessions 8 and 9: five checks, then edit", start: "The eighth session introduces the five" }
+  - { title: "Session 10: write the whole article", start: "Then comes the tenth hour. For" }
+resume: "Finishing the course does not guarantee"
+blocks:
+  - type: numbers
+    after: 2
+    title: "The course in numbers"
+    items:
+      - { value: "10", label: "one-hour sessions", source: "IYP course outline, as set out in this story" }
+      - { value: "5", label: "weeks, at two sessions a week", source: "IYP course outline, as set out in this story" }
+      - { value: "300", label: "words at least, written in the tenth hour", source: "IYP course outline, as set out in this story" }
+seoDescription: "Ten one-hour sessions over five weeks. Each learner carries one real story from her community to a full article, written in the tenth hour."
+cover: /photos/pexels-katerina-holmes-5905455.jpg
+coverAlt: >-
+  A woman in a dark jacket, seen from behind, writing on a whiteboard in a
+  classroom.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Katerina Holmes
+coverConsent: false
+coverSource: https://www.pexels.com/photo/black-faceless-teacher-writing-on-whiteboard-in-classroom-5905455/
+coverLicence: Pexels licence
+coverCaption: A woman writing on a classroom whiteboard.
 ---
 In our ten-hour course, a learner writes her full article in the tenth hour, and not before.
 
@@ -28,4 +61,4 @@ Finishing the course does not guarantee publication. The piece goes out only if 
 
 Ten hours is short, and I will not pretend it turns anyone into a journalist. What it gives a learner is one complete, supervised attempt, from the first idea to the last proofread, with the standards of publication present from the first session. We would rather a learner do the real thing once than hear about it many times.
 
-_If you teach, tutor or run a youth group and would like to see how the sessions are laid out, write to us at hello@independentyouthpress.org.za._
+_If you teach, tutor or run a youth group and would like to see how the sessions are laid out, write to us at khulani@independentyouthpress.org.za._

@@ -1,78 +1,63 @@
 (function () {
   var d = document;
-  var mast = d.getElementById('masthead'), btn = d.getElementById('menu-btn'), ov = d.getElementById('overlay'), closeBtn = d.getElementById('menu-close');
+  var mast = d.getElementById('masthead'), bar = d.getElementById('bar'), ov = d.getElementById('overlay'), closeBtn = d.getElementById('menu-close');
 
-  // Compact bar slides in once the full masthead has scrolled out of view.
-  var bar0 = d.getElementById('stickybar');
-  function stick() { if (bar0 && mast) { var show = mast.getBoundingClientRect().bottom < 0; bar0.classList.toggle('show', show); } }
-  stick(); window.addEventListener('scroll', stick, { passive: true });
+  // Compact bar slides in once the masthead has scrolled out of view.
+  // Watched with an observer, so nothing reads the page layout while it loads.
+  if (bar && mast && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(mast);
+  }
 
-  // Menu overlay: sits above the masthead with its own Close button. Focus stays inside while open.
-  function focusables() { return ov.querySelectorAll('a[href], button, input'); }
-  var openers = d.querySelectorAll('[data-menu-open]'), opener = btn;
-  function setMenu(open) {
+  // Contents overlay: above everything, own Close button, focus kept inside while open.
+  var openers = d.querySelectorAll('[data-menu-open]'), opener = null;
+  // Keyboard users land on Close; mouse and touch users get focus on the panel itself, so no focus ring flashes.
+  function setMenu(open, restore, byKeyboard) {
     ov.classList.toggle('open', open);
     openers.forEach(function (b) { b.setAttribute('aria-expanded', open); });
     d.body.classList.toggle('menu-open', open);
-    if (open) setTimeout(function () { closeBtn && closeBtn.focus(); }, 60);
-    else if (opener) opener.focus();
+    if (open) setTimeout(function () { (byKeyboard && closeBtn ? closeBtn : ov).focus({ preventScroll: true }); }, 60);
+    else if (restore !== false && opener) opener.focus({ preventScroll: true });
   }
   if (ov) {
-    openers.forEach(function (b) { b.addEventListener('click', function () { opener = b; setMenu(true); }); });
-    if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
+    openers.forEach(function (b) { b.addEventListener('click', function (e) { opener = b; setMenu(true, true, e.detail === 0); }); });
+    if (closeBtn) closeBtn.addEventListener('click', function (e) { setMenu(false, e.detail === 0); });
     d.addEventListener('keydown', function (e) {
       if (!ov.classList.contains('open')) return;
       if (e.key === 'Escape') { setMenu(false); return; }
       if (e.key === 'Tab') {
-        var f = focusables(), first = f[0], last = f[f.length - 1];
+        var f = ov.querySelectorAll('a[href], button, input'), first = f[0], last = f[f.length - 1];
         if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    ov.addEventListener('click', function (e) { if (e.target.closest('a')) { ov.classList.remove('open'); d.body.classList.remove('menu-open'); openers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); } });
+    ov.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false, false); });
   }
 
-  // Ticker pause control.
-  var tk = d.getElementById('ticker'), tp = d.getElementById('ticker-pause');
-  if (tk && tp) tp.addEventListener('click', function () {
-    var p = tk.classList.toggle('paused');
-    tp.setAttribute('aria-pressed', p);
-    tp.setAttribute('aria-label', p ? 'Play the moving headlines' : 'Pause the moving headlines');
-  });
-
-  // Horizontal scrollers: edge fade and arrow state follow the scroll position.
-  d.querySelectorAll('[data-scroller]').forEach(function (sc) {
-    var btns = d.querySelectorAll('[aria-controls="' + sc.id + '"]');
+  // Sideways strips (the section links on phones): the edge fades follow the scroll position, and a link that takes focus
+  // is scrolled clear of the fades, because browsers leave a half-hidden link where it is.
+  d.querySelectorAll('[data-rail]').forEach(function (sc) {
     function upd() {
-      var max = sc.scrollWidth - sc.clientWidth - 2;
-      var atStart = sc.scrollLeft <= 2, atEnd = sc.scrollLeft >= max;
-      sc.classList.toggle('not-start', !atStart);
-      sc.classList.toggle('at-end', atEnd);
-      btns.forEach(function (b) { b.disabled = b.getAttribute('data-scroll') === '-1' ? atStart : atEnd; });
+      sc.classList.toggle('not-start', sc.scrollLeft > 2);
+      sc.classList.toggle('at-end', sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 2);
     }
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var card = sc.firstElementChild, step = card ? card.getBoundingClientRect().width + 20 : sc.clientWidth * 0.8;
-        var n = Math.max(1, Math.floor(sc.clientWidth / step));
-        sc.scrollBy({ left: Number(b.getAttribute('data-scroll')) * step * n, behavior: 'smooth' });
-      });
+    sc.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    // The strip starts with the current section in view, so a reader on the fifth section does not see it hidden off to the right.
+    var cur = sc.querySelector('[aria-current]');
+    if (cur) sc.scrollLeft = Math.max(0, cur.offsetLeft - (sc.clientWidth - cur.offsetWidth) / 2);
+    sc.addEventListener('focusin', function (e) {
+      var r = e.target.getBoundingClientRect(), c = sc.getBoundingClientRect(), m = 44;
+      if (r.left < c.left + m) sc.scrollBy({ left: r.left - c.left - m });
+      else if (r.right > c.right - m) sc.scrollBy({ left: r.right - c.right + m });
     });
-    sc.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    requestAnimationFrame(upd);
   });
 
-  // Scroll reveals.
-  var items = d.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    items.forEach(function (el) { io.observe(el); });
-  } else { items.forEach(function (el) { el.classList.add('in'); }); }
-
-  // Reading progress bar on articles.
-  var bar = d.getElementById('progress');
-  if (bar) {
-    var art = d.querySelector('[data-article]');
-    var prog = function () { var r = art.getBoundingClientRect(), t = r.height - window.innerHeight; var p = Math.min(1, Math.max(0, -r.top / (t > 0 ? t : 1))); bar.style.transform = 'scaleX(' + p + ')'; };
-    prog(); window.addEventListener('scroll', prog, { passive: true });
+  // Reading progress fallback where CSS scroll timelines are not supported.
+  var pb = d.getElementById('progress');
+  if (pb && !(window.CSS && CSS.supports('animation-timeline: scroll()'))) {
+    var prog = function () { var h = d.documentElement.scrollHeight - innerHeight; pb.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
+    requestAnimationFrame(prog); window.addEventListener('scroll', prog, { passive: true });
   }
 
   d.querySelectorAll('[data-copy]').forEach(function (b) {

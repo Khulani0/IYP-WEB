@@ -1,0 +1,227 @@
+{
+ "total": 100,
+ "judging": [
+  {
+   "id": "question",
+   "title": "A clear question that matters to the public",
+   "marks": 15,
+   "ask": "Does my article ask one clear question that matters to the people who live there?",
+   "ranges": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     11,
+     15
+    ]
+   ],
+   "levels": [
+    "The question is vague or has several parts, or it matters to very few people. The article drifts away from it.",
+    "The question is clear and the public would care about it. The article answers it, though the answer may come late.",
+    "The question is narrow and clear, and it matters to the public. The opening gives the main finding and every paragraph supports it."
+   ]
+  },
+  {
+   "id": "own-research",
+   "title": "My own research choices and findings",
+   "marks": 15,
+   "ask": "Did I choose my own documents and work out my own findings?",
+   "ranges": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     11,
+     15
+    ]
+   ],
+   "levels": [
+    "I leaned on one document, or the findings are only copied from it. My research record has gaps.",
+    "I chose my documents and found something in them. My research record shows what I looked for and what I found.",
+    "I chose my documents with care, compared them, and found something for myself. My research record shows each step."
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Quality of evidence",
+   "marks": 20,
+   "ask": "Is my evidence published, firsthand where possible and strong enough for what I claim?",
+   "ranges": [
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     14,
+     20
+    ]
+   ],
+   "levels": [
+    "Some claims rest on posts, copies of one claim or no document at all.",
+    "Most claims rest on published documents. A few rest on weaker evidence than the claim needs.",
+    "Every claim rests on a published document, firsthand where I could find one. The strength of each claim matches its evidence."
+   ]
+  },
+  {
+   "id": "accuracy",
+   "title": "Accuracy, context and reasoning",
+   "marks": 20,
+   "ask": "Is every fact and figure right, with its context, and does my reasoning hold?",
+   "ranges": [
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     14,
+     20
+    ]
+   ],
+   "levels": [
+    "Some figures lack a unit or period, a sum is wrong or unchecked, or a conclusion goes further than the facts allow.",
+    "Facts and figures match my sources and I rechecked my sums. Some context is thin or a comparison is loose.",
+    "Every figure is right, with its unit and period. Comparisons are like for like, the reasoning follows the evidence, and I say what it cannot show."
+   ]
+  },
+  {
+   "id": "fairness",
+   "title": "Fairness and responsible reporting",
+   "marks": 10,
+   "ask": "Is it fair, and does it follow every safety rule?",
+   "ranges": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "levels": [
+    "It states an opinion as fact, includes private information, or names or accuses a private person.",
+    "It follows the safety rules and opinion is mostly labelled. A sentence or two may still go further than the evidence.",
+    "Fact and opinion are clearly apart, nothing goes beyond what documents show, and there is no private information."
+   ]
+  },
+  {
+   "id": "structure",
+   "title": "Structure and clarity",
+   "marks": 10,
+   "ask": "Is it in a clear order that a reader can follow?",
+   "ranges": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "levels": [
+    "The order is hard to follow, or paragraphs make several points.",
+    "The order makes sense. A few paragraphs could be cut or tightened.",
+    "The lead gives the main finding, each paragraph makes one point, and the order carries the reader through."
+   ]
+  },
+  {
+   "id": "sources",
+   "title": "Naming sources",
+   "marks": 5,
+   "ask": "Can a reader find every source I used?",
+   "ranges": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "levels": [
+    "Sources are missing, or entries lack a title, date or link.",
+    "Most sources are named in full. A few details are thin.",
+    "Every source is named in full, with the organisation, title, date and link, and the article says where each fact came from."
+   ]
+  },
+  {
+   "id": "writing",
+   "title": "Clear writing",
+   "marks": 5,
+   "ask": "Is it plain, correct and in my own words?",
+   "ranges": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "levels": [
+    "Sentences are long or padded, there are many errors, or parts sound copied.",
+    "Mostly plain and correct. A few places could be shorter or cleaner.",
+    "Short, plain, correct sentences you could say aloud, all in my own words."
+   ]
+  }
+ ],
+ "checklist": [
+  {
+   "id": "answers-one-question",
+   "text": "My article answers one clear question using checked facts."
+  },
+  {
+   "id": "matches-record",
+   "text": "Every important number and claim matches a source in my research record."
+  },
+  {
+   "id": "safety-rules",
+   "text": "I followed all the safety rules and included no one's private information."
+  },
+  {
+   "id": "no-ai-help-recorded",
+   "text": "I did not use AI tools and I recorded any help I received."
+  },
+  {
+   "id": "parent-permission",
+   "text": "I know a real entry needs my parent's or guardian's registration and permission."
+  }
+ ]
+}

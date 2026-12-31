@@ -1,0 +1,183 @@
+---
+// The capstone: she picks a question, fills in a research record, writes her article, marks it out of 100 against the IYP judging guide and ticks the
+// "Are you sure?" checklist. Everything is kept on this device by src/scripts/course-capstone.ts and nothing is sent anywhere.
+// It is complete when the word count is in range, every research record part is filled and every checklist item is ticked.
+import CourseLayout from '../../components/course/CourseLayout.astro';
+import { loadCourse, jsonForScript } from '../../lib/course';
+import { COURSE, CAPSTONE, EXAM, FINISH } from '../../data/course';
+import { SECTIONS } from '../../data/site';
+import guide from '../../data/capstone.json';
+import questions from '../../data/capstone-questions.json';
+
+const course = await loadCourse();
+const cats = SECTIONS.filter((s) => s.fromCompetition).flatMap((s) => s.covers).map((c) => c.charAt(0).toUpperCase() + c.slice(1));
+const LEVELS = ['Needs work', 'Solid', 'Strong'];
+const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) => ({ id: j.id, marks: j.marks })), total: guide.total, checklist: guide.checklist.map((c) => c.id), minSources: 2, cats };
+---
+<CourseLayout title="The capstone article" description={`The last project of the free course ${COURSE.name}: choose a question, keep a research record, write your article and check it. Nothing you write is sent anywhere.`} path={FINISH.capstone.url} kind="capstone" course={course} noindex>
+  <header class="c-band">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Capstone</nav>
+      <p class="cap c-band-k">The last project</p>
+      <h1>The capstone article</h1>
+    </div>
+  </header>
+  <div class="wrap c-lesson cap-wrap">
+    <div class="c-lock" data-lock data-pending role="status">
+      <h2 data-lock-title="The capstone is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
+      <p><a class="c-btn" href="/course/" data-lock-link>Go to where you stopped</a></p>
+    </div>
+    <div class="c-gated" data-gated>
+      <noscript><p class="c-nojs-box"><b>The capstone needs JavaScript.</b> Turn it on in your browser to use it.</p></noscript>
+      <div data-capstone-root data-bands={data.bands.length}>
+        <section class="cap-intro" aria-labelledby="cap-how">
+          <h2 id="cap-how">How this works</h2>
+          <ul class="c-learn">
+            <li><b>Nothing you write is sent anywhere.</b> What you write is saved on this device only, as you type. IYP never sees it. If you clear this browser's data or use another device, it is gone, so copy anything you want to keep onto paper.</li>
+            <li><b>You write every word yourself.</b> No AI tools, no copying and pasting from a document. The same safety rules as the rest of the course apply: documents only, never contact anyone, never go anywhere to collect information, nothing about problems at your own school, no private information about anyone.</li>
+            <li><b>It is finished when three things are true:</b> your word count is in range, every part of the research record is filled in, and all five "Are you sure?" boxes are ticked. Then the final exam opens.</li>
+            <li><b>This is practice.</b> An IYP editor does not read it. If you want to enter the real competition when it opens, IYP will say how. A real competition entry needs IYP's approval of the question first, and your parent's or guardian's registration and permission.</li>
+          </ul>
+        </section>
+
+        <section class="cap-status" aria-labelledby="cap-prog">
+          <h2 id="cap-prog">Where you are</h2>
+          <ul class="cap-prog" data-prog>
+            <li data-p="words"><span class="cap-mark" aria-hidden="true"></span><span data-p-text>Word count</span></li>
+            <li data-p="record"><span class="cap-mark" aria-hidden="true"></span><span data-p-text>Research record</span></li>
+            <li data-p="check"><span class="cap-mark" aria-hidden="true"></span><span data-p-text>"Are you sure?" checklist</span></li>
+          </ul>
+          <div class="cap-done" data-done hidden role="status" tabindex="-1">
+            <h3>The capstone is finished</h3>
+            <p>You can still change anything. The final exam is now open.</p>
+            <p><a class="c-btn" href={FINISH.exam.url}>Go to the final exam</a></p>
+          </div>
+        </section>
+
+        <form class="cap-form" novalidate data-form>
+          <section class="cap-step" aria-labelledby="s1">
+            <h2 id="s1">1. Your grade band</h2>
+            <p class="c-note">This sets how long your article may be.</p>
+            <fieldset class="c-fs">
+              <legend class="c-fs-l">Which grades are you in?</legend>
+              {CAPSTONE.bands.map((b) => (
+                <div class="c-radio"><input type="radio" name="band" id={`band-${b.id}`} value={b.id} /><label for={`band-${b.id}`}>{b.label}: {b.min} to {b.max} words</label></div>
+              ))}
+            </fieldset>
+          </section>
+
+          <section class="cap-step" aria-labelledby="s2">
+            <h2 id="s2">2. Choose your question</h2>
+            <p class="c-note">Pick a practice question from the Tinderwood Practice Pack, or write a real public question of your own. The Practice Pack is <a href="/course/practice-pack/">here</a>. Keep it open while you work.</p>
+            <fieldset class="c-fs">
+              <legend class="c-fs-l">Which question will you work on?</legend>
+              {questions.map((q) => (
+                <div class="c-radio"><input type="radio" name="pick" id={`pick-${q.id}`} value={q.id} /><label for={`pick-${q.id}`}><span class="cap-tag">Made up for practice</span> {q.text}</label></div>
+              ))}
+              <div class="c-radio"><input type="radio" name="pick" id="pick-own" value="own" /><label for="pick-own">A real public question of my own</label></div>
+            </fieldset>
+            <div class="cap-own" data-own hidden>
+              <p><b>Before you choose your own question.</b> It must be a question that published documents can answer, about something public. It must not be about a named private person, a crime, your own school, or anything you could only find out by asking someone. A real competition entry needs IYP's approval first: this practice does not replace that. If you are not sure, ask a parent, guardian or IYP before you start.</p>
+            </div>
+          </section>
+
+          <section class="cap-step" aria-labelledby="s3">
+            <h2 id="s3">3. Your research record</h2>
+            <p class="c-note">Fill in every part. It is the same record you met in Module 4, and the one an IYP editor would read before your draft. Write in your own words.</p>
+            <div class="cap-field">
+              <label for="f-cat">Category</label>
+              <select id="f-cat" class="c-sel" data-f="category">
+                <option value="">Choose a category</option>
+                {cats.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="cap-field">
+              <label for="f-q">Your question</label>
+              <p class="cap-hint" id="f-q-h">One question that documents can answer, with a period and a measure in it.</p>
+              <textarea id="f-q" rows="3" class="cap-area" data-f="question" aria-describedby="f-q-h"></textarea>
+            </div>
+            <div class="cap-field">
+              <label for="f-find">Main finding</label>
+              <p class="cap-hint" id="f-find-h">The answer to your question, in one or two sentences of your own.</p>
+              <textarea id="f-find" rows="3" class="cap-area" data-f="finding" aria-describedby="f-find-h"></textarea>
+            </div>
+            <fieldset class="cap-sources">
+              <legend class="c-fs-l">Sources</legend>
+              <p class="cap-hint">At least two, so that a number in one can be checked against another. One card for each source.</p>
+              <div data-sources></div>
+              <p><button type="button" class="c-btn c-btn-line" data-add-source>Add another source</button></p>
+            </fieldset>
+            <div class="cap-field">
+              <label for="f-num">How I checked the numbers</label>
+              <p class="cap-hint" id="f-num-h">What you compared or worked out. If your article has no numbers, say so and say how you checked the facts instead.</p>
+              <textarea id="f-num" rows="4" class="cap-area" data-f="numbers" aria-describedby="f-num-h"></textarea>
+            </div>
+            <div class="cap-field">
+              <label for="f-lim">What the evidence cannot show</label>
+              <p class="cap-hint" id="f-lim-h">The limits of your sources. Be specific.</p>
+              <textarea id="f-lim" rows="4" class="cap-area" data-f="limits" aria-describedby="f-lim-h"></textarea>
+            </div>
+            <div class="cap-field">
+              <label for="f-help">Help received</label>
+              <p class="cap-hint" id="f-help-h">Who helped you and how, for example a parent or guardian who read your draft. If nobody did, write "None".</p>
+              <textarea id="f-help" rows="2" class="cap-area" data-f="help" aria-describedby="f-help-h"></textarea>
+            </div>
+          </section>
+
+          <section class="cap-step" aria-labelledby="s4">
+            <h2 id="s4">4. Write your article</h2>
+            <div class="cap-field">
+              <label for="f-head">Headline</label>
+              <input id="f-head" type="text" class="c-sel" data-f="headline" autocomplete="off" />
+            </div>
+            <div class="cap-field">
+              <label for="f-art">Your article</label>
+              <p class="cap-hint" id="f-art-h">Type it here, in your own words. The count below covers this box only, not the headline or the source list.</p>
+              <textarea id="f-art" rows="16" class="cap-area cap-article" data-f="article" aria-describedby="f-art-h f-wc" spellcheck="true"></textarea>
+              <p class="cap-wc" id="f-wc" data-wc aria-live="off"><span data-wc-n>0 words</span> <span data-wc-r>Choose your grade band to see your target.</span></p>
+              <p class="sr" role="status" aria-live="polite" data-wc-say></p>
+            </div>
+            <div class="cap-field">
+              <label for="f-srcs">Source list</label>
+              <p class="cap-hint" id="f-srcs-h">The sources your article uses, as you would print them under it. You can start from your research record and then edit.</p>
+              <textarea id="f-srcs" rows="6" class="cap-area" data-f="sourceList" aria-describedby="f-srcs-h"></textarea>
+              <p><button type="button" class="c-btn c-btn-line" data-copy-sources>Fill it from my research record</button></p>
+            </div>
+          </section>
+
+          <section class="cap-step" aria-labelledby="s5">
+            <h2 id="s5">5. Mark your article out of 100</h2>
+            <p class="c-note">IYP's judges mark every entry out of 100 on these eight questions. They do not see the writer's name or school. Read your article as a judge would. For each question, find the description that fits best today and type a mark in its range. This is for you: it is saved on this device, and it is not needed to finish the capstone.</p>
+            {guide.judging.map((j) => (
+              <fieldset class="cap-judge c-fs">
+                <legend class="c-fs-l">{j.title} ({j.marks} marks): <span class="cap-ask">{j.ask}</span></legend>
+                <ul class="cap-levels">
+                  {j.levels.map((lv, i) => (
+                    <li><b>{LEVELS[i]}, {j.ranges[i][0]} to {j.ranges[i][1]}.</b> {lv}</li>
+                  ))}
+                </ul>
+                <p class="cap-mark-row"><label for={`rate-${j.id}`}>My mark, out of {j.marks}</label> <input type="number" inputmode="numeric" min="0" max={j.marks} step="1" id={`rate-${j.id}`} class="cap-num" data-rate={j.id} data-max={j.marks} /></p>
+              </fieldset>
+            ))}
+            <p class="cap-total" role="status" aria-live="polite"><b>Your total:</b> <span data-total>0</span> out of {guide.total}</p>
+          </section>
+
+          <section class="cap-step" aria-labelledby="s6">
+            <h2 id="s6">6. Are you sure?</h2>
+            <p class="c-note">Tick each box only when it is true. Be honest: nobody checks this but you.</p>
+            <ul class="cap-checks">
+              {guide.checklist.map((c) => (
+                <li><input type="checkbox" id={`chk-${c.id}`} value={c.id} data-chk /><label for={`chk-${c.id}`}>{c.text}</label></li>
+              ))}
+            </ul>
+          </section>
+        </form>
+        <p class="c-note" data-saved role="status" aria-live="polite"></p>
+        <p class="c-pn-simple"><a class="c-btn c-btn-line" href="/course/">Back to the course map</a></p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="capstone-data" set:html={jsonForScript(data)}></script>
+  <script>import '../../scripts/course-capstone.ts';</script>
+</CourseLayout>

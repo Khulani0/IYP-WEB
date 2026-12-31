@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396" font-family="system-ui, sans-serif" font-weight="700">
+<text x="10" y="40" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start"><tspan x="10">Aims to inform</tspan></text>
+<text x="470" y="40" font-size="20" font-weight="700" fill="#0e2240" text-anchor="end"><tspan x="470">Aims to persuade</tspan></text>
+<line x1="14" y1="70" x2="466" y2="70" stroke="#0e2240" stroke-width="6" stroke-linecap="round" />
+<circle cx="84" cy="70" r="8" fill="#0e2240"/><line x1="84" y1="78" x2="84" y2="96" stroke="#0e2240" stroke-width="3" stroke-linecap="round" />
+<circle cx="240" cy="70" r="8" fill="#0e2240"/><line x1="240" y1="78" x2="240" y2="96" stroke="#0e2240" stroke-width="3" stroke-linecap="round" />
+<circle cx="396" cy="70" r="8" fill="#0e2240"/><line x1="396" y1="78" x2="396" y2="96" stroke="#0e2240" stroke-width="3" stroke-linecap="round" />
+<rect x="10" y="98" width="148" height="54" rx="8" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="84" y="131.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="84">News report</tspan></text>
+<rect x="10" y="160" width="148" height="54" rx="8" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="84" y="193.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="84">Analysis</tspan></text>
+<rect x="166" y="98" width="148" height="54" rx="8" fill="#ffb400" stroke="#0e2240" stroke-width="2.5" />
+<text x="240" y="131.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="240">Opinion</tspan></text>
+<rect x="166" y="160" width="148" height="54" rx="8" fill="#ffb400" stroke="#0e2240" stroke-width="2.5" />
+<text x="240" y="182.8" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="240">Public</tspan><tspan x="240" dy="21">relations</tspan></text>
+<rect x="322" y="98" width="148" height="54" rx="8" fill="#ff5a4d" stroke="#0e2240" stroke-width="2.5" />
+<text x="396" y="131.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="396">Advertising</tspan></text>
+<rect x="322" y="160" width="148" height="54" rx="8" fill="#ff5a4d" stroke="#0e2240" stroke-width="2.5" />
+<text x="396" y="193.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="396">Propaganda</tspan></text>
+<rect x="10" y="236" width="460" height="150" rx="12" fill="#0e2240" stroke-dasharray="1 0"/>
+<text x="240" y="266" font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="240">False information, shared</tspan><tspan x="240" dy="24">by mistake or on purpose</tspan></text>
+<rect x="26" y="308" width="206" height="60" rx="8" fill="#fff" />
+<text x="129" y="344.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="129">Misinformation</tspan></text>
+<rect x="248" y="308" width="206" height="60" rx="8" fill="#fff" />
+<text x="351" y="344.3" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="351">Disinformation</tspan></text>
+</svg>

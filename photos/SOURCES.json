@@ -1,0 +1,63 @@
+{
+  "johannesburg-library-training": {
+    "source": "Wikimedia Commons",
+    "title": "File:Wikipedia Training at the Johannesburg City Library 22.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_Training_at_the_Johannesburg_City_Library_22.jpg",
+    "artist": "Slippery slope302",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Wikipedia Training at the Johannesburg City Library facilitated by Matete Lesele",
+    "date": "2026-06-05 10:28:33",
+    "gps": [
+      "-26.204344",
+      "28.038450"
+    ],
+    "categories": [
+      "Training",
+      "Wikipedia Training",
+      "Workshops"
+    ],
+    "size": [
+      2048,
+      1536
+    ],
+    "original": [
+      2048,
+      1536
+    ]
+  },
+  "pexels-andrea-piacquadio-3760072": {
+    "artist": "Andrea Piacquadio",
+    "source": "Pexels",
+    "page": "https://www.pexels.com/photo/3760072/",
+    "licence": "Pexels licence",
+    "description": "Close-up of hands exchanging documents in a business setting indoors (Pexels page description).",
+    "original": [
+      6000,
+      4000
+    ],
+    "size": [
+      2400,
+      1600
+    ],
+    "crop": "none",
+    "checked": "2026-12-01, source page screenshot"
+  },
+  "unsplash-emmanuel-ikwuegbu-EUNqD4vHOy4": {
+    "artist": "Emmanuel Ikwuegbu",
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/EUNqD4vHOy4",
+    "licence": "Unsplash licence",
+    "description": "Over the shoulder, close-up photo of a man holding a phone with a white blank screen (Unsplash page description). Location on the page: Nigeria.",
+    "original": [
+      3000,
+      2003
+    ],
+    "size": [
+      2400,
+      1602
+    ],
+    "crop": "none",
+    "checked": "2026-12-25, source page screenshot (name) and the Unsplash page (\"Free to use under the Unsplash License\")"
+  }
+}

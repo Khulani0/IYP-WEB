@@ -1,0 +1,12 @@
+---
+// A credited photograph in a figure: the right shape for its spot (see Shot.astro) and its credit line.
+import Shot from './Shot.astro';
+import Credit from './Credit.astro';
+import type { Pic, Shape } from '../lib/photos';
+interface Props { pic: Pic; shape: Shape; mobile?: Shape; sizes?: string; eager?: boolean; class?: string; showCredit?: boolean; figClass?: string; }
+const { pic, shape, mobile, sizes = '100vw', eager = false, class: cls = '', showCredit = true, figClass = '' } = Astro.props;
+---
+<figure class={`photo ${figClass}`}>
+  <div class={`photo-frame ${cls}`}><Shot {pic} {shape} {mobile} {sizes} {eager} /></div>
+  {showCredit && <figcaption class="photo-cap"><Credit {pic} /></figcaption>}
+</figure>

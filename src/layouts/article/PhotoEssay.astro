@@ -1,0 +1,25 @@
+---
+// photo-essay: image-led. Gallery photos are spread through the text, alternating full-bleed and offset figures.
+import Byline from '../../components/article/Byline.astro';
+import Lead from '../../components/article/Lead.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items, paras } = buildFlow(a, { autoPull: true, pullStyle: 'big', ornaments: false });
+const pics = d.pics ?? [];
+const at = pics.map((_: any, i: number) => Math.max(1, Math.round((paras * (i + 1)) / (pics.length + 1))));
+const flow: any[] = [];
+for (const it of items) {
+  flow.push(it);
+  if (it.kind === 'html' && it.p) at.forEach((p: number, i: number) => { if (p === it.p) flow.push({ kind: 'block', b: { type: 'figure', pic: pics[i], size: d.gallery[i]?.wide || i % 3 === 0 ? 'full' : i % 3 === 1 ? 'wide' : 'side' } }); });
+}
+---
+<header class="pe-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Photo essay</span></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+<div class="pe-lead"><Lead a={a} cls="pe-hero" sizes="100vw" shape="banner" mobile="hero" /></div>
+<div class="wrap pe-flow"><Flow items={flow} {a} class="roomy" /></div>

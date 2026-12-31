@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 665" font-family="system-ui, sans-serif">
+<rect x="20" y="20" width="320" height="64" rx="14" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<text x="180" y="47.1" font-size="19" font-weight="700" fill="#0e2240" text-anchor="middle">Does the sentence point<tspan x="180" dy="23">to a person or group?</tspan></text>
+<text x="346" y="58" font-size="17" font-weight="700" fill="#1b3a6b">no: low risk</text>
+<rect x="177.5" y="86" width="5" height="25" fill="#0e2240"/><polygon points="168,110 192,110 180,122" fill="#0e2240"/>
+<text x="205" y="110.0" font-size="17" font-weight="700" fill="#0e2240" text-anchor="start">yes</text>
+<rect x="20" y="124" width="320" height="64" rx="14" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<text x="180" y="151.2" font-size="19" font-weight="700" fill="#0e2240" text-anchor="middle">Could it lower<tspan x="180" dy="23">their standing?</tspan></text>
+<text x="346" y="162" font-size="17" font-weight="700" fill="#1b3a6b">no: low risk</text>
+<rect x="177.5" y="190" width="5" height="25" fill="#0e2240"/><polygon points="168,214 192,214 180,226" fill="#0e2240"/>
+<text x="205" y="213.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="start">yes</text>
+<rect x="20" y="228" width="320" height="64" rx="14" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<text x="180" y="255.2" font-size="19" font-weight="700" fill="#0e2240" text-anchor="middle">Is it a fact you can prove,<tspan x="180" dy="23">or clearly comment?</tspan></text>
+<rect x="340" y="257.5" width="112" height="5" fill="#1b3a6b"/>
+<rect x="177.5" y="294" width="5" height="25" fill="#0e2240"/><polygon points="168,318 192,318 180,330" fill="#0e2240"/>
+<text x="205" y="317.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="start">yes</text>
+<rect x="20" y="332" width="320" height="64" rx="14" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<text x="180" y="359.1" font-size="19" font-weight="700" fill="#0e2240" text-anchor="middle">Can a published document<tspan x="180" dy="23">show it is true?</tspan></text>
+<rect x="340" y="361.5" width="112" height="5" fill="#1b3a6b"/>
+<rect x="177.5" y="398" width="5" height="25" fill="#0e2240"/><polygon points="168,422 192,422 180,434" fill="#0e2240"/>
+<text x="205" y="421.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="start">yes</text>
+<rect x="20" y="436" width="320" height="64" rx="14" fill="#eef2f9" stroke="#0e2240" stroke-width="3"/>
+<text x="180" y="463.1" font-size="19" font-weight="700" fill="#0e2240" text-anchor="middle">Is it in the<tspan x="180" dy="23">public interest?</tspan></text>
+<rect x="340" y="465.5" width="112" height="5" fill="#1b3a6b"/>
+<rect x="450" y="257.5" width="5" height="332.5" fill="#1b3a6b"/>
+<rect x="436" y="587.5" width="19" height="5" fill="#1b3a6b"/><polygon points="438,578 438,602 424,590" fill="#1b3a6b"/>
+<text x="395" y="316" font-size="18" font-weight="700" fill="#1b3a6b" text-anchor="middle">no or<tspan x="395" dy="22">unsure</tspan></text>
+<polygon points="418.0,609.9 389.9,638.0 350.1,638.0 322.0,609.9 322.0,570.1 350.1,542.0 389.9,542.0 418.0,570.1" fill="#0e2240" stroke="#e63946" stroke-width="6"/>
+<text x="370" y="597.7" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">STOP</text>
+<text x="20" y="573.6" font-size="19" font-weight="700" fill="#0e2240" text-anchor="start">The last three must<tspan x="20" dy="23">all be yes. If any is no</tspan><tspan x="20" dy="23">or unsure: stop, ask IYP.</tspan></text>
+</svg>

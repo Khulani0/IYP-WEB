@@ -1,0 +1,35 @@
+---
+// explainer: sticky key points panel and in-page contents, numbered sections, definition callouts.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'side' });
+const toc = items.filter((x: any) => x.kind === 'html' && x.h?.level === 2 && x.h.id).map((x: any) => ({ slug: x.h.id, text: x.h.text }));
+---
+<header class="e-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Explainer</span></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+<div class="wrap"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>
+<div class="wrap e-grid">
+  <aside class="e-side" aria-label="Key points">
+    {d.keypoints.length > 0 && (
+      <div class="keypoints">
+        <p class="cap kicker">Key points</p>
+        <ol>{d.keypoints.map((k: string) => <li>{k}</li>)}</ol>
+      </div>
+    )}
+    {toc.length > 1 && (
+      <nav class="e-toc" aria-label="In this story">
+        <p class="cap credit">In this story</p>
+        <ol>{toc.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+  </aside>
+  <Flow {items} {a} class="e-body" />
+</div>

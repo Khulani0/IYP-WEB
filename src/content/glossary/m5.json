@@ -1,0 +1,68 @@
+[
+ {
+  "id": "evidence",
+  "term": "evidence",
+  "def": "Facts, information or documents that give a reason to believe something is true. A claim is tested against evidence.",
+  "lesson": "check-before-you-believe"
+ },
+ {
+  "id": "provenance",
+  "term": "provenance",
+  "def": "The place of origin of something. The provenance of a claim or a picture is the path from where it began to the version in front of you.",
+  "lesson": "trace-it-to-the-original"
+ },
+ {
+  "id": "circular-reporting",
+  "term": "circular reporting",
+  "def": "When information seems to come from several separate sources but traces back to only one, often because reporters repeated each other.",
+  "lesson": "trace-it-to-the-original"
+ },
+ {
+  "id": "screenshot",
+  "term": "screenshot",
+  "def": "An image of what was shown on a screen. It carries no link and no maker, and its text can be changed, so it is a lead and not evidence.",
+  "lesson": "trace-it-to-the-original"
+ },
+ {
+  "id": "metadata",
+  "term": "metadata",
+  "def": "Information stored inside a file, such as the date, the device and sometimes the place. It can be edited, left out or lost, so it is a clue and not proof.",
+  "lesson": "pictures-video-and-screenshots"
+ },
+ {
+  "id": "reverse-image-search",
+  "term": "reverse image search",
+  "def": "A way of using a picture to look for other places the same picture appears online, often showing an earlier copy. Finding nothing does not prove it is original.",
+  "lesson": "pictures-video-and-screenshots"
+ },
+ {
+  "id": "deep-fake",
+  "term": "deep fake",
+  "def": "In European Union law, AI-generated or manipulated image, audio or video that resembles real people, places or events and would falsely appear authentic.",
+  "lesson": "pictures-video-and-screenshots"
+ },
+ {
+  "id": "confirmation-bias",
+  "term": "confirmation bias",
+  "def": "The tendency to gather evidence that confirms what you already expect, while dismissing or not looking for evidence against it.",
+  "lesson": "how-false-information-works"
+ },
+ {
+  "id": "bias",
+  "term": "bias",
+  "def": "Supporting or opposing something in an unfair way because personal opinions influence your judgment. A biased source can still be accurate, so check it.",
+  "lesson": "bias-framing-and-loaded-words"
+ },
+ {
+  "id": "framing",
+  "term": "framing",
+  "def": "Choosing which facts to stress, which to leave out and how to present them, so that readers see a story in a certain way.",
+  "lesson": "bias-framing-and-loaded-words"
+ },
+ {
+  "id": "loaded-word",
+  "term": "loaded word",
+  "def": "A word that carries a judgement or strong feeling as well as a meaning, such as 'disgrace' or 'slammed'. A plain word such as 'said' does not.",
+  "lesson": "bias-framing-and-loaded-words"
+ }
+]

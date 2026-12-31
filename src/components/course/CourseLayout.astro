@@ -1,0 +1,42 @@
+---
+// The frame every course page sits in: the accent colours of its module, the manifest the browser script reads,
+// the messages for a browser that blocks storage or has JavaScript off, and the script itself.
+import '../../styles/course.css';
+import Base from '../../layouts/Base.astro';
+import { jsonForScript, manifestOf, type Course } from '../../lib/course';
+import { COURSE, moduleByN } from '../../data/course';
+
+interface Props {
+  title: string; description: string; path: string;
+  kind: 'landing' | 'module' | 'lesson' | 'test' | 'glossary' | 'pack' | 'capstone' | 'exam' | 'certificate';
+  course: Course;
+  n?: number;        // module number, for module, lesson and test pages
+  id?: string;       // lesson id
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+const { title, description, path, kind, course, n, id, noindex, jsonLd } = Astro.props;
+const m = n ? moduleByN(n) : undefined;
+const style = m ? `--accent:${m.accent};--on:${m.ink}` : '--accent:#0e2240;--on:#ffffff';
+const nojs: Record<string, string> = {
+  lesson: 'The lesson text is below. The questions at the end of each lesson need JavaScript to run, so this page also lists the answers for you to read. Without JavaScript your progress cannot be saved or checked.',
+  test: 'The module test needs JavaScript to run. Turn JavaScript on in your browser to take it. The lessons you have read stay readable without it.',
+  landing: 'The lessons can be read without JavaScript. The checks, the tests and your progress need it.',
+  module: 'The lessons can be read without JavaScript. The checks, the tests and your progress need it.',
+  glossary: 'The list of words works without JavaScript. Marking the words you have learned needs it.',
+  pack: '',
+  capstone: 'The capstone needs JavaScript, because it saves your work on this device. Turn JavaScript on in your browser to use it.',
+  exam: 'The final exam needs JavaScript to run. Turn JavaScript on in your browser to take it.',
+  certificate: 'The certificate needs JavaScript, because your progress and the name you type are kept only on this device. Turn JavaScript on in your browser to make it.',
+};
+---
+<Base title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd}>
+  <noscript slot="head"><style is:inline>[data-gated]{display:block!important;visibility:visible!important}footer.back{visibility:visible!important}.c-needs-js{display:none!important}</style></noscript>
+  <div class="course" data-course-page={kind} data-id={id} data-module={n} style={style}>
+    {nojs[kind] && <noscript><p class="c-nojs wrap" role="note">{nojs[kind]}</p></noscript>}
+    <slot />
+    <p class="c-storage wrap" data-storage-note hidden>This browser is not letting the course save anything, so your progress and answers will not be kept after you close this page. You can still read and try everything. Nothing is lost on IYP's side: IYP never receives any of it.</p>
+  </div>
+  <script type="application/json" id="course-manifest" set:html={jsonForScript(manifestOf(course))}></script>
+  <script>import '../../scripts/course.ts';</script>
+</Base>

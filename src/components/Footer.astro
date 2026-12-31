@@ -1,31 +1,30 @@
 ---
-import { SITE } from '../data/site';
-import { liveSections } from '../lib/articles';
+import { SITE, SECTIONS } from '../data/site';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
-const live = await liveSections();
 const y = new Date().getFullYear();
 ---
-<footer class="footer">
+<footer class="back">
   <div class="wrap">
-    <div class="foot-grid">
+    <p class="cap credit" style="margin-bottom:14px">The back page</p>
+    <a class="back-plate" href="/" aria-label="Independent Youth Press, front page"><Logo decorative /></a>
+    <div class="back-grid">
       <div>
-        <a class="foot-logo" href="/" aria-label="Independent Youth Press home"><Logo /></a>
-        <p class="about">A student-powered, editor-verified news platform for South African learners. Every story is signed off by a teacher and verified by a professional editor before it is published.</p>
+        <p class="about">A student-powered magazine for South African learners. Learners never publish on their own. An IYP editor reads every story and publishes it.</p>
         <p class="about"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-        <h2>Follow IYP</h2>
+        <h2 class="cap kicker">Follow IYP</h2>
         <Social />
       </div>
-      {live.length > 0 && <div><h2>Sections</h2><ul>{live.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>}
-      <div><h2>IYP</h2><ul>
+      <div><h2 class="cap kicker">Sections</h2><ul>{SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+      <div><h2 class="cap kicker">IYP</h2><ul>
         <li><a href="/about/">About</a></li><li><a href="/how-it-works/">How we publish</a></li>
-        <li><a href="/writing-competition/">Writing competition</a></li><li><a href="/register-your-school/">Register your school</a></li>
+        <li><a href="/writing-competition/">Writing competition</a></li><li><a href="/games/">Games</a></li><li><a href="/course/">Free course</a></li><li><a href="/register-your-school/">For schools</a></li>
         <li><a href="/contact/">Contact</a></li></ul></div>
-      <div><h2>Trust</h2><ul>
+      <div><h2 class="cap kicker">Trust</h2><ul>
         <li><a href="/editorial-ethics-policy/">Editorial ethics policy</a></li><li><a href="/student-agreement/">Student agreement</a></li>
-        <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/rss.xml">RSS feed</a></li><li><a href="/sitemap-index.xml">Sitemap</a></li></ul></div>
+        <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/photo-credits/">Photo credits</a></li><li><a href="/feeds/">RSS feed</a></li><li><a href="/sitemap/">Sitemap</a></li></ul></div>
     </div>
-    <div class="foot-word" aria-hidden="true">Independent Youth Press</div>
+    <p class="colophon">Set in Source Serif 4 and Schibsted Grotesk, open-source fonts. <a href="/licences/">Fonts and licences</a>. Made in Cape Town, South Africa. <a href="/privacy-policy/" aria-label="No cookies. Read the privacy policy">No cookies.</a></p>
   </div>
-  <div class="legal on-dark"><div class="wrap"><span>© {y} {SITE.legalName}. Reg. {SITE.regNo}.</span><span>Learners never publish on their own. All stories are teacher-approved and editor-verified.</span></div></div>
+  <div class="legal dark cap"><div class="wrap"><span>© {y} {SITE.legalName}. Reg. {SITE.regNo}.</span><span>{SITE.tagline}</span></div></div>
 </footer>

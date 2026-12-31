@@ -1,0 +1,58 @@
+---
+import Title from '../../components/Title.astro';
+// announcement: a call to action. A navy band with the headline and a button, the needs as cards,
+// and the button again at the end. Needs come from "parts" (one card each) or the story's subheads.
+// With a cover photo, the photo runs large under the navy band, full content width (wide on desktop,
+// 16:9 on phones), with its caption and credit underneath. The band itself is the same with or without one.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow, splitParts } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
+const { intro, parts, outro } = splitParts(items, d);
+const cta = d.cta;
+---
+<header class={`an-hero dark ${parts.length ? 'an-hero--glance' : ''}${d.photo ? '' : ' navy-compact'}`}>
+  <div class="wrap an-grid">
+    <div class="an-copy">
+      <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span>Announcement</span></p>
+      <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
+      <p class="dek">{d.dek}</p>
+      {cta && <a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a>}
+      <Byline d={d} mins={mins} />
+    </div>
+    {parts.length > 0 && (
+        <aside class="an-glance" aria-label="What we need, at a glance">
+          <p class="an-glance-n" aria-hidden="true">{parts.length}</p>
+          <p class="an-glance-l">{parts.length === 1 ? 'Thing we need' : 'Things we need'}</p>
+          <ol>{parts.map((p: any, i: number) => <li><a href={`#${p.id}`}><span aria-hidden="true">{i + 1}</span>{p.title}</a></li>)}</ol>
+        </aside>
+      )}
+  </div>
+</header>
+{d.photo && <div class="wrap an-lead"><div class="lead-wrap"><Lead a={a} cls="a-art a-art--short" /></div></div>}
+<div class="wrap an-wrap" data-pagefind-body>
+  {intro.length > 0 && <Flow items={intro} index={false} {a} class="an-intro" />}
+  {parts.length > 0 && (
+    <section class="an-needs" aria-label="What we need">
+      <p class="cap kicker">What we need</p>
+      <ol class="an-cards">
+        {parts.map((p: any, i: number) => (
+          <li class="an-card reveal" id={p.id} style={`--i:${i % 3}`}>
+            <span class="an-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{p.title}</h2>
+            <Flow items={p.items} index={false} {a} class="an-text" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+  {outro.length > 0 && <Flow items={outro} index={false} {a} class="an-outro" />}
+</div>
+{cta && (
+  <section class="an-cta" aria-label="Take part">
+    <div class="wrap"><p class="an-cta-t">Can you help?</p><a class="btn-red cap an-btn" href={cta.url}>{cta.label} →</a></div>
+  </section>
+)}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 424" font-family="system-ui, sans-serif" font-weight="700">
+<line x1="240.0" y1="54.0" x2="100.0" y2="170.0" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" opacity=".7"/>
+<line x1="240.0" y1="54.0" x2="380.0" y2="170.0" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" opacity=".7"/>
+<line x1="100.0" y1="170.0" x2="100.0" y2="332.0" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" opacity=".7"/>
+<line x1="380.0" y1="170.0" x2="380.0" y2="332.0" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" opacity=".7"/>
+<line x1="100.0" y1="332.0" x2="380.0" y2="332.0" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" opacity=".7"/>
+<line x1="240" y1="251" x2="240.0" y2="54.0" stroke="#0e2240" stroke-width="4" stroke-linecap="round" />
+<line x1="240" y1="251" x2="100.0" y2="170.0" stroke="#0e2240" stroke-width="4" stroke-linecap="round" />
+<line x1="240" y1="251" x2="380.0" y2="170.0" stroke="#0e2240" stroke-width="4" stroke-linecap="round" />
+<line x1="240" y1="251" x2="100.0" y2="332.0" stroke="#0e2240" stroke-width="4" stroke-linecap="round" />
+<line x1="240" y1="251" x2="380.0" y2="332.0" stroke="#0e2240" stroke-width="4" stroke-linecap="round" />
+<circle cx="240" cy="251" r="58" fill="#0e2240"/>
+<text x="240" y="257.3" font-size="18" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="240">Journalism</tspan></text>
+<rect x="140" y="12" width="200" height="84" rx="10" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="240.0" y="39.0" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="240.0">Field reporting</tspan></text><text x="240.0" y="60.0" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle"><tspan x="240.0">what people see</tspan><tspan x="240.0" dy="21">and say</tspan></text>
+<rect x="5" y="128" width="190" height="84" rx="10" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="100.0" y="165.5" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="100.0">Investigative</tspan></text><text x="100.0" y="186.5" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle"><tspan x="100.0">what is hidden</tspan></text>
+<rect x="285" y="128" width="190" height="84" rx="10" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="380.0" y="165.5" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="380.0">Data</tspan></text><text x="380.0" y="186.5" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle"><tspan x="380.0">numbers and trends</tspan></text>
+<rect x="5" y="290" width="190" height="84" rx="10" fill="#ff5a4d" stroke="#0e2240" stroke-width="2.5" />
+<text x="100.0" y="317.0" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="100.0">Document-based</tspan><tspan x="100.0" dy="21">desk research</tspan></text><text x="100.0" y="359.0" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle"><tspan x="100.0">records and reports</tspan></text>
+<rect x="285" y="290" width="190" height="84" rx="10" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" />
+<text x="380.0" y="327.5" font-size="18" font-weight="700" fill="#0e2240" text-anchor="middle"><tspan x="380.0">Explanatory</tspan></text><text x="380.0" y="348.5" font-size="17" font-weight="400" fill="#0e2240" text-anchor="middle"><tspan x="380.0">causes and context</tspan></text>
+<line x1="40" y1="404" x2="80" y2="404" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7"/>
+<text x="92" y="411" font-size="17" font-weight="700" fill="#0e2240" text-anchor="start"><tspan x="92">One story can use several kinds</tspan></text>
+</svg>

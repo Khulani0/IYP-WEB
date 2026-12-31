@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 275" font-family="system-ui, sans-serif">
+<rect x="20" y="20" width="142" height="46" rx="10" fill="#0e2240"/>
+<rect x="162" y="20" width="80" height="46" fill="#00c2a8"/>
+<rect x="150" y="20" width="12" height="46" fill="#0e2240"/>
+<text x="26" y="50.0" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">www.statssa.</text>
+<text x="168" y="50.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">gov.za</text>
+<text x="272" y="50.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">the site</text>
+<polygon points="258,43 268,37 268,49" fill="#0e2240"/>
+<path d="M162 76 v10 h80 v-10" fill="none" stroke="#0e2240" stroke-width="3"/>
+<rect x="200" y="86" width="3" height="10" fill="#0e2240"/>
+<text x="162" y="121.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">the type of domain</text>
+<rect x="20" y="140" width="250" height="46" rx="10" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="30" y="170.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">/publications/P0211/</text>
+<polygon points="282,163 292,157 292,169" fill="#0e2240"/>
+<text x="300" y="170.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">the folder</text>
+<rect x="20" y="206" width="290" height="46" rx="10" fill="#6f4bff"/>
+<text x="30" y="236.0" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">P02113rdQuarter2025.pdf</text>
+<polygon points="322,229 332,223 332,235" fill="#0e2240"/>
+<text x="340" y="236.0" font-size="20" font-weight="700" fill="#0e2240" text-anchor="start">the file</text>
+</svg>

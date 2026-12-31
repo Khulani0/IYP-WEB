@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" font-family="system-ui, sans-serif">
+<g fill="#0e2240">
+<rect x="10" y="8" width="460" height="84" rx="12" fill="#2d8cff"/>
+<text x="28" y="40" font-size="20" font-weight="700">Supported</text>
+<text x="28" y="68" font-size="17">The documents agree with every part.</text>
+<rect x="10" y="102" width="460" height="84" rx="12" fill="#bcd9ff"/>
+<text x="28" y="134" font-size="20" font-weight="700">Partly supported</text>
+<text x="28" y="162" font-size="17">Some parts agree and some do not.</text>
+<rect x="10" y="196" width="460" height="84" rx="12" fill="#0e2240"/>
+<rect x="10" y="196" width="8" height="84" rx="4" fill="#ff5a4d"/>
+<text x="32" y="228" font-size="20" font-weight="700" fill="#fff">Not supported</text>
+<text x="32" y="256" font-size="17" fill="#fff">The documents show something else.</text>
+<rect x="10" y="290" width="460" height="100" rx="12" fill="#eef2f9" stroke="#1b3a6b" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="28" y="322" font-size="20" font-weight="700">Cannot be checked from my documents</text>
+<text x="28" y="350" font-size="17">No document I have settles it. I say so,</text>
+<text x="28" y="372" font-size="17">and I do not guess.</text>
+</g>
+</svg>

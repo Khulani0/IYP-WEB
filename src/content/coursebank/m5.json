@@ -1,0 +1,928 @@
+[
+ {
+  "id": "m5-q01",
+  "lesson": "check-before-you-believe",
+  "type": "mc",
+  "q": "A news story says: 'The minister says 3,000 homes were built last year.' You want to know if it is true. What is the best next step?",
+  "options": [
+   {
+    "text": "Find the published report or data the figure comes from",
+    "correct": true,
+    "why": "Verification means testing the claim against evidence. The story only tells you what was said."
+   },
+   {
+    "text": "Check that the minister really said it, then repeat the figure as reported",
+    "correct": false,
+    "why": "A correct quote is a correct report. It still leaves the figure untested."
+   },
+   {
+    "text": "Look at how many people have reacted to the story",
+    "correct": false,
+    "why": "Reactions measure attention, not accuracy."
+   },
+   {
+    "text": "Trust the figure because ministers have access to the data",
+    "correct": false,
+    "why": "Access to data does not make a statement checked. People can misread or overstate their own figures."
+   }
+  ]
+ },
+ {
+  "id": "m5-q02",
+  "lesson": "check-before-you-believe",
+  "type": "tfr",
+  "q": "A statement counts as verified once a respected person has said it.",
+  "answer": false,
+  "whyTrue": "Not quite. A respected speaker is a reason to take a claim seriously, but it does not replace evidence.",
+  "whyFalse": "Correct. Verification tests a claim against evidence, whoever said it.",
+  "reasons": [
+   {
+    "text": "Anyone can be mistaken or overstate, so evidence has to decide",
+    "correct": true,
+    "why": "Evidence, not the speaker's standing, decides."
+   },
+   {
+    "text": "Only claims made by unknown or unnamed people ever need to be checked",
+    "correct": false,
+    "why": "The reverse can matter too. Checking is about the claim."
+   },
+   {
+    "text": "Respected people never say anything that can be checked against evidence",
+    "correct": false,
+    "why": "They often do, and that is exactly when you can check it."
+   }
+  ]
+ },
+ {
+  "id": "m5-q03",
+  "lesson": "check-before-you-believe",
+  "type": "order",
+  "q": "Put these steps for testing a claim in order, first to last.",
+  "items": [
+   "Write the claim in one sentence",
+   "Ask who says so and how they would know",
+   "Find the original document, data or recording",
+   "Compare the date it was made with the date of the event",
+   "Look for a separate source that agrees or disagrees"
+  ],
+  "why": "You cannot test a claim until you have written it down. You then find its basis, go to the original, check the dates and finally look for separate confirmation."
+ },
+ {
+  "id": "m5-q04",
+  "lesson": "check-before-you-believe",
+  "type": "mc",
+  "q": "Which of these claims can be fact-checked against a published document?",
+  "options": [
+   {
+    "text": "The district is the friendliest and most welcoming in the whole province",
+    "correct": false,
+    "why": "A judgement of friendliness has no figure or fact to test."
+   },
+   {
+    "text": "Next year's matric pass rate will be the best this district has ever had",
+    "correct": false,
+    "why": "A prediction. It has not happened, so nothing can show it true or false today."
+   },
+   {
+    "text": "Last year the district had 62 schools, per the department's published list",
+    "correct": true,
+    "why": "It names a fact and a document, so you can open the document and compare."
+   },
+   {
+    "text": "Everyone knows that all the schools here are falling apart",
+    "correct": false,
+    "why": "Hyperbole with no count or definition behind it."
+   }
+  ]
+ },
+ {
+  "id": "m5-q05",
+  "lesson": "check-before-you-believe",
+  "type": "match",
+  "q": "Match each term about claims and evidence to its meaning.",
+  "pairs": [
+   {
+    "left": "Claim",
+    "right": "A sentence that says something is true"
+   },
+   {
+    "left": "Evidence",
+    "right": "Facts or documents that give a reason to believe it"
+   },
+   {
+    "left": "Verification",
+    "right": "Testing a claim against evidence"
+   },
+   {
+    "left": "Hyperbole",
+    "right": "A deliberate exaggeration that is not meant literally"
+   }
+  ],
+  "why": "A claim is what is said. Evidence is what can support or contradict it. Verification is the testing. Hyperbole is a figure of speech, so it is not fact-checked."
+ },
+ {
+  "id": "m5-q06",
+  "lesson": "check-before-you-believe",
+  "type": "mc",
+  "q": "Clause 1.7 of the Press Code covers doubtful information. What does it ask the media to do if they cannot verify it?",
+  "options": [
+   {
+    "text": "Publish it without comment because readers can decide",
+    "correct": false,
+    "why": "The code asks for more care than that."
+   },
+   {
+    "text": "Say that it could not be verified",
+    "correct": true,
+    "why": "The clause asks them to verify if practicable, and if not, to say so."
+   },
+   {
+    "text": "Drop all the surrounding facts",
+    "correct": false,
+    "why": "The clause says nothing about removing other facts."
+   },
+   {
+    "text": "Present it as a rumour in every case",
+    "correct": false,
+    "why": "Opinions, allegations, rumours and suppositions must be shown clearly as such (clause 1.3), but 1.7 is about stating that something could not be verified."
+   }
+  ]
+ },
+ {
+  "id": "m5-q07",
+  "lesson": "trace-it-to-the-original",
+  "type": "mc",
+  "q": "A story names 'a source close to the department'. Two other sites repeat the story and name 'sources'. How many separate sources have you found?",
+  "options": [
+   {
+    "text": "Three, one for each site",
+    "correct": false,
+    "why": "The two repeating sites are not new evidence."
+   },
+   {
+    "text": "Two, because two names are used",
+    "correct": false,
+    "why": "The wording changed, the source did not. You cannot tell that these are different."
+   },
+   {
+    "text": "One at most, and you cannot tell who it is",
+    "correct": true,
+    "why": "All three trace back to the first story, and its source cannot be seen. This is circular reporting at its weakest."
+   },
+   {
+    "text": "None, because unnamed sources are never real",
+    "correct": false,
+    "why": "Unnamed sources can be real. The problem is that you cannot check them."
+   }
+  ]
+ },
+ {
+  "id": "m5-q08",
+  "lesson": "trace-it-to-the-original",
+  "type": "order",
+  "q": "You are sent a screenshot of a notice. Put these steps in order, first to last.",
+  "items": [
+   "Note what the screenshot says and where it was posted",
+   "Look for the notice in the body's own published documents",
+   "Open the notice and compare its wording and date with the screenshot",
+   "Write in your research record what you found, or that you could not find it",
+   "Use the claim only if the original supports it"
+  ],
+  "why": "The screenshot is a lead, so you note it first and then look for the original. You compare it with the original, record the result, and only then decide whether the claim can be used."
+ },
+ {
+  "id": "m5-q09",
+  "lesson": "trace-it-to-the-original",
+  "type": "tfr",
+  "q": "A screenshot of a message is stronger evidence than the message's link, because it shows exactly what was written.",
+  "answer": false,
+  "whyTrue": "That treats a picture of text as if it were the text. A picture can show words that were never published.",
+  "whyFalse": "Correct. A screenshot shows no maker or link, and its text can be changed.",
+  "reasons": [
+   {
+    "text": "It is an image with no link, and its text can be typed in and captured",
+    "correct": true,
+    "why": "So it is a lead. You look for the original."
+   },
+   {
+    "text": "Screenshots are not allowed to be used on any computer at school",
+    "correct": false,
+    "why": "They are allowed. They are just weak as evidence."
+   },
+   {
+    "text": "Links never change or disappear, so a link is always better than a picture",
+    "correct": false,
+    "why": "Pages can change too. The point is that a screenshot cannot be traced."
+   }
+  ]
+ },
+ {
+  "id": "m5-q10",
+  "lesson": "trace-it-to-the-original",
+  "type": "mc",
+  "q": "On 5 October a website writes: 'The council announced today that parks will close on Sundays.' The council's notice is dated 12 August. Which date is the date of the announcement?",
+  "options": [
+   {
+    "text": "5 October, because the website says 'today' in its first line",
+    "correct": false,
+    "why": "'Today' belongs to the website's report, which may be late or may reuse an old notice."
+   },
+   {
+    "text": "Neither can be known without more evidence",
+    "correct": false,
+    "why": "You do have a date from the notice itself, so you do know something."
+   },
+   {
+    "text": "12 August, the date on the council's own notice",
+    "correct": true,
+    "why": "The notice is the original, so the date on it is the date of the announcement. The report is about seven weeks later."
+   }
+  ]
+ },
+ {
+  "id": "m5-q11",
+  "lesson": "trace-it-to-the-original",
+  "type": "match",
+  "q": "Match each problem to the best response.",
+  "pairs": [
+   {
+    "left": "A screenshot with no link",
+    "right": "Look for the original in a published document"
+   },
+   {
+    "left": "Five sites repeating one post",
+    "right": "Count them as one source"
+   },
+   {
+    "left": "A caption that says 'today' on an old photo",
+    "right": "Find the date of the event"
+   },
+   {
+    "left": "A quotation with no context",
+    "right": "Read what came before and after it in the original"
+   }
+  ],
+  "why": "Each response goes back to the original, which is the point of tracing a claim."
+ },
+ {
+  "id": "m5-q12",
+  "lesson": "trace-it-to-the-original",
+  "type": "mc",
+  "q": "A reader says a news headline and report misrepresent a speech. Which is the best way to judge?",
+  "options": [
+   {
+    "text": "Count how many other outlets reported it the same way as this one",
+    "correct": false,
+    "why": "Many copies do not prove that all are right. A Press Council ruling made this point."
+   },
+   {
+    "text": "Ask the writer of the report whether they really meant it that way",
+    "correct": false,
+    "why": "Asking is contacting someone, which learners never do. It would not give you the evidence either."
+   },
+   {
+    "text": "Compare them with the recording or the text of the speech",
+    "correct": true,
+    "why": "Going to the original is the check. It shows whether the summary is a fair one."
+   },
+   {
+    "text": "Decide for yourself whether the headline sounds fair or unfair",
+    "correct": false,
+    "why": "A feeling is not a comparison."
+   }
+  ]
+ },
+ {
+  "id": "m5-q13",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "mc",
+  "q": "A post shows a photograph of a burning building with the words 'Happening now in our town'. An earlier copy of the photograph is from a fire in another town three years ago. What kind of misleading picture is this?",
+  "options": [
+   {
+    "text": "Staged content",
+    "correct": false,
+    "why": "Nothing suggests it was set up for the camera."
+   },
+   {
+    "text": "Manipulated content",
+    "correct": false,
+    "why": "The photograph may be unchanged. The claim about it is what is wrong."
+   },
+   {
+    "text": "Wrong time and place",
+    "correct": true,
+    "why": "An old picture is shown with a new caption. The handbook calls this the most common kind."
+   },
+   {
+    "text": "Satire",
+    "correct": false,
+    "why": "Nothing suggests humour."
+   }
+  ]
+ },
+ {
+  "id": "m5-q14",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "tfr",
+  "q": "If a search for earlier copies of a picture finds nothing, the picture must be original.",
+  "answer": false,
+  "whyTrue": "That reads silence as proof. A search only finds what it has indexed.",
+  "whyFalse": "Correct. Finding nothing leaves the question open.",
+  "reasons": [
+   {
+    "text": "A search sees only some of what exists, so a blank result settles nothing",
+    "correct": true,
+    "why": "The handbook says no results does not mean the image is original."
+   },
+   {
+    "text": "Searches always find every copy of a picture that has ever been posted",
+    "correct": false,
+    "why": "They cannot."
+   },
+   {
+    "text": "Original pictures are never copied or shared by anybody else at all",
+    "correct": false,
+    "why": "Original pictures are often copied. That is not the issue."
+   }
+  ]
+ },
+ {
+  "id": "m5-q15",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "mc",
+  "q": "A photograph of a large crowd is cropped to show only the loudest, angriest corner. The caption says 'Crowd turns on the mayor'. Which problem matters most?",
+  "options": [
+   {
+    "text": "The photograph is probably too small to print in a newspaper",
+    "correct": false,
+    "why": "Size is not the issue."
+   },
+   {
+    "text": "The crop removes what would show the crowd was mostly calm",
+    "correct": true,
+    "why": "A crop can mislead by what it removes. Press Code clause 10.2 covers photographs that mislead or are manipulated."
+   },
+   {
+    "text": "The caption uses the word crowd, which is too general a word",
+    "correct": false,
+    "why": "The word is accurate. The impression it creates is the issue."
+   },
+   {
+    "text": "There is no photographer's name given beside the photograph",
+    "correct": false,
+    "why": "A credit matters for other reasons. It is not the main problem here."
+   }
+  ]
+ },
+ {
+  "id": "m5-q16",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "match",
+  "q": "Match each term about pictures and video to its meaning.",
+  "pairs": [
+   {
+    "left": "Metadata",
+    "right": "Information stored in a file, such as date and device"
+   },
+   {
+    "left": "Reverse image search",
+    "right": "Looks for other places a picture appears online"
+   },
+   {
+    "left": "Deep fake",
+    "right": "AI-generated or changed media that falsely appears real"
+   },
+   {
+    "left": "Caption",
+    "right": "Words that describe a picture and should reflect it"
+   }
+  ],
+  "why": "Metadata and searches are clues. A deep fake is the case where the picture itself is made up. A caption must reflect the picture, under Press Code clause 10.1."
+ },
+ {
+  "id": "m5-q17",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "mc",
+  "q": "While reading for your own research, you see a picture on a post that looks doubtful: no date, no source. What should you do?",
+  "options": [
+   {
+    "text": "Upload it to a website that can identify the people in it",
+    "correct": false,
+    "why": "IYP's rule for this course: never upload a picture of a person to any website or tool."
+   },
+   {
+    "text": "Ask the poster where it was taken",
+    "correct": false,
+    "why": "Asking is contacting someone, which learners never do."
+   },
+   {
+    "text": "Use it anyway, adding 'allegedly' to the caption",
+    "correct": false,
+    "why": "A hedge does not make a doubtful picture safe to use."
+   },
+   {
+    "text": "Leave it out and write down why in your research record",
+    "correct": true,
+    "why": "IYP's rule: if a picture cannot be confirmed you do not use it, and you note why."
+   }
+  ]
+ },
+ {
+  "id": "m5-q18",
+  "lesson": "pictures-video-and-screenshots",
+  "type": "tfr",
+  "q": "A picture that looks perfectly real must have been taken by a camera.",
+  "answer": false,
+  "whyTrue": "Looks prove nothing. Software can make pictures that look real.",
+  "whyFalse": "Correct. A United Nations document says AI-made content can be highly believable and hard to detect.",
+  "reasons": [
+   {
+    "text": "Software can make real-looking pictures, so looks are no evidence",
+    "correct": true,
+    "why": "Origin and history matter more than appearance."
+   },
+   {
+    "text": "Cameras never produce sharp pictures, so a sharp one must be made by software",
+    "correct": false,
+    "why": "Cameras can produce very sharp pictures. That is not the point."
+   },
+   {
+    "text": "Real pictures always contain one small visible mistake somewhere",
+    "correct": false,
+    "why": "There is no such rule. Do not rely on spotting glitches."
+   }
+  ]
+ },
+ {
+  "id": "m5-q19",
+  "lesson": "how-false-information-works",
+  "type": "mc",
+  "q": "A headline says 'Schools to abolish homework'. The article says one school will try a homework-free week. Which pattern is this?",
+  "options": [
+   {
+    "text": "Imposter content, because someone is pretending to be a news site",
+    "correct": false,
+    "why": "No one is pretending to be a news organisation."
+   },
+   {
+    "text": "False connection: the headline is not backed by the text",
+    "correct": true,
+    "why": "The handbook gives this name to headlines that the content does not support."
+   },
+   {
+    "text": "Fabricated content, because nothing in the article is real at all",
+    "correct": false,
+    "why": "The article exists and reports something real."
+   },
+   {
+    "text": "Satire, because the claim is too silly to be meant seriously",
+    "correct": false,
+    "why": "Nothing says it is a joke."
+   }
+  ]
+ },
+ {
+  "id": "m5-q20",
+  "lesson": "how-false-information-works",
+  "type": "mc",
+  "q": "A post with 80,000 shares says a dam will burst tonight. What is the best response?",
+  "options": [
+   {
+    "text": "Share it as well, in case it is true, so that nobody is caught out",
+    "correct": false,
+    "why": "Passing on an unchecked claim spreads it."
+   },
+   {
+    "text": "Look for a notice from the body responsible for the dam",
+    "correct": true,
+    "why": "The responsible body's own notice is the nearest thing to an original. Many shares are not evidence."
+   },
+   {
+    "text": "Trust it, because so many people have shared it that it must be true",
+    "correct": false,
+    "why": "A study found false stories travelled farther and faster than true ones."
+   },
+   {
+    "text": "Ignore it, because posts on social media are never accurate",
+    "correct": false,
+    "why": "Some posts are accurate. The point is to check."
+   }
+  ]
+ },
+ {
+  "id": "m5-q21",
+  "lesson": "how-false-information-works",
+  "type": "tfr",
+  "q": "Satire cannot do any harm, because it is only a joke.",
+  "answer": false,
+  "whyTrue": "Satire can be taken as news when it is shared without its label, and then it misleads.",
+  "whyFalse": "Correct. The problem arises when readers do not know it is satire.",
+  "reasons": [
+   {
+    "text": "When shared as if it were news, satire can mislead people.",
+    "correct": true,
+    "why": "The handbook lists satire among the types in the information disorder."
+   },
+   {
+    "text": "Satire is always true, because it only exaggerates real events",
+    "correct": false,
+    "why": "Satire uses invention and exaggeration to make a point."
+   },
+   {
+    "text": "Satire is never shared outside the site where it was published",
+    "correct": false,
+    "why": "It is often shared, and sometimes without its label."
+   }
+  ]
+ },
+ {
+  "id": "m5-q22",
+  "lesson": "how-false-information-works",
+  "type": "order",
+  "q": "Put these steps for checking a figure in a post in order, first to last.",
+  "items": [
+   "Find the figure in the original release",
+   "Find the name and definition of the measure",
+   "Check the period, the unit and the place",
+   "Compare all three with the words of the post",
+   "Write a finding and say what you could not check"
+  ],
+  "why": "You start at the original, find what the figure measures, check that it is the same period and unit, compare with the claim, and then write the finding."
+ },
+ {
+  "id": "m5-q23",
+  "lesson": "how-false-information-works",
+  "type": "match",
+  "q": "Match each example to the type of false or misleading content.",
+  "pairs": [
+   {
+    "left": "A real news logo added to a made-up video",
+    "right": "Imposter content"
+   },
+   {
+    "left": "A story invented from nothing",
+    "right": "Fabricated content"
+   },
+   {
+    "left": "A real photo with a wrong date and place",
+    "right": "False context"
+   },
+   {
+    "left": "A real photo edited to deceive",
+    "right": "Manipulated content"
+   }
+  ],
+  "why": "These are four of the seven types in the handbook. The difference is what has been done: false identity, invention, wrong setting or editing."
+ },
+ {
+  "id": "m5-q24",
+  "lesson": "how-false-information-works",
+  "type": "mc",
+  "q": "You dislike a political party. A report says its policy failed. You notice you are checking the report much harder than you checked a report saying the policy worked. What is the best response?",
+  "options": [
+   {
+    "text": "Keep going, because you are probably right",
+    "correct": false,
+    "why": "That lets your expectation decide the result."
+   },
+   {
+    "text": "Check both reports to the same standard",
+    "correct": true,
+    "why": "Confirmation bias is gathering evidence that agrees with you and dismissing the rest. Equal standards are the remedy."
+   },
+   {
+    "text": "Stop checking either one",
+    "correct": false,
+    "why": "Giving up does not fix the problem."
+   },
+   {
+    "text": "Ask friends which report is better",
+    "correct": false,
+    "why": "Friends' views are not evidence and asking others is not part of the course."
+   }
+  ]
+ },
+ {
+  "id": "m5-q25",
+  "lesson": "how-false-information-works",
+  "type": "tfr",
+  "q": "Seeing the same false claim many times can make it feel more true.",
+  "answer": true,
+  "whyTrue": "Correct. In a 2015 experiment, repetition increased belief even when people knew better.",
+  "whyFalse": "That is not right. Researchers have found that repetition makes claims easier to process and feel truer.",
+  "reasons": [
+   {
+    "text": "Repeated statements are easier to process and judged more truthful",
+    "correct": true,
+    "why": "This is called the illusory truth effect."
+   },
+   {
+    "text": "Repetition makes a claim true, because each repeat adds a little evidence",
+    "correct": false,
+    "why": "It makes it feel true. It does not change the evidence."
+   },
+   {
+    "text": "Repetition has no effect on belief, because people check every claim they see",
+    "correct": false,
+    "why": "Experiments show it does."
+   }
+  ]
+ },
+ {
+  "id": "m5-q26",
+  "lesson": "bias-framing-and-loaded-words",
+  "type": "mc",
+  "q": "Which sentence is the most plain and checkable?",
+  "options": [
+   {
+    "text": "The council slammed the door on residents' hopes once and for all",
+    "correct": false,
+    "why": "'Slammed the door' and 'hopes' carry judgement."
+   },
+   {
+    "text": "The council shamefully refused the request from the residents",
+    "correct": false,
+    "why": "'Shamefully' adds the writer's view."
+   },
+   {
+    "text": "The council refused the request, per the 27 May minutes",
+    "correct": true,
+    "why": "It states what happened and where it is recorded."
+   },
+   {
+    "text": "The council callously ignored what everyone in the town wanted",
+    "correct": false,
+    "why": "Several loaded words and a claim about what everyone wanted."
+   }
+  ]
+ },
+ {
+  "id": "m5-q27",
+  "lesson": "bias-framing-and-loaded-words",
+  "type": "tfr",
+  "q": "A headline can mislead even when the story under it is accurate.",
+  "answer": true,
+  "whyTrue": "Correct. Press Code clause 10.1 asks headlines to give a reasonable reflection of the contents, and many readers see only the headline.",
+  "whyFalse": "That is not right. Headlines are judged separately, and a headline can overclaim.",
+  "reasons": [
+   {
+    "text": "A headline can state an allegation as fact or overstate the text",
+    "correct": true,
+    "why": "Decoding the Code gives cases of exactly this."
+   },
+   {
+    "text": "Headlines are not read by most readers, so they cannot do any harm",
+    "correct": false,
+    "why": "Many readers see only the headline."
+   },
+   {
+    "text": "A story's accuracy automatically makes its headline accurate too",
+    "correct": false,
+    "why": "Each part has to be accurate on its own."
+   }
+  ]
+ },
+ {
+  "id": "m5-q28",
+  "lesson": "bias-framing-and-loaded-words",
+  "type": "mc",
+  "q": "A learner's draft says: 'The council shamefully ignored the residents.' Which change would best follow the word test and the swap test?",
+  "options": [
+   {
+    "text": "Replace 'shamefully' with 'disgracefully' so the point is still clear",
+    "correct": false,
+    "why": "That swaps one loaded word for another."
+   },
+   {
+    "text": "Say what the council did not do, cite the document, and drop 'shamefully'",
+    "correct": true,
+    "why": "State the fact and the source and let readers judge. This also passes the swap test."
+   },
+   {
+    "text": "Add 'in my opinion' at the start of the sentence to label the view",
+    "correct": false,
+    "why": "A label does not fix an unsupported judgement inside a news story."
+   },
+   {
+    "text": "Delete the sentence and write nothing at all about the council's decision",
+    "correct": false,
+    "why": "The fact may matter. The problem is the judgement word."
+   }
+  ]
+ },
+ {
+  "id": "m5-q29",
+  "lesson": "bias-framing-and-loaded-words",
+  "type": "order",
+  "q": "Put these steps for cleaning up a loaded sentence in order, first to last.",
+  "items": [
+   "Underline every word that carries a judgement",
+   "Ask what fact lies under each one",
+   "Replace each with plain wording and the fact, attributed to a document",
+   "Read it again as if it were about a cause you like (the swap test)"
+  ],
+  "why": "You find the loaded words, ask what fact sits beneath them, replace them with the fact and its source, and finally test for fairness."
+ },
+ {
+  "id": "m5-q30",
+  "lesson": "bias-framing-and-loaded-words",
+  "type": "match",
+  "q": "Match each problem to the name for it.",
+  "pairs": [
+   {
+    "left": "A headline says 'is' where the story says 'sources allege'",
+    "right": "An allegation presented as fact"
+   },
+   {
+    "left": "Paid text presented as news",
+    "right": "Native advertising, or an advertorial"
+   },
+   {
+    "left": "Stressing some true facts and leaving others out",
+    "right": "Framing"
+   },
+   {
+    "left": "A word that carries a judgement as well as a meaning",
+    "right": "A loaded word"
+   }
+  ],
+  "why": "Each term names a different way that a point of view can enter a story."
+ },
+ {
+  "id": "m5-q31",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "mc",
+  "q": "A post says 'Our school library is the biggest in the province'. You have a provincial report that lists libraries but does not give sizes. What is the right finding?",
+  "options": [
+   {
+    "text": "Supported, because the library is on the provincial list",
+    "correct": false,
+    "why": "Being listed does not show it is the biggest."
+   },
+   {
+    "text": "Not supported, because the report shows another library is larger",
+    "correct": false,
+    "why": "The report shows no such thing."
+   },
+   {
+    "text": "Cannot be checked from my documents, since none gives sizes",
+    "correct": true,
+    "why": "The honest finding when your documents are silent. You say so and do not guess."
+   },
+   {
+    "text": "Partly supported, because the library is probably quite large",
+    "correct": false,
+    "why": "'Probably' is a guess, not a finding."
+   }
+  ]
+ },
+ {
+  "id": "m5-q32",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "mc",
+  "q": "A post says 'crime is down 40% since 2019'. Your report says that from 2022 a new definition counts more offences. Which step does this point to?",
+  "options": [
+   {
+    "text": "Finding the claim, because the claim was not written down properly",
+    "correct": false,
+    "why": "The claim is already found."
+   },
+   {
+    "text": "Comparing like with like: the figures may not measure the same thing",
+    "correct": true,
+    "why": "A change in definition can look like a change in the world. Note it before you judge."
+   },
+   {
+    "text": "Writing the finding, because the finding comes before the comparison",
+    "correct": false,
+    "why": "The comparison comes before the finding."
+   },
+   {
+    "text": "Splitting the claim into parts, because there are too many numbers",
+    "correct": false,
+    "why": "Possibly useful, but the key problem is the definition."
+   }
+  ]
+ },
+ {
+  "id": "m5-q33",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "tfr",
+  "q": "A claim with three parts must get one finding for the whole claim.",
+  "answer": false,
+  "whyTrue": "That hides differences between the parts. One part can fail while another stands.",
+  "whyFalse": "Correct. Check each part and give each its own label.",
+  "reasons": [
+   {
+    "text": "Parts can differ: one may be supported and another not checkable",
+    "correct": true,
+    "why": "A fair finding shows each."
+   },
+   {
+    "text": "Findings are only allowed for whole claims and never for separate parts",
+    "correct": false,
+    "why": "The method splits claims into parts."
+   },
+   {
+    "text": "Splitting is only needed for very long claims with many sentences",
+    "correct": false,
+    "why": "Even a short sentence can hide several claims."
+   }
+  ]
+ },
+ {
+  "id": "m5-q34",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "mc",
+  "q": "A post says library loans fell last year. Library Services reports 118,400 items borrowed in 2024/25 and 129,300 in 2025/26. What do the figures show?",
+  "options": [
+   {
+    "text": "Loans fell by 10,900",
+    "correct": false,
+    "why": "The figures are the other way round."
+   },
+   {
+    "text": "Loans rose by 10,900, about 9.2%",
+    "correct": true,
+    "why": "129,300 minus 118,400 is 10,900, and 10,900 divided by 118,400 is about 9.2%. The post is not supported."
+   },
+   {
+    "text": "Loans rose by 9.2 percentage points",
+    "correct": false,
+    "why": "A percentage rise in a count is not a percentage-point change."
+   },
+   {
+    "text": "Nothing, because two years are not enough",
+    "correct": false,
+    "why": "Two years can show a change over one year, and the claim was about last year."
+   }
+  ]
+ },
+ {
+  "id": "m5-q35",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "mc",
+  "q": "A made-up report says the share of households holding a library card went from 20% to 26% in four years. The council's target is 30% in two more years. Which statement is fair?",
+  "options": [
+   {
+    "text": "The target will certainly be met, because the share has risen every year so far",
+    "correct": false,
+    "why": "A rise does not guarantee the target. It is a forecast."
+   },
+   {
+    "text": "At 1.5 points a year the share would reach about 29%, short of 30%, but that is a guess",
+    "correct": true,
+    "why": "The pace is a fact about the past. The projection is a guess, and it should say so."
+   },
+   {
+    "text": "The target is already met, because 26% is close enough to 30%",
+    "correct": false,
+    "why": "26% is below 30%."
+   },
+   {
+    "text": "The share will fall back before then, because shares cannot keep rising",
+    "correct": false,
+    "why": "There is no evidence for that either."
+   }
+  ]
+ },
+ {
+  "id": "m5-q36",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "order",
+  "q": "Put the five steps of a fact-check on paper in order, first to last.",
+  "items": [
+   "Write the claim in one sentence",
+   "Split it into parts",
+   "Find the evidence for each part in a document",
+   "Compare like with like",
+   "Write a finding for each part and say what you could not check"
+  ],
+  "why": "You must know the claim before you can split it, find its evidence, make a fair comparison and write the finding."
+ },
+ {
+  "id": "m5-q37",
+  "lesson": "fact-check-a-claim-on-paper",
+  "type": "match",
+  "q": "Match each situation to the best finding label.",
+  "pairs": [
+   {
+    "left": "Documents agree with every part of the claim",
+    "right": "Supported"
+   },
+   {
+    "left": "Documents agree with one part and not another",
+    "right": "Partly supported"
+   },
+   {
+    "left": "Documents show a different figure",
+    "right": "Not supported"
+   },
+   {
+    "left": "No document I have settles it",
+    "right": "Cannot be checked from my documents"
+   }
+  ],
+  "why": "The label tells the reader how far the documents go. Silence is not the same as disagreement."
+ }
+]

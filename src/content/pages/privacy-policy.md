@@ -1,14 +1,20 @@
 ---
 title: "Privacy Policy"
 description: "How Independent Youth Press handles personal information on this website, in line with the Protection of Personal Information Act (POPIA)."
-updatedDate: 2026-11-27
+updatedDate: 2026-12-31
 ---
 
 Independent Youth Press NPC ("IYP", "we") respects your privacy and the privacy of every learner who takes part in our programme. This notice explains what this website does with personal information.
 
 ## What this website collects
 
-This website does not have user accounts, comment sections or sign-up forms, and it does not ask readers for personal information. It does not use advertising trackers.
+This website does not have user accounts, comment sections or sign-up forms, and it does not ask readers for personal information. It does not use advertising or social media trackers. The one tool we use to count visits is described below.
+
+We use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies and does not build profiles of visitors.
+
+This website sets no cookies. The free course and the app save your progress, your answers, your notes and your settings only on your own device, in your browser's local storage. We cannot see them. So that the site works without a connection, copies of pages you open are saved on your own device. You can remove them by clearing this site's data in your browser.
+
+When you start the course, pass a module or finish it, the site adds one to an anonymous count. It records only the event and the day. It does not record who you are, your name, your device or your location. The name you type for your certificate stays on your own device.
 
 Our hosting provider, Cloudflare, processes technical data such as IP addresses and browser details to deliver the site and protect it from attacks. We use this only to keep the website running securely.
 
@@ -26,4 +32,4 @@ Under POPIA you may ask us what personal information we hold about you, ask us t
 
 ## Changes
 
-If we add features that collect personal information, such as analytics, forms or a newsletter, we will update this notice first.
+If we add features that collect personal information, such as accounts, forms or a newsletter, we will update this notice first.

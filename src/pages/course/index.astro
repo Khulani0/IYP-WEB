@@ -1,0 +1,178 @@
+---
+// Landing page and course map for "Journalism Foundations: research and write a real article".
+import CourseLayout from '../../components/course/CourseLayout.astro';
+import Node from '../../components/course/Node.astro';
+import StateIcon from '../../components/course/StateIcon.astro';
+import { loadCourse } from '../../lib/course';
+import { COURSE, MODULES, SAFETY, FINISH, EXAM } from '../../data/course';
+import { SITE } from '../../data/site';
+import hero from '../../course-art/hero.svg?raw';
+const motifs = import.meta.glob('../../course-art/module-*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const motif = (n: number) => (motifs[`../../course-art/module-${n}.svg`] ?? '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const course = await loadCourse();
+const live = course.modules.filter((m) => m.live);
+const first = live[0]?.lessons[0];
+const desc = 'A free course for learners in Grades 8 to 12: learn what journalism is, how to research and check facts, and how to write a real article.';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Course',
+  name: COURSE.full, description: desc, url: SITE.url + '/course/', inLanguage: 'en-ZA',
+  provider: { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url },
+  isAccessibleForFree: true, educationalLevel: COURSE.grades, timeRequired: 'PT6H',
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT6H' },
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'ZAR', category: 'Free' },
+}];
+const initial = (m: { n: number; live: boolean }) => (!m.live ? 'soon' : m.n === live[0]?.n ? 'open' : 'locked');
+const allLive = course.modules.every((m) => m.live);
+const finish = [
+  { id: 'capstone', ...FINISH.capstone, note: 'Write your own article from a research record. Opens when you finish the last lesson of Module 8.' },
+  { id: 'exam', ...FINISH.exam, note: `${EXAM.size} questions from all eight modules. Opens when every module test is passed and the capstone is done.` },
+  { id: 'certificate', ...FINISH.certificate, note: 'A certificate of completion with your name on it. Opens when you pass the final exam.' },
+];
+const stateLabel: Record<string, string> = { soon: 'Coming in the next update', locked: 'Locked', open: 'Open', progress: 'In progress', passed: 'Passed' };
+---
+<CourseLayout title="Journalism Foundations: a free course" description={desc} path="/course/" kind="landing" course={course} jsonLd={jsonLd}>
+  <header class="c-hero">
+    <div class="wrap c-hero-in">
+      <div class="c-hero-text">
+        <p class="cap c-kicker">Free course · {COURSE.grades} · about {COURSE.hours} hours</p>
+        <h1>{COURSE.name}<span class="c-sub">{COURSE.subtitle}</span></h1>
+        <p class="c-lede">Learn what journalism is, how editors decide what is news, how to stay fair and within the law, how to find documents you can trust, and how to write a real article. You work alone, at your own pace, on any phone or computer.</p>
+        <div class="c-cta">
+          {first && <a class="c-btn" href={first.url} data-start>Start the course</a>}
+          <p class="c-continue" data-continue hidden><span class="cap">Continue where you stopped</span> <a class="c-btn c-btn-line" href="/course/" data-continue-link>Continue</a></p>
+        </div>
+        <p class="c-hero-links cap"><a href="/course/glossary/">Glossary of new words</a> <a href="/course/practice-pack/">The Practice Pack</a></p>
+      </div>
+      <div class="c-hero-art" set:html={hero.replace('<svg ', '<svg aria-hidden="true" focusable="false" ')}></div>
+    </div>
+  </header>
+
+  <div class="wrap c-home">
+    <section aria-labelledby="learn">
+      <h2 id="learn">What you will learn</h2>
+      <ul class="c-learn">
+        <li>What journalism is for, and how a news story differs from an opinion or a rumour.</li>
+        <li>How editors judge what is news, and how to choose a question that is worth answering.</li>
+        <li>The ethics and the law that protect the people you write about, and you.</li>
+        <li>How to find, read and weigh documents, then check claims and numbers before you trust them.</li>
+        <li>How to write a clear opening, organise an article, edit your own work and name your sources.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="map" class="c-mapsec">
+      <h2 id="map">Course map</h2>
+      <p class="c-note">Eight modules, about 45 minutes each. Each one ends with a test, and passing it opens the next module.</p>
+      <ol class="c-map">
+        {course.modules.map((m) => {
+          const s = initial(m);
+          const inner = (
+            <>
+              <Node n={m.n} state={s} />
+              <span class="c-map-t">
+                <span class="cap c-map-m">Module {m.n} · {m.minutes} min</span>
+                <b>{m.title}</b>
+                <span class="cap c-map-s" data-state-text>{stateLabel[s]}</span>
+              </span>
+            </>
+          );
+          return (
+            <li class="c-map-i" data-mod={m.n} data-state={s} style={`--accent:${m.accent};--on:${m.ink}`}>
+              {m.live ? <a class="c-map-a" href={m.url}>{inner}</a> : <div class="c-map-a">{inner}</div>}
+            </li>
+          );
+        })}
+      </ol>
+      {allLive && (
+        <div class="c-finish-sec">
+          <h3>Then finish the course</h3>
+          <ol class="c-finish">
+            {finish.map((f) => (
+              <li data-finish={f.id} data-state="locked"><a href={f.url}><span class="c-tick"><StateIcon /></span><span><b>{f.title}</b><span class="cap credit">{f.note} <span data-state-text>Locked</span></span></span></a></li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <p class="c-legend cap" aria-label="Key to the symbols"><span><span class="c-lg" data-state="locked"><StateIcon /></span> Locked</span> <span><span class="c-lg" data-state="open"><StateIcon /></span> Open</span> <span><span class="c-lg" data-state="progress"><StateIcon /></span> In progress</span> <span><span class="c-lg" data-state="passed"><StateIcon /></span> Passed</span></p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How the lessons and tests work</h2>
+      <ol class="c-steps">
+        <li><b>Lessons open in order.</b> Finish one and the next opens. You can read earlier lessons again at any time.</li>
+        <li><b>A short check ends each lesson.</b> Two to four questions. You need every one right to go on, and a wrong answer tells you why and lets you try again at once.</li>
+        <li><b>A test ends each module.</b> Ten questions drawn at random. You need 8 out of 10, which is 80 per cent.</li>
+        <li><b>You can retake a test as often as you like.</b> Each time you get a fresh draw, and a list of the lessons to read again.</li>
+        <li><b>Passing opens the next module.</b></li>
+        {allLive && <li><b>After Module 8 you write a capstone article, pass a final exam and get your certificate.</b> The final exam has {EXAM.size} questions from all eight modules. You need 80 per cent, and you can retake it.</li>}
+      </ol>
+    </section>
+
+    <section aria-labelledby="mods" class="c-modsec">
+      <h2 id="mods">The eight modules</h2>
+      <ol class="c-mods">
+        {course.modules.map((m) => (
+          <li class="c-mod" data-mod={m.n} style={`--accent:${m.accent};--on:${m.ink}`}>
+            <div class="c-mod-band"><span class="c-mod-art" set:html={motif(m.n)}></span><span class="cap">Module {m.n} · {m.minutes} min</span></div>
+            <div class="c-mod-body">
+              <h3>{m.live ? <a href={m.url}>{m.title}</a> : m.title}</h3>
+              <p>{m.hook}</p>
+              {m.live
+                ? <p class="cap c-mod-meta">{m.lessons.length} lessons and a test</p>
+                : <p class="cap c-mod-meta">Coming in the next update</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="c-safe" aria-labelledby="safe">
+      <h2 id="safe">The safety rules, in five lines</h2>
+      <ol>{SAFETY.map((r) => <li>{r}</li>)}</ol>
+      <p>If anything feels wrong, or you are not sure whether something is allowed, stop and ask a parent, guardian or IYP. You are never in trouble for stopping.</p>
+    </section>
+
+    <section class="c-facts" aria-labelledby="free">
+      <h2 id="free">Free, private and honest about what it is</h2>
+      <ul>
+        <li><b>Free, with no account.</b> You do not sign up or log in.</li>
+        <li><b>Your progress stays on your device.</b> It is saved in this browser only. IYP cannot see your answers, notes or progress. The site only adds one to an anonymous count (the event and the day, nothing else) when you start, pass a module test or pass the final exam. If you use another device or clear your browser data, you start again.</li>
+        <li><b>The certificate is a record of completion.</b> {allLive ? 'You get it when you pass the final exam. You type the name you want on it, and the name stays on your device.' : 'It will arrive with the last modules.'} It shows that you finished the course. It is not an accredited qualification.</li>
+        <li><b>It works offline.</b> Open the course once with a connection and the saved pages open without data.</li>
+      </ul>
+    </section>
+
+    <section class="c-contents" aria-labelledby="all">
+      <h2 id="all">Every lesson and test</h2>
+      <p class="c-note">Locked pages tell you what to finish first.</p>
+      <ol class="c-toc">
+        {course.modules.filter((m) => m.live).map((m) => (
+          <li class="c-toc-m" data-mod={m.n} style={`--accent:${m.accent};--on:${m.ink}`}>
+            <h3><a href={m.url}>Module {m.n}: {m.title}</a></h3>
+            <ol>
+              {m.lessons.map((l, i) => (
+                <li data-lesson={l.id} data-state={m.n === live[0]?.n && i === 0 ? 'open' : 'locked'}>
+                  <a href={l.url}><span class="c-tick"><StateIcon /></span><span>{l.title}</span><span class="sr" data-state-text>{m.n === live[0]?.n && i === 0 ? ' (open)' : ' (locked)'}</span></a>
+                </li>
+              ))}
+              <li data-test={m.n} data-state="locked"><a href={m.testUrl}><span class="c-tick"><StateIcon /></span><span>Module {m.n} test</span><span class="sr" data-state-text> (locked)</span></a></li>
+            </ol>
+          </li>
+        ))}
+      </ol>
+      {allLive && (
+        <>
+          <h3 class="c-toc-fin">The last three steps</h3>
+          <ol class="c-finish">
+            {finish.map((f) => (
+              <li data-finish={f.id} data-state="locked"><a href={f.url}><span class="c-tick"><StateIcon /></span><span><b>{f.title}</b><span class="sr" data-state-text> (locked)</span></span></a></li>
+            ))}
+          </ol>
+        </>
+      )}
+      <p><a href="/course/glossary/">Glossary: all the new words, A to Z</a></p>
+      <p><a href="/course/practice-pack/">The Practice Pack: made-up documents to practise with</a></p>
+    </section>
+
+    <p class="c-clear"><button type="button" class="c-btn c-btn-line" data-clear>Clear everything on this device</button> <span class="c-status" data-clear-status role="status"></span></p>
+  </div>
+</CourseLayout>

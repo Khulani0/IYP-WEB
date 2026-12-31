@@ -1,0 +1,31 @@
+---
+// The "Install the IYP app" card. It is hidden until src/scripts/app.ts decides the moment is right (or a reader asks for it
+// from the Contents menu). On Android and desktop it has an Install button; on an iPhone or iPad, which cannot be told to install,
+// it shows the two steps instead. Nothing here is sent anywhere.
+import { SOCIALS } from '../data/site';
+import { ICONS } from '../lib/icons';
+const wa = SOCIALS.find((s) => s.short === 'WhatsApp')!;
+const icon = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' };
+---
+<div class="app-card" id="app-card" role="dialog" aria-modal="false" aria-labelledby="app-card-t" aria-describedby="app-card-d" tabindex="-1" hidden>
+  <div class="app-card-head">
+    <img class="app-card-icon" src="/icons/icon-192.png" width="48" height="48" alt="" />
+    <div>
+      <p class="app-card-t" id="app-card-t">Install the IYP app</p>
+      <p class="app-card-d" id="app-card-d">Read stories and take the free course, even with little data.</p>
+    </div>
+  </div>
+  <ol class="app-steps" data-app-steps hidden>
+    <li><svg {...icon} set:html={ICONS.Share} /><span data-app-step1>Tap the <b>Share</b> button.</span></li>
+    <li><svg {...icon} set:html={ICONS.AddToHome} /><span>Then choose <b>Add to Home Screen</b>.</span></li>
+  </ol>
+  <div class="app-card-actions">
+    <button type="button" class="app-install" data-app-install hidden>Install</button>
+    <button type="button" class="app-later" data-app-later>Not now</button>
+  </div>
+  <p class="app-wa">
+    <a href={wa.href} rel="noopener me" target="_blank">
+      <svg {...icon} set:html={ICONS.WhatsApp} />Or get new stories on WhatsApp<span class="sr"> (opens in a new tab)</span>
+    </a>
+  </p>
+</div>

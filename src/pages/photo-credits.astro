@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import Credit from '../components/Credit.astro';
+import { allArticles } from '../lib/articles';
+import type { Pic } from '../lib/photos';
+const all = await allArticles();
+const rows: { story: string; id: string; pic: Pic; role: string }[] = [];
+for (const a of all) {
+  const d = a.data;
+  if (d.photo) rows.push({ story: d.title, id: a.id, pic: d.photo, role: 'Cover photograph' });
+  d.pics.forEach((pic) => rows.push({ story: d.title, id: a.id, pic, role: 'Gallery' }));
+}
+const without = all.filter((a) => !a.data.photo);
+---
+<Base title="Photo credits" description="Every photograph on Independent Youth Press, with its photographer, the page it came from and its licence, and the stories that use a drawn cover." path="/photo-credits/">
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">Independent Youth Press</p><h1>Photo credits</h1><p class="blurb">Every photograph on this site, with the photographer, the page it came from and its licence. Photos marked as illustrations come from other photographers under free licences and do not show IYP learners, tutors, schools or events.</p></header>
+  <div class="wrap prose" style="max-width:900px">
+    <ul class="credits">
+      {rows.map((r) => (
+        <li>
+          <span class="t"><Shot pic={r.pic} alt="" shape="square" sizes="120px" /></span>
+          <div>
+            <p class="cap credit">{r.role}</p>
+            <h2><a href={`/articles/${r.id}/`}>{r.story}</a></h2>
+            <p>{r.pic.caption ?? r.pic.alt}</p>
+            <p><Credit pic={r.pic} caption={false} /></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    {without.length > 0 && (<>
+      <h2>Stories with a drawn cover</h2>
+      <p>These stories use a drawn cover until a suitable, correctly licensed photograph is found.</p>
+      <ul>{without.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+    </>)}
+  </div>
+</Base>

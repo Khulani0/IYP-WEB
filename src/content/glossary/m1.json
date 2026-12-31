@@ -1,0 +1,104 @@
+[
+  {
+    "id": "journalism",
+    "term": "journalism",
+    "def": "The work of collecting information about what is happening, checking it, and publishing it to the public.",
+    "lesson": "what-journalism-is-for"
+  },
+  {
+    "id": "public-interest",
+    "term": "public interest",
+    "def": "Information of legitimate interest or importance to citizens. It is not the same as what is merely popular or curious.",
+    "lesson": "what-journalism-is-for"
+  },
+  {
+    "id": "verification",
+    "term": "verification",
+    "def": "Testing a claim against evidence, such as a document, a record or a reliable source, before presenting it as fact.",
+    "lesson": "what-journalism-is-for"
+  },
+  {
+    "id": "rumour",
+    "term": "rumour",
+    "def": "A story or piece of information of unknown reliability that passes from person to person.",
+    "lesson": "what-journalism-is-for"
+  },
+  {
+    "id": "press-release",
+    "term": "press release",
+    "def": "A statement an organisation gives to the news media to publish if they wish. It is public relations, so its claims need checking.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "public-relations",
+    "term": "public relations",
+    "def": "The work of presenting an organisation to the public so that it makes a good impression.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "advertorial",
+    "term": "advertorial",
+    "def": "An advertisement designed to look like an article. The Press Code says editorial material must be kept clearly distinct from advertising.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "propaganda",
+    "term": "propaganda",
+    "def": "Information, ideas or images, often showing only one side, that are spread to influence what people think. It may be true, false or mixed.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "misinformation",
+    "term": "misinformation",
+    "def": "False information that the person spreading it believes is true. In this course, intention is what separates it from disinformation.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "disinformation",
+    "term": "disinformation",
+    "def": "False information that the person spreading it knows is false. It is a deliberate lie meant to deceive.",
+    "lesson": "telling-content-apart"
+  },
+  {
+    "id": "investigative-journalism",
+    "term": "investigative journalism",
+    "def": "Journalism that uncovers matters someone is hiding, or that lie buried in a mass of facts, and shows them to the public.",
+    "lesson": "kinds-of-journalism"
+  },
+  {
+    "id": "masthead",
+    "term": "masthead",
+    "def": "The title of a newspaper, printed at the top of the front page. Some publications use the word for a box listing their staff.",
+    "lesson": "parts-of-a-newspaper"
+  },
+  {
+    "id": "sub-editor",
+    "term": "sub-editor",
+    "def": "A newsroom worker who checks and corrects stories before publication and often writes or checks the headlines. Also called a copy editor.",
+    "lesson": "how-a-newsroom-works"
+  },
+  {
+    "id": "news-diary",
+    "term": "news diary",
+    "def": "The list of stories a newsroom plans for the day, managed by the news editor, with who is working on each one.",
+    "lesson": "how-a-newsroom-works"
+  },
+  {
+    "id": "home-page",
+    "term": "home page",
+    "def": "The first page of a website. On a news site it introduces the site and links to many stories and sections.",
+    "lesson": "parts-of-a-newspaper"
+  },
+  {
+    "id": "article-page",
+    "term": "article page",
+    "def": "A page on a news website that holds one story, with its headline, byline and date.",
+    "lesson": "parts-of-a-newspaper"
+  },
+  {
+    "id": "navigation",
+    "term": "navigation",
+    "def": "A bar or menu of links to a website's main sections. It usually looks the same on every page so visitors do not get lost.",
+    "lesson": "parts-of-a-newspaper"
+  }
+]

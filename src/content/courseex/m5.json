@@ -1,0 +1,404 @@
+[
+ {
+  "id": "m5-sort-checkable",
+  "type": "sort",
+  "title": "Can it be fact-checked?",
+  "prompt": "Sort each made-up Tinderwood sentence. A claim can be fact-checked if it contains a fact or figure that a document can show to be true or false.",
+  "buckets": [
+   {
+    "id": "checkable",
+    "label": "Can be fact-checked",
+    "hint": "A fact or figure a document can settle"
+   },
+   {
+    "id": "opinion",
+    "label": "Opinion or prediction",
+    "hint": "A judgement, or something that has not happened yet"
+   },
+   {
+    "id": "joke",
+    "label": "Hyperbole, satire or joke",
+    "hint": "Not meant literally"
+   }
+  ],
+  "cards": [
+   {
+    "text": "The library service has three libraries.",
+    "bucket": "checkable",
+    "why": "A count of branches. A published report or council record can show it."
+   },
+   {
+    "text": "Tinderwood lost 33% of its treated water in 2025/26.",
+    "bucket": "checkable",
+    "why": "A figure with a year. Table 2 of the report can show whether it is right."
+   },
+   {
+    "text": "The council minutes of 27 May 2026 say no merger may take effect before 1 July 2027.",
+    "bucket": "checkable",
+    "why": "A claim about what a document says. You can open the minutes and read."
+   },
+   {
+    "text": "The new library is the best thing to happen to Tinderwood.",
+    "bucket": "opinion",
+    "why": "A judgement. No document can show it true or false, though you can ask what facts the writer is relying on."
+   },
+   {
+    "text": "Tinderwood will have no water cuts by 2030.",
+    "bucket": "opinion",
+    "why": "A prediction. It has not happened, so nothing can show it true or false today. A plan might show what is intended."
+   },
+   {
+    "text": "The mayor should resign.",
+    "bucket": "opinion",
+    "why": "A view about what ought to happen. It is not a statement of fact."
+   },
+   {
+    "text": "Water in Tinderwood is so cheap it is practically free.",
+    "bucket": "joke",
+    "why": "A deliberate exaggeration. It is not meant as a figure, so there is nothing to check."
+   },
+   {
+    "text": "A made-up newspaper headline: 'Mayor Announces Plan to Fill Town Hall with Penguins'.",
+    "bucket": "joke",
+    "why": "Satire or a joke. It uses invented events to make a point or to amuse, and the labelling matters."
+   },
+   {
+    "text": "Library loans doubled in the past year.",
+    "bucket": "checkable",
+    "why": "A figure you can test. The report shows loans rose 9.2% in the last year, so this claim fails, but it can be checked."
+   },
+   {
+    "text": "Everybody in Tinderwood is sick of the potholes.",
+    "bucket": "joke",
+    "why": "Everybody is hyperbole. It is a way of saying many people are annoyed, with no count behind it."
+   }
+  ]
+ },
+ {
+  "id": "m5-rank-closest-original",
+  "type": "rank",
+  "title": "How close to the original?",
+  "prompt": "A made-up claim says the Tinderwood council will close two libraries. The original is the council minutes of 27 May 2026. Put the versions in order, closest to the original at the top.",
+  "top": "Closest to the original",
+  "bottom": "Furthest from the original",
+  "items": [
+   {
+    "text": "The council minutes of 27 May 2026, item 9, as published by the municipality",
+    "why": "The original. It was made at the time, by the body that took the decision."
+   },
+   {
+    "text": "A news report that quotes item 9 and links to the minutes",
+    "why": "A secondary source you can trace and check against the minutes."
+   },
+   {
+    "text": "A news report that describes the decision but names no document",
+    "why": "You cannot trace it. It may be right, but you have nothing to compare."
+   },
+   {
+    "text": "A social media post that summarises the news report",
+    "why": "A copy of a copy. It may have changed the words, as the drift in lesson 2 showed."
+   },
+   {
+    "text": "A screenshot of that post",
+    "why": "A picture of a copy. It shows no link and its text could have been changed."
+   },
+   {
+    "text": "A voice note saying 'I heard the council is shutting the libraries'",
+    "why": "No author you can check, no date and no document. It is a rumour."
+   }
+  ]
+ },
+ {
+  "id": "m5-spot-picture-check",
+  "type": "spot",
+  "title": "Check the notes on a picture",
+  "prompt": "A learner made these notes about a made-up picture of a flooded street, shared with the caption 'Tinderwood this morning'. Tap the sentences that contain a mistake in the checking.",
+  "segments": [
+   {
+    "text": "The post is dated 14 October 2026 and the caption says the flood happened 'this morning'.",
+    "error": false,
+    "why": "This correctly records the claim and the date of the post."
+   },
+   {
+    "text": "The picture looks very sharp and real, so it is a real photograph.",
+    "error": true,
+    "why": "Looking real is not evidence. Software can make pictures that look real, and real pictures can be old."
+   },
+   {
+    "text": "The file's metadata says it was taken on 14 October, so the date is proven.",
+    "error": true,
+    "why": "Metadata can be edited, can be wrong and is often removed. It is a clue and not proof."
+   },
+   {
+    "text": "The post gives no photographer or place, so I cannot confirm where or when it was taken.",
+    "error": false,
+    "why": "Correct. Missing details are a reason for caution, and the note says what could not be confirmed."
+   },
+   {
+    "text": "A published item shows an earlier copy of this picture dated 2019, which is a warning sign for a wrong-time claim.",
+    "error": false,
+    "why": "An earlier copy before the claimed event is a warning sign. It still needs to be looked at."
+   },
+   {
+    "text": "The picture has been shared 20,000 times, so it must be genuine.",
+    "error": true,
+    "why": "Shares measure attention. A false picture can be shared widely."
+   },
+   {
+    "text": "Since I cannot be sure, I will not use the picture and I will write down why in my research record.",
+    "error": false,
+    "why": "Correct. When a picture cannot be confirmed you leave it out and record why."
+   },
+   {
+    "text": "I will upload a photo of the people in the picture to a website to find out who they are.",
+    "error": true,
+    "why": "IYP's rule for this course: never upload a picture of a person to any website or tool, and never try to identify people. Leave the picture out."
+   }
+  ]
+ },
+ {
+  "id": "m5-sort-patterns",
+  "type": "sort",
+  "title": "Name the pattern",
+  "prompt": "Each message is made up for practice. Sort it by the main pattern it uses.",
+  "buckets": [
+   {
+    "id": "pressure",
+    "label": "Emotion or urgency",
+    "hint": "Pushes you to act now"
+   },
+   {
+    "id": "authority",
+    "label": "Missing or fake authority",
+    "hint": "Experts with no names"
+   },
+   {
+    "id": "mismatch",
+    "label": "Headline or picture does not match",
+    "hint": "The text does not back it up"
+   },
+   {
+    "id": "context",
+    "label": "Real fact, lost context",
+    "hint": "True, but misleading"
+   },
+   {
+    "id": "satire",
+    "label": "Satire shared as news",
+    "hint": "A joke taken seriously"
+   }
+  ],
+  "cards": [
+   {
+    "text": "\"SHARE NOW before they delete this!! Every parent must see it!\"",
+    "bucket": "pressure",
+    "why": "Urgency and alarm do the work. Nothing in the message can be checked."
+   },
+   {
+    "text": "\"Scientists say the park water is unsafe.\" No scientist, institute or document is named.",
+    "bucket": "authority",
+    "why": "Authority is claimed but not shown. You have nothing to check."
+   },
+   {
+    "text": "Headline: \"Tinderwood Bans Cars!\" The article says one street will close for one Saturday market.",
+    "bucket": "mismatch",
+    "why": "The headline overclaims. This is false connection: the headline is not backed by the text."
+   },
+   {
+    "text": "A photo of a packed hall captioned \"Crowd at yesterday's council protest\", taken at a concert years ago.",
+    "bucket": "context",
+    "why": "A genuine picture with a false date and event. The picture is real, but the context is wrong."
+   },
+   {
+    "text": "\"Unemployment is 42.4%!\" The figure is a combined rate, not the unemployment rate.",
+    "bucket": "context",
+    "why": "A real figure with the measure's name changed, as in the Stats SA example."
+   },
+   {
+    "text": "A page of invented news with a banner saying 'for entertainment': 'Mayor Promises Water Straight from Rainbows'. A reader shares it as real.",
+    "bucket": "satire",
+    "why": "Satire is meant as humour. It becomes a problem when it is shared as news."
+   },
+   {
+    "text": "\"URGENT: a child has been taken. Forward to 20 people in 10 minutes or it is your fault.\"",
+    "bucket": "pressure",
+    "why": "Fear, guilt and a deadline, with nothing to check."
+   },
+   {
+    "text": "\"A leading doctor confirms\" with no name and no source, beside a photo of someone in a white coat.",
+    "bucket": "authority",
+    "why": "The white coat stands in for evidence. A named person, role and document are what you need."
+   },
+   {
+    "text": "Caption: \"Tinderwood's Main Road after the storm\". The text of the post is about a different town.",
+    "bucket": "mismatch",
+    "why": "The picture, caption and text do not fit together."
+   },
+   {
+    "text": "\"Water losses cut by 8!\" with no unit, no years and no mention of 33% still lost.",
+    "bucket": "context",
+    "why": "A real change with the base and the unit left out. Eight what? From what to what?"
+   }
+  ]
+ },
+ {
+  "id": "m5-headline-no-overclaim",
+  "type": "headline",
+  "title": "Write a headline that does not overclaim",
+  "prompt": "Build a headline from the brief. Pick the best option in each part. Choose wording the documents can support.",
+  "brief": "Made up for practice. The Tinderwood Library Services Report 2025/26 (July 2026) shows items borrowed rose every year, from 95,000 in 2021/22 to 129,300 in 2025/26, a rise of 36.1%. It gives no reason for the rise.",
+  "maxWords": 16,
+  "slots": [
+   {
+    "label": "What happened",
+    "options": [
+     {
+      "text": "Library loans in Tinderwood rose",
+      "good": true,
+      "why": "It says what the table shows and no more."
+     },
+     {
+      "text": "Library loans in Tinderwood soared",
+      "good": false,
+      "why": "'Soared' is a loaded word. A rise of 36.1% over four years is a steady rise."
+     },
+     {
+      "text": "Tinderwood rediscovers its love of reading",
+      "good": false,
+      "why": "The summary gives no reason for the rise, so the headline invents one."
+     }
+    ]
+   },
+   {
+    "label": "How much",
+    "options": [
+     {
+      "text": "by 36% over four years",
+      "good": true,
+      "why": "36.1% rounded to the nearest whole number, with the period stated."
+     },
+     {
+      "text": "by 36% every year",
+      "good": false,
+      "why": "The 36% is the total over four years, not a yearly rise."
+     },
+     {
+      "text": "to a record level",
+      "good": false,
+      "why": "Five years of figures cannot show a record. You would need the whole history."
+     }
+    ]
+   },
+   {
+    "label": "Where it comes from",
+    "options": [
+     {
+      "text": ", says library report",
+      "good": true,
+      "why": "It names the source, so the reader can check."
+     },
+     {
+      "text": ", proving libraries are thriving",
+      "good": false,
+      "why": "Loans are one measure. The headline claims more than the document shows."
+     },
+     {
+      "text": ", and nobody can deny it",
+      "good": false,
+      "why": "A flourish that asks the reader to stop checking."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m5-spot-fact-check",
+  "type": "spot",
+  "title": "Spot the errors in a fact-check",
+  "prompt": "A learner fact-checked the made-up library post from lesson 6. Tap the sentences that contain a mistake.",
+  "segments": [
+   {
+    "text": "Claim: the post says council is closing 2 of Tinderwood's 3 libraries.",
+    "error": false,
+    "why": "A clear, one-sentence statement of the claim."
+   },
+   {
+    "text": "The post has been shared 9,000 times, which supports the claim.",
+    "error": true,
+    "why": "A share count is not evidence. It measures attention."
+   },
+   {
+    "text": "The council minutes of 27 May 2026 show a decision to merge two branches.",
+    "error": true,
+    "why": "The minutes say a proposal will be considered after public participation. A proposal is not a decision."
+   },
+   {
+    "text": "So the documents show three libraries could become two, not that two would close, and the claim is not supported.",
+    "error": false,
+    "why": "Correct. The finding follows from what the documents show."
+   },
+   {
+    "text": "Loans rose from 95,000 to 129,300, a rise of 36.1%, so 'nobody borrows books' is not supported.",
+    "error": false,
+    "why": "Correct. The sums come from the summary's own table, and the finding follows."
+   },
+   {
+    "text": "The photo of the boarded-up building must be the Hilltop branch, because the post says so.",
+    "error": true,
+    "why": "A post's own caption is not evidence. The photo has no date or place, so the honest label is cannot be checked."
+   },
+   {
+    "text": "I phoned the library to ask if the building is closed.",
+    "error": true,
+    "why": "IYP's rule: learners never contact anyone. You work from published documents and leave out what they cannot answer."
+   },
+   {
+    "text": "For the photo, my finding is: cannot be checked from my documents.",
+    "error": false,
+    "why": "Correct. This is an honest finding."
+   }
+  ]
+ },
+ {
+  "id": "m5-notes-claim-card",
+  "type": "notes",
+  "title": "Fact-check a claim from the water pack",
+  "prompt": "A made-up post says: 'Tinderwood WASTES a third of its water and spends NOTHING on repairs.' Use the Tinderwood Practice Pack documents and fact-check it on paper in your own words. Your notes are saved on this device only.",
+  "prompts": [
+   {
+    "id": "claim",
+    "label": "The claim, in one sentence of your own",
+    "hint": "Keep its meaning. Drop the capital letters."
+   },
+   {
+    "id": "parts",
+    "label": "The parts of the claim",
+    "hint": "List each separate claim, such as a figure and a statement about spending."
+   },
+   {
+    "id": "evidence",
+    "label": "For each part: the document, table and what it says",
+    "hint": "Give the title, the table or page and the figure."
+   },
+   {
+    "id": "like",
+    "label": "Like for like: what the figure measures and for which period",
+    "hint": "What does the note on method say? Is 'wastes' the same as what the table counts?"
+   },
+   {
+    "id": "loaded",
+    "label": "Loaded words in the claim, and plain words that replace them"
+   },
+   {
+    "id": "finding",
+    "label": "A finding for each part",
+    "hint": "Supported, partly supported, not supported, or cannot be checked from my documents. Add one line of reason."
+   },
+   {
+    "id": "limits",
+    "label": "What I could not check",
+    "hint": "Name what the documents do not tell you."
+   }
+  ]
+ }
+]

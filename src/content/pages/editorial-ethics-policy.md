@@ -7,7 +7,7 @@ description: "How Independent Youth Press keeps its journalism accurate, fair, r
 Independent Youth Press (IYP) is committed to ethical, responsible youth journalism. IYP aims to publish work that is accurate, fair, respectful, and safe for learners and the public. This policy is aligned with generally accepted journalism ethics and relevant Press Council standards.
 
 ## Scope
-This policy applies to: IYP staff and editors, contributors, volunteers, Teacher Champions, and all learners participating in IYP where their work is published or shared publicly.  
+This policy applies to: IYP staff and editors, contributors, volunteers, any teacher who is helping a learner, and all learners participating in IYP where their work is published or shared publicly.  
 This policy applies to written stories, audio/video, photographs, social media posts published by IYP, and any IYP-branded content.
 
 ## Core Ethical Principles

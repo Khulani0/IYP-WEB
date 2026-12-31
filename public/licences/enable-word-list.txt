@@ -1,0 +1,21 @@
+ENABLE word list (Enhanced North American Benchmark LExicon)
+
+Used by the Fivefold word game on this website to decide which five-letter guesses are real English words.
+
+Licence: public domain. The ENABLE README (shipped with the SCOWL word list packages, for example
+https://sources.debian.org/src/scowl/6-2/r/enable/README ) states:
+
+  "The ENABLE master word list, WORD.LST, is herewith formally released into the Public Domain.
+   Anyone is free to use it or distribute it in any manner they see fit."
+
+  "The word list is in plain ASCII format, unencrypted, and is placed in the Public Domain for anyone to use as they see fit."
+
+  "Please mention the source and credit us as originators of the list."
+
+  "ENABLE is not a trademark. WORD.LST is not a trademark."
+
+Credit: ENABLE was compiled by Alan Beale, Mendel Cooper and contributors (the README is signed M. Cooper).
+
+Copy used here: enable1.txt from https://github.com/dolph/dictionary , filtered to the words of exactly five letters
+(8,636 words). The only word added by IYP is "braai". The hand-checked list of daily answers is IYP's own and is chosen
+from these words.

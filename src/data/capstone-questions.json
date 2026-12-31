@@ -1,0 +1,22 @@
+[
+  {
+    "id": "piped-water",
+    "text": "How has the share of Tinderwood households with piped water inside the home or yard changed since 2021/22, and how far is it from the council's target?",
+    "category": "Water"
+  },
+  {
+    "id": "mayor-95",
+    "text": "Does the Water Services Report support the Mayor's claim that 95% of Tinderwood households now have water?",
+    "category": "Water"
+  },
+  {
+    "id": "repairs-and-losses",
+    "text": "Between 2021/22 and 2025/26, did Tinderwood's spending on pipe repairs and the share of treated water lost move in the way the Mayor's press release suggests?",
+    "category": "Water"
+  },
+  {
+    "id": "water-cuts",
+    "text": "Have water cuts in Tinderwood really fallen by more than two thirds since 2021/22, once the change in how a day with a water cut is counted is taken into account?",
+    "category": "Water"
+  }
+]

@@ -1,0 +1,32 @@
+/* The certificate page (src/pages/course/certificate.astro). On screen it is a scaled preview; printed it is one A4 landscape sheet.
+   Navy and white, with the eight module colours as one thin band and a short red bar as the only red. Every size is in
+   container-query units so the preview and the printed sheet look the same (1 mm = 100 / 297 cqw). */
+@page { size: A4 landscape; margin: 0; }
+
+.cert-page .c-gated { max-width: 68rem; }
+.cert-name { max-width: 39rem; }
+.cert-name form { max-width: 34rem; }
+.cert-err { margin: 6px 0 0; color: #a3071f; font: 600 var(--step-0)/1.35 var(--label); min-height: 1.35em; }
+.cert-err:empty { min-height: 0; margin: 0; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+.cert-help { max-width: 46rem; margin-top: 18px; }
+.cert-frame { overflow-x: auto; border: 1px solid var(--line); background: #fff; padding: 0; max-width: 100%; }
+.cert-frame:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.cert { position: relative; container-type: inline-size; width: 100%; min-width: 46rem; aspect-ratio: 297 / 210; background: #fff; color: #0e2240; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cert-r { position: absolute; box-sizing: border-box; }
+.cert-t { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; line-height: 1; transform: translateY(-50%); margin: 0; font-weight: 400; }
+.cert-t.serif { font-family: var(--serif); }
+.cert-t.sans { font-family: var(--sans); }
+.cert-logo { position: absolute; display: block; }
+
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 297mm; height: 210mm; overflow: hidden; }
+  body:has([data-cert-page]) > *:not(main) { display: none !important; }
+  body:has([data-cert-page]) main { margin: 0; padding: 0; }
+  .no-print { display: none !important; }
+  .cert-page, .cert-page .c-gated, .cert-page [data-cert-root], .cert-show { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto !important; display: block !important; }
+  .cert-frame { overflow: visible; border: 0; }
+  .cert { width: 297mm; min-width: 0; height: 210mm; aspect-ratio: auto; page-break-inside: avoid; break-inside: avoid; }
+  .course .c-lock { display: none !important; }
+}

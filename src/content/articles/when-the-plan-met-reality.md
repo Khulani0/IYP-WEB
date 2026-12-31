@@ -1,14 +1,24 @@
 ---
 title: "When the Plan Met Reality"
 dek: "After we trained four tutors at two partner branches, one tutor started studying and one centre was being renovated. What the delay has taught us about how a programme can break."
+layout: "report-update"
 section: inside-iyp
 publishDate: 2026-10-16T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["pilot", "tutors", "access"]
-featured: false
-verified: false
-editor: "IYP Editorial Desk"
+pullquote: "Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on."
 draft: false
+parts:
+  - { title: "What happened", start: "At one branch, one of the" }
+  - { title: "What it taught us", start: "For a young organisation, it would" }
+  - { title: "What changes next", start: "We have designed a national writing" }
+resume: "Sometimes the first thing a pilot"
+summary:
+  did: "Trained four tutors across two partner branches. Then the timetable we had planned began to change."
+  learned: "A programme can be well designed and still depend on things outside the design."
+  next: "A backup tutor at every branch, a competition learners can enter directly, and a self-paced online course."
+seoDescription: "After we trained four tutors, one started studying and one centre was being renovated. What the delay taught us about how a programme can break."
 ---
 In the weeks after we trained four tutors across two partner branches, the timetable we had planned began to change.
 
@@ -22,7 +32,7 @@ Neither reason had anything to do with the journalism course itself. They were o
 
 For a young organisation, it would be easy to leave this out. We could talk only about the workshops, the curriculum and what we hope to achieve. I think the more useful thing is to say what the delay has already taught us.
 
-The first lesson is that a programme can be well designed and still depend on things outside the design. Our course can explain how to find a story, speak to sources, check information and write an article. None of that helps if the person meant to teach it is suddenly unavailable, or if the room where it should happen cannot be used.
+The first lesson is that a programme can be well designed and still depend on things outside the design. Our course can explain how to find a story, read published sources, check information and write an article. None of that helps if the person meant to teach it is suddenly unavailable, or if the room where it should happen cannot be used.
 
 That sounds obvious when you say it afterwards. It was less obvious while we were building the programme. We had been thinking mainly about the quality of the journalism curriculum. The pilot reminded us to think just as seriously about the delivery system around it.
 
@@ -42,4 +52,4 @@ The pilot is still early. We have no learner results to report yet, and I do not
 
 Sometimes the first thing a pilot teaches you is not whether the idea works. It teaches you what the idea depends on.
 
-_If you work with a school, library or youth organisation and would like to help us test these routes, write to us at hello@independentyouthpress.org.za._
+_If you work with a school, library or youth organisation and would like to help us test these routes, write to us at khulani@independentyouthpress.org.za._

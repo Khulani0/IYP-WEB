@@ -1,0 +1,44 @@
+---
+// Cover art for stories without a photograph: every such story, as a wide card and in a list, and the twelve designs. For editors.
+// noindex, not in the sitemap or search, like the rest of the pattern library.
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { allArticles, kickerFor } from '../../lib/articles';
+import { FAMILIES, RECIPES, drawCover, hash } from '../../lib/cover-art';
+const bare = (await allArticles()).filter((a) => !a.data.photo);
+const designs = FAMILIES.map((f, i) => ({ name: f.name, recipe: RECIPES[i % RECIPES.length], ...drawCover(f, hash(`library/${f.name}`)) }));
+---
+<Base title="Cover art" description="The drawn covers for stories without a photograph: every story gets its own design, and the twelve designs they come from." path="/layouts/covers/" noindex>
+  <header class="s-open wrap"><p class="cap kicker" style="margin:0">For editors</p><h1>Cover art</h1><p class="blurb">A story without a photograph gets a drawn cover in navy, red, white and light grey. Each story gets its own design, and none repeats until all twelve have been used. Adding a photograph to a story replaces its cover.</p></header>
+  <div class="wrap cv-lib">
+    <section id="nine" aria-labelledby="nine-h">
+      <h2 id="nine-h">Stories without a photograph</h2>
+      <p>{bare.length} stories, newest first. As wide cards (a front page or section page on a tablet or desktop), then as they sit in a list on a phone.</p>
+      <div class="cv-grid">
+        {bare.map((a) => (
+          <a class="cv-tile" href={`/articles/${a.id}/`}>
+            <div class="cv-box"><Cover slug={a.id} section={a.data.section} title={a.data.title} quiet /></div>
+            <span class="cap credit">{kickerFor(a)}</span>
+          </a>
+        ))}
+      </div>
+      <div class="cv-list">
+        {bare.map((a) => <StoryCard a={a} variant="tile" />)}
+      </div>
+    </section>
+    <section aria-labelledby="designs-h">
+      <h2 id="designs-h">The twelve designs</h2>
+      <p>Each is drawn twice, for a wide box and for a square one, so a thumbnail is recognisably the same cover. The details (which corner, which way round, how thick) come from the story's own slug.</p>
+      <div class="cv-designs">
+        {designs.map((d) => (
+          <figure class="cv-fig">
+            <div class="cv-pair"><div class="cv-box"><CoverArt art={d} /></div><div class="cv-sqbox"><CoverArt art={d} /></div></div>
+            <figcaption class="cap credit">{d.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,390 @@
+[
+ {
+  "id": "m6-sort-count-share-rate",
+  "type": "sort",
+  "title": "Count, share, rate or change?",
+  "prompt": "Drop each made-up Tinderwood statement under the kind of number it states. A count is a number of things. A share is a part of a whole. A rate compares a count with a base such as people or kilometres. A change compares two figures.",
+  "buckets": [
+   {
+    "id": "count",
+    "label": "Count",
+    "hint": "A number of things"
+   },
+   {
+    "id": "share",
+    "label": "Share",
+    "hint": "Part of a whole, in per cent"
+   },
+   {
+    "id": "rate",
+    "label": "Rate",
+    "hint": "Per person, per 1,000, per 100,000 km"
+   },
+   {
+    "id": "change",
+    "label": "Change",
+    "hint": "Compares two figures"
+   }
+  ],
+  "cards": [
+   {
+    "text": "Main Library had 86,000 visits in 2025/26.",
+    "bucket": "count",
+    "why": "It is a number of visits with no base, so it shows size only."
+   },
+   {
+    "text": "Route 1 had 9 breakdowns.",
+    "bucket": "count",
+    "why": "It is a plain count. Without the distance driven it cannot be compared with another route."
+   },
+   {
+    "text": "Hilltop's visits are 14.4% of all visits to the three branches.",
+    "bucket": "share",
+    "why": "It is a part, Hilltop's visits, over a whole, all 155,200 visits, written as a percentage."
+   },
+   {
+    "text": "Riverside members are 42.0% of the residents of its ward.",
+    "bucket": "share",
+    "why": "3,276 members out of 7,800 residents. Per 100 is a share."
+   },
+   {
+    "text": "Riverside Branch had 6.0 visits per resident.",
+    "bucket": "rate",
+    "why": "Visits divided by the residents of the ward, so the base is people."
+   },
+   {
+    "text": "Route 2 had 2.5 breakdowns per 100,000 kilometres.",
+    "bucket": "rate",
+    "why": "The base is distance driven, which lets you compare it with a route of a different length."
+   },
+   {
+    "text": "Quarry Hill reported 5.0 street light faults per 1,000 residents in 2025/26.",
+    "bucket": "rate",
+    "why": "Faults divided by residents, scaled to per 1,000 to make the number easy to read."
+   },
+   {
+    "text": "The fare rose from R12.00 to R15.00, up 25.0%.",
+    "bucket": "change",
+    "why": "It compares two figures from different years, using the starting fare as the base."
+   },
+   {
+    "text": "The share of trips paid by card rose by 12 percentage points.",
+    "bucket": "change",
+    "why": "It is the difference between two shares, 38% and 50%, so it is a change."
+   },
+   {
+    "text": "Library visits rose 9.3% from 2024/25 to 2025/26.",
+    "bucket": "change",
+    "why": "It compares two years: 13,200 more visits on a starting 142,000."
+   }
+  ]
+ },
+ {
+  "id": "m6-notes-library-table",
+  "type": "notes",
+  "title": "Work out members per 100 residents",
+  "prompt": "Here is another column of the made-up Tinderwood Library Services Report. Main Library: 21,500 residents, 4,515 registered members. Riverside Branch: 7,800 residents, 3,276 members. Hilltop Branch: 3,200 residents, 1,184 members. Work each answer out on paper or here, and write your working. Your notes are saved on this device only.",
+  "prompts": [
+   {
+    "id": "main",
+    "label": "Main Library: members per 100 residents",
+    "hint": "Divide members by residents, then multiply by 100. Round to one decimal place."
+   },
+   {
+    "id": "riverside",
+    "label": "Riverside Branch: members per 100 residents",
+    "hint": "Same steps. Check that your answer is between 0 and 100."
+   },
+   {
+    "id": "hilltop",
+    "label": "Hilltop Branch: members per 100 residents",
+    "hint": "Same steps."
+   },
+   {
+    "id": "order",
+    "label": "Put the three branches in order, highest share of residents who are members first",
+    "hint": "Riverside should be near the top and Main Library at the bottom. If yours differs, recheck your division."
+   },
+   {
+    "id": "count",
+    "label": "Which branch has the most members as a count, and does that match your order above?",
+    "hint": "A count and a share can point to different branches. Say why."
+   },
+   {
+    "id": "whole",
+    "label": "For one of the shares, write the whole it is a share of, in your own words",
+    "hint": "For example: members out of the residents of the ward."
+   }
+  ]
+ },
+ {
+  "id": "m6-spot-bus-press",
+  "type": "spot",
+  "title": "Spot the number mistakes",
+  "prompt": "This is a made-up press release from the Tinderwood Bus Service, with figures from its report. Tap the sentences that use a number wrongly. Some sentences are correct.",
+  "segments": [
+   {
+    "text": "Passenger trips are up 46.9% in four years, from 640 thousand to 940 thousand.",
+    "error": true,
+    "why": "The arithmetic is right, but the counting method changed in 2024/25, from drivers' tally sheets to a tap-card machine that also counts children who ride free. Like for like, trips rose 17.5% from 2021/22 to 2023/24 and 3.9% from 2024/25 to 2025/26."
+   },
+   {
+    "text": "The share of trips paid by card rose from 38% to 50%, a rise of 12%.",
+    "error": true,
+    "why": "Two percentages differ by percentage points. The rise is 12 percentage points. As a percent change it is 31.6%."
+   },
+   {
+    "text": "The adult fare went from R12.00 to R15.00, a rise of 25.0%.",
+    "error": false,
+    "why": "3.00 divided by the starting fare, 12.00, is 0.25. The figure is right and it is in money terms."
+   },
+   {
+    "text": "Prices in general rose 20.3% over the same four years, so in real terms the fare rose by about 3.9%.",
+    "error": false,
+    "why": "The price index rose from 86.3 to 103.8, which is 20.3%. R15.00 is worth R12.47 in the earlier year's money, 3.9% above R12.00."
+   },
+   {
+    "text": "A survey of 200 riders at Central Station found 63% satisfied, so nearly two thirds of all Tinderwood residents are satisfied.",
+    "error": true,
+    "why": "The 200 riders were asked at one place and time and were riders, not residents. Their answers cannot be taken as the views of everyone."
+   },
+   {
+    "text": "On average the first bus was 7.8 minutes late, so on most mornings the bus was about 8 minutes late.",
+    "error": true,
+    "why": "The mean was pulled up by one morning of 47 minutes. On eight of nine mornings it was 5 minutes late or less, and the median was 3 minutes."
+   },
+   {
+    "text": "Route 2 had more breakdowns than Route 1, 14 against 9, but fewer per 100,000 kilometres, 2.5 against 5.0.",
+    "error": false,
+    "why": "The routes cover different distances, so the rate is the fair comparison. This sentence gives both and says which is which."
+   },
+   {
+    "text": "Street light faults in Quarry Hill rose 100% in a year, which proves the village is in crisis.",
+    "error": true,
+    "why": "The rise is from 2 faults to 4. With such small numbers, a few events can double a rate, so this cannot prove a crisis."
+   }
+  ]
+ },
+ {
+  "id": "m6-notes-averages",
+  "type": "notes",
+  "title": "Work out the averages",
+  "prompt": "Eleven riders in the made-up Tinderwood bus survey took this many rides last week: 2, 3, 4, 4, 5, 5, 5, 6, 7, 9 and 40. Work the answers out and write your working. Your notes are saved on this device only.",
+  "prompts": [
+   {
+    "id": "mean",
+    "label": "The mean (total divided by the number of riders)",
+    "hint": "Add the eleven numbers first. Round to one decimal place."
+   },
+   {
+    "id": "median",
+    "label": "The median",
+    "hint": "The values are already in order. Which one is in the middle of eleven?"
+   },
+   {
+    "id": "mode",
+    "label": "The mode",
+    "hint": "Which number appears most often?"
+   },
+   {
+    "id": "range",
+    "label": "The range",
+    "hint": "Largest minus smallest."
+   },
+   {
+    "id": "without",
+    "label": "The mean again, without the 40",
+    "hint": "Ten values now. How far did the one big value move the mean?"
+   },
+   {
+    "id": "quote",
+    "label": "Which of the three averages would you quote to say what a typical rider does, and why?",
+    "hint": "Say which average you are using and what it hides."
+   }
+  ]
+ },
+ {
+  "id": "m6-rank-survey-trust",
+  "type": "rank",
+  "title": "Rank the surveys by how well they stand for residents",
+  "prompt": "A made-up question: do Tinderwood residents support a new bus route? Put these five made-up findings in order, the one that best stands for all residents at the top.",
+  "top": "Best stands for all residents",
+  "bottom": "Least trustworthy",
+  "items": [
+   {
+    "text": "1,200 households drawn at random from the billing list, 87% of them answered, and the full questions are printed in the report",
+    "why": "Chance chose the households from a complete list, most of them answered, and you can read the questions. A margin of error can be calculated."
+   },
+   {
+    "text": "1,200 households drawn at random from the billing list, but only 30% answered and the report says nothing about it",
+    "why": "The draw is sound, but most people did not answer, and people who answer may differ from those who do not. The report does not say what it did about this."
+   },
+   {
+    "text": "300 riders asked at one bus stop on one morning",
+    "why": "The group and the setting are stated, but only riders at one stop were asked, so the result stands for them and not for residents."
+   },
+   {
+    "text": "5,000 people who chose to click a poll on a social media page",
+    "why": "Anyone could click, perhaps more than once. The people who take part chose themselves, and the large number does not fix that."
+   },
+   {
+    "text": "A councillor's remark that most people she meets support it",
+    "why": "It is an impression, not a count. She meets some people, not a sample chosen by chance."
+   }
+  ]
+ },
+ {
+  "id": "m6-sort-chart-faults",
+  "type": "sort",
+  "title": "What is wrong with the chart?",
+  "prompt": "Each card describes a made-up chart. Drop it under the main fault, or under No fault if the chart is fair.",
+  "buckets": [
+   {
+    "id": "axis",
+    "label": "Axis or scale",
+    "hint": "Where the axis starts, or how many scales"
+   },
+   {
+    "id": "period",
+    "label": "Start date or period",
+    "hint": "Where the series begins and ends"
+   },
+   {
+    "id": "shape",
+    "label": "Parts, size or shape",
+    "hint": "Pie, area or 3D"
+   },
+   {
+    "id": "missing",
+    "label": "Missing information",
+    "hint": "Title, unit, source"
+   },
+   {
+    "id": "fine",
+    "label": "No fault",
+    "hint": "A fair chart"
+   }
+  ],
+  "cards": [
+   {
+    "text": "A bar chart of the fares R12.00 and R15.00 whose vertical axis starts at R11",
+    "bucket": "axis",
+    "why": "A bar chart compares lengths, so a cut axis makes a 25% rise look like four times as tall."
+   },
+   {
+    "text": "A chart with fares on a left scale and breakdowns on a right scale, drawn so that the two lines cross",
+    "bucket": "axis",
+    "why": "With two scales the maker can slide the lines until they seem to follow each other. Separate charts are clearer."
+   },
+   {
+    "text": "A line chart of annual inflation that begins in the single month when it was lowest",
+    "bucket": "period",
+    "why": "Starting at a low point guarantees a rise. The same series from an earlier month could show a fall."
+   },
+   {
+    "text": "A line chart of passenger trips that starts in 2023/24 and shows a rise of 25.0% to 2025/26, with no mention of the counting change",
+    "bucket": "period",
+    "why": "The counting method changed in 2024/25, so the rise mixes two methods, and the chart does not say so."
+   },
+   {
+    "text": "A pie chart with slices of 40%, 35%, 20% and 15%",
+    "bucket": "shape",
+    "why": "The slices add to 110%. Parts of a whole must add to 100%, so a figure or the whole is wrong."
+   },
+   {
+    "text": "Circles drawn twice as wide to show a figure twice as large",
+    "bucket": "shape",
+    "why": "A circle twice as wide has four times the area, and the eye reads the area."
+   },
+   {
+    "text": "A three-dimensional bar chart in which the back bars look smaller",
+    "bucket": "shape",
+    "why": "The 3D effect distorts the sizes. Guidance for statistics producers advises against 3D shapes."
+   },
+   {
+    "text": "A chart of visits with no title, no unit and no source",
+    "bucket": "missing",
+    "why": "You cannot tell what is measured, in what unit, or who made the figures, so it cannot be checked."
+   },
+   {
+    "text": "A bar chart of visits per resident for the three branches, axis from 0, with title, unit and source",
+    "bucket": "fine",
+    "why": "It uses a rate, a zero axis and clear labels, so it can be read and checked."
+   },
+   {
+    "text": "A line chart of trips over all five years with the change in counting method marked",
+    "bucket": "fine",
+    "why": "It shows the whole series and flags the break, which is the honest way to draw it."
+   }
+  ]
+ },
+ {
+  "id": "m6-fixlead-fair-number",
+  "type": "fixlead",
+  "title": "State the number fairly",
+  "prompt": "Here is a weak opening about the made-up bus delay figures. Choose the version that states the numbers most fairly.",
+  "weak": "Tinderwood's buses are late by nearly 8 minutes on average, a shameful record.",
+  "problem": "It uses the mean without saying so, it hides the one extreme day, and it adds a judgement the numbers do not make.",
+  "options": [
+   {
+    "text": "Tinderwood's buses run 7.8 minutes late on average, pulled up by one breakdown.",
+    "good": false,
+    "why": "It says which average and gives the reason, but it leaves the reader with a figure that is not the typical morning. The median, 3 minutes, is the better summary."
+   },
+   {
+    "text": "The median delay was 3 minutes, so Tinderwood's buses are basically on time.",
+    "good": false,
+    "why": "The median is a fair summary, but \"basically on time\" claims more than nine mornings can show and leaves out the 47-minute day."
+   },
+   {
+    "text": "On eight of nine mornings the first bus from Central Station was 5 minutes late or less, and on one morning, when a bus broke down, it was 47 minutes late.",
+    "good": true,
+    "why": "It gives the typical case, the exception and the reason, with the place and the period, and it leaves out the judgement."
+   },
+   {
+    "text": "Bus delays are a disgrace, with one morning's wait reaching 47 minutes.",
+    "good": false,
+    "why": "It uses the extreme value alone and a loaded word. It does not say how typical the 47 minutes was."
+   }
+  ],
+  "model": "On eight of nine mornings the first bus from Central Station was 5 minutes late or less. On the ninth, when a bus broke down, it was 47 minutes late."
+ },
+ {
+  "id": "m6-notes-number-record",
+  "type": "notes",
+  "title": "Record how you checked a number",
+  "prompt": "Choose one figure from the Tinderwood Practice Pack, or from the library or bus figures in this module (they are made up). Write its research record line. Your notes are saved on this device only.",
+  "prompts": [
+   {
+    "id": "figure",
+    "label": "The figure, with its unit and its period",
+    "hint": "For example: 37,840 households, 2025/26. Copy it exactly as printed."
+   },
+   {
+    "id": "whole",
+    "label": "Of what is it a count, share or rate?",
+    "hint": "Name the whole or the base."
+   },
+   {
+    "id": "inputs",
+    "label": "The inputs you used to recompute it",
+    "hint": "The numbers beside it in the table or the text."
+   },
+   {
+    "id": "recompute",
+    "label": "Your recomputation, and whether it matches the printed figure",
+    "hint": "Show the sum. If it does not match, say which of the five causes you think it is: base, unit, period, rounding, definition."
+   },
+   {
+    "id": "sense",
+    "label": "A sense check you made",
+    "hint": "For example: a part is not larger than its whole."
+   },
+   {
+    "id": "cannot",
+    "label": "What the figure cannot show",
+    "hint": "Name a real limit, such as what was counted or the period it covers."
+   }
+  ]
+ }
+]

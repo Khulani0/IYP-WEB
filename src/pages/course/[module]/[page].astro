@@ -1,0 +1,84 @@
+---
+// One lesson. The text is always in the HTML (readable without JavaScript, and by search engines); src/scripts/course.ts hides it
+// behind [data-gated] with a polite message when the lesson is not open yet on this device.
+import { render } from 'astro:content';
+import CourseLayout from '../../../components/course/CourseLayout.astro';
+import Checks from '../../../components/course/Checks.astro';
+import Exercise from '../../../components/course/Exercise.astro';
+import { loadCourse } from '../../../lib/course';
+import { COURSE } from '../../../data/course';
+
+export async function getStaticPaths() {
+  const course = await loadCourse();
+  return course.lessons.map((l) => ({ params: { module: course.modules.find((m) => m.n === l.n)!.slug, page: l.page }, props: { id: l.id } }));
+}
+const course = await loadCourse();
+const l = course.lessons.find((x) => x.id === Astro.props.id)!;
+const m = course.modules.find((x) => x.n === l.n)!;
+const i = m.lessons.indexOf(l);
+const prev = m.lessons[i - 1];
+const next = m.lessons[i + 1];
+const { Content } = await render(l.entry);
+const words = course.terms.filter((t) => t.n === l.n && t.lesson === l.page);
+const exercises = l.exercises.map((id) => course.exercises.get(id)).filter(Boolean);
+const first = course.modules.find((x) => x.live)!;
+const initial = m.n === first.n && i === 0 ? 'open' : 'locked';
+const nextHref = next ? next.url : m.testUrl;
+const nextLabel = next ? `Next: ${next.title}` : `Take the Module ${m.n} test`;
+---
+<CourseLayout title={l.title} description={l.description} path={l.url} kind="lesson" n={m.n} id={l.id} course={course}>
+  <header class="c-band">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> <a href={m.url}>Module {m.n}: {m.title}</a></nav>
+      <p class="cap c-band-k">Lesson {i + 1} of {m.lessons.length} · about {l.minutes} minutes</p>
+      <h1>{l.title}</h1>
+      <ol class="c-seg" aria-label={`Progress through Module ${m.n}`}>
+        {m.lessons.map((x, j) => <li data-lesson={x.id} data-state={x.id === l.id ? (initial === 'open' ? 'open' : 'locked') : 'locked'} aria-current={x.id === l.id ? 'step' : undefined}><span class="sr">Lesson {j + 1}: {x.title}. <span data-state-text>{x.id === l.id ? 'This lesson.' : 'Locked.'}</span></span></li>)}
+        <li data-test={m.n} data-state="locked"><span class="sr">Module {m.n} test. <span data-state-text>Locked.</span></span></li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="wrap c-lesson" data-lesson-wrap>
+    <div class="c-lock" data-lock data-pending={initial === 'open' ? undefined : ''} role="status">
+      <h2 data-lock-title="This lesson is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
+      <p><a class="c-btn" href={m.url} data-lock-link>Go to where you stopped</a></p>
+    </div>
+
+    <div class="c-gated" data-gated data-open={initial === 'open' ? '1' : undefined} data-pagefind-body>
+      <div class="c-obj">
+        <h2>By the end you can</h2>
+        <ul>{l.objectives.map((o) => <li>{o}</li>)}</ul>
+      </div>
+      <div class="c-text"><Content /></div>
+
+      {words.length > 0 && (
+        <aside class="c-words" aria-labelledby="newwords">
+          <h2 id="newwords">New words</h2>
+          <dl>{words.map((t) => <><dt>{t.term}</dt><dd>{t.def}</dd></>)}</dl>
+          <p class="cap"><a href="/course/glossary/">All the words, A to Z</a></p>
+        </aside>
+      )}
+
+      {exercises.length > 0 && (
+        <section class="c-exs" aria-label="Exercises" style="--ink: var(--on)">
+          {exercises.map((ex) => <Exercise ex={ex} />)}
+        </section>
+      )}
+
+      <Checks id={l.id} checks={l.checks} />
+
+      <nav class="c-pn" aria-label="Previous and next">
+        {prev
+          ? <a class="c-btn c-btn-line" href={prev.url} rel="prev">Previous<span class="sr">: {prev.title}</span></a>
+          : <a class="c-btn c-btn-line" href={m.url}>Module {m.n} overview</a>}
+        <a class="c-btn c-next" href={nextHref} rel="next" data-next data-lock-next>{nextLabel}</a>
+      </nav>
+      <p class="c-note c-needs-js c-next-note" data-next-note>Answer every question above correctly to open the next page.</p>
+    </div>
+  </div>
+</CourseLayout>
+<script>
+  import '../../../scripts/course-ex.ts';
+</script>

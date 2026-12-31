@@ -1,0 +1,74 @@
+[
+ {
+  "id": "editing",
+  "term": "editing",
+  "def": "The work of improving a draft so that it is accurate, clear and fit for a reader: checking the whole, then the paragraphs, sentences and words, and cutting what does not belong.",
+  "lesson": "edit-your-own-draft"
+ },
+ {
+  "id": "proofreading",
+  "term": "proofreading",
+  "def": "The last check of a finished text for small slips in spelling, punctuation and typing. It comes after the other editing passes, so that you do not polish sentences you later cut.",
+  "lesson": "edit-your-own-draft"
+ },
+ {
+  "id": "padding",
+  "term": "padding",
+  "def": "Words that add length but no information, such as \"it is a fact that\" or two words that mean the same. Padding is cut. Names, figures, units, periods, sources and limits are kept.",
+  "lesson": "edit-your-own-draft"
+ },
+ {
+  "id": "fact-check-pass",
+  "term": "fact-check pass",
+  "def": "A separate read of a draft with one job: to match every name, date, number and claim against the research record and the sources, and to redo every calculation.",
+  "lesson": "the-fact-check-pass"
+ },
+ {
+  "id": "percentage-point",
+  "term": "percentage point",
+  "def": "The unit for the difference between two percentages. A value of 10% that falls by 1 percentage point becomes 9%. A fall of 1% would make it 9.9%.",
+  "lesson": "the-fact-check-pass"
+ },
+ {
+  "id": "overclaiming",
+  "term": "overclaiming",
+  "def": "Saying more than the evidence shows, for example by using \"proves\" for a pattern, or by giving a cause that no document gives. It often happens in headlines.",
+  "lesson": "headline-standfirst-and-sources"
+ },
+ {
+  "id": "standfirst",
+  "term": "standfirst",
+  "def": "The line or two of text between the headline and the article. It adds something the headline had no room for, such as the period, the source or a limit.",
+  "lesson": "headline-standfirst-and-sources"
+ },
+ {
+  "id": "byline",
+  "term": "byline",
+  "def": "The line that gives the name of the writer of an article. IYP does not publish anonymous content.",
+  "lesson": "headline-standfirst-and-sources"
+ },
+ {
+  "id": "caption",
+  "term": "caption",
+  "def": "The words that explain a picture, saying what it shows and who made it. A caption must not claim more than the picture shows.",
+  "lesson": "headline-standfirst-and-sources"
+ },
+ {
+  "id": "source-list",
+  "term": "source list",
+  "def": "The list at the end of an article of every document used, with the organisation, title, date published, link and the day you read it, so that an editor can find each one.",
+  "lesson": "headline-standfirst-and-sources"
+ },
+ {
+  "id": "editors-note",
+  "term": "editor's note",
+  "def": "A short, clearly labelled note added to a published article to say that it was corrected or changed, giving the date and what was changed.",
+  "lesson": "how-iyp-gets-an-article-ready"
+ },
+ {
+  "id": "capstone",
+  "term": "capstone",
+  "def": "The final project of the course: a short article of your own, with a research record, a headline, a source list, a self-assessment and a checklist. It is saved only on your device.",
+  "lesson": "your-capstone-article"
+ }
+]

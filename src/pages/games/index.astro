@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameTile from '../../components/GameTile.astro';
+import { GAMES } from '../../data/games';
+import { SITE } from '../../data/site';
+import '../../styles/games.css';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Games', url: `${SITE.url}/games/`,
+  isPartOf: { '@id': SITE.url + '/#website' },
+  hasPart: GAMES.map((g) => ({ '@type': 'WebApplication', name: g.name, url: `${SITE.url}/games/${g.slug}/` })),
+}];
+---
+<Base title="Games" description="Free games from Independent Youth Press: a daily word puzzle, the traditional board game Morabaraba, and a quiz about South Africa." path="/games/" strip {jsonLd}>
+  <header class="s-open wrap">
+    <p class="cap kicker" style="margin:0">Independent Youth Press</p>
+    <h1>Games</h1>
+    <p class="blurb">A daily puzzle, a board game and a quiz about South Africa. Free to play, with no sign-up.</p>
+  </header>
+  <div class="wrap hub-list">
+    <ul class="g-grid">{GAMES.map((g) => <GameTile game={g} level={2} />)}</ul>
+    <p class="hub-note cap">Your scores stay on this device.</p>
+  </div>
+  <script>import '../../scripts/games/hub.ts';</script>
+</Base>

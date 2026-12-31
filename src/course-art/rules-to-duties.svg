@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 628" font-family="system-ui, sans-serif">
+<text x="66.0" y="30.6" font-size="19" font-weight="700" fill="#6f4bff" text-anchor="middle">IYP rules</text>
+<text x="221.0" y="30.6" font-size="19" font-weight="700" fill="#6f4bff" text-anchor="middle">Duties</text>
+<text x="391.0" y="30.6" font-size="19" font-weight="700" fill="#6f4bff" text-anchor="middle">Risks managed</text>
+<rect x="6" y="42" width="460" height="3" fill="#1b3a6b"/>
+<rect x="6" y="58" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="85.0" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">published<tspan x="66.0" dy="21">documents</tspan><tspan x="66.0" dy="21">only</tspan></text>
+<rect x="146" y="58" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="106.0" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">accuracy</text>
+<rect x="316" y="58" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="106.0" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">false claims</text>
+<polygon points="128,90.0 128,110.0 144,100.0" fill="#0e2240"/>
+<polygon points="298,90.0 298,110.0 314,100.0" fill="#0e2240"/>
+<rect x="6" y="152" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="189.4" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">no<tspan x="66.0" dy="21">contacting</tspan></text>
+<rect x="146" y="152" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="189.4" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">minimising<tspan x="221.0" dy="21">harm</tspan></text>
+<rect x="316" y="152" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="178.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">danger to the<tspan x="391.0" dy="21">learner and</tspan><tspan x="391.0" dy="21">others</tspan></text>
+<polygon points="128,184.0 128,204.0 144,194.0" fill="#0e2240"/>
+<polygon points="298,184.0 298,204.0 314,194.0" fill="#0e2240"/>
+<rect x="6" y="246" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="283.4" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">no personal<tspan x="66.0" dy="21">information</tspan></text>
+<rect x="146" y="246" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="293.9" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">privacy</text>
+<rect x="316" y="246" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="283.4" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">exposure of<tspan x="391.0" dy="21">private details</tspan></text>
+<polygon points="128,278.0 128,298.0 144,288.0" fill="#0e2240"/>
+<polygon points="298,278.0 298,298.0 314,288.0" fill="#0e2240"/>
+<rect x="6" y="340" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="377.4" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">editor<tspan x="66.0" dy="21">checks</tspan></text>
+<rect x="146" y="340" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="387.9" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">accountability</text>
+<rect x="316" y="340" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="377.4" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">harm to<tspan x="391.0" dy="21">reputation</tspan></text>
+<polygon points="128,372.0 128,392.0 144,382.0" fill="#0e2240"/>
+<polygon points="298,372.0 298,392.0 314,382.0" fill="#0e2240"/>
+<rect x="6" y="434" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="481.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">own words</text>
+<rect x="146" y="434" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="481.9" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">attribution</text>
+<rect x="316" y="434" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="481.9" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">plagiarism</text>
+<polygon points="128,466.0 128,486.0 144,476.0" fill="#0e2240"/>
+<polygon points="298,466.0 298,486.0 314,476.0" fill="#0e2240"/>
+<rect x="6" y="528" width="120" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="66.0" y="576.0" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">no gifts</text>
+<rect x="146" y="528" width="150" height="84" rx="12" fill="#6f4bff"/>
+<text x="221.0" y="576.0" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">independence</text>
+<rect x="316" y="528" width="150" height="84" rx="12" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5"/>
+<text x="391.0" y="576.0" font-size="17" font-weight="700" fill="#0e2240" text-anchor="middle">influence</text>
+<polygon points="128,560.0 128,580.0 144,570.0" fill="#0e2240"/>
+<polygon points="298,560.0 298,580.0 314,570.0" fill="#0e2240"/>
+</svg>

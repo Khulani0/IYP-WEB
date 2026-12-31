@@ -1,14 +1,23 @@
 ---
 title: "Could Someone Else Teach This? Our First Tutor Workshops"
 dek: "In August 2026 IYP ran the same four-hour tutor workshop twice. Both times the question was the same: could someone other than the person who wrote the course teach it?"
+layout: feature
 section: inside-iyp
 publishDate: 2026-10-09T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["tutor training", "curriculum", "pilot"]
-featured: false
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
+cover: "/photos/johannesburg-library-training.jpg"
+coverAlt: "Adults working on laptops at long tables while a facilitator walks between them in a library training room."
+coverCredit: "Slippery slope302"
+coverSource: "https://commons.wikimedia.org/wiki/File:Wikipedia_Training_at_the_Johannesburg_City_Library_22.jpg"
+coverImageSource: "licensed"
+coverLicence: "CC BY"
+coverLicenceUrl: "https://creativecommons.org/licenses/by/4.0"
+coverCaption: "A training session for adults at the Johannesburg City Library."
+coverFocus: "centre"
+seoDescription: "In August 2026 IYP ran the same four-hour tutor workshop twice, to answer one question: could someone other than the course's author teach it?"
 ---
 In August 2026, I ran the same workshop twice, on two different days, at two different partner branches. The two sessions were less than two weeks apart. Each lasted about four hours, and each had two tutors.
 
@@ -28,4 +37,4 @@ I will be honest about what those two workshops were. They were a first test, no
 
 What happened next was not as smooth as we had hoped, and I will tell that story in the next article. For now, this is what the workshops taught me: a curriculum is not finished when it makes sense to the person who wrote it. It is finished when someone else can use it.
 
-_If you work with young people and would like to know more about how the course is built, write to us at hello@independentyouthpress.org.za._
+_If you work with young people and would like to know more about how the course is built, write to us at khulani@independentyouthpress.org.za._

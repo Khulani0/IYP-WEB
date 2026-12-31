@@ -1,23 +1,37 @@
 ---
-title: "The Fake News Epidemic, Rebuilding Trust in the Digital Age"
+title: "The Fake News Epidemic: Rebuilding Trust in the Digital Age"
 dek: "False information can cross WhatsApp groups and Facebook pages in seconds. Why trust in the media has slipped, and how careful checking can rebuild it."
+layout: opinion
 section: tech-media
-publishDate: 2026-04-27T10:00:00+02:00
+publishDate: 2026-05-08T10:00:00+02:00
 originalPublishDate: 2026-02-24T14:06:49+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["misinformation", "trust", "media literacy"]
-featured: false
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
+pullquote: "The answer is not to tell them what to believe. The answer is to help them learn how to check."
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Reuters Institute, Digital News Report 2025: South Africa", url: "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/south-africa" }
+cover: /photos/unsplash-emmanuel-ikwuegbu-EUNqD4vHOy4.jpg
+coverAlt: Seen from behind, a person holds a phone with a blank white screen in both hands, next to a pair of orange glasses on a white shelf.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Emmanuel Ikwuegbu
+coverConsent: false
+coverSource: https://unsplash.com/photos/EUNqD4vHOy4
+coverLicence: Unsplash licence
+coverCaption: A person holding a phone with a blank screen.
 ---
-Not long ago, if something was printed in a newspaper, people believed it. If it came from a well-known radio station, people trusted it. Information moved more slowly, but it often felt more certain.
+Not long ago, many people trusted what they read in a newspaper or heard on a well-known radio station. Information moved more slowly, but it often felt more certain.
 
 Today, things are different. News spreads fast. Messages are shared in seconds. A story can move across WhatsApp groups, Facebook pages, and community chats before anyone has had the chance to check if it is true. Sometimes the information is correct. Other times it is not. And once it has spread, it can be very hard to pull back.
 
 This is what many people now call the fake news problem. It is not always easy to tell what is real and what is not. Some posts look convincing. Some messages sound urgent. People often share things because they want to help others stay informed. But without checking, false information can travel just as quickly as real news. This has slowly affected how people see the media.
 
-In recent years, studies have shown that public trust in the media is not as strong as it once was. In South Africa, only about 46 percent of people say they trust the media. That does not mean people have stopped caring about news. It means many people are unsure about what to believe.
+The Reuters Institute's 2025 Digital News Report found that 55% of South African respondents said they trust news overall. The survey reaches people who use news online, so it describes part of the country, not all of it. That does not mean people have stopped caring about news. It means many people are unsure about what to believe.
 
 This uncertainty can create tension. One person believes a story. Another says it is false. A third person is not sure. Conversations become arguments. Confusion grows. In the middle of all this, young people are growing up surrounded by constant information. They see news on their phones every day. They see videos, posts, and opinions from all over the world. But not all of it is checked. Not all of it is balanced.
 
@@ -27,9 +41,9 @@ The answer is not to tell them what to believe. The answer is to help them learn
 
 Over time, learners begin to see how responsible reporting works. They learn that one story can have many sides. They learn that accuracy matters. They learn that words can affect real people. This kind of learning does not happen through lectures alone. It happens through practice.
 
-When a learner works on a story, they are guided by a teacher. Then the story is reviewed by an editor. It is checked again before it is shared publicly. This process is not there to make things difficult. It is there to teach care and responsibility. And slowly, habits begin to form.
+When a learner works on a story, a teacher may mentor them. Then an IYP editor reads the story and checks it. Only the editor can share it publicly. This process is not there to make things difficult. It is there to teach care and responsibility. And slowly, habits begin to form.
 
-Learners become more careful about what they write. They become more aware of what they share. They begin to question information instead of accepting it quickly. These habits stay with them, even outside the project. In a time when so much information moves so quickly, these skills matter. They help young people become thoughtful users of media, not just consumers of it. They also help build respect for truth and fairness.
+We hope learners become more careful about what they write and more aware of what they share, and that they begin to question information instead of accepting it quickly. The hope is that these habits stay with them, even outside the project. In a time when so much information moves so quickly, these skills matter. They help young people become thoughtful users of media, not just consumers of it. They also help build respect for truth and fairness.
 
 This does not mean mistakes will never happen. Mistakes are part of learning. But the goal is to create a culture where checking facts becomes normal, not something done only by professionals. Rebuilding trust is not something that happens overnight. It takes time. It takes consistency. It takes small, careful steps. IYP is only one small effort in that direction.
 

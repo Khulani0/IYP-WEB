@@ -1,0 +1,20 @@
+---
+// brief: compact short-form story with a tight header, for news in short.
+import Photo from '../../components/Photo.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false, ornaments: false });
+---
+<div class="b-card wrap">
+  <header class="b-head">
+    <p class="cap"><span class="b-tag">In brief</span> <a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a></p>
+    <h1>{d.title}</h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+  </header>
+  {d.photo && <Photo pic={d.photo} shape="hero" sizes="(min-width: 900px) 760px, 100vw" eager class="b-img" />}
+  <Flow {items} {a} class="b-body" />
+</div>

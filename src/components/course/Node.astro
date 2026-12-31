@@ -1,0 +1,12 @@
+---
+// A module's round marker: its number inside an accent disc, a progress ring around it and a state symbol at its corner.
+// Server renders the starting state (module 1 open, the rest locked, the unfinished ones "soon"); src/scripts/course.ts changes data-state.
+import StateIcon from './StateIcon.astro';
+interface Props { n: number; state: string; size?: 'sm' | 'lg' }
+const { n, state, size = 'lg' } = Astro.props;
+---
+<span class={`c-node c-node-${size}`} data-state={state} data-node={n}>
+  <svg class="c-ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="c-ring-bg" cx="30" cy="30" r="27" /><circle class="c-ring-fg" cx="30" cy="30" r="27" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-ring={n} /></svg>
+  <span class="c-node-n" aria-hidden="true">{n}</span>
+  <span class="c-node-s"><StateIcon /></span>
+</span>

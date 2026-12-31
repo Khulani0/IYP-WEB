@@ -1,0 +1,29 @@
+---
+// The frame every game page shares: the title, one closed "How to play" panel of a few short lines (src/data/games.ts),
+// the play area (the slot), and a polite message when JavaScript is off. Almost no other text.
+import Base from './Base.astro';
+import { gameBySlug } from '../data/games';
+import { SITE } from '../data/site';
+import '../styles/games.css';
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const game = gameBySlug(slug);
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: game.name, description: game.description,
+  url: `${SITE.url}/games/${slug}/`, applicationCategory: 'GameApplication', operatingSystem: 'Any',
+  isAccessibleForFree: true, inLanguage: 'en-ZA', publisher: { '@id': SITE.url + '/#org' },
+}];
+---
+<Base title={`${game.name}: a free game`} description={game.description} path={`/games/${slug}/`} strip {jsonLd}>
+  <div class="wrap g-head" style={`--accent:${game.accent}`}>
+    <p class="cap kicker" style="margin:0"><a href="/games/">Games</a> · {game.kind}</p>
+    <h1>{game.name}</h1>
+    <details class="g-how"><summary>How to play</summary><div class="g-how-body"><ul class="g-how-list">{game.how.map((r) => <li>{r}</li>)}</ul></div></details>
+  </div>
+  <div class="wrap g-stage" style={`--accent:${game.accent}`}>
+    <noscript>
+      <div class="g-nojs"><p><strong>This game needs JavaScript.</strong> Please turn it on and reload this page.</p></div>
+    </noscript>
+    <slot />
+  </div>
+</Base>

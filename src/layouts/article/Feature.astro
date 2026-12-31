@@ -1,0 +1,33 @@
+---
+import Title from '../../components/Title.astro';
+// feature: full-bleed hero photograph with the headline over a navy gradient, slow zoom and parallax,
+// generous type, and the story's pull quote dropped in part-way through.
+import Photo from '../../components/Photo.astro';
+import Cover from '../../components/Cover.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+import Credit from '../../components/Credit.astro';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'big' });
+---
+<header class={`f-hero dark${d.photo ? '' : ' navy-compact'}`}>
+  <div class="f-media">
+    {d.photo
+      ? <Photo pic={d.photo} shape="hero" mobile="tall" sizes="100vw" eager showCredit={false} class="f-img" />
+      : <Cover slug={a.id} section={d.section} mode="bare" />}
+  </div>
+  <div class="f-band"><div class="f-copy wrap">
+    <p class="cap"><a class="f-sec" href={`/section/${sec.slug}/`}>{sec.name}</a><span class="sr"> · </span><span class="f-label">Feature</span></p>
+    <h1 class={d.photo ? undefined : 'split'}><Title text={d.title} /></h1>
+    <p class="dek">{d.dek}</p>
+    <Byline d={d} mins={mins} />
+  </div></div>
+</header>
+{d.photo && (
+  <p class="wrap f-credit"><Credit pic={d.photo} /></p>
+)}
+<div class="wrap">
+  <Flow {items} {a} class="f-body roomy" />
+</div>

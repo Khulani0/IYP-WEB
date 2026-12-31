@@ -1,0 +1,27 @@
+---
+// A story's gallery (2 to 12 photos) for every layout except the photo essay, which weaves photos into the text.
+// Grid: a tidy 3:2 grid, wide photos span the row. Slider: one row that scrolls sideways, swipe or use the buttons.
+import Photo from '../Photo.astro';
+interface Props { d: any; }
+const { d } = Astro.props;
+const pics = d.pics;
+const slider = d.galleryStyle === 'slider';
+---
+{pics.length >= 2 && (
+  <section class={`gallery wrap ${slider ? 'gallery--slider' : 'gallery--grid'}`} aria-label="Photographs">
+    <h2 class="cap kicker">Photographs</h2>
+    <div class="gal-track" tabindex={slider ? 0 : undefined} role={slider ? 'region' : undefined} aria-label={slider ? 'Photographs, scroll sideways' : undefined}>
+      {pics.map((p: any, i: number) => (
+        <Photo pic={p} shape={!slider && d.gallery[i].wide ? 'banner' : 'card'} sizes={slider ? '(min-width: 900px) 560px, 86vw' : d.gallery[i].wide ? '(min-width: 1360px) 1280px, 100vw' : '(min-width: 900px) 420px, 100vw'} figClass={!slider && d.gallery[i].wide ? 'gal-fig gal-fig--wide' : 'gal-fig'} />
+      ))}
+    </div>
+    {slider && <div class="gal-nav"><button class="arrow" type="button" data-gal="-1" aria-label="Previous photo">←</button><button class="arrow" type="button" data-gal="1" aria-label="Next photo">→</button></div>}
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.gallery--slider [data-gal]').forEach((b) => b.addEventListener('click', () => {
+    const t = b.closest('.gallery')!.querySelector<HTMLElement>('.gal-track')!;
+    const step = (t.querySelector<HTMLElement>('.gal-fig')?.offsetWidth ?? 300) + 16;
+    t.scrollBy({ left: Number(b.dataset.gal) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+</script>

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "finding",
+  "term": "finding",
+  "def": "The answer to your question that your evidence supports, put into one plain sentence. It is not the topic and it is not the question.",
+  "lesson": "what-your-article-must-do"
+ },
+ {
+  "id": "lead",
+  "term": "lead",
+  "def": "The opening of an article. It states the main finding, puts the most important fact first and goes no further than the evidence. Some writers spell it lede.",
+  "lesson": "lead-and-headline"
+ },
+ {
+  "id": "inverted-pyramid",
+  "term": "inverted pyramid",
+  "def": "A way of arranging a news article so the most important facts come first and the rest follow in order of importance. An editor can cut from the bottom and keep the main facts.",
+  "lesson": "building-the-body"
+ },
+ {
+  "id": "active-voice",
+  "term": "active voice",
+  "def": "A sentence in which the subject does the action: the bus service will cut weekday trips. It shows who did what.",
+  "lesson": "plain-precise-sentences"
+ },
+ {
+  "id": "passive-voice",
+  "term": "passive voice",
+  "def": "A sentence in which the subject receives the action: weekday trips will be cut. It can leave out who did it, so it can hide a known actor.",
+  "lesson": "plain-precise-sentences"
+ },
+ {
+  "id": "jargon",
+  "term": "jargon",
+  "def": "Specialist or official language that readers outside the field do not know. Replace it with a plain word, or explain it the first time.",
+  "lesson": "plain-precise-sentences"
+ },
+ {
+  "id": "acronym",
+  "term": "acronym",
+  "def": "A name shortened to its initials. Spell out the full name on first use and give the short form only if you use it again.",
+  "lesson": "plain-precise-sentences"
+ },
+ {
+  "id": "plain-language",
+  "term": "plain language",
+  "def": "Writing that its intended readers can understand without undue effort. South African consumer law uses this idea for notices and documents it requires.",
+  "lesson": "plain-precise-sentences"
+ },
+ {
+  "id": "hedge",
+  "term": "hedge",
+  "def": "To soften a claim with a word such as may or could, because the evidence is limited. A fair hedge says why the evidence is limited.",
+  "lesson": "sources-and-numbers-in-sentences"
+ },
+ {
+  "id": "analysis",
+  "term": "analysis",
+  "def": "A writer's explanation of what facts mean, based on evidence the article shows and labelled as a reading of it. It is not a fact and not a bare opinion.",
+  "lesson": "fair-and-neutral-writing"
+ },
+ {
+  "id": "loaded-word",
+  "term": "loaded word",
+  "def": "A word that carries a judgement inside what looks like a fact, such as slashed, admits or claims. A neutral verb or the plain figure replaces it.",
+  "lesson": "fair-and-neutral-writing"
+ },
+ {
+  "id": "opinion-creep",
+  "term": "opinion creep",
+  "def": "Small judgement words, such as sadly, worryingly or huge, that slip into an article meant to report. If deleting the word changes no fact, it was opinion.",
+  "lesson": "fair-and-neutral-writing"
+ }
+]

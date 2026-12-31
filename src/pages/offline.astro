@@ -1,0 +1,26 @@
+---
+// Shown when a page is not saved on this device and there is no connection (public/sw.js serves it, and keeps its own copy).
+// It lists the pages that are saved here: src/scripts/offline.ts reads the browser's own saved copies. noindex.
+import Base from '../layouts/Base.astro';
+---
+<Base title="You are offline" description="That page is not saved on this device and there is no connection. These are the pages you can open without data." path="/offline/" noindex>
+  <header class="s-open wrap">
+    <p class="cap kicker" style="margin:0">No connection</p>
+    <h1>You are offline</h1>
+    <p class="blurb">That page is not saved on this device. Pages you have opened before are, so you can read them again without using data.</p>
+  </header>
+  <div class="prose wrap offline" data-offline>
+    <p class="offline-actions"><button type="button" class="btn-red cap" data-retry>Try again</button> <span class="credit" data-online role="status"></span></p>
+    <section data-group="course" hidden>
+      <h2>The free course</h2>
+      <p data-course-text></p>
+      <p><a href="/course/">Open the course</a></p>
+    </section>
+    <section data-group="stories" hidden><h2>Stories you have opened</h2><ul class="offline-list"></ul></section>
+    <section data-group="pages" hidden><h2>Other pages you have opened</h2><ul class="offline-list"></ul></section>
+    <p data-none hidden>Nothing is saved on this device yet. Stories and course pages are saved as you open them.</p>
+    <noscript><p>This list needs JavaScript. Pages you have opened before are still saved: open the menu or go back to a page you read.</p></noscript>
+    <p class="offline-forget" data-forget-wrap hidden><button type="button" class="read-link cap" data-forget>Remove saved pages from this device</button> <span class="credit" data-forget-status role="status"></span></p>
+  </div>
+  <script>import '../scripts/offline.ts';</script>
+</Base>

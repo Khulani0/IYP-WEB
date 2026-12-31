@@ -3,31 +3,44 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import InstallCard from '../components/InstallCard.astro';
+// Preload only the two fonts the first screen uses: the serif (headlines, story text) and the sans (kickers, navigation).
+// The italic and the accented-letter files load only on pages that need them.
+import serif from '../fonts/source-serif-4-roman-latin.woff2?url';
+import sans from '../fonts/schibsted-grotesk-latin.woff2?url';
 interface Props {
   title: string; description: string; path: string; type?: 'website' | 'article'; image?: string; noindex?: boolean;
-  publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[]; progress?: boolean;
+  publishDate?: Date; updatedDate?: Date; section?: string; jsonLd?: object[]; progress?: boolean; home?: boolean; strip?: boolean;
 }
-const { progress = false, ...seo } = Astro.props;
+const { progress = false, home = false, strip = false, ...seo } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-ZA" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a2a55" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="IYP" />
     <script is:inline>document.documentElement.className = 'js';</script>
     <Seo {...seo} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {progress && <div class="progress" id="progress" aria-hidden="true"></div>}
-    <Header path={seo.path} />
+    <Header path={seo.path} home={home} strip={strip} />
     <main id="main"><slot /></main>
+    <InstallCard />
     <Footer />
     <script is:inline src="/scripts/site.js" defer></script>
+    <script>import '../scripts/app.ts';</script>
   </body>
 </html>

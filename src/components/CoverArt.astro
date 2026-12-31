@@ -1,0 +1,10 @@
+---
+// The drawn cover (src/lib/cover-art.ts): one box, two drawings. The box is a size container, and global.css shows the wide drawing
+// in a 3:2 or 16:9 box and the square drawing in a square one. Decorative, so hidden from screen readers.
+interface Props { art: { family?: string; recipe: string; w: string; s: string } }
+const { art } = Astro.props;
+---
+<div class={`tc tc--art cv-${art.recipe}`} data-art={art.family} aria-hidden="true">
+  <svg class="cv-wd" viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" focusable="false" set:html={art.w} />
+  <svg class="cv-sq" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false" set:html={art.s} />
+</div>

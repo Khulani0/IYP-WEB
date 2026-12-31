@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 312" font-family="system-ui, sans-serif">
+<polygon points="20,16 260,16 230.9,80 49.1,80" fill="#ff4fa3"/>
+<polygon points="49.1,80 230.9,80 203.6,140 76.4,140" fill="#0e2240"/>
+<polygon points="76.4,140 203.6,140 176.4,200 103.6,200" fill="#1b3a6b"/>
+<polygon points="103.6,200 176.4,200 140,280" fill="#eef2f9" stroke="#0e2240" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#0e2240" stroke-width="2"><path d="M236 48H276M210 110H276M184 170H276M150 240H276"/></g>
+<line x1="10" y1="200" x2="270" y2="200" stroke="#ff5a4d" stroke-width="4" stroke-dasharray="10 7"/>
+<g font-size="18" font-weight="700" fill="#0e2240">
+<text x="286" y="44">The main</text><text x="286" y="66">finding</text>
+<text x="286" y="106">The next most</text><text x="286" y="128">important facts</text>
+<text x="286" y="166">Context and</text><text x="286" y="188">background</text>
+<text x="286" y="236">Least important</text><text x="286" y="258">details</text>
+</g>
+<text x="286" y="288" font-size="16" fill="#0e2240">An editor cuts</text><text x="286" y="308" font-size="16" fill="#0e2240">from the bottom</text>
+</svg>

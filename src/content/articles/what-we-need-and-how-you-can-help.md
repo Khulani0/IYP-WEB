@@ -1,13 +1,56 @@
 ---
-title: "What We Need, and How You Can Help"
-dek: "IYP has no regular income and its founders are not paid. We need legal reviewers, judges, patrons, tutors, venues, people to spread the word and money for running costs."
+title: What We Need, and How You Can Help
+dek: >-
+  IYP has no regular income and its founders are not paid. We need legal
+  reviewers, judges, patrons, tutors, venues, people to spread the word and
+  money for running costs.
 section: inside-iyp
+layout: announcement
+authorType: staff
+byline: The Editor
 publishDate: 2026-11-26T10:00:00+02:00
-byline: "Khulani Mhlophe"
-tags: ["volunteers", "support", "writing competition"]
-featured: false
-verified: false
-editor: "IYP Editorial Desk"
+tags:
+  - volunteers
+  - support
+  - writing competition
+cover: /photos/pexels-carsten-ruthemann-30398459.jpg
+coverAlt: Rows of empty chairs with metal legs in a meeting room, in black and white.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: Carsten Ruthemann
+coverConsent: false
+coverSource: https://www.pexels.com/photo/monochrome-empty-conference-room-chairs-30398459/
+coverLicence: Pexels licence
+coverCaption: Empty chairs in a meeting room.
+galleryStyle: grid
+dropCap: true
+ornaments: true
+parts:
+  - title: People who know the law
+    start: We need people who know the
+  - title: Judges
+    start: We need judges. Entries will be
+  - title: People to spread the word
+    start: We need people to tell learners
+  - title: Patrons
+    start: "We need patrons: journalists, editors and"
+  - title: Places and tutors for the course
+    start: We need places and people for
+  - title: Money for running costs
+    start: And we need money for running
+resume: A yes does not have to
+cta:
+  label: Tell us how you can help
+  url: mailto:khulani@independentyouthpress.org.za
+coverStory: false
+pullquote: >-
+  We will tell you what your help achieved, and we will tell you what it did
+  not.
+parentConsent: false
+teacherReviewed: false
+seoDescription: >-
+  IYP has no regular income and its founders are not paid. We need legal
+  reviewers, judges, patrons, tutors, venues and money for running costs.
 draft: false
 ---
 Independent Youth Press was registered in February 2026. It has no regular income, and its founders are not paid.
@@ -32,4 +75,4 @@ A yes does not have to be large. Reading one note, passing on one message or int
 
 In return we can offer something simple. We will tell you what your help achieved, and we will tell you what it did not.
 
-_If one of these is something you could do, write to hello@independentyouthpress.org.za and tell us which. One line is enough._
+_If one of these is something you could do, write to khulani@independentyouthpress.org.za and tell us which. One line is enough._

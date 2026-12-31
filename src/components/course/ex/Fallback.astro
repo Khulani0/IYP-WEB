@@ -1,0 +1,96 @@
+---
+// What a reader sees when JavaScript is off: the task and the answers, in plain HTML. The script removes this block when it starts.
+import { PARTS, PART_IDS } from '../../../scripts/course-ex/parts';
+interface Props { ex: any }
+const { ex } = Astro.props;
+const bucketLabel = (id: string) => ex.buckets?.find((b: any) => b.id === id)?.label ?? id;
+---
+<details class="xe-fallback" open>
+  <summary>Without JavaScript: the task and the answers</summary>
+  <div class="xe-fb-body">
+    <p class="xe-note-js">The interactive version needs JavaScript. Here is the task, and the answers, so you can still learn from it.</p>
+
+    {ex.type === 'sort' && (
+      ex.buckets.map((b: any) => (
+        <section>
+          <h4>{b.label}</h4>
+          {b.hint && <p class="xe-bhint">{b.hint}</p>}
+          <ul>
+            {ex.cards.filter((c: any) => c.bucket === b.id).map((c: any) => <li><strong>{c.text}</strong> Why: {c.why}</li>)}
+          </ul>
+        </section>
+      ))
+    )}
+
+    {ex.type === 'spot' && (
+      <>
+        <p class="xe-spot-text">
+          {ex.segments.map((s: any, i: number) => (
+            <>{s.error ? <mark class="xe-err">{s.text}<span class="xe-sr"> (error)</span></mark> : s.text}{i < ex.segments.length - 1 ? ' ' : ''}</>
+          ))}
+        </p>
+        <h4>The errors and why they are wrong</h4>
+        <ul>
+          {ex.segments.filter((s: any) => s.error).map((s: any) => <li><strong>{s.text}</strong> {s.why}</li>)}
+        </ul>
+      </>
+    )}
+
+    {ex.type === 'headline' && (
+      <>
+        <div class="xe-brief"><h4>The facts the headline must report</h4><p>{ex.brief}</p></div>
+        {ex.maxWords && <p>The headline can have at most {ex.maxWords} words.</p>}
+        {ex.slots.map((s: any) => (
+          <section>
+            <h4>{s.label}</h4>
+            <ul>
+              {s.options.map((o: any) => <li><strong>{o.good ? 'Best choice: ' : 'Weaker choice: '}</strong>{o.text}. {o.why}</li>)}
+            </ul>
+          </section>
+        ))}
+        <p><strong>The strongest headline:</strong> {ex.slots.map((s: any) => s.options.find((o: any) => o.good)?.text).join(' ')}</p>
+      </>
+    )}
+
+    {ex.type === 'rank' && (
+      <>
+        <p>The sources, with the {ex.top ?? 'strongest'} first and the {ex.bottom ?? 'weakest'} last:</p>
+        <ol>
+          {ex.items.map((it: any) => <li><strong>{it.text}</strong> {it.why}</li>)}
+        </ol>
+      </>
+    )}
+
+    {ex.type === 'frontpage' && (
+      <>
+        <h4>The tasks and the answers</h4>
+        <ul>
+          {ex.tasks.map((t: any) => <li><strong>{t.ask}</strong> Answer: the {PARTS[t.part as keyof typeof PARTS].name.toLowerCase()}. {t.why}</li>)}
+        </ul>
+        <h4>The parts of the front page</h4>
+        <ul>
+          {PART_IDS.map((id) => <li><strong>{PARTS[id].name}.</strong> {PARTS[id].does}</li>)}
+        </ul>
+      </>
+    )}
+
+    {ex.type === 'fixlead' && (
+      <>
+        <div class="xe-weak"><h4>The weak opening</h4><blockquote>{ex.weak}</blockquote>{ex.problem && <p class="xe-problem"><strong>What is wrong with it: </strong>{ex.problem}</p>}</div>
+        <ul>
+          {ex.options.map((o: any) => <li><strong>{o.good ? 'Best choice: ' : 'Weaker choice: '}</strong>{o.text} {o.why}</li>)}
+        </ul>
+        {ex.model && <p><strong>A model answer:</strong> {ex.model}</p>}
+      </>
+    )}
+
+    {ex.type === 'notes' && (
+      <>
+        <p>Write your answers on paper. The boxes that save your notes on this device need JavaScript.</p>
+        <ul>
+          {ex.prompts.map((p: any) => <li><strong>{p.label}</strong>{p.hint ? ` ${p.hint}` : ''}</li>)}
+        </ul>
+      </>
+    )}
+  </div>
+</details>

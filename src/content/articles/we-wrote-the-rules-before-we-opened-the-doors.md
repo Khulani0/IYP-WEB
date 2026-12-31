@@ -1,14 +1,26 @@
 ---
 title: "We Wrote the Rules Before We Opened the Doors"
 dek: "A learner can enter our writing competition without her school's permission, but not without her parent's. How the law on children's information shaped our rules."
+layout: "explainer"
 section: inside-iyp
 publishDate: 2026-10-23T10:00:00+02:00
-byline: "Khulani Mhlophe"
+byline: "The Editor"
+authorType: staff
 tags: ["parental consent", "child safeguarding", "data privacy", "writing competition"]
-featured: false
-verified: false
-editor: "IYP Editorial Desk"
 draft: false
+pullquote: "The word that changed our plans was \"prior\"."
+keypoints:
+  - "A learner can enter without her school's permission, but not without her parent's."
+  - "Consent has to come before a child's information is collected, not after."
+  - "Only the first of five permissions is needed to enter. The other four are separate choices."
+  - "A law firm's pro bono team will review the approach before the competition opens to the public."
+blocks:
+  - type: sources
+    title: "The two Acts this story relies on"
+    items:
+      - { title: "Protection of Personal Information Act" }
+      - { title: "Children's Act" }
+seoDescription: "A learner can enter our writing competition without her school's permission, but not without her parent's. How the law shaped our rules."
 ---
 There is one sentence at the centre of our national writing competition: a learner can enter without her school's permission, but not without her parent's.
 
@@ -28,4 +40,4 @@ We also had to face something uncomfortable. A competition that invites children
 
 None of this is finished until a lawyer has looked at it. We have asked a law firm's pro bono team to review our approach, and we do not want to open the competition to the public before that review is done.
 
-_If you work in child protection, data privacy or education law, and would be willing to read a five-page note on our approach and tell us what we have missed, write to hello@independentyouthpress.org.za._
+_If you work in child protection, data privacy or education law, and would be willing to read a five-page note on our approach and tell us what we have missed, write to khulani@independentyouthpress.org.za._

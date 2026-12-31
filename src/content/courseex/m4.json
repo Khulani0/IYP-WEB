@@ -1,0 +1,331 @@
+[
+ {
+  "id": "m4-sort-source-types",
+  "type": "sort",
+  "title": "Primary, secondary or tertiary?",
+  "prompt": "Sort each item by the kind of source it is, judging each one for what it is. These items are made up for practice.",
+  "buckets": [
+   {
+    "id": "primary",
+    "label": "Primary",
+    "hint": "Original document or first publication"
+   },
+   {
+    "id": "secondary",
+    "label": "Secondary",
+    "hint": "Reports on or explains others"
+   },
+   {
+    "id": "tertiary",
+    "label": "Tertiary",
+    "hint": "Gathers and sums up other sources"
+   }
+  ],
+  "cards": [
+   {
+    "text": "Table 1 of the Tinderwood Water Services Report 2025/26",
+    "bucket": "primary",
+    "why": "It is where the municipality first published the household counts, with a note on method."
+   },
+   {
+    "text": "The Tinderwood Pipe Repair Policy (2025)",
+    "bucket": "primary",
+    "why": "It is the original policy document, though it records what the municipality intends, not what happened."
+   },
+   {
+    "text": "The mayor's press release of 3 August 2026",
+    "bucket": "primary",
+    "why": "It is original, and it is a primary source for what the mayor's office said. It is not proof that the claim is true."
+   },
+   {
+    "text": "A news story that quotes figures from the Water Services Report",
+    "bucket": "secondary",
+    "why": "It reports on a primary document. You follow it back to the report."
+   },
+   {
+    "text": "A textbook chapter that explains how municipalities are funded",
+    "bucket": "secondary",
+    "why": "It explains and interprets, and was written after the events."
+   },
+   {
+    "text": "A community page post that repeats the 95% claim",
+    "bucket": "secondary",
+    "why": "It repeats a claim made elsewhere. It adds no new evidence."
+   },
+   {
+    "text": "A school project that sums up three news stories about water cuts",
+    "bucket": "tertiary",
+    "why": "It sums up other sources, here news stories. A source that gathers and sums up other sources is tertiary."
+   },
+   {
+    "text": "An encyclopedia entry on municipal water supply",
+    "bucket": "tertiary",
+    "why": "It gathers and sums up other sources and is good for background."
+   },
+   {
+    "text": "A dictionary of local government terms",
+    "bucket": "tertiary",
+    "why": "It condenses knowledge from many sources into short definitions."
+   }
+  ]
+ },
+ {
+  "id": "m4-sort-documents",
+  "type": "sort",
+  "title": "Which document answers the question?",
+  "prompt": "Sort each question by the kind of document most likely to answer it.",
+  "buckets": [
+   {
+    "id": "stats",
+    "label": "Official statistics"
+   },
+   {
+    "id": "budget",
+    "label": "Budget"
+   },
+   {
+    "id": "law",
+    "label": "Law or regulation"
+   },
+   {
+    "id": "policy",
+    "label": "Policy or plan"
+   },
+   {
+    "id": "report",
+    "label": "Audit, annual or commission report"
+   }
+  ],
+  "cards": [
+   {
+    "text": "What was the official unemployment rate in July to September 2025?",
+    "bucket": "stats",
+    "why": "Statistics South Africa publishes the rate in its Quarterly Labour Force Survey release."
+   },
+   {
+    "text": "How many people in a province are aged 15 to 24?",
+    "bucket": "stats",
+    "why": "Counts and shares of a population come from official statistics."
+   },
+   {
+    "text": "How much does the Tinderwood council plan to spend on pipe repairs next year?",
+    "bucket": "budget",
+    "why": "A budget sets out planned amounts."
+   },
+   {
+    "text": "How much did national government plan to spend in 2026/27?",
+    "bucket": "budget",
+    "why": "The Budget Review and the Estimates of National Expenditure give spending plans."
+   },
+   {
+    "text": "What must a municipality include in its annual report?",
+    "bucket": "law",
+    "why": "Section 121 of the Municipal Finance Management Act sets this out."
+   },
+   {
+    "text": "Within what limits may a minister make rules under an Act?",
+    "bucket": "law",
+    "why": "The Act that gives the power says what the minister may make rules about."
+   },
+   {
+    "text": "What did the Tinderwood council promise to reach by 2027/28?",
+    "bucket": "policy",
+    "why": "A plan or policy states targets and intentions."
+   },
+   {
+    "text": "What response time has the municipality set for repairing leaks on main pipes?",
+    "bucket": "policy",
+    "why": "A policy states what the organisation intends. The Pipe Repair Policy sets 48 hours."
+   },
+   {
+    "text": "Did the auditors find municipalities' financial statements reliable?",
+    "bucket": "report",
+    "why": "The Auditor-General's reports give audit findings."
+   },
+   {
+    "text": "What did a commission of inquiry find, and what did it recommend?",
+    "bucket": "report",
+    "why": "A commission publishes its findings and recommendations in a report."
+   }
+  ]
+ },
+ {
+  "id": "m4-sort-search-moves",
+  "type": "sort",
+  "title": "Narrow it or widen it?",
+  "prompt": "Your search gives too many results or too few. Sort each move by what it usually does.",
+  "buckets": [
+   {
+    "id": "narrow",
+    "label": "Narrows the search"
+   },
+   {
+    "id": "widen",
+    "label": "Widens the search"
+   }
+  ],
+  "cards": [
+   {
+    "text": "Put a phrase such as \"unemployment rate\" in quotation marks",
+    "bucket": "narrow",
+    "why": "Quotation marks ask for those words together, in that order."
+   },
+   {
+    "text": "Add site:statssa.gov.za",
+    "bucket": "narrow",
+    "why": "It limits results to that site or domain."
+   },
+   {
+    "text": "Add filetype:pdf",
+    "bucket": "narrow",
+    "why": "It limits results to PDF files."
+   },
+   {
+    "text": "Put a minus sign in front of a word you do not want",
+    "bucket": "narrow",
+    "why": "It leaves out pages that contain that word."
+   },
+   {
+    "text": "Add after:2025 to the search",
+    "bucket": "narrow",
+    "why": "It limits results by date, though the date is the engine's idea of when a page was updated."
+   },
+   {
+    "text": "Remove one of your search words",
+    "bucket": "widen",
+    "why": "Fewer words means fewer conditions for a page to meet."
+   },
+   {
+    "text": "Take the quotation marks off a phrase",
+    "bucket": "widen",
+    "why": "The words may then appear anywhere on a page, in any order."
+   },
+   {
+    "text": "Drop site: so the whole web is searched",
+    "bucket": "widen",
+    "why": "Without it, pages from every site can appear."
+   }
+  ]
+ },
+ {
+  "id": "m4-spot-press-release",
+  "type": "spot",
+  "title": "Check the notes against the report",
+  "prompt": "A learner wrote these notes on the made-up Tinderwood press release and Water Services Report. Tap the sentences that contain a mistake in the research.",
+  "segments": [
+   {
+    "text": "The mayor's press release, dated 3 August 2026, says 95% of households now have water.",
+    "error": false,
+    "why": "This records what the release says. It is correct as a note of the claim."
+   },
+   {
+    "text": "Three websites repeat the 95% figure, so I have three confirmations.",
+    "error": true,
+    "why": "Websites that repeat one press release are copies of one source. They confirm nothing."
+   },
+   {
+    "text": "The release says leaks were cut in half since 2021, and Table 2 agrees.",
+    "error": true,
+    "why": "Table 2 shows treated water lost fell from 41% to 33%. That is 8 percentage points, not half."
+   },
+   {
+    "text": "Water cuts fell from 31 days to 9 days, a fall of more than two thirds on the same basis.",
+    "error": true,
+    "why": "The note on method says the definition changed in 2023/24, from cuts over 12 hours to cuts over 24 hours. The figures are not like for like."
+   },
+   {
+    "text": "Table 3 shows the budget for pipe repairs rose from R18.0 million to R27.0 million, up 50%, but it is a budget, not spending, and it is not adjusted for rising prices.",
+    "error": false,
+    "why": "This is correct. A budget is a plan, and the note says amounts are in the rand of each year."
+   },
+   {
+    "text": "Because the report comes from the municipality, I do not need to read its notes on method.",
+    "error": true,
+    "why": "The notes say what was counted and what changed. Any official document can have limits."
+   },
+   {
+    "text": "In my research record I wrote what each figure cannot show.",
+    "error": false,
+    "why": "This is good practice. Every source has limits."
+   }
+  ]
+ },
+ {
+  "id": "m4-rank-sources",
+  "type": "rank",
+  "title": "Rank the sources by strength",
+  "prompt": "The question is: how many households in Tinderwood used piped water inside the home or yard in 2025/26? Put the sources in order, strongest evidence at the top. They are made up for practice.",
+  "top": "Strongest evidence",
+  "bottom": "Weakest evidence",
+  "items": [
+   {
+    "text": "Table 1 of the Tinderwood Water Services Report 2025/26, with its note on method",
+    "why": "It is the original table, made by the body responsible, with counts, years and a method note you can read."
+   },
+   {
+    "text": "A local news story that names the report, Table 1 and the page, and gives the figure correctly",
+    "why": "It is secondary, but you can trace it to the table and check it. It helps you find the primary source."
+   },
+   {
+    "text": "The mayor's press release saying 95% of households \"have water\"",
+    "why": "It is the municipality's own message, with no table and no method. It uses a looser measure than the question asks about."
+   },
+   {
+    "text": "A community page post repeating the press release figure",
+    "why": "It is a copy of one source and adds no evidence."
+   },
+   {
+    "text": "An undated, unsigned web page of \"Tinderwood facts\" with no sources",
+    "why": "You cannot tell who made it, when or from what. It gives you nothing to check."
+   },
+   {
+    "text": "A forwarded message saying someone heard that Tinderwood has no water problems",
+    "why": "It has no author, no date and no document. It is a rumour, and IYP does not use rumours."
+   }
+  ]
+ },
+ {
+  "id": "m4-notes-record",
+  "type": "notes",
+  "title": "Fill in a research record row",
+  "prompt": "Choose one of the made-up Tinderwood documents from the practice pack and fill in one row of a research record. Write in your own words. Your notes are saved on this device only.",
+  "prompts": [
+   {
+    "id": "source",
+    "label": "Source (a short name you will recognise)",
+    "hint": "For example: Water Report 2025/26"
+   },
+   {
+    "id": "organisation",
+    "label": "Organisation (who published it)"
+   },
+   {
+    "id": "title",
+    "label": "Title (exact)"
+   },
+   {
+    "id": "date",
+    "label": "Date published, and the day you read it",
+    "hint": "Write both dates."
+   },
+   {
+    "id": "link",
+    "label": "Link (the full web address, or 'practice pack' for a made-up document)"
+   },
+   {
+    "id": "used",
+    "label": "What I used (the exact figure or fact, with unit, period and table or page)"
+   },
+   {
+    "id": "checked",
+    "label": "How I checked (what you compared it with, or worked out)",
+    "hint": "For example, a sum from the table, or another document made separately."
+   },
+   {
+    "id": "cannot-show",
+    "label": "What it cannot show",
+    "hint": "Name a real limit, such as the way something was counted or a period it does not cover."
+   }
+  ]
+ }
+]

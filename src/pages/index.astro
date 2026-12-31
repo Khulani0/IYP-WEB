@@ -1,105 +1,93 @@
 ---
+// The front page, in reading order: the top story, "In brief", one block of picture cards per section, "Editor's picks",
+// how a story reaches you, and the calls to action. What shows where is decided in frontPage() (src/lib/articles.ts).
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
-import Cover from '../components/Cover.astro';
-import { allArticles, fmtDate, liveSections } from '../lib/articles';
-import { SITE, sectionBySlug } from '../data/site';
-const all = await allArticles();
-const hero = all.find((a) => a.data.featured) ?? all[0];
-const rest = all.filter((a) => a.id !== hero?.id);
-const latest = rest.slice(0, 5);
-const live = await liveSections();
-// Only sections with at least MIN_SECTION_STORIES published stories get a home row.
-const bySec = live.map((s) => ({ s, items: all.filter((a) => a.data.section === s.slug && a.id !== hero?.id).slice(0, 3) })).filter((x) => x.items.length);
-const startHere = rest.slice(0, 8);
-// Ticker: real article titles only, newest first, each listed once.
-const seen = new Set<string>();
-const tick = all.filter((a) => !seen.has(a.data.title) && seen.add(a.data.title)).slice(0, 10);
+import StoryCard from '../components/StoryCard.astro';
+import { frontPage } from '../lib/articles';
+import GamesStrip from '../components/GamesStrip.astro';
+import { SITE } from '../data/site';
+
+const { lead, brief, picks, blocks } = await frontPage();
 const steps = [
-  ['Pitch', 'A learner proposes a story and a teacher champion approves the idea.'],
-  ['Report', 'Research and interviews follow the safety rules in the student agreement.'],
-  ['Write', 'The draft is written in the learner’s own words, without AI doing the writing.'],
-  ['Sign off', 'The teacher champion reads and approves the story.'],
-  ['Verify', 'An IYP editor checks every fact before anything goes live.'],
+  ['Pitch', 'A learner proposes a question that published documents can answer.'],
+  ['Report', 'Research comes only from published documents. Learners never interview or contact anyone.'],
+  ['Write', 'The learner writes the story in their own words, without AI doing the writing.'],
+  ['Publish', 'An IYP editor reads it, checks the facts and the consent, and publishes it.'],
 ];
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name, url: SITE.url, isPartOf: { '@id': SITE.url + '/#website' } }];
 ---
-<Base title={SITE.name} description={SITE.description} path="/" {jsonLd}>
-  {tick.length > 0 && (
-    <section class="ticker on-dark" id="ticker" aria-label="Latest headlines" style={`--dur:${Math.max(40, tick.length * 9)}s`}>
-      <div class="ticker-tag" aria-hidden="true">Latest</div>
-      <div class="ticker-track"><div class="ticker-move">
-        <ul class="ticker-list">{tick.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
-        <ul class="ticker-list" aria-hidden="true">{tick.map((a) => <li><a href={`/articles/${a.id}/`} tabindex="-1">{a.data.title}</a></li>)}</ul>
-      </div></div>
-      <button class="ticker-pause" type="button" id="ticker-pause" aria-pressed="false" aria-label="Pause the moving headlines">
-        <svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>
-        <svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
-      </button>
-    </section>
-  )}
-  {hero && (
-    <section class="hero" aria-label="Top story">
-      <a class="hero-main on-dark" href={`/articles/${hero.id}/`}>
-        <div class="cover-wrap">{hero.data.cover ? <img class="cover" src={hero.data.cover} alt={hero.data.coverAlt ?? ''} style="object-fit:cover" fetchpriority="high" /> : <Cover slug={hero.id} section={hero.data.section} />}</div>
-        <div class="hero-copy">
-          <span class="tag">{sectionBySlug(hero.data.section).name}</span>
-          <h1>{hero.data.title}</h1>
-          <p>{hero.data.dek}</p>
-          <span class="meta"><b>{hero.data.byline}</b> · {fmtDate(hero.data.publishDate)}</span>
-        </div>
-      </a>
-      <aside class="latest" aria-label="The latest">
-        <h2>The Latest</h2>
-        <ol>
-          {latest.map((a) => (
-            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a><span class="meta">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>
-          ))}
-        </ol>
-      </aside>
-    </section>
-  )}
+<Base title={SITE.name} description="A student-powered, editor-verified magazine where South African learners publish journalism that is accurate, fair and safe. Read the latest stories." path="/" {jsonLd} home strip>
+  <h1 class="sr">Independent Youth Press</h1>
 
-  <section class="band wrap" aria-labelledby="start">
-    <div class="sec-head reveal"><h2 id="start">Start here</h2>
-      <div class="sec-tools">
-        <a href="/search/">Search all →</a>
-        <div class="scroll-btns">
-          <button class="scroll-btn" type="button" data-scroll="-1" aria-controls="start-list" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="scroll-btn" type="button" data-scroll="1" aria-controls="start-list" aria-label="More stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
+  {lead && (
+    <section class="top" aria-label="Top story">
+      <div class="wrap">
+        <StoryCard a={lead} variant="lead" level={2} eager />
+        <p class="top-note cap credit">So far every story is written by the IYP team. Learner stories begin with our writing competition.</p>
       </div>
-    </div>
-    <div class="scroller" id="start-list" data-scroller tabindex="0" role="region" aria-label="Start here stories, scroll sideways">{startHere.map((a) => <Card a={a} />)}</div>
-  </section>
+    </section>
+  )}
 
-  <section class="band process on-dark" aria-labelledby="proc">
-    <div class="wrap" style="position:relative">
-      <h2 id="proc" class="reveal">Written by students. <em>Checked by editors.</em></h2>
-      <p class="lede reveal">Learners never publish on their own. Every story passes five steps before a single reader sees it, so young voices are heard and everyone stays safe.</p>
-      <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
-        <g class="spin">{[0, 1, 2, 3, 4, 5].map((i) => <circle cx="200" cy="200" r={80 + i * 22} fill="none" stroke="#ffffff" stroke-width="1.4" opacity={0.5 - i * 0.07} />)}<circle cx="332" cy="200" r="6" fill="#d00828" /></g>
-        <g class="float"><circle cx="200" cy="200" r="62" fill="#003878" /></g>
-      </svg>
-      <ol class="steps">{steps.map(([t, d], i) => <li class="reveal" style={`--d:${i * 0.1}s`}><b>{t}</b><span>{d}</span></li>)}</ol>
-    </div>
-  </section>
+  {brief.length >= 3 && (
+    <section class="brief" aria-labelledby="brief-h">
+      <div class="wrap">
+        <h2 class="sec-title sec-title--small" id="brief-h">In brief</h2>
+        <ul class="brief-list">
+          {brief.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 
-  {bySec.map(({ s, items }) => (
-    <section class="band wrap" aria-labelledby={`s-${s.slug}`} style="padding-block: clamp(32px,5vw,60px)">
-      <div class="sec-head reveal"><h2 id={`s-${s.slug}`}>{s.name}</h2><a href={`/section/${s.slug}/`}>All {s.name} →</a></div>
-      <div class={`grid ${items.length === 3 ? 'g-feature' : 'g3'}`}>
-        {items.length === 3 ? (<>
-          <Card a={items[0]} variant="lead" />
-          <Card a={items[1]} /><Card a={items[2]} />
-        </>) : items.map((a, i) => <Card a={a} delay={i * 0.08} />)}
+  {blocks.map(({ s, items }) => (
+    <section class="sec" aria-labelledby={`sec-${s.slug}`}>
+      <div class="wrap">
+        <h2 class="sec-title" id={`sec-${s.slug}`}><a href={`/section/${s.slug}/`}>{s.name}<span class="sec-arrow" aria-hidden="true">→</span></a></h2>
+        <div class="sec-grid" data-n={items.length}>
+          {items.map((a, i) => <StoryCard a={a} variant={i === 0 ? 'large' : 'tile'} />)}
+        </div>
+        <p class="sec-more"><a class="btn-line cap" href={`/section/${s.slug}/`}><span>More stories in {s.name}</span><span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   ))}
 
-  <section class="ctas" aria-label="Get involved">
-    <a href="/writing-competition/"><span class="label">For learners</span><h3>Write for us</h3><p>Our national writing competition is on its way. Find out how to take part.</p><span class="arrow">→</span></a>
-    <a href="/register-your-school/"><span class="label">For schools</span><h3>Start a press club</h3><p>Low admin, CAPS-aligned and built around safeguarding from day one.</p><span class="arrow">→</span></a>
-    <a href="/about/"><span class="label">For everyone</span><h3>Back the mission</h3><p>Read how IYP works and how you can support student journalism.</p><span class="arrow">→</span></a>
+  {picks.length > 0 && (
+    <section class="picks" aria-labelledby="picks-h">
+      <div class="wrap">
+        <h2 class="sec-title sec-title--small" id="picks-h">Editor’s picks</h2>
+        <ul class="picks-list">
+          {picks.map((a) => <li><StoryCard a={a} variant="row" /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <GamesStrip />
+
+  <section class="process" aria-labelledby="proc">
+    <div class="wrap">
+      <p class="cap kicker" style="margin:0 0 14px">How a story reaches you</p>
+      <h2 id="proc" class="reveal">Written by learners. <em>Published by editors.</em></h2>
+      <p class="lede">Learners never publish on their own. Every story takes four steps before a single reader sees it, and only an IYP editor can press publish.</p>
+      <ol class="steps">{steps.map(([t, dsc], i) => <li class="reveal" style={`--i:${i}`}><b>{t}</b><span>{dsc}</span></li>)}</ol>
+      <p class="steps-note">A teacher may also review a story before it reaches us. When they do, the story carries a small “Teacher reviewed” mark.</p>
+    </div>
+  </section>
+
+  <section class="involve" aria-label="Get involved">
+    <div class="wrap involve-grid">
+      <div class="inv inv--learners dark">
+        <p class="cap kicker">For learners</p>
+        <h2>Write for the magazine</h2>
+        <p>Our national writing competition is on its way. Find out how to take part.</p>
+        <p class="inv-links"><a class="btn-red cap" href="/writing-competition/">The writing competition →</a><a class="btn-ghost cap" href="/course/">Start the free course →</a></p>
+      </div>
+      <div class="inv inv--schools">
+        <p class="cap kicker">For schools</p>
+        <h2>Help learners find us</h2>
+        <p>Our writing competition is open to every learner. Schools do not need to sign up. Share the page with your learners and their parents.</p>
+        <p class="inv-links"><a class="btn-line cap" href="/writing-competition/">The writing competition</a></p>
+      </div>
+    </div>
   </section>
 </Base>

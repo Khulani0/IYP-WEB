@@ -1,0 +1,31 @@
+---
+import Updated from '../../components/article/Updated.astro';
+// opinion: large first-person headline, narrow column, the photo (if any) and then the big pull quote up front, no hero crop,
+// and a byline block. Never shows portraits of minors.
+import Photo from '../../components/Photo.astro';
+import { fmtDate } from '../../lib/articles';
+import Flow from '../../components/Flow.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: false });
+---
+<header class="o-head wrap">
+  <p class="cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a> · <span class="credit">Comment</span></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+</header>
+<div class="wrap o-grid">
+  <aside class="o-byline">
+    <p class="cap credit">Written by</p>
+    <p class="o-name">{d.byline}</p>
+    {d.school && <p class="credit">{d.school}</p>}
+    <p class="cap credit" style="margin-top:14px"><span class="nw">{fmtDate(d.publishDate)}</span><Updated d={d} />{'\u00a0· '}{mins} min read</p>
+    {d.teacherReviewed && <p class="cap credit" style="margin-top:10px"><span class="badge-tr">Teacher reviewed</span></p>}
+  </aside>
+  <div class="o-col">
+    {d.photo && <Photo pic={d.photo} shape="card" sizes="(min-width: 900px) 620px, 100vw" eager class="o-img" />}
+    {d.pullquote && <figure class="pq pq--big"><blockquote>{d.pullquote}</blockquote></figure>}
+    <Flow {items} {a} class="o-body" />
+  </div>
+</div>

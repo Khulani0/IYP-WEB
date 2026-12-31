@@ -1,0 +1,59 @@
+---
+// The certificate of completion. It opens when the final exam is passed. She types the name she wants on it; the name is kept on this
+// device only (state.cert in src/scripts/course-store.ts). The certificate is drawn on the page from src/scripts/course-certificate.ts,
+// printed to PDF through the browser, or saved as an image drawn on a canvas on her own device. Nothing is sent anywhere.
+import CourseLayout from '../../components/course/CourseLayout.astro';
+import { loadCourse } from '../../lib/course';
+import { COURSE, MODULES, FINISH } from '../../data/course';
+import '../../styles/certificate.css';
+
+const course = await loadCourse();
+---
+<CourseLayout title="Your certificate" description={`The certificate of completion for the free course ${COURSE.name}. Type your name to make it, then print it to PDF or save it as an image.`} path={FINISH.certificate.url} kind="certificate" course={course} noindex>
+  <header class="c-band no-print">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> Certificate</nav>
+      <p class="cap c-band-k">Well done</p>
+      <h1>Your certificate</h1>
+    </div>
+  </header>
+  <div class="wrap c-lesson cert-page" data-cert-page>
+    <div class="c-lock no-print" data-lock data-pending role="status">
+      <h2 data-lock-title="Your certificate is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
+      <p><a class="c-btn" href="/course/" data-lock-link>Go to where you stopped</a></p>
+    </div>
+    <div class="c-gated" data-gated>
+      <noscript><p class="c-nojs-box"><b>The certificate needs JavaScript.</b> Turn it on in your browser to make it.</p></noscript>
+      <div data-cert-root data-colours={MODULES.map((m) => m.accent).join(',')}>
+        <section class="no-print cert-name" aria-labelledby="cn-h" data-name-box>
+          <h2 id="cn-h">You passed. Now put your name on it.</h2>
+          <p class="c-note">Type the name you want on your certificate: your first name and your surname. Use letters, spaces, hyphens and apostrophes only, up to 60 characters. The name stays on this device. IYP never receives it, and nothing else about you goes on the certificate.</p>
+          <form data-name-form novalidate>
+            <div class="cap-field">
+              <label for="cert-name">Your first name and surname</label>
+              <input id="cert-name" name="name" type="text" class="c-sel" autocomplete="off" maxlength="80" aria-describedby="cert-name-err" />
+              <p class="cert-err" id="cert-name-err" data-name-err role="alert"></p>
+            </div>
+            <p><button class="c-btn" type="submit">Make my certificate</button></p>
+          </form>
+        </section>
+        <section class="cert-show" data-show hidden aria-labelledby="cs-h">
+          <h2 id="cs-h" class="no-print">Your certificate</h2>
+          <p class="cert-actions no-print">
+            <button type="button" class="c-btn" data-pdf>Download as PDF</button>
+            <button type="button" class="c-btn" data-png>Download as image</button>
+            <button type="button" class="c-btn c-btn-line" data-change>Change the name</button>
+          </p>
+          <p class="c-note no-print" data-say role="status" aria-live="polite"></p>
+          <div class="cert-frame" role="region" aria-label="Certificate preview" tabindex="0">
+            <div class="cert" data-cert></div>
+          </div>
+          <p class="c-note no-print cert-help">Download as PDF opens your print window. Choose "Save as PDF" as the printer, A4 and landscape, and switch off headers and footers. Download as image saves a picture you can share or print. Both are made on this device.</p>
+        </section>
+        <p class="c-pn-simple no-print"><a class="c-btn c-btn-line" href="/course/">Back to the course map</a></p>
+      </div>
+    </div>
+  </div>
+  <script>import '../../scripts/course-certificate.ts';</script>
+</CourseLayout>

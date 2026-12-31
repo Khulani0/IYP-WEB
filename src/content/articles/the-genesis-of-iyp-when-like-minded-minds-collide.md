@@ -1,15 +1,31 @@
 ---
 title: "The Genesis of IYP: When Like-Minded Minds Collide"
 dek: "The Independent Youth Press began as a conversation about local problems and young voices that go unheard. This is how that idea grew into a student newsroom."
+layout: "long-read"
 section: inside-iyp
 publishDate: 2026-02-24T10:00:00+02:00
+updatedDate: "2026-12-25"
 originalPublishDate: 2026-02-24T11:52:06+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["IYP", "origin story"]
-featured: false
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
+parts:
+  - { title: "One conversation", start: "Every project begins with a conversation." }
+  - { title: "The idea takes shape", start: "When Michela pitched the idea to" }
+  - { title: "An engineer joins", start: "At that stage, IYP was still" }
+  - { title: "Three people, three roles", start: "Michela became the creative mentor, keeping" }
+  - { title: "Starting at home", start: "All three live in the Southern" }
+  - { title: "More than journalism", start: "As the idea developed further, it" }
+  - { title: "Only the beginning", start: "But at its heart, the origin" }
+resume: "Contact us on khulani@independentyouthpress.org.za."
+blocks:
+  - type: sources
+    title: "Sources"
+    items:
+      - { title: "Statistics South Africa, Quarterly Labour Force Survey, second quarter 2026 (media release)", url: "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q2%202026.pdf" }
+      - { title: "Competition Commission, Final Report of the Media and Digital Platforms Market Inquiry, Government Gazette 53673, 14 November 2025", url: "https://www.gov.za/sites/default/files/gcis_document/202511/53673gon6844.pdf" }
+seoDescription: "The Independent Youth Press began as a conversation about local problems and unheard young voices. How that idea grew into a student newsroom."
 ---
 Every project begins with a conversation. Sometimes it is brief and quickly forgotten. Other times, it stays in the mind long enough to grow into something real. The Independent Youth Press (IYP) began with one of those conversations. Long before there was a website, a pilot plan, or a team structure, there was simply an idea shared between two people who cared deeply about their communities.
 
@@ -35,10 +51,12 @@ The decision was made to launch the pilot in the Western Cape, beginning with lo
 
 As the idea developed further, it became clear that IYP was not only about journalism. It was about opportunity. It was about giving young people a space to learn practical skills. It was about creating something structured and safe where learners could express themselves, document their communities, and build real portfolios of work.
 
-The thinking behind IYP is also connected with wider challenges facing young people and local information systems. Many communities now have fewer trusted local news sources than they once did, and young people often struggle to find practical ways to build experience. These issues are well recognised in South Africa and have been documented in studies on youth opportunity gaps and the changing local media landscape.
+The thinking behind IYP is also connected with wider challenges facing young people and local information systems. Local news is under strain in many communities, and young people often struggle to find practical ways to build experience. These issues are widely discussed in South Africa. Statistics South Africa's labour force survey for the second quarter of 2026 put unemployment among 15 to 34 year olds at 47.4%, and the Competition Commission's 2025 inquiry looked at the pressure on the news media.
 
 But at its heart, the origin of IYP is simple. It began with a conversation. An idea shared. A decision to build something meaningful together. From those early discussions between Michela and Khulani, to Dylan joining and helping turn plans into reality, the project slowly moved from imagination to structure. It did not happen overnight. It grew through collaboration, careful thinking, and a shared commitment to communities. The Genesis of IYP, when like-minded minds collide.
 
 This is the story of how IYP began, not as a finished product, but as a response to what three people saw around them and felt could be done better. And this is only the beginning.
 
-Contact us on hello@independentyouthpress.org.za.
+Contact us on khulani@independentyouthpress.org.za.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._

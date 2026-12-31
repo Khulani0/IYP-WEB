@@ -1,0 +1,57 @@
+---
+// The module test: 10 questions drawn at random from the module's bank (src/content/coursebank/m<N>.json). Run by src/scripts/course-test.ts.
+import CourseLayout from '../../../components/course/CourseLayout.astro';
+import { loadCourse, jsonForScript } from '../../../lib/course';
+import { COURSE, FINISH } from '../../../data/course';
+
+export async function getStaticPaths() {
+  const course = await loadCourse();
+  return course.modules.filter((m) => m.live).map((m) => ({ params: { module: m.slug }, props: { n: m.n } }));
+}
+const course = await loadCourse();
+const m = course.modules.find((x) => x.n === Astro.props.n)!;
+const next = course.modules.find((x) => x.n === m.n + 1);
+const lessons = Object.fromEntries(m.lessons.map((l) => [l.page, { title: l.title, url: l.url }]));
+const size = Math.min(COURSE.testSize, m.bank.length);
+const need = Math.ceil(size * COURSE.pass);
+const after = next ? null : { title: FINISH.capstone.title, url: FINISH.capstone.url };
+const data = { n: m.n, id: m.testId, size, need, bank: m.bank.map(({ ...q }) => q), lessons, url: m.testUrl, moduleUrl: m.url, next: next ? { n: next.n, title: next.title, live: next.live, url: next.live ? next.lessons[0].url : null } : null, after };
+const lastLesson = m.lessons[m.lessons.length - 1];
+---
+<CourseLayout title={`Module ${m.n} test: ${m.title}`} description={`The Module ${m.n} test for the free course ${COURSE.name}: ${size} questions on ${m.title.toLowerCase()}. You need ${need} right to pass and can retake it.`} path={m.testUrl} kind="test" n={m.n} course={course}>
+  <header class="c-band">
+    <div class="wrap c-band-in">
+      <nav class="cap c-crumb" aria-label="Breadcrumb"><a href="/course/">{COURSE.name}</a> <span aria-hidden="true">/</span> <a href={m.url}>Module {m.n}: {m.title}</a></nav>
+      <p class="cap c-band-k">Module {m.n} test</p>
+      <h1>Module {m.n} test: {m.title}</h1>
+    </div>
+  </header>
+  <div class="wrap c-lesson">
+    <div class="c-lock" data-lock data-pending role="status">
+      <h2 data-lock-title="This test is not open yet">Opening this page</h2>
+      <p data-lock-text>Checking where you are up to.</p>
+      <p><a class="c-btn" href={m.url} data-lock-link>Go to where you stopped</a></p>
+    </div>
+    <div class="c-gated" data-gated>
+      <noscript><p class="c-nojs-box"><b>This test needs JavaScript.</b> Turn it on in your browser to take the test. The lessons are readable without it: <a href={m.url}>Module {m.n} lessons</a>.</p></noscript>
+      <div class="c-test" data-test-root data-last={lastLesson.id}>
+        <div data-test-intro>
+          <h2>Before you start</h2>
+          <ul class="c-learn">
+            <li>{size} questions, drawn at random from a bigger set. Some are multiple choice, some true or false with a reason, some ask you to put steps in order or to match pairs.</li>
+            <li>You need {need} out of {size} ({Math.round(COURSE.pass * 100)} per cent) to pass.</li>
+            <li>You can retake the test as often as you like. Each time you get a fresh draw.</li>
+            <li>At the end you see every question, the right answer and why, and a list of lessons to read again.</li>
+            <li>Passing records your result on this device and {next ? (next.live ? `opens Module ${next.n}` : `will open Module ${next.n} when it arrives`) : 'finishes the eight modules. The capstone article and the final exam come next'}.</li>
+          </ul>
+          <p class="c-resume" data-resume hidden role="status"></p>
+          <p><button type="button" class="c-btn" data-test-start>Start the test</button></p>
+        </div>
+        <div data-test-run hidden></div>
+        <div data-test-result hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="test-data" set:html={jsonForScript(data)}></script>
+  <script>import '../../../scripts/course-test.ts';</script>
+</CourseLayout>

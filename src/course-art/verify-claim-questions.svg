@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" font-family="system-ui, sans-serif">
+<rect x="10" y="10" width="460" height="372" rx="16" fill="#fff" stroke="#0e2240" stroke-width="3"/>
+<rect x="10" y="10" width="460" height="46" rx="16" fill="#0e2240"/>
+<rect x="10" y="34" width="460" height="22" fill="#0e2240"/>
+<text x="26" y="40" font-size="20" font-weight="700" fill="#fff">Claim card: six questions</text>
+<g font-size="17" fill="#0e2240">
+<rect x="22" y="68" width="436" height="46" rx="10" fill="#2d8cff"/>
+<circle cx="48" cy="91" r="15" fill="#0e2240"/><text x="48" y="97" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="74" y="97" font-weight="700">What exactly is claimed?</text>
+<rect x="22" y="122" width="436" height="46" rx="10" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2"/>
+<circle cx="48" cy="145" r="15" fill="#0e2240"/><text x="48" y="151" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="74" y="151" font-weight="700">Who says so, and how would they know?</text>
+<rect x="22" y="176" width="436" height="46" rx="10" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2"/>
+<circle cx="48" cy="199" r="15" fill="#0e2240"/><text x="48" y="205" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="74" y="205" font-weight="700">Where is the original?</text>
+<rect x="22" y="230" width="436" height="46" rx="10" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2"/>
+<circle cx="48" cy="253" r="15" fill="#0e2240"/><text x="48" y="259" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="74" y="259" font-weight="700">When was it made, and when did it happen?</text>
+<rect x="22" y="284" width="436" height="46" rx="10" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2"/>
+<circle cx="48" cy="307" r="15" fill="#0e2240"/><text x="48" y="313" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="74" y="313" font-weight="700">What would show it is wrong?</text>
+<rect x="22" y="338" width="436" height="36" rx="10" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2"/>
+<circle cx="48" cy="356" r="13" fill="#0e2240"/><text x="48" y="362" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="74" y="362" font-weight="700">Who else, working separately, agrees?</text>
+</g>
+<rect x="22" y="68" width="6" height="46" rx="3" fill="#ff5a4d"/>
+</svg>

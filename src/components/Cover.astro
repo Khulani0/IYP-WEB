@@ -1,56 +1,45 @@
 ---
-// Generative fallback cover art, shown only when an article has no real photograph.
-// Restrained IYP palette: blue tones and off-white, with at most one small red accent.
-// Deterministic per slug, so every article keeps its own look. Motion is slow and stops for reduced-motion users.
-interface Props { slug: string; section?: string; }
-const { slug } = Astro.props;
-const INK = '#0a2a55', BLUE = '#003878', PAPER = '#f7f4ec', RED = '#d00828';
-
+// The cover for a story that has no photograph. Navy, red, white and light grey only. Stories are never numbered.
+//   quiet        a story card, where the headline is printed right beside the picture: drawn art, no words (src/lib/cover-art.ts).
+//                Every story gets its own design, never one another story has (src/lib/covers.ts), drawn for a wide box and a square one.
+//   mode "card"  the headline set large and whole (the pattern library). Six designs: navy, frame, grey, split, quote, ledger.
+//   mode "lead"  the pull quote (or the standfirst) for the top of an article or the cover story, where the headline is already shown beside it
+//   mode "bare"  a plain dotted field, for behind a headline (feature and visual story without a photograph)
+import { sectionBySlug } from '../data/site';
+import { coverArt } from '../lib/covers';
+import CoverArt from './CoverArt.astro';
+type Design = 'navy' | 'frame' | 'grey' | 'split' | 'quote' | 'ledger';
+interface Props {
+  slug: string; section: string; layout?: string; title?: string; quote?: string;
+  mode?: 'card' | 'lead' | 'bare'; design?: Design; tone?: string; accent?: boolean; quiet?: boolean;
+}
+const { slug, section, layout, title = '', quote, mode = 'card', accent = false, quiet = false } = Astro.props;
 let h = 2166136261;
 for (const ch of slug) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-let s = h >>> 0;
-const rnd = () => { s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return (s >>> 8) / 16777216; };
-const between = (a: number, b: number) => a + rnd() * (b - a);
-
-// Dark grounds only: off-white covers disappear against the paper page.
-const light = false; rnd();
-const bg = light ? PAPER : rnd() < 0.55 ? INK : BLUE;
-const line = light ? BLUE : PAPER;          // hairlines and strokes
-const mass = light ? BLUE : bg === INK ? BLUE : INK; // one calm solid shape
-const massOpacity = light ? 0.12 : 0.9;
-const kind = Math.floor(rnd() * 4);
-const accent = rnd() < 0.5;
-
-const cx = between(420, 760), cy = between(140, 460), R = between(150, 240);
-const rings = Array.from({ length: 7 }, (_, i) => ({ r: R * 0.45 + i * between(26, 40), o: 0.5 - i * 0.06 }));
-const gap = between(22, 34);
-const hLines = Array.from({ length: Math.ceil(600 / gap) }, (_, i) => i * gap + gap / 2);
-const cols = (() => { const out: { x: number; w: number; o: number }[] = []; let x = 0; while (x < 800) { const w = between(60, 180); out.push({ x, w, o: between(0.05, 0.22) }); x += w + between(8, 22); } return out; })();
-const corner = Math.floor(rnd() * 4);
-const ox = corner % 2 ? 800 : 0, oy = corner > 1 ? 600 : 0;
-const arcs = Array.from({ length: 6 }, (_, i) => 120 + i * between(70, 90));
-const dot = { x: between(80, 720), y: between(80, 520) };
+const byLayout: Record<string, Design> = {
+  opinion: 'quote', explainer: 'ledger', qa: 'ledger', brief: 'ledger', 'list-guide': 'ledger', timeline: 'ledger',
+  'editors-letter': 'frame', 'by-the-numbers': 'navy', announcement: 'navy', 'report-update': 'grey',
+};
+const spread: Design[] = ['navy', 'frame', 'grey', 'split'];
+const design: Design = Astro.props.design ?? byLayout[layout ?? ''] ?? spread[(h >>> 3) % spread.length];
+const name = sectionBySlug(section)?.name ?? '';
+const art = quiet && mode === 'card' ? await coverArt(slug, section) : undefined;
+// Size the words to the box: longer text gets a smaller size, so it always fits whole.
+const words = mode === 'lead' ? (quote ?? '') : title;
+const len = Math.max(12, words.length);
+const k = { navy: 1, frame: .8, grey: .95, split: .82, quote: .9, ledger: .9 }[design] * (mode === 'lead' ? .8 : 1);
+const fs = `min(${((86 * k) / Math.sqrt(len)).toFixed(2)}cqw, ${((64 * k) / Math.sqrt(len)).toFixed(2)}cqh)`;
 ---
-<svg class="cover" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <rect width="800" height="600" fill={bg} />
-  {kind === 0 && (<>
-    <g class="float"><circle cx={cx} cy={cy} r={R * 0.42} fill={mass} opacity={massOpacity} /></g>
-    <g class="spin">{rings.map((g) => <circle cx={cx} cy={cy} r={g.r} fill="none" stroke={line} stroke-width="1.6" opacity={Math.max(g.o, 0.12)} />)}</g>
-    {accent && <circle cx={cx + rings[3].r} cy={cy} r="7" fill={RED} />}
-  </>)}
-  {kind === 1 && (<>
-    {hLines.map((y) => <rect x="0" y={y} width="800" height="1.4" fill={line} opacity=".16" />)}
-    <g class="float"><circle cx={cx} cy="600" r={R * 1.3} fill={mass} opacity={massOpacity} /><circle cx={cx} cy="600" r={R * 1.3} fill="none" stroke={line} stroke-width="2" opacity=".55" /></g>
-    {accent && <rect x="64" y="72" width="64" height="5" fill={RED} />}
-  </>)}
-  {kind === 2 && (<>
-    <g class="float b">{cols.map((c) => <rect x={c.x} y="-20" width={c.w} height="640" fill={line} opacity={c.o} />)}</g>
-    <circle cx={ox} cy={oy} r={R * 1.4} fill={mass} opacity={massOpacity} />
-    <circle cx={ox} cy={oy} r={R * 1.4 + 18} fill="none" stroke={line} stroke-width="1.6" opacity=".5" />
-    {accent && <rect x={dot.x} y={dot.y} width="14" height="14" fill={RED} />}
-  </>)}
-  {kind === 3 && (<>
-    <g class="float">{arcs.map((r, i) => <circle cx={ox} cy={oy} r={r} fill="none" stroke={i % 2 ? line : mass} stroke-width={i % 2 ? 2 : 34} opacity={i % 2 ? 0.45 : light ? 0.14 : 0.85} />)}</g>
-    {accent && <circle cx={800 - ox ? 690 : 110} cy={600 - oy ? 500 : 100} r="8" fill={RED} />}
-  </>)}
-</svg>
+{art ? (
+  <CoverArt {art} />
+) : mode === 'bare' ? (
+  <div class="tc tc--bare" aria-hidden="true"></div>
+) : (
+  <div class={`tc tc--${design} tc--${mode}`} aria-hidden="true"><div class="tc-in" style={`--fs:${fs}`}>
+    {design === 'split' && <span class="tc-strip"></span>}
+    <span class="tc-sec"><span>{design === 'quote' ? 'Comment' : name}</span><i></i></span>
+    {design === 'quote' && <span class="tc-mark">&ldquo;</span>}
+    <span class="tc-h">{words}</span>
+    {(accent || design === 'navy') && <span class="tc-rule"></span>}
+  </div></div>
+)}

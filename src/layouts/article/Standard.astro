@@ -1,0 +1,24 @@
+---
+// standard: centred headline, lead photo, single reading column with margin notes on desktop.
+import Lead from '../../components/article/Lead.astro';
+import Byline from '../../components/article/Byline.astro';
+import Flow from '../../components/Flow.astro';
+import Margin from './Margin.astro';
+import { buildFlow } from '../../lib/flow';
+const { a, sec, mins } = Astro.props;
+const d = a.data;
+const { items } = buildFlow(a, { autoPull: true, pullStyle: 'classic' });
+---
+<header class="a-head wrap">
+  <p class="runhead cap"><a class="kicker" href={`/section/${sec.slug}/`}>{sec.name}</a></p>
+  <h1>{d.title}</h1>
+  <p class="dek">{d.dek}</p>
+  <Byline d={d} mins={mins} />
+</header>
+<div class="wrap">
+  <div class="lead-wrap"><Lead a={a} /></div>
+  <div class="a-grid">
+    <Margin d={d} sec={sec} mins={mins} />
+    <Flow {items} {a} class="roomy" />
+  </div>
+</div>

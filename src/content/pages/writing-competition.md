@@ -1,6 +1,6 @@
 ---
 title: "Writing competition"
-description: "IYP's national student writing competition is on its way. Find out what to expect and how to hear first."
+description: "IYP's national student writing competition is on its way. Find out what to expect, the rules every entry follows, and how to hear first."
 updatedDate: 2026-11-27
 ---
 
@@ -16,5 +16,7 @@ We are preparing a national writing competition for South African learners. Entr
 ## Not open yet
 
 Entries are not open. We will announce the categories, rules and dates on this page before anything starts.
+
+While you wait, you can get ready with our free self-study course, [Journalism Foundations](/course/), about six hours long.
 
 To hear first, email [khulani@independentyouthpress.org.za](mailto:khulani@independentyouthpress.org.za) with "Competition" in the subject line.

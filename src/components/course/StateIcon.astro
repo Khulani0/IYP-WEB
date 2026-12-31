@@ -1,0 +1,10 @@
+---
+// One small symbol per state. All four are in the page; the CSS shows the one that matches the parent's data-state
+// (locked, open, progress, passed, done, soon), so a state is never shown by colour alone and the script only changes an attribute.
+---
+<span class="c-sym" aria-hidden="true">
+  <svg class="ic-locked" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <svg class="ic-open" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+  <svg class="ic-progress" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg>
+  <svg class="ic-passed" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span>

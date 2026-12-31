@@ -3,3 +3,6 @@ dist
 .astro
 .env
 .DS_Store
+
+# Screenshots are made locally for review and not kept in git (six key ones are in docs/key-screens/).
+docs/screens/

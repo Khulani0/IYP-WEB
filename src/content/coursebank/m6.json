@@ -1,0 +1,969 @@
+[
+ {
+  "id": "m6-q01",
+  "lesson": "counts-shares-and-rates",
+  "type": "mc",
+  "q": "A made-up clinic report says Clinic A had 120 visits by children under 5 and Clinic B had 90. Clinic A serves 4,000 children under 5 and Clinic B serves 1,500. Which statement is fair?",
+  "options": [
+   {
+    "text": "Clinic A is busier, because 120 is more than 90",
+    "correct": false,
+    "why": "That compares counts only. The clinics serve very different numbers of children."
+   },
+   {
+    "text": "Clinic B's rate is higher: 60 visits per 1,000 children against 30 at Clinic A",
+    "correct": true,
+    "why": "90 divided by 1,500 is 0.06, which is 60 per 1,000. 120 divided by 4,000 is 0.03, which is 30 per 1,000."
+   },
+   {
+    "text": "The clinics cannot be compared, because they serve different numbers of children",
+    "correct": false,
+    "why": "Different sizes are exactly why you use a rate. It makes the comparison possible."
+   }
+  ]
+ },
+ {
+  "id": "m6-q02",
+  "lesson": "counts-shares-and-rates",
+  "type": "mc",
+  "q": "A made-up report says Ward 3 had 40 reports of potholes and Ward 5 had 25. Ward 3 has 200 km of road and Ward 5 has 100 km. What is the best next step before writing that Ward 3 has the worse roads?",
+  "options": [
+   {
+    "text": "Compare reports per 100 km: 20.0 in Ward 3, 25.0 in Ward 5",
+    "correct": true,
+    "why": "40 divided by 2 and 25 divided by 1. On this base Ward 5 has more reports for each length of road."
+   },
+   {
+    "text": "Add the two counts to get a town total of 65, then compare each ward with it",
+    "correct": false,
+    "why": "A total does not compare the wards. It only gives a bigger number."
+   },
+   {
+    "text": "Report Ward 3 as worse, because 40 is the larger count and counts are what was reported",
+    "correct": false,
+    "why": "Ward 3 has twice as much road, so a larger count is expected. The count alone cannot answer the question."
+   }
+  ]
+ },
+ {
+  "id": "m6-q03",
+  "lesson": "counts-shares-and-rates",
+  "type": "tfr",
+  "q": "A rate per 100,000 can be worked out for a village of 800 people.",
+  "answer": true,
+  "whyTrue": "Correct. The base only sets the scale, so any size of place can be given a rate per 100,000.",
+  "whyFalse": "That would mean small places cannot be given a rate. The scale is a choice that makes the number readable, and it works for any size of place.",
+  "reasons": [
+   {
+    "text": "A rate divides by the population and then scales the answer, so the size of the place does not matter",
+    "correct": true,
+    "why": "You divide events by residents and multiply to the base you want. For a village the result is just as valid, though small counts can be unstable."
+   },
+   {
+    "text": "A rate per 100,000 needs at least 100,000 people, or the scaling fails",
+    "correct": false,
+    "why": "Nothing in the calculation needs a large population. It is only a multiplication."
+   },
+   {
+    "text": "Small places have no events to count, so no rate can be found",
+    "correct": false,
+    "why": "Small places have events. The problem is that small counts are unstable, not that they are missing."
+   }
+  ]
+ },
+ {
+  "id": "m6-q04",
+  "lesson": "counts-shares-and-rates",
+  "type": "mc",
+  "q": "A made-up report says Riverside Branch has 3,276 members and 7,800 residents in its ward. Which figure is the share of residents who are members?",
+  "options": [
+   {
+    "text": "2.4%, found by dividing residents by members",
+    "correct": false,
+    "why": "That divides the wrong way round. The part, members, goes on top."
+   },
+   {
+    "text": "10.1%, found by dividing members by all 32,500 residents of the three wards",
+    "correct": false,
+    "why": "That uses the wrong whole. The question is about Riverside's own ward."
+   },
+   {
+    "text": "42.0%, found by dividing members by the residents of the ward",
+    "correct": true,
+    "why": "3,276 divided by 7,800 is 0.42. The part goes on top and the whole is the ward's residents."
+   }
+  ]
+ },
+ {
+  "id": "m6-q05",
+  "lesson": "counts-shares-and-rates",
+  "type": "tfr",
+  "q": "In the Labour Force Survey, the unemployment rate is the number of unemployed people divided by everyone of working age.",
+  "answer": false,
+  "whyTrue": "That whole includes people who are not looking for work. The release defines the rate against a smaller group.",
+  "whyFalse": "Correct. The release defines the unemployment rate as the proportion of the labour force that is unemployed.",
+  "reasons": [
+   {
+    "text": "The base is the whole population of South Africa, including children",
+    "correct": false,
+    "why": "The survey release gives its base as the labour force, not the whole population."
+   },
+   {
+    "text": "The base is the labour force, the people who are employed or unemployed, which is smaller than the working-age population",
+    "correct": true,
+    "why": "In the Q4 2025 table, 7,836 thousand divided by a labour force of 24,935 thousand is 31.4%. Divided by the working-age population, 42,068 thousand, it would be 18.6%."
+   },
+   {
+    "text": "The rate has no base, because it is a count",
+    "correct": false,
+    "why": "A rate always has a base. The numerator is a count, and the base is the number you divide by."
+   }
+  ]
+ },
+ {
+  "id": "m6-q06",
+  "lesson": "counts-shares-and-rates",
+  "type": "mc",
+  "q": "Which sentence makes clear what the 31.4% is a share of?",
+  "options": [
+   {
+    "text": "Unemployment in South Africa stood at 31.4% in the last three months of 2025.",
+    "correct": false,
+    "why": "It does not say what the percentage is of. A reader could take it to mean 31.4% of all people."
+   },
+   {
+    "text": "31.4% of South Africans were out of work in the last three months of 2025.",
+    "correct": false,
+    "why": "It names the wrong whole. The figure is a share of the labour force, not of all South Africans."
+   },
+   {
+    "text": "Of the labour force, 31.4% were unemployed in October to December 2025.",
+    "correct": true,
+    "why": "It names the whole, the group and the period."
+   }
+  ]
+ },
+ {
+  "id": "m6-q07",
+  "lesson": "counts-shares-and-rates",
+  "type": "order",
+  "q": "Put these steps in order to compare two places of different sizes fairly.",
+  "items": [
+   "Find the count for each place",
+   "Find the base for each place, such as residents or kilometres",
+   "Divide each count by its base",
+   "Scale the answer to something easy to read, such as per 1,000",
+   "Name the base in your sentence"
+  ],
+  "why": "You need the counts, then the base, then the division. Scaling makes the number readable, and naming the base lets the reader see what it is a rate of."
+ },
+ {
+  "id": "m6-q08",
+  "lesson": "counts-shares-and-rates",
+  "type": "match",
+  "q": "Match each term about counts, shares and rates to its meaning.",
+  "pairs": [
+   {
+    "left": "Count",
+    "right": "A number of things, with no base"
+   },
+   {
+    "left": "Share",
+    "right": "A part of a whole, written as a percentage"
+   },
+   {
+    "left": "Rate",
+    "right": "A count compared with a base such as people or distance"
+   },
+   {
+    "left": "Denominator",
+    "right": "The number you divide by, which names the whole"
+   }
+  ],
+  "why": "A count shows size. A share is a part over its whole. A rate is a count over a base. The denominator is the base that you divide by."
+ },
+ {
+  "id": "m6-q09",
+  "lesson": "change-over-time",
+  "type": "mc",
+  "q": "A made-up pool pass cost R40 in 2022 and R46 in 2026. What was the percent change?",
+  "options": [
+   {
+    "text": "13.0%, found by dividing R6 by the new price, R46",
+    "correct": false,
+    "why": "The base is the starting price, not the new one."
+   },
+   {
+    "text": "6.0%, because the pass rose by R6",
+    "correct": false,
+    "why": "R6 is the change in rand. A percentage needs a base."
+   },
+   {
+    "text": "15.0%, found by dividing R6 by the old price",
+    "correct": true,
+    "why": "6 divided by 40 is 0.15."
+   }
+  ]
+ },
+ {
+  "id": "m6-q10",
+  "lesson": "change-over-time",
+  "type": "mc",
+  "q": "A made-up report says the share of households holding a library card rose from 20% to 26%. Which pair of statements is correct?",
+  "options": [
+   {
+    "text": "It rose 6%, and it also rose 6 percentage points, because the two always match",
+    "correct": false,
+    "why": "A rise of 6% would be a change measured against 20, which is not what 20% to 26% is."
+   },
+   {
+    "text": "6 percentage points, which is a 30.0% rise on the starting share",
+    "correct": true,
+    "why": "26 minus 20 is 6 percentage points. 6 divided by 20 is 0.30."
+   },
+   {
+    "text": "It rose 26 percentage points, because 26% is the share now",
+    "correct": false,
+    "why": "26% is the new share, not the change."
+   }
+  ]
+ },
+ {
+  "id": "m6-q11",
+  "lesson": "change-over-time",
+  "type": "tfr",
+  "q": "A price that rises 10% and then falls 10% returns to where it started.",
+  "answer": false,
+  "whyTrue": "The fall is worked out on the higher price, so it takes off more in rand than the rise added.",
+  "whyFalse": "Correct. R12.00 up 10% is R13.20. Down 10% from there is R11.88, not R12.00.",
+  "reasons": [
+   {
+    "text": "Prices cannot fall after they rise",
+    "correct": false,
+    "why": "They can. The point is that equal percentages on different bases are not equal changes."
+   },
+   {
+    "text": "A percent change is always measured from the end price",
+    "correct": false,
+    "why": "It is measured from the starting figure of that change."
+   },
+   {
+    "text": "The fall of 10% is taken from the larger, raised price, so the price ends slightly lower",
+    "correct": true,
+    "why": "The second percentage has a different base, so the two changes do not cancel."
+   }
+  ]
+ },
+ {
+  "id": "m6-q12",
+  "lesson": "change-over-time",
+  "type": "mc",
+  "q": "A made-up bus report counts 640 thousand trips in 2021/22 by drivers' tally sheet and 940 thousand in 2025/26 by a tap-card machine that also counts children who ride free. What is the best step?",
+  "options": [
+   {
+    "text": "Compare only years counted the same way, such as 2024/25 to 2025/26",
+    "correct": true,
+    "why": "The change of method means the whole 46.9% rise is not like for like. Within one method the changes are 17.5% and 3.9%."
+   },
+   {
+    "text": "Report the 46.9% rise, because both figures are in the same table in the report",
+    "correct": false,
+    "why": "Being in the same table does not make them comparable. The note on method says the counting changed."
+   },
+   {
+    "text": "Average the old and new counts to smooth over the change of method",
+    "correct": false,
+    "why": "Averaging mixes two methods. It does not make them comparable."
+   }
+  ]
+ },
+ {
+  "id": "m6-q13",
+  "lesson": "change-over-time",
+  "type": "mc",
+  "q": "The September 2025 CPI index is 103.4 and the September 2026 index is 108.1 (Statistics South Africa, December 2024 = 100). What is the annual inflation rate for September 2026?",
+  "options": [
+   {
+    "text": "4.7%, because the index went up by 4.7 points between the two months",
+    "correct": false,
+    "why": "The change in points is not a percent. You divide by the starting index."
+   },
+   {
+    "text": "8.1%, because 108.1 is 8.1 above the base of 100",
+    "correct": false,
+    "why": "That compares with the base month, December 2024, not with a year earlier."
+   },
+   {
+    "text": "4.5%, because 4.7 divided by 103.4 is about 0.045",
+    "correct": true,
+    "why": "The annual rate compares the index with the same month a year earlier: 108.1 divided by 103.4, minus 1."
+   }
+  ]
+ },
+ {
+  "id": "m6-q14",
+  "lesson": "change-over-time",
+  "type": "mc",
+  "q": "A made-up allowance rose from R200 to R210, a rise of 5.0%, while prices in general rose 8% over the same time. What is the best description?",
+  "options": [
+   {
+    "text": "It fell in real terms: R210 is worth about R194 in the earlier money",
+    "correct": true,
+    "why": "210 divided by 1.08 is about 194.44, which is 2.8% below R200."
+   },
+   {
+    "text": "It rose 5%, which is close enough to 8% to say it kept up with prices",
+    "correct": false,
+    "why": "It rose less than prices did, so it bought less."
+   },
+   {
+    "text": "It fell 3%, because 5 minus 8 is minus 3, and that is the real change",
+    "correct": false,
+    "why": "Subtracting the two rates gives only a rough guide. The real change is worked out on the adjusted amount, and it is a fall of 2.8%."
+   }
+  ]
+ },
+ {
+  "id": "m6-q15",
+  "lesson": "change-over-time",
+  "type": "order",
+  "q": "Put these steps in order to find a percent change.",
+  "items": [
+   "Write the starting figure and the new figure",
+   "Subtract the starting figure from the new figure",
+   "Divide the difference by the starting figure",
+   "Multiply by 100",
+   "State the two periods in the sentence"
+  ],
+  "why": "The change comes first, the division is by the starting figure, and the multiplication turns it into a percentage. Naming the periods tells the reader what it compares."
+ },
+ {
+  "id": "m6-q16",
+  "lesson": "change-over-time",
+  "type": "match",
+  "q": "Match each term about change and prices to what it means.",
+  "pairs": [
+   {
+    "left": "Percent change",
+    "right": "The change divided by the starting figure, times 100"
+   },
+   {
+    "left": "Percentage points",
+    "right": "The difference between two percentages"
+   },
+   {
+    "left": "Index",
+    "right": "A series that sets a base period to 100"
+   },
+   {
+    "left": "Real terms",
+    "right": "Adjusted for changes in prices"
+   }
+  ],
+  "why": "Percent change and percentage points are different ways of describing a change. An index sets a base to 100, and real terms removes the effect of prices."
+ },
+ {
+  "id": "m6-q17",
+  "lesson": "averages-and-spread",
+  "type": "mc",
+  "q": "Five made-up snack prices on a bus are R8, R9, R9, R10 and R12. Which statement is true?",
+  "options": [
+   {
+    "text": "The mean is 9, the median is 9.6 and the mode is 9 as well",
+    "correct": false,
+    "why": "The mean and the median are swapped. The total is 48, so the mean is 9.6."
+   },
+   {
+    "text": "The mean is 9.6, and the median and the mode are both 9",
+    "correct": true,
+    "why": "48 divided by 5 is 9.6. The middle value in order is 9, and 9 appears twice."
+   },
+   {
+    "text": "The mean and the median are 9.6 and the mode is 12",
+    "correct": false,
+    "why": "12 appears once. The mode is the value that appears most often."
+   }
+  ]
+ },
+ {
+  "id": "m6-q18",
+  "lesson": "averages-and-spread",
+  "type": "mc",
+  "q": "A made-up report says the mean monthly electricity bill in a village is R1,800 and the median is R600. What does the gap suggest?",
+  "options": [
+   {
+    "text": "A few very large bills pull the mean up, so most households pay much less than R1,800",
+    "correct": true,
+    "why": "The median says half pay R600 or less. A mean far above it points to some very large values."
+   },
+   {
+    "text": "The report must contain an arithmetic error, because the mean and median should be equal",
+    "correct": false,
+    "why": "They are equal only in very even sets. A gap is normal when the values are spread unevenly."
+   },
+   {
+    "text": "Half the households pay exactly R1,800",
+    "correct": false,
+    "why": "The mean is not a value half the households pay. The median is the one that splits households in half."
+   }
+  ]
+ },
+ {
+  "id": "m6-q19",
+  "lesson": "averages-and-spread",
+  "type": "tfr",
+  "q": "Taking out one extreme value always changes the mean and the median by the same amount.",
+  "answer": false,
+  "whyTrue": "The mean uses the size of every value, so an extreme value moves it a lot. The median may not move at all.",
+  "whyFalse": "Correct. In the nine late-bus mornings, taking out the 47 changed the mean from 7.8 to 2.9 and left the median at 3.",
+  "reasons": [
+   {
+    "text": "The mean depends on the size of every value, while the median depends only on their order",
+    "correct": true,
+    "why": "That is why one very large value can drag the mean and barely touch the median."
+   },
+   {
+    "text": "The median is always larger than the mean",
+    "correct": false,
+    "why": "The median can be larger, smaller or equal to the mean."
+   },
+   {
+    "text": "Extreme values cannot be removed from data",
+    "correct": false,
+    "why": "They can be set aside for a check. The point is that they move the two averages differently."
+   }
+  ]
+ },
+ {
+  "id": "m6-q20",
+  "lesson": "averages-and-spread",
+  "type": "mc",
+  "q": "A made-up bus report lists rides last week for eleven riders: 2, 3, 4, 4, 5, 5, 5, 6, 7, 9 and 40. Which sentence describes a typical rider best?",
+  "options": [
+   {
+    "text": "A typical rider took 8.2 rides, which is the mean of the eleven riders",
+    "correct": false,
+    "why": "The mean is pulled up by the 40. Ten of the eleven riders took 9 rides or fewer."
+   },
+   {
+    "text": "The most riders took 40 rides, because it is the largest number in the list",
+    "correct": false,
+    "why": "The largest value is not the most common. The most common value is 5."
+   },
+   {
+    "text": "A typical rider took about 5 rides, the median, and one rider took 40",
+    "correct": true,
+    "why": "The median is 5, the middle of eleven values. Giving the 40 as well tells the reader what pulled the mean up."
+   }
+  ]
+ },
+ {
+  "id": "m6-q21",
+  "lesson": "averages-and-spread",
+  "type": "match",
+  "q": "Match each measure to what it tells you.",
+  "pairs": [
+   {
+    "left": "Mean",
+    "right": "The total divided by the number of values"
+   },
+   {
+    "left": "Median",
+    "right": "The middle value when the values are in order"
+   },
+   {
+    "left": "Mode",
+    "right": "The value that appears most often"
+   },
+   {
+    "left": "Range",
+    "right": "The largest value minus the smallest"
+   }
+  ],
+  "why": "The mean, median and mode are three ways to say what is typical. The range says how spread out the values are."
+ },
+ {
+  "id": "m6-q22",
+  "lesson": "samples-and-uncertainty",
+  "type": "mc",
+  "q": "A made-up radio programme asks listeners to phone in. 78% of the 2,000 callers say they support a new bus lane. What can a journalist say?",
+  "options": [
+   {
+    "text": "78% of Tinderwood supports the bus lane",
+    "correct": false,
+    "why": "The callers chose themselves. They stand for people who phoned, not for the town."
+   },
+   {
+    "text": "78% of those who phoned in supported it, and the callers were not a random sample of residents",
+    "correct": true,
+    "why": "It states what the figure is about and its limit."
+   },
+   {
+    "text": "The result is accurate to within 2 points, because 2,000 is a big sample",
+    "correct": false,
+    "why": "A large number does not fix a sample that people chose themselves, and a margin of error does not apply to it."
+   }
+  ]
+ },
+ {
+  "id": "m6-q23",
+  "lesson": "samples-and-uncertainty",
+  "type": "mc",
+  "q": "Survey B drew households at random, and 54.0% said they ride weekly, with a margin of error of 2.8 points. A later random survey of the same size finds 56.0%. What can you say?",
+  "options": [
+   {
+    "text": "Riding has risen, because 56 is more than 54, so the second survey shows growth",
+    "correct": false,
+    "why": "The gap, 2 points, is smaller than the margin of error, so it may be chance."
+   },
+   {
+    "text": "Riding has fallen, because the second survey is newer",
+    "correct": false,
+    "why": "Being newer does not make it lower. The figure is higher, though not clearly."
+   },
+   {
+    "text": "The 2-point gap is within the margin of error, so a change is not clearly shown",
+    "correct": true,
+    "why": "A gap within the margin can come from the luck of the sample."
+   }
+  ]
+ },
+ {
+  "id": "m6-q24",
+  "lesson": "samples-and-uncertainty",
+  "type": "tfr",
+  "q": "A bigger sample always makes a survey more accurate, even if the people were chosen badly.",
+  "answer": false,
+  "whyTrue": "A big sample from the wrong group still stands for the wrong group.",
+  "whyFalse": "Correct. Size reduces chance error. It does not fix a sample that was not chosen to stand for the population.",
+  "reasons": [
+   {
+    "text": "Bigger samples are always more expensive, so they are less accurate",
+    "correct": false,
+    "why": "Cost has no bearing on accuracy."
+   },
+   {
+    "text": "Who is in the sample matters as much as how many, so a large biased sample is still biased",
+    "correct": true,
+    "why": "The margin of error describes only sampling by chance."
+   },
+   {
+    "text": "Accuracy depends only on the date the survey was done",
+    "correct": false,
+    "why": "Date matters for what the figure describes, but it does not set the accuracy."
+   }
+  ]
+ },
+ {
+  "id": "m6-q25",
+  "lesson": "samples-and-uncertainty",
+  "type": "mc",
+  "q": "A made-up report finds that wards with more library visits per resident also have higher exam results. What is the safest sentence?",
+  "options": [
+   {
+    "text": "Library visits raise exam results",
+    "correct": false,
+    "why": "That claims a cause, which a pattern between wards cannot show."
+   },
+   {
+    "text": "The two measures go together across wards, but the report does not show that one causes the other",
+    "correct": true,
+    "why": "It describes the pattern and leaves out the claim of cause. Other differences between wards could explain both."
+   },
+   {
+    "text": "Exam results make children visit libraries more",
+    "correct": false,
+    "why": "That claims a cause in the other direction, with no more evidence."
+   }
+  ]
+ },
+ {
+  "id": "m6-q26",
+  "lesson": "samples-and-uncertainty",
+  "type": "tfr",
+  "q": "If the 95% range for a change runs from minus 1.3 to 0.2, the data are consistent with no change at all.",
+  "answer": true,
+  "whyTrue": "Correct. The range includes zero, so no change is one of the values the data allow.",
+  "whyFalse": "That would suggest the range excludes zero. Here it runs from below zero to above zero.",
+  "reasons": [
+   {
+    "text": "A range always contains the exact true value",
+    "correct": false,
+    "why": "A 95% range contains the true value in about 19 of every 20 surveys, not every one."
+   },
+   {
+    "text": "A range that includes a negative number means the survey was done badly",
+    "correct": false,
+    "why": "A negative end means only that the change could be a fall."
+   },
+   {
+    "text": "Zero lies between minus 1.3 and 0.2, so a change of zero is within the range",
+    "correct": true,
+    "why": "The Labour Force Survey table gives this range for the fall in the unemployment rate from the third to the fourth quarter of 2025."
+   }
+  ]
+ },
+ {
+  "id": "m6-q27",
+  "lesson": "samples-and-uncertainty",
+  "type": "mc",
+  "q": "A made-up village of 600 people reports 3 broken bus shelters one year and 6 the next. Which is the best description?",
+  "options": [
+   {
+    "text": "The rate doubled, from 5.0 to 10.0 per 1,000 residents, but it rests on only 3 and 6 shelters, so chance could explain it",
+    "correct": true,
+    "why": "3 of 600 is 5.0 per 1,000 and 6 of 600 is 10.0. The counts are small."
+   },
+   {
+    "text": "Damage to shelters has risen by 100%, which shows a serious problem",
+    "correct": false,
+    "why": "A rise of 100% from such a small count does not show a problem. It is three more shelters."
+   },
+   {
+    "text": "Nothing can be said, because the village is too small to have shelters",
+    "correct": false,
+    "why": "The figures are real. The point is to describe them with care."
+   }
+  ]
+ },
+ {
+  "id": "m6-q28",
+  "lesson": "samples-and-uncertainty",
+  "type": "order",
+  "q": "Put these steps in order to judge a survey claim.",
+  "items": [
+   "Find out who was asked and who the survey is meant to describe",
+   "Find out how the people were chosen",
+   "Find how many were asked and how many answered",
+   "Read the margin of error and what it covers",
+   "Report the result with its limits"
+  ],
+  "why": "You first need to know who the population is, then how the sample was chosen, then its size and response. The margin of error comes after, because it only makes sense for a fair sample."
+ },
+ {
+  "id": "m6-q29",
+  "lesson": "charts-and-tables",
+  "type": "mc",
+  "q": "You are shown a striking chart of the made-up bus fares. What should you read before you look at the shape?",
+  "options": [
+   {
+    "text": "The title, the axes and unit, the period, and the source and date",
+    "correct": true,
+    "why": "These tell you what is measured, over what time and who made it, so you can judge the shape."
+   },
+   {
+    "text": "The colours, to see which bar stands out",
+    "correct": false,
+    "why": "Colour draws the eye, which is why the labels come first."
+   },
+   {
+    "text": "The caption in the article, because it was written by the journalist",
+    "correct": false,
+    "why": "The caption is a summary. Check what the chart itself says."
+   }
+  ]
+ },
+ {
+  "id": "m6-q30",
+  "lesson": "charts-and-tables",
+  "type": "mc",
+  "q": "Which chart is the best choice to show how the adult fare changed each January from 2022 to 2026?",
+  "options": [
+   {
+    "text": "A pie chart with one slice for each year",
+    "correct": false,
+    "why": "Slices show parts of one whole. The fares are not parts of a whole."
+   },
+   {
+    "text": "A three-dimensional bar chart with the bars drawn in perspective",
+    "correct": false,
+    "why": "3D shapes distort the sizes, and a bar chart is better suited to comparing groups than showing change over years."
+   },
+   {
+    "text": "A line chart of fare by year, with a clearly labelled axis",
+    "correct": true,
+    "why": "A line chart is the usual choice for change over time."
+   }
+  ]
+ },
+ {
+  "id": "m6-q31",
+  "lesson": "charts-and-tables",
+  "type": "tfr",
+  "q": "A pie chart whose slices add to 100% must be accurate.",
+  "answer": false,
+  "whyTrue": "Slices that add to 100% are necessary. They are not enough, because the figures can still be wrong or chosen to mislead.",
+  "whyFalse": "Correct. Adding to 100% is a basic check, but it does not show that the figures are right.",
+  "reasons": [
+   {
+    "text": "Adding to 100% is only one test, and the figures and the whole still need checking",
+    "correct": true,
+    "why": "Check the table behind the chart and what the whole is."
+   },
+   {
+    "text": "Pie charts are never accurate",
+    "correct": false,
+    "why": "A pie chart can be fine for a few parts of a whole. The rule is to check it."
+   },
+   {
+    "text": "Pie charts that add to 100% have always been checked by the government",
+    "correct": false,
+    "why": "Nobody checks every chart. You do."
+   }
+  ]
+ },
+ {
+  "id": "m6-q32",
+  "lesson": "charts-and-tables",
+  "type": "tfr",
+  "q": "A chart with no source and no date cannot be properly checked.",
+  "answer": true,
+  "whyTrue": "Correct. Without who made the figures and when, you have no way to find the data behind the picture.",
+  "whyFalse": "A chart with no source gives you nothing to check against, however neat it looks.",
+  "reasons": [
+   {
+    "text": "A neat chart with clear colours can be checked by its design alone",
+    "correct": false,
+    "why": "Design cannot show whether the figures are right."
+   },
+   {
+    "text": "You need the source and date to find the table behind the chart and to test it",
+    "correct": true,
+    "why": "The table behind the chart holds the exact figures you can recompute."
+   },
+   {
+    "text": "Only charts with three-dimensional bars need a source",
+    "correct": false,
+    "why": "Every chart needs one, whatever its style."
+   }
+  ]
+ },
+ {
+  "id": "m6-q33",
+  "lesson": "charts-and-tables",
+  "type": "mc",
+  "q": "A made-up chart shows the fares R12.00 (2022) and R15.00 (2026) as circles. The 2026 circle is drawn 1.25 times as wide as the 2022 circle. What does the eye see?",
+  "options": [
+   {
+    "text": "A 2026 fare about 1.56 times as large, because the area grows with the square of the width",
+    "correct": true,
+    "why": "1.25 times 1.25 is 1.56. The fare actually rose by a factor of 1.25."
+   },
+   {
+    "text": "A 2026 fare 1.25 times as large, which is correct",
+    "correct": false,
+    "why": "The width is 1.25 times larger, but the eye reads the area, which is bigger."
+   },
+   {
+    "text": "A 2026 fare twice as large",
+    "correct": false,
+    "why": "That would need a circle 1.41 times as wide. Here the area is 1.56 times larger."
+   }
+  ]
+ },
+ {
+  "id": "m6-q34",
+  "lesson": "charts-and-tables",
+  "type": "match",
+  "q": "Match each chart fault to its effect.",
+  "pairs": [
+   {
+    "left": "A bar chart axis cut off at R11",
+    "right": "Small differences look large"
+   },
+   {
+    "left": "A start date chosen to suit the story",
+    "right": "The same figures can show a fall or a rise"
+   },
+   {
+    "left": "Two different scales on one chart",
+    "right": "Lines can be made to seem to follow each other"
+   },
+   {
+    "left": "Pie slices that add to 110%",
+    "right": "A figure is wrong or the whole is not what is labelled"
+   }
+  ],
+  "why": "Each fault changes the picture without changing a single figure, which is why you check the axis, the period, the scales and the totals."
+ },
+ {
+  "id": "m6-q35",
+  "lesson": "charts-and-tables",
+  "type": "mc",
+  "q": "A chart of annual inflation from September 2025 (3.4%) to September 2026 (4.5%) is headlined \"Inflation soars\". The same table gives 7.5% for September 2022. What is the fairer step?",
+  "options": [
+   {
+    "text": "Keep the headline, because the figures on the chart are correct",
+    "correct": false,
+    "why": "Correct figures can still give a misleading picture when the start date is chosen."
+   },
+   {
+    "text": "Show a longer period and say what period the chart covers, because 4.5% is below 2022's 7.5%",
+    "correct": true,
+    "why": "The start date shapes the message. A longer series lets the reader see the 2022 high."
+   },
+   {
+    "text": "Remove the 3.4% so the chart shows only the latest figure",
+    "correct": false,
+    "why": "Removing a figure hides the comparison altogether."
+   }
+  ]
+ },
+ {
+  "id": "m6-q36",
+  "lesson": "checking-a-number",
+  "type": "mc",
+  "q": "A made-up report says \"more than half of Riverside's residents are library members\". Its table gives 3,276 members and 7,800 residents. What does recomputing show?",
+  "options": [
+   {
+    "text": "The claim holds, because 3,276 is a large number",
+    "correct": false,
+    "why": "A large count does not make it a majority. You need the share."
+   },
+   {
+    "text": "The claim fails, because 3,276 divided by 7,800 is 42.0%, which is under half",
+    "correct": true,
+    "why": "The share is 42.0%. Recomputing shows the claim is not supported."
+   },
+   {
+    "text": "The claim cannot be tested, because members might live outside the ward",
+    "correct": false,
+    "why": "That is a possible limit to note, but you can still recompute the share the report's own figures give."
+   }
+  ]
+ },
+ {
+  "id": "m6-q37",
+  "lesson": "checking-a-number",
+  "type": "mc",
+  "q": "A made-up table headed \"R million\" gives 27.0 for a pipe repair budget. How should you write it?",
+  "options": [
+   {
+    "text": "R27",
+    "correct": false,
+    "why": "That drops the unit. The figure is in millions of rand."
+   },
+   {
+    "text": "R27 million",
+    "correct": true,
+    "why": "The heading says the unit is R million, so 27.0 means R27 million."
+   },
+   {
+    "text": "R27,000",
+    "correct": false,
+    "why": "That treats the unit as thousands. The heading says millions."
+   }
+  ]
+ },
+ {
+  "id": "m6-q38",
+  "lesson": "checking-a-number",
+  "type": "mc",
+  "q": "A made-up table gives three shares of 33.3%, 33.3% and 33.3%, which add to 99.9%. What is the best response?",
+  "options": [
+   {
+    "text": "Change one of them to 33.4% so the total is 100%",
+    "correct": false,
+    "why": "You should not change a figure to make a total fit."
+   },
+   {
+    "text": "Throw the table out, because the total is wrong",
+    "correct": false,
+    "why": "The gap comes from rounding. The figures are not wrong."
+   },
+   {
+    "text": "Leave the figures and say that the shares are rounded and may not add exactly to 100%",
+    "correct": true,
+    "why": "One third is 33.33... and each is rounded to 33.3. A short note on rounding is enough."
+   }
+  ]
+ },
+ {
+  "id": "m6-q39",
+  "lesson": "checking-a-number",
+  "type": "tfr",
+  "q": "A figure printed in an official report needs no checking, because the body that printed it made it.",
+  "answer": false,
+  "whyTrue": "Official figures are usually careful, but printing errors, rounding and changes of definition still happen. You check what you use.",
+  "whyFalse": "Correct. A printed figure is a claim you can often test by recomputing it from the inputs beside it.",
+  "reasons": [
+   {
+    "text": "Official reports are never accurate",
+    "correct": false,
+    "why": "Most are careful. The point is to check, not to distrust everything."
+   },
+   {
+    "text": "Checking is only for figures from news websites",
+    "correct": false,
+    "why": "Check every figure you use, whatever its source."
+   },
+   {
+    "text": "Any figure can be tested against its inputs, and errors or changes of definition do occur",
+    "correct": true,
+    "why": "Recomputing and comparing is the habit. It catches mistakes and misreadings."
+   }
+  ]
+ },
+ {
+  "id": "m6-q40",
+  "lesson": "checking-a-number",
+  "type": "order",
+  "q": "Put these steps of the recompute-and-compare check in order.",
+  "items": [
+   "Find the inputs the figure is built from",
+   "Recompute it the way the document says it was worked out",
+   "Compare your answer with the printed figure",
+   "If they differ, test the base, unit, period, rounding and definition",
+   "Write down how you checked and what the figure cannot show"
+  ],
+  "why": "You must have the inputs before you can recompute, and you compare before you look for a cause. Recording the check is the last step, because it records what you found."
+ },
+ {
+  "id": "m6-q41",
+  "lesson": "checking-a-number",
+  "type": "mc",
+  "q": "Which sentence states a number most fairly? All figures are from the made-up Tinderwood Library Services Report.",
+  "options": [
+   {
+    "text": "Visits to the libraries have soared this year.",
+    "correct": false,
+    "why": "No figure, no period, no source, and \"soared\" claims more than the numbers show."
+   },
+   {
+    "text": "Visits rose 9.3% in 2025/26, from 142,000 to 155,200, according to the Tinderwood Library Services Report 2025/26.",
+    "correct": true,
+    "why": "It gives the change, the base, the period and the source."
+   },
+   {
+    "text": "There were 155,200 visits, which is a lot of visits.",
+    "correct": false,
+    "why": "The count has no comparison and no period, and \"a lot\" is a judgement, not a measure."
+   }
+  ]
+ },
+ {
+  "id": "m6-q42",
+  "lesson": "checking-a-number",
+  "type": "match",
+  "q": "Match each mismatch to its likely cause.",
+  "pairs": [
+   {
+    "left": "A rise of 13,200 reported as 8.5% when 9.3% is right",
+    "right": "The wrong base: divided by the later year"
+   },
+   {
+    "left": "A table in thousands read as people",
+    "right": "A different unit"
+   },
+   {
+    "left": "Years that run July to June compared with calendar years",
+    "right": "A different period"
+   },
+   {
+    "left": "Three shares of 33.3 that add to 99.9",
+    "right": "Rounding"
+   }
+  ],
+  "why": "Gaps between a printed figure and your own often come from one of these causes, which is why the check lists them. A change of definition is a fifth cause."
+ }
+]

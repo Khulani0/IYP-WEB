@@ -1,0 +1,10 @@
+---
+// A quiet line at the end of every story: a way to hear about the next one. It points to the official IYP WhatsApp channel
+// in src/data/site.ts and nowhere else. No push notifications: the reader chooses to follow the channel in WhatsApp.
+import { SOCIALS } from '../../data/site';
+import { ICONS } from '../../lib/icons';
+const wa = SOCIALS.find((s) => s.short === 'WhatsApp')!;
+---
+<p class="wa-line cap">
+  <a href={wa.href} rel="noopener me" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={ICONS.WhatsApp} />Get new stories on WhatsApp<span class="sr"> (opens in a new tab)</span></a>
+</p>

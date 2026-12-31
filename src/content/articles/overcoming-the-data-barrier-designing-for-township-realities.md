@@ -1,15 +1,29 @@
 ---
 title: "Overcoming the Data Barrier: Designing for Township Realities"
 dek: "Data is expensive and connections are unreliable for many families. IYP was planned from the start to stay light, simple and fair for every learner."
+layout: "explainer"
 section: tech-media
-publishDate: 2026-07-17T10:00:00+02:00
+publishDate: 2026-08-14T10:00:00+02:00
+updatedDate: "2026-12-26"
+cover: /photos/pexels-mart-production-7641426.jpg
+coverAlt: A person in a grey shirt holding a black smartphone in both hands, seen close up from the side.
+coverFocus: centre
+coverImageSource: licensed
+coverCredit: MART PRODUCTION
+coverConsent: false
+coverSource: https://www.pexels.com/photo/person-in-gray-shirt-holding-black-smartphone-7641426/
+coverLicence: Pexels licence
+coverCaption: A person holding a smartphone.
 originalPublishDate: 2026-02-24T19:57:13+02:00
 byline: "IYP Editorial Desk"
+authorType: staff
 tags: ["data costs", "access", "townships"]
-featured: false
-verified: true
-editor: "IYP Editorial Desk"
 draft: false
+keypoints:
+  - "For some families data is expensive, and connections can be slow or unreliable."
+  - "Learners can draft offline, in a notebook or on a phone, and upload when they have access."
+  - "The website is designed to be easy to load on basic smartphones."
+  - "The focus stays on the story, not on the technology."
 ---
 In many parts of South Africa, access to the internet is not always easy. For some families, data is expensive. For others, connection can be slow or unreliable. This is a reality that affects how people learn, work, and stay informed.
 
@@ -21,7 +35,7 @@ The idea behind the IYP system is to keep things simple and light. Learners can 
 
 This approach helps reduce pressure. It means a learner does not have to worry about being online for hours. It means they can work at their own pace and upload when they are able. For many learners, especially in township areas, this makes participation more realistic.
 
-The website itself is also designed to be easy to load on basic smartphones. Pages are kept simple. Heavy files and large images are avoided where possible. The aim is to make sure that someone can read a story without using too much data. This may seem like a small detail, but it makes a big difference.
+The website itself is also designed to be easy to load on basic smartphones. Pages are kept simple. Heavy files and large images are avoided where possible. At the time of writing, the home page loads in about 220 KB. The aim is to make sure that someone can read a story without using too much data. This may seem like a small detail, but it makes a big difference.
 
 If a platform uses too much data, people stop using it. If it is simple and quick to open, more people can access it. This helps learners share their work with their own communities, not just with people who have strong internet connections. It also supports inclusion.
 
@@ -33,3 +47,5 @@ Learners do not need expensive devices or constant internet access to take part.
 In the end, good ideas should be accessible. They should not depend on perfect conditions. Designing with township realities in mind is simply about being honest about how people live and making sure the system fits those realities.
 
 That way, more young people have a chance to take part.
+
+_Update, December 2026: when we wrote this, our pilot had not started. It now runs at two partner branches in Cape Town, more slowly than we planned, and a national writing competition that learners can enter directly is being prepared. What we have learned so far is in [When the Plan Met Reality](/articles/when-the-plan-met-reality/)._
