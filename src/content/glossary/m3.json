@@ -1,0 +1,86 @@
+[
+  {
+    "id": "conflict-of-interest",
+    "term": "conflict of interest",
+    "def": "A situation in which a personal tie or interest could make a writer's judgment, or readers' trust in it, less sound. A journalist discloses it so that an editor can decide what to do.",
+    "lesson": "the-core-duties"
+  },
+  {
+    "id": "right-of-reply",
+    "term": "right of reply",
+    "def": "The chance for a person or organisation criticised in a story to answer before it is published, with reasonable time to do so. If no reply is obtained, the story says so.",
+    "lesson": "the-core-duties"
+  },
+  {
+    "id": "accountability",
+    "term": "accountability",
+    "def": "Being answerable for what you publish: owning mistakes, explaining them, and letting people challenge your work.",
+    "lesson": "corrections-and-the-press-council"
+  },
+  {
+    "id": "correction",
+    "term": "correction",
+    "def": "A published statement that something earlier was wrong. It says what was wrong and what is right, and it appears promptly, with fitting prominence, in plain words.",
+    "lesson": "corrections-and-the-press-council"
+  },
+  {
+    "id": "press-council",
+    "term": "Press Council",
+    "def": "The Press Council of South Africa: a voluntary, independent body that keeps the Press Code and handles complaints about publications that subscribe to it.",
+    "lesson": "corrections-and-the-press-council"
+  },
+  {
+    "id": "defamation",
+    "term": "defamation",
+    "def": "In outline, publishing a statement about a person or organisation that would probably lower its standing in the eyes of right-thinking members of society.",
+    "lesson": "defamation-in-outline"
+  },
+  {
+    "id": "public-benefit",
+    "term": "public benefit",
+    "def": "The part of the defence of justification that asks whether publishing a true statement was in the public interest, not just interesting to the public.",
+    "lesson": "defamation-in-outline"
+  },
+  {
+    "id": "reasonable-publication",
+    "term": "reasonable publication",
+    "def": "A defence for the press, recognised in National Media Ltd v Bogoshi (1998): publishing a false defamatory claim may be lawful if it was reasonable in all the circumstances.",
+    "lesson": "defamation-in-outline"
+  },
+  {
+    "id": "protected-comment",
+    "term": "protected comment",
+    "def": "Opinion on a matter of public interest, also called fair comment, that rests on true facts, is without malice and clearly reads as comment. The law protects it even if it is harsh.",
+    "lesson": "defamation-in-outline"
+  },
+  {
+    "id": "copyright",
+    "term": "copyright",
+    "def": "The legal right of the maker of an original work to control how it is copied and used. It protects the way something is expressed, not the facts or ideas behind it.",
+    "lesson": "copyright-and-attribution"
+  },
+  {
+    "id": "fair-dealing",
+    "term": "fair dealing",
+    "def": "Use of part of a protected work without permission for purposes the Copyright Act lists, such as criticism, review or reporting current events, if it is fair and the source is mentioned.",
+    "lesson": "copyright-and-attribution"
+  },
+  {
+    "id": "attribution",
+    "term": "attribution",
+    "def": "Telling the reader where information, words or images came from, by naming the source (and the author where known), so that they can be checked and credited.",
+    "lesson": "copyright-and-attribution"
+  },
+  {
+    "id": "plagiarism",
+    "term": "plagiarism",
+    "def": "Presenting someone else's words or ideas as your own. It can happen even where no copyright law is broken.",
+    "lesson": "copyright-and-attribution"
+  },
+  {
+    "id": "paraphrase",
+    "term": "paraphrase",
+    "def": "Restating an idea in your own words and sentence shape. A paraphrase still needs a citation naming where the idea came from.",
+    "lesson": "copyright-and-attribution"
+  }
+]

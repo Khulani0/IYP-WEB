@@ -1,0 +1,841 @@
+[
+ {
+  "id": "m4-q01",
+  "lesson": "primary-and-secondary-sources",
+  "type": "mc",
+  "q": "You need the exact wording of a law that Parliament passed. Which is the best place to read it?",
+  "options": [
+   {
+    "text": "The Act's text on an official legislation site",
+    "correct": true,
+    "why": "The Act is the primary source. It gives the exact words, and you can check the version and date."
+   },
+   {
+    "text": "A news article that summarises the law",
+    "correct": false,
+    "why": "A summary is secondary. It may leave out a clause or a condition."
+   },
+   {
+    "text": "A social media post explaining what the law means",
+    "correct": false,
+    "why": "A post is a retelling with no way to check it."
+   },
+   {
+    "text": "An encyclopedia entry about the topic",
+    "correct": false,
+    "why": "An encyclopedia is tertiary. It is useful for background, but it is not the law."
+   }
+  ]
+ },
+ {
+  "id": "m4-q02",
+  "lesson": "primary-and-secondary-sources",
+  "type": "tfr",
+  "q": "If a source is primary, everything in it is true.",
+  "answer": false,
+  "whyTrue": "A primary source is closer to the evidence, but it can still be wrong or one-sided.",
+  "whyFalse": "Correct. Primary describes where a source sits in the chain, not how reliable it is.",
+  "reasons": [
+   {
+    "text": "Only secondary sources can contain errors, because they are written later.",
+    "correct": false,
+    "why": "Any source can contain errors, including original ones."
+   },
+   {
+    "text": "Primary sources are always passed on by someone else before they are published.",
+    "correct": false,
+    "why": "The opposite is true. A primary source is original."
+   },
+   {
+    "text": "It can be incomplete or one-sided, so you still check it.",
+    "correct": true,
+    "why": "This is why you read its notes and compare it with other documents."
+   }
+  ]
+ },
+ {
+  "id": "m4-q03",
+  "lesson": "primary-and-secondary-sources",
+  "type": "mc",
+  "q": "A newspaper printed an article on 12 November. For the question \"What did the newspaper say on 12 November?\", the article is which kind of source?",
+  "options": [
+   {
+    "text": "It is not a source of any kind",
+    "correct": false,
+    "why": "Every document can be a source, depending on the question."
+   },
+   {
+    "text": "Tertiary",
+    "correct": false,
+    "why": "A tertiary source sums up other sources. This article is the thing you are asking about."
+   },
+   {
+    "text": "Always secondary",
+    "correct": false,
+    "why": "The label depends on the question. The same article can be secondary for another question."
+   },
+   {
+    "text": "A primary source",
+    "correct": true,
+    "why": "For this question the article is the original evidence of what the paper said."
+   }
+  ]
+ },
+ {
+  "id": "m4-q04",
+  "lesson": "primary-and-secondary-sources",
+  "type": "match",
+  "q": "Match each item to the kind of source it is.",
+  "pairs": [
+   {
+    "left": "A statistics release published by a national statistics office",
+    "right": "Primary"
+   },
+   {
+    "left": "A textbook chapter that explains how a law works",
+    "right": "Secondary"
+   },
+   {
+    "left": "An almanac that lists facts from many sources",
+    "right": "Tertiary"
+   }
+  ],
+  "why": "A release is the original publication of the figures. A textbook explains material made by others. An almanac gathers and condenses."
+ },
+ {
+  "id": "m4-q05",
+  "lesson": "primary-and-secondary-sources",
+  "type": "order",
+  "q": "Put these steps for tracing a claim back to its source in order, first to last.",
+  "items": [
+   "Note the claim and where you saw it",
+   "Find the document the writer names",
+   "Open the document and find the figure",
+   "Read the notes on method and the period covered",
+   "Record the title, publisher, date and link"
+  ],
+  "why": "You start with the claim, find the named document, check the figure in it, read its limits, and then record it so you can find it again."
+ },
+ {
+  "id": "m4-q06",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "mc",
+  "q": "Which kind of document tells you what a municipality must include in its annual report?",
+  "options": [
+   {
+    "text": "A peer-reviewed study of local government",
+    "correct": false,
+    "why": "A study may discuss reporting, but it does not make the rule."
+   },
+   {
+    "text": "A law, such as the Municipal Finance Management Act",
+    "correct": true,
+    "why": "Section 121 of the Act lists what an annual report must include."
+   },
+   {
+    "text": "A press release from the mayor's office or the municipal manager",
+    "correct": false,
+    "why": "A press release gives a message. It does not set legal duties."
+   },
+   {
+    "text": "An official statistics release about municipalities",
+    "correct": false,
+    "why": "A statistics release counts things. It does not set duties."
+   }
+  ]
+ },
+ {
+  "id": "m4-q07",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "mc",
+  "q": "What is a common limit of official statistics from a household survey?",
+  "options": [
+   {
+    "text": "They are written by the news media that report them",
+    "correct": false,
+    "why": "Official statistics are produced by the statistics office, not by newspapers."
+   },
+   {
+    "text": "They are never published with notes of any kind",
+    "correct": false,
+    "why": "Releases usually carry notes on method and definitions."
+   },
+   {
+    "text": "They only describe what will happen in future years",
+    "correct": false,
+    "why": "They describe a past period, though some bodies also publish projections."
+   },
+   {
+    "text": "They are sample estimates, and definitions can change",
+    "correct": true,
+    "why": "The survey does not count everyone, and a note may say that an earlier figure is not comparable."
+   }
+  ]
+ },
+ {
+  "id": "m4-q08",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "tfr",
+  "q": "A budget on its own shows what was planned, not proof of what was spent.",
+  "answer": true,
+  "whyTrue": "Correct. A budget sets out planned amounts. You need a later report to see actual spending.",
+  "whyFalse": "A budget is a plan. Treating it as spending would mean you report a plan as a fact.",
+  "reasons": [
+   {
+    "text": "It is a plan for money in and out.",
+    "correct": true,
+    "why": "Reports on spending, such as audited statements, show what actually happened."
+   },
+   {
+    "text": "Budgets are always kept secret until the year ends.",
+    "correct": false,
+    "why": "Budgets are published, which is why you can read them."
+   },
+   {
+    "text": "Budgets only list what was spent in earlier years.",
+    "correct": false,
+    "why": "Some budget documents show past spending too, but the budget itself is forward-looking."
+   }
+  ]
+ },
+ {
+  "id": "m4-q09",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "match",
+  "q": "Match each kind of document to a limit you should keep in mind.",
+  "pairs": [
+   {
+    "left": "Official statistics",
+    "right": "Many are sample estimates, and definitions can change"
+   },
+   {
+    "left": "A budget",
+    "right": "It states a plan, not what was spent"
+   },
+   {
+    "left": "A policy",
+    "right": "It states an intention, not a result"
+   },
+   {
+    "left": "A peer-reviewed article",
+    "right": "It may cover a different place or year from your question"
+   }
+  ],
+  "why": "Each kind answers some questions and not others. Naming the limit stops you claiming more than the document shows."
+ },
+ {
+  "id": "m4-q10",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "mc",
+  "q": "What is a regulation?",
+  "options": [
+   {
+    "text": "A rule made under power that an Act gives",
+    "correct": true,
+    "why": "It fills in the detail of an Act, within the limits the Act sets."
+   },
+   {
+    "text": "A law that only a court of law can write",
+    "correct": false,
+    "why": "Courts apply and interpret laws. Acts are passed by Parliament."
+   },
+   {
+    "text": "Another word for a press release or media statement",
+    "correct": false,
+    "why": "A press release is a message to the public. A regulation is a rule."
+   },
+   {
+    "text": "A study checked by independent experts",
+    "correct": false,
+    "why": "That describes peer-reviewed research, not a regulation."
+   }
+  ]
+ },
+ {
+  "id": "m4-q11",
+  "lesson": "documents-that-answer-public-questions",
+  "type": "mc",
+  "q": "You want an earlier year's local government audit report from the Auditor-General. Where should you look first?",
+  "options": [
+   {
+    "text": "In the Constitution",
+    "correct": false,
+    "why": "The Constitution does not contain the audit reports."
+   },
+   {
+    "text": "On a page that sums up the news about audits",
+    "correct": false,
+    "why": "A summary is secondary. The original report is held by the Auditor-General."
+   },
+   {
+    "text": "In a post that quotes the report",
+    "correct": false,
+    "why": "A post is a retelling. Go to the report itself."
+   },
+   {
+    "text": "In the earlier-reports list on the Auditor-General's website",
+    "correct": true,
+    "why": "The site lists reports from earlier years in an archive of its local government reports."
+   }
+  ]
+ },
+ {
+  "id": "m4-q12",
+  "lesson": "searching-well",
+  "type": "mc",
+  "q": "What do quotation marks around a phrase usually do in a search?",
+  "options": [
+   {
+    "text": "They remove the phrase from the results page",
+    "correct": false,
+    "why": "A minus sign does that, not quotation marks."
+   },
+   {
+    "text": "They ask for the exact phrase",
+    "correct": true,
+    "why": "Words in quotation marks are matched together as a phrase."
+   },
+   {
+    "text": "They limit the results to government sites only",
+    "correct": false,
+    "why": "site: does that, for example site:gov.za."
+   },
+   {
+    "text": "They limit the results to PDF files only",
+    "correct": false,
+    "why": "filetype:pdf does that."
+   }
+  ]
+ },
+ {
+  "id": "m4-q13",
+  "lesson": "searching-well",
+  "type": "tfr",
+  "q": "site: treasury.gov.za (with a space after the colon) works the same way as site:treasury.gov.za.",
+  "answer": false,
+  "whyTrue": "The space usually breaks the operator. The engine then treats the words as ordinary search terms.",
+  "whyFalse": "Correct. Do not put a space between an operator and its term.",
+  "reasons": [
+   {
+    "text": "The operator only works if every letter is a capital letter.",
+    "correct": false,
+    "why": "Capital letters play no part in how the operator works."
+   },
+   {
+    "text": "The site: operator only works on websites that end in .com.",
+    "correct": false,
+    "why": "It works on any domain, such as treasury.gov.za."
+   },
+   {
+    "text": "A space after the colon usually breaks the operator.",
+    "correct": true,
+    "why": "Search help pages say not to put spaces between the operator and the term."
+   }
+  ]
+ },
+ {
+  "id": "m4-q14",
+  "lesson": "searching-well",
+  "type": "order",
+  "q": "Put these steps for building a search in order, first to last.",
+  "items": [
+   "Write down the question",
+   "List words the document would use",
+   "Try a plain search with those words",
+   "Put the exact phrase in quotation marks",
+   "Add site: or filetype: to narrow the results"
+  ],
+  "why": "Start with what you need to know, choose the words the document would use, then narrow step by step."
+ },
+ {
+  "id": "m4-q15",
+  "lesson": "searching-well",
+  "type": "mc",
+  "q": "A link begins www.statssa.gov.za.example.net/report.pdf. Whose site is it?",
+  "options": [
+   {
+    "text": "The owner of example.net",
+    "correct": true,
+    "why": "Reading from the right, the domain is example.net. The earlier parts are just labels."
+   },
+   {
+    "text": "Any site on the .za ending",
+    "correct": false,
+    "why": "The site name ends in .net, not .za."
+   },
+   {
+    "text": "The government's, because it contains gov.za",
+    "correct": false,
+    "why": "Words in front of the real domain do not make a site official."
+   },
+   {
+    "text": "Statistics South Africa's",
+    "correct": false,
+    "why": "The real domain is read from the right, and it does not end in statssa.gov.za here."
+   }
+  ]
+ },
+ {
+  "id": "m4-q16",
+  "lesson": "searching-well",
+  "type": "mc",
+  "q": "You filter a search to \"after 2025\", but one result is a 2022 report. What is the most likely reason?",
+  "options": [
+   {
+    "text": "Dates are not allowed in searches",
+    "correct": false,
+    "why": "Search engines allow dates, though they can be imperfect."
+   },
+   {
+    "text": "The engine's date may be a last-updated date",
+    "correct": true,
+    "why": "A date filter uses the engine's idea of a page's date, which may differ from the publication date."
+   },
+   {
+    "text": "Date filters work only on the first page of search results",
+    "correct": false,
+    "why": "Date filters are not limited to the first page."
+   },
+   {
+    "text": "The 2022 report is probably not a real document at all",
+    "correct": false,
+    "why": "Nothing suggests it is fake. The date may simply be different."
+   }
+  ]
+ },
+ {
+  "id": "m4-q17",
+  "lesson": "searching-well",
+  "type": "mc",
+  "q": "Which of these searches fits IYP's rules?",
+  "options": [
+   {
+    "text": "\"Annual report\" site:gov.za filetype:pdf",
+    "correct": true,
+    "why": "This looks for published documents on government sites."
+   },
+   {
+    "text": "Photographs of a neighbour",
+    "correct": false,
+    "why": "Never search for photographs of private people."
+   },
+   {
+    "text": "The cell phone number of a council official",
+    "correct": false,
+    "why": "Never search for private contact details."
+   },
+   {
+    "text": "A classmate's home address",
+    "correct": false,
+    "why": "Never search for a private person's address or details."
+   }
+  ]
+ },
+ {
+  "id": "m4-q18",
+  "lesson": "searching-well",
+  "type": "tfr",
+  "q": "If a search finds nothing on a site, the document does not exist.",
+  "answer": false,
+  "whyTrue": "A missing result usually means the engine has not indexed the page, or you used the wrong words.",
+  "whyFalse": "Correct. Operators are bound by what the engine has indexed. Try other words, or the body's own publications page.",
+  "reasons": [
+   {
+    "text": "An operator always shows every page on the site you name.",
+    "correct": false,
+    "why": "Operators never promise every page."
+   },
+   {
+    "text": "Documents are only ever published on search engines.",
+    "correct": false,
+    "why": "Documents are published by bodies on their own sites."
+   },
+   {
+    "text": "The engine may not have indexed it.",
+    "correct": true,
+    "why": "Search engines only know the pages they have found."
+   }
+  ]
+ },
+ {
+  "id": "m4-q19",
+  "lesson": "reading-a-long-report-fast",
+  "type": "order",
+  "q": "Put these stops for reading a long report in a sensible order, first to last.",
+  "items": [
+   "Cover: title, publisher, date",
+   "Contents",
+   "Executive summary",
+   "Headline tables",
+   "Methods and notes",
+   "Last chapter"
+  ],
+  "why": "You find where you are, get the shape of the report, find the table you need, then read how the figures were made and what the authors conclude."
+ },
+ {
+  "id": "m4-q20",
+  "lesson": "reading-a-long-report-fast",
+  "type": "mc",
+  "q": "A statistics release says new estimates for one measure cannot be compared with earlier quarters. What should you do?",
+  "options": [
+   {
+    "text": "Ignore the note, because it is in the small print",
+    "correct": false,
+    "why": "The note is exactly the kind of limit you must respect."
+   },
+   {
+    "text": "Average the old and new figures",
+    "correct": false,
+    "why": "Mixing figures made in different ways produces a number with no clear meaning."
+   },
+   {
+    "text": "Compare them anyway and add a footnote",
+    "correct": false,
+    "why": "A footnote does not fix a comparison that the publisher says is not valid."
+   },
+   {
+    "text": "Do not compare them, and say why",
+    "correct": true,
+    "why": "You report the new estimates on their own and explain the change in definition."
+   }
+  ]
+ },
+ {
+  "id": "m4-q21",
+  "lesson": "reading-a-long-report-fast",
+  "type": "mc",
+  "q": "An executive summary says 39 municipalities (15%) got clean audits and that they managed about 8% of the budget. What is the 8% a share of?",
+  "options": [
+   {
+    "text": "All of the audits done in the country",
+    "correct": false,
+    "why": "The 8% is about the budget, not a count of audits."
+   },
+   {
+    "text": "The local government expenditure budget",
+    "correct": true,
+    "why": "The two shares have different wholes: municipalities, and money."
+   },
+   {
+    "text": "Only the clean audits in the report",
+    "correct": false,
+    "why": "A share of clean audits would be 100%."
+   },
+   {
+    "text": "All of the municipalities in the country",
+    "correct": false,
+    "why": "That is the whole for the 15%, not the 8%."
+   }
+  ]
+ },
+ {
+  "id": "m4-q22",
+  "lesson": "reading-a-long-report-fast",
+  "type": "tfr",
+  "q": "The date a report was published is always the period its figures cover.",
+  "answer": false,
+  "whyTrue": "Reports usually cover an earlier period than their publication date.",
+  "whyFalse": "Correct. A report published in 2026 may describe 2024-25, so write down both the publication date and the period covered.",
+  "reasons": [
+   {
+    "text": "Reports never show a publication date anywhere in them.",
+    "correct": false,
+    "why": "Most reports show one, usually on the cover."
+   },
+   {
+    "text": "The period covered always comes after the publication date.",
+    "correct": false,
+    "why": "A published report cannot describe the future as if it had happened."
+   },
+   {
+    "text": "It may describe a period that ended long before.",
+    "correct": true,
+    "why": "The cover and the notes show the period covered."
+   }
+  ]
+ },
+ {
+  "id": "m4-q23",
+  "lesson": "reading-a-long-report-fast",
+  "type": "match",
+  "q": "Match each part of a long report to what you usually find there.",
+  "pairs": [
+   {
+    "left": "Cover",
+    "right": "Title, publisher and date"
+   },
+   {
+    "left": "Executive summary",
+    "right": "A short statement of the main findings"
+   },
+   {
+    "left": "Methods and notes",
+    "right": "What was counted, how, and what changed"
+   },
+   {
+    "left": "Last chapter",
+    "right": "Conclusions and recommendations"
+   }
+  ],
+  "why": "Each part has a job. Knowing the jobs lets you go straight to the part you need."
+ },
+ {
+  "id": "m4-q24",
+  "lesson": "reading-a-long-report-fast",
+  "type": "mc",
+  "q": "The Tinderwood press release says water cuts fell by more than two thirds. Why should you not accept this from Table 2 alone?",
+  "options": [
+   {
+    "text": "Table 2 has no figures at all for days with a water cut",
+    "correct": false,
+    "why": "Table 2 does give the number of days with a water cut."
+   },
+   {
+    "text": "The note says the definition of a cut changed in 2023/24",
+    "correct": true,
+    "why": "From 2023/24 a cut counts only if it lasts longer than 24 hours, not 12, so the years are not like for like."
+   },
+   {
+    "text": "Press releases are never correct about anything",
+    "correct": false,
+    "why": "A press release can be correct. You check it."
+   },
+   {
+    "text": "Percentages cannot be used to describe a number of days",
+    "correct": false,
+    "why": "You can use percentages for days. The problem is the definition."
+   }
+  ]
+ },
+ {
+  "id": "m4-q25",
+  "lesson": "judging-a-source",
+  "type": "mc",
+  "q": "Which of the five questions helps you decide whether a figure may be out of date?",
+  "options": [
+   {
+    "text": "Who made it?",
+    "correct": false,
+    "why": "This identifies the maker, not the age of the figure."
+   },
+   {
+    "text": "Who else says so?",
+    "correct": false,
+    "why": "Agreement between sources checks accuracy. It does not date a figure."
+   },
+   {
+    "text": "When?",
+    "correct": true,
+    "why": "The date made and the period covered tell you how old the figure is."
+   },
+   {
+    "text": "Why was it made?",
+    "correct": false,
+    "why": "Purpose shapes content. It does not tell you the date."
+   }
+  ]
+ },
+ {
+  "id": "m4-q26",
+  "lesson": "judging-a-source",
+  "type": "tfr",
+  "q": "IYP lets a learner phone a department to confirm a figure in a report.",
+  "answer": false,
+  "whyTrue": "IYP's rule is that learners work only from published documents and never contact anyone.",
+  "whyFalse": "Correct. Learners do not interview or contact anyone. They check documents against other published documents.",
+  "reasons": [
+   {
+    "text": "IYP's rule is published documents only, and no contact.",
+    "correct": true,
+    "why": "This is in IYP's How we publish page."
+   },
+   {
+    "text": "Departments never answer phone calls from the public.",
+    "correct": false,
+    "why": "That is not the reason. The rule is IYP's, and it applies whatever the department does."
+   },
+   {
+    "text": "Phoning is allowed if the learner is over 16 and a parent agrees.",
+    "correct": false,
+    "why": "IYP has no such age exception."
+   }
+  ]
+ },
+ {
+  "id": "m4-q27",
+  "lesson": "judging-a-source",
+  "type": "mc",
+  "q": "Which source is weakest as evidence for a figure?",
+  "options": [
+   {
+    "text": "An undated, unsigned page",
+    "correct": true,
+    "why": "You cannot tell who made it, when or from what, so you cannot check it."
+   },
+   {
+    "text": "A news report that links to the release it describes",
+    "correct": false,
+    "why": "It can be traced back and checked."
+   },
+   {
+    "text": "A statistics release with a full method note",
+    "correct": false,
+    "why": "It is the original, with its method."
+   },
+   {
+    "text": "An independent audit report on the same body",
+    "correct": false,
+    "why": "It is made by a body separate from the one audited."
+   }
+  ]
+ },
+ {
+  "id": "m4-q28",
+  "lesson": "judging-a-source",
+  "type": "mc",
+  "q": "The Council Water Plan sets a 90% target for piped water inside the home or yard. Which Tinderwood figure for 2025/26 should you compare with it?",
+  "options": [
+   {
+    "text": "95%, the figure in the press release",
+    "correct": false,
+    "why": "The release counts communal taps too, which the target does not."
+   },
+   {
+    "text": "9%, the share with a communal tap within 200 metres",
+    "correct": false,
+    "why": "That is a different group of households."
+   },
+   {
+    "text": "86%, the share with piped water inside",
+    "correct": true,
+    "why": "37,840 of 44,000 households is 86%, and it matches the measure the target uses."
+   },
+   {
+    "text": "5%, the share with no safe water nearby",
+    "correct": false,
+    "why": "2,200 of 44,000 is 5%, the share with no safe water nearby, which is a different measure."
+   }
+  ]
+ },
+ {
+  "id": "m4-q29",
+  "lesson": "the-research-record",
+  "type": "order",
+  "q": "Put these steps for logging a source in order, first to last.",
+  "items": [
+   "Name the source and its organisation",
+   "Write the exact title, date and link",
+   "Write what you used, with unit and page",
+   "Write how you checked it",
+   "Write what it cannot show"
+  ],
+  "why": "You identify the source, record where to find it, note what you took from it, record the test you applied, and state its limit."
+ },
+ {
+  "id": "m4-q30",
+  "lesson": "the-research-record",
+  "type": "mc",
+  "q": "Which entry fits the \"what I used\" line best?",
+  "options": [
+   {
+    "text": "I think the town is doing well on water because the figures rose",
+    "correct": false,
+    "why": "That is your opinion. Keep opinions out of the record."
+   },
+   {
+    "text": "See report",
+    "correct": false,
+    "why": "This does not say what you took from it."
+   },
+   {
+    "text": "Table 1: 37,840 of 44,000 households, piped water inside, 2025/26",
+    "correct": true,
+    "why": "It gives the figure, the unit, the period and the table."
+   },
+   {
+    "text": "The report is very good and it comes from the municipality itself",
+    "correct": false,
+    "why": "That is an opinion, not a fact you used."
+   }
+  ]
+ },
+ {
+  "id": "m4-q31",
+  "lesson": "the-research-record",
+  "type": "tfr",
+  "q": "You should fill in your research record after the article is finished.",
+  "answer": false,
+  "whyTrue": "Waiting means you forget where facts came from and what you checked.",
+  "whyFalse": "Correct. Keep the record as you go, so every fact can be traced and checked.",
+  "reasons": [
+   {
+    "text": "The record is only for the editor to read after the story is published.",
+    "correct": false,
+    "why": "It is kept during research, and an editor uses it to check facts."
+   },
+   {
+    "text": "A record is optional if all of your sources are official bodies.",
+    "correct": false,
+    "why": "Every source goes in the record."
+   },
+   {
+    "text": "You add to it as you go.",
+    "correct": true,
+    "why": "IYP asks learners to keep a research record as they go."
+   }
+  ]
+ },
+ {
+  "id": "m4-q32",
+  "lesson": "the-research-record",
+  "type": "mc",
+  "q": "Which is a good \"how I checked\" entry?",
+  "options": [
+   {
+    "text": "My teacher looked at it and agreed",
+    "correct": false,
+    "why": "Agreement from others is not a check, and it is not a document."
+   },
+   {
+    "text": "It is from an official government website",
+    "correct": false,
+    "why": "This is about where it came from, not how you tested it."
+   },
+   {
+    "text": "37,840 divided by 44,000 is 86%",
+    "correct": true,
+    "why": "You worked out the share from the table's own counts."
+   },
+   {
+    "text": "I read the whole report twice, slowly",
+    "correct": false,
+    "why": "Reading twice is not a check of the figure."
+   }
+  ]
+ },
+ {
+  "id": "m4-q33",
+  "lesson": "the-research-record",
+  "type": "match",
+  "q": "Match each line of a research record to a made-up example entry.",
+  "pairs": [
+   {
+    "left": "Date",
+    "right": "Published July 2026; read 14 August 2026"
+   },
+   {
+    "left": "How I checked",
+    "right": "37,840 divided by 44,000 is 86%"
+   },
+   {
+    "left": "What it cannot show",
+    "right": "Homes not on the billing lists may be missed"
+   },
+   {
+    "left": "Organisation",
+    "right": "Tinderwood Local Municipality, Water Services Department"
+   }
+  ],
+  "why": "Each line has a different job: when, how it was tested, the limit, and who published it."
+ }
+]
