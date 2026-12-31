@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" font-family="system-ui, sans-serif">
+<g fill="#0e2240">
+<rect x="10" y="8" width="460" height="82" rx="12" fill="#2d8cff"/>
+<text x="26" y="32" font-size="16" font-weight="700">1. Original: council minutes</text>
+<text x="26" y="58" font-size="17">Merging two branches will be considered</text>
+<text x="26" y="80" font-size="17">after public participation.</text>
+<path d="M34 90 v22 m-9 -9 l9 10 l9 -10" stroke="#ff5a4d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="108" font-size="16" font-weight="700">"will be considered" becomes "plans"</text>
+<rect x="10" y="120" width="460" height="64" rx="12" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2.5"/>
+<text x="26" y="144" font-size="16" font-weight="700">2. A news report</text>
+<text x="26" y="170" font-size="17">Council plans to merge two libraries.</text>
+<path d="M34 184 v22 m-9 -9 l9 10 l9 -10" stroke="#ff5a4d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="202" font-size="16" font-weight="700">"merge two" becomes "closing"</text>
+<rect x="10" y="214" width="460" height="64" rx="12" fill="#eef2f9" stroke="#1b3a6b" stroke-width="2.5"/>
+<text x="26" y="238" font-size="16" font-weight="700">3. A social media post</text>
+<text x="26" y="264" font-size="17">Council is closing libraries.</text>
+<path d="M34 278 v22 m-9 -9 l9 10 l9 -10" stroke="#ff5a4d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="296" font-size="16" font-weight="700">the mayor and capitals are added</text>
+<rect x="10" y="308" width="460" height="64" rx="12" fill="#0e2240"/>
+<text x="26" y="332" font-size="16" font-weight="700" fill="#fff">4. A screenshot of the post</text>
+<text x="26" y="358" font-size="17" font-weight="700" fill="#fff">MAYOR CONFIRMS: LIBRARIES CLOSING</text>
+<rect x="10" y="384" width="460" height="46" rx="12" fill="#fff" stroke="#0e2240" stroke-width="2.5"/>
+<text x="240" y="413" font-size="17" font-weight="700" text-anchor="middle">Each step is a chance to change the words.</text>
+</g>
+</svg>
