@@ -78,7 +78,7 @@ The guide asks writers to use the active voice, to explain an abbreviation in fu
 :::
 
 :::practice
-Made up for practice. A weak sentence: "The Tinderwood Library Services Report, which was published in September 2026 and which covers the financial year from July 2025 to June 2026, states that the number of visits to the main library, which are counted by a door counter, rose by 6,000 compared with the year before." It has 48 words. Split into three sentences: "The Library Services Report was published in September 2026 and covers July 2025 to June 2026. A door counter recorded visits to the main library. Visits rose by 6,000 from the year before." The sentences have 16, 9 and 8 words. Each has one idea, and nothing the reader needs was lost.
+Made up for practice. A weak sentence: "The Tinderwood Library Services Report, which was published in July 2026 and which covers the financial year from July 2025 to June 2026, states that the number of visits to the main library, which are counted by a door counter, rose by 6,000 compared with the year before." It has 48 words. Split into three sentences: "The Library Services Report was published in July 2026 and covers July 2025 to June 2026. A door counter recorded visits to the main library. Visits rose by 6,000 from the year before." The sentences have 16, 9 and 8 words. Each has one idea, and nothing the reader needs was lost.
 :::
 
 ## Acronyms, units, tense and spelling

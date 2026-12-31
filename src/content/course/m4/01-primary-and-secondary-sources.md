@@ -52,7 +52,7 @@ The label depends on your question. A news article is a secondary source for a s
 Each time a fact is passed on, something can be lost. A number is rounded, a date is dropped, "may" becomes "will", a warning disappears. The primary source shows you the exact wording, the period covered, the unit and the method.
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 3: 2025 (statistical release P0211)" url="https://www.statssa.gov.za/publications/P0211/P02113rdQuarter2025.pdf" date="2026-12-31"}
-Statistics South Africa published this release on 11 November 2025. It gives the official unemployment rate for July to September 2025 as 31,9%. A reader who sees only that figure in a headline misses what the release says on its first page: the survey questionnaire was revised that quarter, and the new estimates of informal sector employment cannot be compared with earlier quarters. The note names the informality estimates. It does not say the headline unemployment rate is affected. A journalist who goes back to the release finds that note. Newer releases exist, so use the latest one.
+Statistics South Africa published this release on 11 November 2025. It gives the official unemployment rate for July to September 2025 as 31.9%. A reader who sees only that figure in a headline misses what the release says on its first page: the survey questionnaire was revised that quarter, and the new estimates of informal sector employment cannot be compared with earlier quarters. The note names the informality estimates. It does not say the headline unemployment rate is affected. A journalist who goes back to the release finds that note. Newer releases exist, so use the latest one.
 :::
 
 ## A source that repeats another is one source

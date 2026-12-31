@@ -58,7 +58,7 @@ The made-up bus report shows fares of R12.00 in 2022 and R15.00 in 2026. On an a
 **2. A chosen start date.** The same series can show a fall or a rise, depending on where you begin.
 
 :::example{source="Statistics South Africa, Consumer Price Index, September 2026 (P0141), Table B2" url="https://www.statssa.gov.za/publications/P0141/P0141September2026.pdf" date="2026-12-31"}
-Table B2 gives annual inflation for September of each year: 7,5% in 2022, 5,4% in 2023, 3,8% in 2024, 3,4% in 2025 and 4,5% in 2026. A chart from 2022 to 2025 shows a fall of 4.1 percentage points. A chart from 2025 to 2026 shows a rise of 1.1 points. A chart from 2022 to 2026 shows a fall of 3.0 points. All three use true figures. State the period you chose, and why.
+Table B2 gives annual inflation for September of each year: 7.5% in 2022, 5.4% in 2023, 3.8% in 2024, 3.4% in 2025 and 4.5% in 2026. A chart from 2022 to 2025 shows a fall of 4.1 percentage points. A chart from 2025 to 2026 shows a rise of 1.1 points. A chart from 2022 to 2026 shows a fall of 3.0 points. All three use true figures. State the period you chose, and why.
 :::
 
 **3. Two scales on one chart.** A chart with one scale on the left and another on the right lets the maker slide the lines until they seem to follow each other. Look for two separate charts, or for the table.

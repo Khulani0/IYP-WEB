@@ -44,7 +44,7 @@ export const SAFETY = [
 export const CAPSTONE = {
   bands: [
     { id: 'g8-9', label: 'Grades 8 and 9', min: 350, max: 600 },
-    { id: 'g10-12', label: 'Grades 10 to 12', min: 500, max: 800 },
+    { id: 'g10-12', label: 'Grades 10 to 12', min: 500, max: 850 },
   ],
 } as const;
 

@@ -4,14 +4,14 @@
 //   2. every part of the research record is filled in (category, question, main finding, at least two sources each with
 //      organisation, title, date and link, how she checked numbers, what the evidence cannot show, help received)
 //   3. every "Are you sure?" box is ticked
-// The judging-guide marks are kept but are not needed to finish.
+// The marks she gives herself (out of 100) are kept but are not needed to finish.
 import { getState, update, storageOk, type Capstone, type Source } from './course-store';
 import { h } from './course-ex/util';
 
 interface Data {
   bands: { id: string; label: string; min: number; max: number }[];
   questions: { id: string; text: string; category: string }[];
-  judging: string[]; checklist: string[]; minSources: number; cats: string[];
+  judging: { id: string; marks: number }[]; total: number; checklist: string[]; minSources: number; cats: string[];
 }
 const dataEl = document.getElementById('capstone-data');
 const root = document.querySelector<HTMLElement>('[data-capstone-root]');
@@ -67,7 +67,13 @@ function init(d: Data, root: HTMLElement) {
   set('help', c.help); set('headline', c.headline); set('article', c.article); set('sourceList', c.sourceList);
   if (c.band) { const r = root.querySelector<HTMLInputElement>(`input[name="band"][value="${c.band}"]`); if (r) r.checked = true; }
   if (c.pick) { const r = root.querySelector<HTMLInputElement>(`input[name="pick"][value="${c.pick}"]`); if (r) r.checked = true; }
-  for (const [k, v] of Object.entries(c.rate)) { const r = root.querySelector<HTMLInputElement>(`input[data-rate="${k}"][value="${v}"]`); if (r) r.checked = true; }
+  for (const [k, v] of Object.entries(c.rate)) { const r = root.querySelector<HTMLInputElement>(`input[data-rate="${k}"]`); if (r && Number.isFinite(v)) r.value = String(v); }
+  const showTotal = () => {
+    let sum = 0;
+    for (const j of d.judging) { const v = c.rate[j.id]; if (Number.isFinite(v)) sum += Math.min(j.marks, Math.max(0, Math.round(v))); }
+    $('[data-total]').textContent = String(sum);
+  };
+  showTotal();
   for (const box of root.querySelectorAll<HTMLInputElement>('[data-chk]')) box.checked = !!c.check[box.value];
   drawSources();
   showOwn();
@@ -90,7 +96,18 @@ function init(d: Data, root: HTMLElement) {
     } else if (qf.value === autofill) { qf.value = ''; c.question = ''; autofill = ''; }
     changed();
   });
-  for (const r of root.querySelectorAll<HTMLInputElement>('input[data-rate]')) r.addEventListener('change', () => { c.rate[r.dataset.rate!] = Number(r.value); changed(); });
+  for (const r of root.querySelectorAll<HTMLInputElement>('input[data-rate]')) {
+    const take = (final: boolean) => {
+      const max = Number(r.dataset.max);
+      if (r.value.trim() === '') { delete c.rate[r.dataset.rate!]; showTotal(); changed(); return; }
+      const n = Math.min(max, Math.max(0, Math.round(Number(r.value)) || 0));
+      c.rate[r.dataset.rate!] = n;
+      if (final) r.value = String(n);
+      showTotal(); changed();
+    };
+    r.addEventListener('input', () => take(false));
+    r.addEventListener('change', () => take(true));
+  }
   for (const b of root.querySelectorAll<HTMLInputElement>('[data-chk]')) b.addEventListener('change', () => { if (b.checked) c.check[b.value] = true; else delete c.check[b.value]; changed(); });
   $('[data-copy-sources]').addEventListener('click', () => {
     const lines = c.sources.filter((s) => filled(s.org) || filled(s.title)).map((s) => [s.org, s.title, s.date, s.link].map((x) => x.trim()).filter(Boolean).join('. '));

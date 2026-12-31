@@ -23,9 +23,9 @@
   ],
   "cards": [
    {
-    "text": "The library has five branches.",
+    "text": "The library service has three libraries.",
     "bucket": "checkable",
-    "why": "A count of branches. A published summary or council record can show it."
+    "why": "A count of branches. A published report or council record can show it."
    },
    {
     "text": "Tinderwood lost 33% of its treated water in 2025/26.",
@@ -65,7 +65,7 @@
    {
     "text": "Library loans doubled in the past year.",
     "bucket": "checkable",
-    "why": "A figure you can test. The summary shows loans rose 4.5% in the last year, so this claim fails, but it can be checked."
+    "why": "A figure you can test. The report shows loans rose 9.2% in the last year, so this claim fails, but it can be checked."
    },
    {
     "text": "Everybody in Tinderwood is sick of the potholes.",
@@ -210,7 +210,7 @@
     "why": "A genuine picture with a false date and event. The picture is real, but the context is wrong."
    },
    {
-    "text": "\"Unemployment is 42,4%!\" The figure is a combined rate, not the unemployment rate.",
+    "text": "\"Unemployment is 42.4%!\" The figure is a combined rate, not the unemployment rate.",
     "bucket": "context",
     "why": "A real figure with the measure's name changed, as in the Stats SA example."
    },
@@ -246,7 +246,7 @@
   "type": "headline",
   "title": "Write a headline that does not overclaim",
   "prompt": "Build a headline from the brief. Pick the best option in each part. Choose wording the documents can support.",
-  "brief": "Made up for practice. The Tinderwood Library Services Annual Summary 2025/26 (July 2026) shows items borrowed rose every year, from 158,000 in 2021/22 to 201,300 in 2025/26, a rise of 27.4%. It gives no reason for the rise.",
+  "brief": "Made up for practice. The Tinderwood Library Services Report 2025/26 (July 2026) shows items borrowed rose every year, from 95,000 in 2021/22 to 129,300 in 2025/26, a rise of 36.1%. It gives no reason for the rise.",
   "maxWords": 16,
   "slots": [
    {
@@ -260,7 +260,7 @@
      {
       "text": "Library loans in Tinderwood soared",
       "good": false,
-      "why": "'Soared' is a loaded word. A rise of 27.4% over four years is a steady rise."
+      "why": "'Soared' is a loaded word. A rise of 36.1% over four years is a steady rise."
      },
      {
       "text": "Tinderwood rediscovers its love of reading",
@@ -273,14 +273,14 @@
     "label": "How much",
     "options": [
      {
-      "text": "by 27% over four years",
+      "text": "by 36% over four years",
       "good": true,
-      "why": "27.4% rounded to the nearest whole number, with the period stated."
+      "why": "36.1% rounded to the nearest whole number, with the period stated."
      },
      {
-      "text": "by 27% every year",
+      "text": "by 36% every year",
       "good": false,
-      "why": "The 27% is the total over four years, not a yearly rise."
+      "why": "The 36% is the total over four years, not a yearly rise."
      },
      {
       "text": "to a record level",
@@ -318,7 +318,7 @@
   "prompt": "A learner fact-checked the made-up library post from lesson 6. Tap the sentences that contain a mistake.",
   "segments": [
    {
-    "text": "Claim: the post says council is closing 3 of Tinderwood's 5 libraries.",
+    "text": "Claim: the post says council is closing 2 of Tinderwood's 3 libraries.",
     "error": false,
     "why": "A clear, one-sentence statement of the claim."
    },
@@ -333,17 +333,17 @@
     "why": "The minutes say a proposal will be considered after public participation. A proposal is not a decision."
    },
    {
-    "text": "So the documents show five branches could become four, not that three would close, and the claim is not supported.",
+    "text": "So the documents show three libraries could become two, not that two would close, and the claim is not supported.",
     "error": false,
     "why": "Correct. The finding follows from what the documents show."
    },
    {
-    "text": "Loans rose from 158,000 to 201,300, a rise of 27.4%, so 'nobody borrows books' is not supported.",
+    "text": "Loans rose from 95,000 to 129,300, a rise of 36.1%, so 'nobody borrows books' is not supported.",
     "error": false,
     "why": "Correct. The sums come from the summary's own table, and the finding follows."
    },
    {
-    "text": "The photo of the boarded-up building must be the Eastside branch, because the post says so.",
+    "text": "The photo of the boarded-up building must be the Hilltop branch, because the post says so.",
     "error": true,
     "why": "A post's own caption is not evidence. The photo has no date or place, so the honest label is cannot be checked."
    },

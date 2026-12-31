@@ -71,7 +71,7 @@
   "id": "m7-q04",
   "lesson": "what-your-article-must-do",
   "type": "mc",
-  "q": "A Grade 9 learner's finding needs about 900 words to explain properly. The course target for her grade is 350 to 600. What is the best response?",
+  "q": "A Grade 9 learner's finding needs about 900 words to explain properly. The word limit for her grade is 350 to 600. What is the best response?",
   "options": [
    {
     "text": "Write 900 words anyway and hope that the editor does not mind the extra length",
@@ -538,7 +538,7 @@
     "why": "A reader cannot know whether it is thousands, millions or a count of something else."
    },
    {
-    "text": "The writer should have typed \"27 000 000\" without the rand sign",
+    "text": "The writer should have typed \"27,000,000\" without the rand sign",
     "correct": false,
     "why": "The figure needs its unit. Removing the rand sign makes it less clear, not more."
    },

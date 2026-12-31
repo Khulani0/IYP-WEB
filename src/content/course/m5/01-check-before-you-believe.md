@@ -61,7 +61,7 @@ Clause 1.7 contains a duty that many people forget: if doubtful information cann
 Not every sentence can be fact-checked. UNESCO's handbook for journalism teachers says fact-checking concentrates on claims that contain at least one fact or figure that can be objectively verified. It does not judge opinions, predictions, hyperbole (a deliberate exaggeration), satire or jokes.
 
 :::practice
-Four made-up Tinderwood sentences. (1) "The library has five branches." A fact you can check. (2) "The library is the heart of Tinderwood." An opinion. (3) "Every child in Tinderwood will love the new library." A prediction mixed with hyperbole. (4) "The library will be open longer next year." A prediction, but a document such as a budget or plan may state an intention, and you can check what it says.
+Four made-up Tinderwood sentences. (1) "The library service has three libraries." A fact you can check. (2) "The library is the heart of Tinderwood." An opinion. (3) "Every child in Tinderwood will love the new library." A prediction mixed with hyperbole. (4) "The library will be open longer next year." A prediction, but a document such as a budget or plan may state an intention, and you can check what it says.
 :::
 
 If a sentence cannot be checked, you can still ask what facts sit under it. Sentence (4) cannot be shown true today, but a published plan can show what the council intends.

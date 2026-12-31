@@ -62,7 +62,7 @@ Sample size matters, but with a limit. For a random sample and a share near half
 Two warnings. The margin covers only the error from sampling. It does not cover badly worded questions, people who did not answer, or a sample that was not random. And the margin that you would calculate for Survey A, about 6.7 points, means nothing, because Survey A was not random.
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 4: 2025, sections 8.2 and 8.6, Table G and Table 2A" url="https://www.statssa.gov.za/publications/P0211/P02114thQuarter2025.pdf" date="2026-12-31"}
-The survey is household-based and uses an expected sample of about 33 000 dwelling units. Table G gives a national response rate of 87,2% for October to December 2025. Section 8.6 says that estimates based on a sample differ from what a count of everyone would give. Table 2A gives the change in the unemployment rate from the third to the fourth quarter as minus 0,5 percentage points, with a 95% range of minus 1,3 to 0,2. That range includes zero, so the survey cannot tell a small fall from no change at all.
+The survey is household-based and uses an expected sample of about 33,000 dwelling units. Table G gives a national response rate of 87.2% for October to December 2025. Section 8.6 says that estimates based on a sample differ from what a count of everyone would give. Table 2A gives the change in the unemployment rate from the third to the fourth quarter as minus 0.5 percentage points, with a 95% range of minus 1.3 to 0.2. That range includes zero, so the survey cannot tell a small fall from no change at all.
 :::
 
 ## Small numbers
@@ -73,7 +73,7 @@ A rate built on a few events is unstable. One extra event can double it.
 Quarry Hill, a made-up village of 800 people, reported 2 street light faults in 2024/25 and 4 in 2025/26. That is 2.5 faults per 1,000 residents, then 5.0. The rate doubled, a rise of 100%. The central ward, with 21,500 residents, reported 215 faults and then 236. That is 10.0 then 11.0 per 1,000, a rise of 9.8%. The Quarry Hill rise is two faults. The central ward rise is 21.
 :::
 
-Official tables also warn about this. The Labour Force Survey's tables carry a note that for all values of 10 000 or lower, the sample is too small for reliable estimates.
+Official tables also warn about this. The Labour Force Survey's tables carry a note that for all values of 10,000 or lower, the sample is too small for reliable estimates.
 
 ## A link is not a cause
 

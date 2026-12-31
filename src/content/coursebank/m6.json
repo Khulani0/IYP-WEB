@@ -111,7 +111,7 @@
    {
     "text": "The base is the labour force, the people who are employed or unemployed, which is smaller than the working-age population",
     "correct": true,
-    "why": "In the Q4 2025 table, 7 836 thousand divided by a labour force of 24 935 thousand is 31,4%. Divided by the working-age population, 42 068 thousand, it would be 18.6%."
+    "why": "In the Q4 2025 table, 7,836 thousand divided by a labour force of 24,935 thousand is 31.4%. Divided by the working-age population, 42,068 thousand, it would be 18.6%."
    },
    {
     "text": "The rate has no base, because it is a count",
@@ -790,7 +790,7 @@
   "id": "m6-q35",
   "lesson": "charts-and-tables",
   "type": "mc",
-  "q": "A chart of annual inflation from September 2025 (3,4%) to September 2026 (4,5%) is headlined \"Inflation soars\". The same table gives 7,5% for September 2022. What is the fairer step?",
+  "q": "A chart of annual inflation from September 2025 (3.4%) to September 2026 (4.5%) is headlined \"Inflation soars\". The same table gives 7.5% for September 2022. What is the fairer step?",
   "options": [
    {
     "text": "Keep the headline, because the figures on the chart are correct",
@@ -798,12 +798,12 @@
     "why": "Correct figures can still give a misleading picture when the start date is chosen."
    },
    {
-    "text": "Show a longer period and say what period the chart covers, because 4,5% is below 2022's 7,5%",
+    "text": "Show a longer period and say what period the chart covers, because 4.5% is below 2022's 7.5%",
     "correct": true,
     "why": "The start date shapes the message. A longer series lets the reader see the 2022 high."
    },
    {
-    "text": "Remove the 3,4% so the chart shows only the latest figure",
+    "text": "Remove the 3.4% so the chart shows only the latest figure",
     "correct": false,
     "why": "Removing a figure hides the comparison altogether."
    }
@@ -922,7 +922,7 @@
   "id": "m6-q41",
   "lesson": "checking-a-number",
   "type": "mc",
-  "q": "Which sentence states a number most fairly? All figures are from the made-up Tinderwood Library Service Report.",
+  "q": "Which sentence states a number most fairly? All figures are from the made-up Tinderwood Library Services Report.",
   "options": [
    {
     "text": "Visits to the libraries have soared this year.",
@@ -930,7 +930,7 @@
     "why": "No figure, no period, no source, and \"soared\" claims more than the numbers show."
    },
    {
-    "text": "Visits rose 9.3% in 2025/26, from 142,000 to 155,200, according to the Tinderwood Library Service Report 2025/26.",
+    "text": "Visits rose 9.3% in 2025/26, from 142,000 to 155,200, according to the Tinderwood Library Services Report 2025/26.",
     "correct": true,
     "why": "It gives the change, the base, the period and the source."
    },

@@ -132,10 +132,10 @@
   "id": "m8-q07",
   "lesson": "the-fact-check-pass",
   "type": "mc",
-  "q": "The report gives registered members as 9,500 in 2024/25 and 10,640 in 2025/26. A draft says membership \"rose by about a quarter\". What should the learner do?",
+  "q": "The report gives registered members as 8,000 in 2024/25 and 8,975 in 2025/26. A draft says membership \"rose by about a quarter\". What should the learner do?",
   "options": [
    {
-    "text": "Keep it, because 1,140 sounds like a lot of people to add in a single year",
+    "text": "Keep it, because 975 sounds like a lot of people to add in a single year",
     "correct": false,
     "why": "How big a number sounds is not a check. The sum decides."
    },
@@ -145,9 +145,9 @@
     "why": "\"About\" does not make a wrong figure right. 25% is far from the real change."
    },
    {
-    "text": "Work out 1,140 divided by 9,500, which is 12.0%, and change the sentence",
+    "text": "Work out 975 divided by 8,000, which is 12.2%, and change the sentence",
     "correct": true,
-    "why": "The rise is 12.0%, about an eighth, not a quarter. The article changes, not the figures."
+    "why": "The rise is 12.2%, about an eighth, not a quarter. The article changes, not the figures."
    }
   ]
  },
@@ -155,10 +155,10 @@
   "id": "m8-q08",
   "lesson": "the-fact-check-pass",
   "type": "mc",
-  "q": "A learner works out loans per member for the made-up library: 118,400 loans and 9,500 members in 2024/25, and 129,300 loans and 10,640 members in 2025/26. Her draft says each member borrowed more. What do the figures show?",
+  "q": "A learner works out loans per member for the made-up library: 118,400 loans and 8,000 members in 2024/25, and 129,300 loans and 8,975 members in 2025/26. Her draft says each member borrowed more. What do the figures show?",
   "options": [
    {
-    "text": "Loans per member rose, from 12.2 to 12.5, because the total number of loans rose",
+    "text": "Loans per member rose, from 14.4 to 14.8, because the total number of loans rose",
     "correct": false,
     "why": "The two figures are the wrong way round. The 2024/25 figure is the higher one."
    },
@@ -168,9 +168,9 @@
     "why": "They went up by different amounts, so the average changed."
    },
    {
-    "text": "Loans per member fell, from 12.5 to 12.2, so the sentence is wrong",
+    "text": "Loans per member fell, from 14.8 to 14.4, so the sentence is wrong",
     "correct": true,
-    "why": "118,400 divided by 9,500 is 12.5. 129,300 divided by 10,640 is 12.2. The total rose because membership rose faster."
+    "why": "118,400 divided by 8,000 is 14.8. 129,300 divided by 8,975 is 14.4. The total rose because membership rose faster."
    }
   ]
  },
@@ -586,9 +586,9 @@
     "why": "The capstone is saved on your device and sent nowhere."
    },
    {
-    "text": "That is right if the article scores 3 on every criterion in the judging guide",
+    "text": "That is right if the article marks itself 100 out of 100 on the judging guide",
     "correct": false,
-    "why": "The judging guide is a self-check, not a route to publication."
+    "why": "Your own marks are a self-check, not a route to publication."
    },
    {
     "text": "That is not right. Your work is not sent to IYP, and only an IYP editor decides what is published",

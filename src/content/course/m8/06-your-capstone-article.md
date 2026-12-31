@@ -47,22 +47,24 @@ The page has a research record with the lines you met in Module 4. Fill in the c
 
 ## Write the article
 
-Write in the box on the page, in your own words. It has a live word count for your grade band. These bands are targets for the course project, not competition rules. IYP will announce competition rules before entries open.
+Write in the box on the page, in your own words. It has a live word count for your grade band. These bands are the word limits for the course project.
 
 - Grades 8 and 9: 350 to 600 words.
-- Grades 10 to 12: 500 to 800 words.
+- Grades 10 to 12: 500 to 850 words.
 
 The count covers the article text only, not the headline, standfirst or source list. Write a headline and a source list in their own places on the page. If you are over the band, cut padding with the passes from lesson 1. If you are under it, check whether a finding, a figure's meaning or a limit is missing. Do not pad.
 
 ## Edit, then check
 
-Use the lessons of this module in order. Edit in four passes, run the fact-check pass, check the package and run the safety check. Then use the judging guide to assess your own article.
+Use the lessons of this module in order. Edit in four passes, run the fact-check pass, check the package and run the safety check. Then use the judging guide to mark your own article out of 100.
 
 :::keyidea
 The judging guide and the "Are you sure?" checklist are tools for you. They tell you where your article is strong, and what to fix, before anyone else sees it.
 :::
 
-The guide has six criteria: the question and the answer, evidence and sources, numbers, fairness and safety, writing and structure, and headline and package. For each, you read three descriptions and decide which fits your article best: needs work, solid or strong. It is the course's own guide, not the competition's marking scheme, which has not been announced. Then you tick the "Are you sure?" checklist, item by item.
+The guide is how IYP's judges mark an entry, out of 100 marks. It has eight criteria: a clear question that matters to the public (15), your own research choices and findings (15), quality of evidence (20), accuracy, context and reasoning (20), fairness and responsible reporting (10), structure and clarity (10), naming sources (5) and clear writing (5). For each one, the page gives three plain descriptions with a range of marks. You pick the description that fits your article best and type a mark in that range. The page adds your marks into a running total out of 100. Judges do not see the writer's name or school, so they mark only what is on the page.
+
+Then you tick the "Are you sure?" checklist. It has five items: your article answers one clear question using checked facts; every important number and claim matches a source in your research record; you followed all the safety rules and included no one's private information; you did not use AI tools and you recorded any help you received; and you know a real entry needs your parent's or guardian's registration and permission.
 
 The capstone is complete when your word count is in range, every research record row is filled and every checklist item is ticked.
 

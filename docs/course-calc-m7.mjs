@@ -5,6 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { library as L, garden as G, bus as B, selfCheck } from './tinderwood-master.mjs';
+const bad = selfCheck();
+if (bad.length) throw new Error('master data check failed:\n' + bad.join('\n'));
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = [
   ...readdirSync(join(root, 'src/content/course/m7')).map((f) => join(root, 'src/content/course/m7', f)),
@@ -18,12 +21,12 @@ const pct = (a, b) => r1((a / b) * 100);
 const say = (k, v) => console.log(`${k}: ${v}`);
 
 // ---- Library (made up): visits to the main library
-const v24 = 80000, v25 = 86000;
+const v24 = L.mainVisits['2024/25'], v25 = L.mainVisits['2025/26'];
 say('library visits rise', v25 - v24);
 say('library visits rise %', pct(v25 - v24, v24));
 
 // ---- Garden (made up)
-const bedsOpen = 24, beds = 40, let_ = 31, wait = 18, grant = 85000, spent = 79500;
+const bedsOpen = G.bedsAtOpening, beds = G.beds, let_ = G.bedsLet, wait = G.waitingHouseholds, grant = G.grantRand, spent = G.spentRand;
 say('garden beds added', beds - bedsOpen);
 say('garden beds let %', pct(let_, beds));
 say('garden beds not let', beds - let_);
@@ -37,7 +40,7 @@ say('bank distractor: grant divided by spent, the wrong way round, %', r1((grant
 say('bank distractor: the digits 79,5 read as a percentage', 79.5);
 
 // ---- Bus (made up): weekday trips on Route 4
-const t0 = 36, t1 = 30;
+const t0 = B.route4.weekdayTripsBefore, t1 = B.route4.weekdayTripsAfter;
 say('bus trips change', t1 - t0);
 say('bus trips change %', pct(t1 - t0, t0));
 say('bus last bus: 20:00 to 21:00 is hours later', 21 - 20);

@@ -34,7 +34,7 @@ checks:
       - { text: "Check for odd fingers or blurred text. If there are none, then it is real.", correct: false, why: "Tools improve, so a clean-looking result proves nothing. Do not rely on visual glitches." }
 exercises: [m5-spot-picture-check]
 ---
-A picture feels like proof. But a picture is made by someone, for a reason, and shown with words around it. The same rules apply as for any claim: find where it came from, and when.
+A picture feels like proof. But someone made it, for a reason, and showed it with words around it. Ask the same questions as for any claim: where did it come from, and when?
 
 ## Three ways a picture misleads
 
@@ -56,20 +56,19 @@ Module 6 lists the three kinds above and gives the questions to ask: is the cont
 
 The Press Code, clause 10.2, says photographs and video shall not misrepresent or mislead, or be manipulated to do so. Clause 10.1 says captions must give a reasonable reflection of the photograph.
 
-A crop can mislead without any editing. Decoding the Code, the Press Council's commentary, describes a case where a photograph of five colleagues was cropped so that two of them seemed to be alone together, to suit a story about those two. What was cut out changed the meaning.
+A crop can mislead without any editing. Decoding the Code, the Press Council's commentary, describes a photograph of five colleagues cropped so that two seemed to be alone together, to suit a story about them. What was cut out changed the meaning.
 
 ## Metadata
 
 **Metadata** is information stored inside a file, such as the date, the device and sometimes the place. It can help. The Scientific Working Group on Digital Evidence says metadata may help identify the source and history of an image file but can be limited, absent or altered. UNESCO's handbook adds that social networks strip metadata from pictures, and that it can be edited.
 
-So treat metadata as a clue. A date in the file is something to check, not something to rely on.
 
 ## Looking for earlier copies
 
-A picture that is old, or from another place, is often passed off as new. Finding its earliest appearance is a check that belongs to professional reporters and editors, and the box below describes it as knowledge only.
+Old pictures are often passed off as new. Finding the earliest copy is a job for professional reporters and editors, and the box below describes it as knowledge only.
 
 :::field{title="How reporters trace a photo to its first posting"}
-A **reverse image search** takes a picture and looks for other places the same picture appears, often showing an earlier copy. If it finds the picture online before the event it supposedly shows, that is a warning sign. If it finds nothing, you still know nothing. Professional reporters use it, study clues inside the picture such as signs and weather, and sometimes contact the person who first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it, and you write in your research record that it could not be confirmed.
+A **reverse image search** takes a picture and looks for other places the same picture appears, often showing an earlier copy. If it finds the picture online before the event it supposedly shows, that is a warning sign. If it finds nothing, you still know nothing. Professional reporters use it, study clues such as signs and weather, and sometimes contact whoever first posted it to ask for the original file. Asking a photographer or a poster where a picture was taken is contacting someone. Learners never do this. In this course you do not take photographs, and you do not upload any picture of a person to any website or tool. If a picture seems doubtful, you do not use it, and you write in your research record that it could not be confirmed.
 :::
 
 ## AI-made pictures and video
@@ -82,7 +81,7 @@ The definition above comes from European Union law (Regulation 2024/1689, Articl
 
 A United Nations document of 2024 says such content can be highly believable, emotionally resonant and hard to detect, and can spread fast.
 
-So a real-looking picture is not evidence, and you should not rely on spotting small glitches. Look at the history of the picture.
+So a real-looking picture is not evidence. Look at its history, not its glitches.
 
 IYP's rule for this course: you write every word yourself and use no AI tools to research, write, summarise or translate. A US government profile of generative AI describes confabulation: confidently stated but false output. IYP needs every fact in a story to trace to a document, and an AI tool can supply a false fact in a confident sentence. You also do not make pictures with software. Any picture for a story is arranged with IYP's editors.
 

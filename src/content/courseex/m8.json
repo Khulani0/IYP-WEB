@@ -111,7 +111,7 @@
   "id": "m8-spot-fact-check",
   "type": "spot",
   "title": "Fact-check the learner's paragraph",
-  "prompt": "Made up for practice. The Tinderwood Public Library Services Report 2025/26 (each year runs from 1 July to 30 June) gives, for 2024/25: 118,400 books borrowed, 9,500 registered members, 30,600 residents. For 2025/26: 129,300 books, 10,640 members, 31,300 residents. The report gives no reasons for any change. Tap each sentence in the learner's paragraph that does not match the report.",
+  "prompt": "Made up for practice. The Tinderwood Library Services Report 2025/26 (each year runs from 1 July to 30 June) gives, for 2024/25: 118,400 books borrowed, 8,000 registered members, 31,700 residents of the three wards. For 2025/26: 129,300 books, 8,975 members, 32,500 residents. The report gives no reasons for any change. Tap each sentence in the learner's paragraph that does not match the report.",
   "segments": [
    {
     "text": "Books borrowed from Tinderwood's libraries rose from 118,400 in 2024/25 to 129,300 in 2025/26.",
@@ -124,19 +124,19 @@
     "why": "The rise is 10,900 books, which is 9.2% of 118,400. A fifth is 20%. Change the article."
    },
    {
-    "text": "Registered members rose by 1,140, to 10,640.",
+    "text": "Registered members rose by 975, to 8,975.",
     "error": false,
-    "why": "10,640 minus 9,500 is 1,140, so this is correct."
+    "why": "8,975 minus 8,000 is 975, so this is correct."
    },
    {
-    "text": "The share of residents who are members went up 3%, from 31% to 34%.",
+    "text": "The share of residents who are members went up 2.4%, from 25.2% to 27.6%.",
     "error": true,
-    "why": "The shares are 9,500 divided by 30,600 (31%) and 10,640 divided by 31,300 (34%). The difference between two percentages is 3 percentage points, not 3%."
+    "why": "The shares are 8,000 divided by 31,700 (25.2%) and 8,975 divided by 32,500 (27.6%). The difference between two percentages is 2.4 percentage points, not 2.4%."
    },
    {
     "text": "Each member borrowed more books on average, so readers are reading more.",
     "error": true,
-    "why": "Loans per member fell, from 12.5 (118,400 divided by 9,500) to 12.2 (129,300 divided by 10,640). The report also counts loans, not readers."
+    "why": "Loans per member fell, from 14.8 (118,400 divided by 8,000) to 14.4 (129,300 divided by 8,975). The report also counts loans, not readers."
    },
    {
     "text": "The library extended its opening hours, which explains the rise.",
@@ -184,7 +184,7 @@
     "why": "\"About 9%\" is a fair rounding of 9.2% and it says it is approximate. Say 9.2% if you have room, but it is not an error."
    },
    {
-    "text": "Your sum for a membership share gives 34%. Your notes say you got 43% last week.",
+    "text": "Your sum for a membership share gives 27.6%. Your notes say you got 26.7% last week.",
     "bucket": "again",
     "why": "Two results disagree, so redo the sum from the source figures. Do not pick the one you like."
    },
@@ -220,7 +220,7 @@
   "type": "headline",
   "title": "Build an honest headline",
   "prompt": "Pick one option for each part. The headline appears as you choose. Choose the words that the evidence supports.",
-  "brief": "Made up for practice. The Tinderwood Public Library Services Report 2025/26 shows registered members rose from 9,500 in 2024/25 to 10,640 in 2025/26, a rise of 1,140 or 12.0%. The report does not say why.",
+  "brief": "Made up for practice. The Tinderwood Library Services Report 2025/26 shows registered members rose from 8,000 in 2024/25 to 8,975 in 2025/26, a rise of 975 or 12.2%. The report does not say why.",
   "maxWords": 12,
   "slots": [
    {
@@ -247,9 +247,9 @@
     "label": "The measure and period",
     "options": [
      {
-      "text": "12.0% in 2025/26,",
+      "text": "12.2% in 2025/26,",
       "good": true,
-      "why": "1,140 divided by 9,500 is 12.0%, and 2025/26 is the period the report covers."
+      "why": "975 divided by 8,000 is 12.2%, and 2025/26 is the period the report covers."
      },
      {
       "text": "12% in five years,",
@@ -259,7 +259,7 @@
      {
       "text": "12 percentage points,",
       "good": false,
-      "why": "The change is in a count of members, so it is a rise of 12.0%. Percentage points are for the difference between two percentages."
+      "why": "The change is in a count of members, so it is a rise of 12.2%. Percentage points are for the difference between two percentages."
      }
     ]
    },

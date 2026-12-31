@@ -31,7 +31,7 @@
    {
     "id": "range",
     "label": "The word range for my article, and whether my finding fits in it",
-    "hint": "350 to 600 words for Grades 8 and 9. 500 to 800 words for Grades 10 to 12."
+    "hint": "350 to 600 words for Grades 8 and 9. 500 to 850 words for Grades 10 to 12."
    }
   ]
  },

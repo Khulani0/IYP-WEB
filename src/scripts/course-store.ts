@@ -36,7 +36,7 @@ export interface Capstone {
   headline: string;
   article: string;
   sourceList: string;
-  rate: Record<string, number>;  // judging guide criterion id -> 1 to 3
+  rate: Record<string, number>;  // judging criterion id -> her own mark, 0 up to that criterion's marks (total 100)
   check: Record<string, true>;   // "Are you sure?" item id -> ticked
   done?: boolean;                // set once, the first time everything was in place
 }

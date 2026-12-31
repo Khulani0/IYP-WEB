@@ -71,7 +71,7 @@ The more often you see a claim, the easier it is to process, and the truer it fe
 The most convincing false claim can be made from a real figure. The quiet change is to drop the measure's name.
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 3: 2025 (P0211), Table A, page 1" url="https://www.statssa.gov.za/publications/P0211/P02113rdQuarter2025.pdf" date="2026-12-31"}
-Table A gives four labour underutilisation rates for the same quarter: 31,9% (the unemployment rate), 34,9% (unemployment plus time-related underemployment), 42,4% (unemployment plus the potential labour force) and 44,9% (a composite of all three). The release says these measures complement each other and describe people in different situations. A post that says "42,4% are unemployed" would be a real number with the wrong name.
+Table A gives four labour underutilisation rates for the same quarter: 31.9% (the unemployment rate), 34.9% (unemployment plus time-related underemployment), 42.4% (unemployment plus the potential labour force) and 44.9% (a composite of all three). The release says these measures complement each other and describe people in different situations. A post that says "42.4% are unemployed" would be a real number with the wrong name.
 :::
 
 The check is simple. Find the figure in the release, find its name and definition, and see whether the claim uses the same name.

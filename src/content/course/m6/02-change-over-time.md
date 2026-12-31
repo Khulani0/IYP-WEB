@@ -56,7 +56,7 @@ The made-up report says 38% of trips were paid by card in 2023/24 and 50% in 202
 ::fig{name="numbers-percent-points" alt="Two horizontal bars on the same 0 to 100 scale. The first bar is filled to 38 and labelled 2023/24. The second is filled to 50 and labelled 2025/26. A bracket over the gap between 38 and 50 reads plus 12 percentage points, and a line below reads that is 31.6% more than 38."}
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 4: 2025, page 2" url="https://www.statssa.gov.za/publications/P0211/P02114thQuarter2025.pdf" date="2026-12-31"}
-The release says the unemployment rate decreased by 0,5 of a percentage point to 31,4% in the fourth quarter of 2025. Table A gives 31,9% for July to September 2025. Measured against 31.9 the fall is 1.6%, but the release uses percentage points, the clearer choice for a rate.
+The release says the unemployment rate decreased by 0.5 of a percentage point to 31.4% in the fourth quarter of 2025. Table A gives 31.9% for July to September 2025. Measured against 31.9 the fall is 1.6%, but the release uses percentage points, the clearer choice for a rate.
 :::
 
 ## Like with like
@@ -76,7 +76,7 @@ A rand in 2022 buys more than a rand in 2026, because prices have risen. The **c
 Money terms (also called nominal terms) are the amounts as they were. **Real terms** are adjusted for price changes, so that amounts from different times can be compared.
 
 :::example{source="Statistics South Africa, Consumer Price Index, September 2026 (P0141), Tables A and B1" url="https://www.statssa.gov.za/publications/P0141/P0141September2026.pdf" date="2026-12-31"}
-The index uses December 2024 as 100. Table B1 gives 103,4 for September 2025 and 108,1 for September 2026. The release defines the annual inflation rate as the change in the index compared with the same month a year earlier. So 108,1 divided by 103,4, minus 1, gives the 4,5% printed. Table B1 also gives 86,3 for January 2022 and 103,8 for January 2026.
+The index uses December 2024 as 100. Table B1 gives 103.4 for September 2025 and 108.1 for September 2026. The release defines the annual inflation rate as the change in the index compared with the same month a year earlier. So 108.1 divided by 103.4, minus 1, gives the 4.5% printed. Table B1 also gives 86.3 for January 2022 and 103.8 for January 2026. Take both index figures from the same table. The release's separate additional tables hold other indices, such as one for the total country, which give different figures for the same month.
 :::
 
 :::practice
@@ -88,7 +88,7 @@ Divide a change by the figure you started from. Subtract percentages to get perc
 :::
 
 :::example{source="Statistics South Africa, Census 2022 statistical release (P0301.4), Table 2.2 and executive summary" url="https://www.gov.za/sites/default/files/P03014_Census_2022_Statistical_Release.pdf" date="2026-12-31"}
-Table 2.2 gives 51 770 560 people in 2011 and 62 027 503 in 2022, a change of 19,8%. The summary also gives a growth rate of 1,8% for the same period. They do not conflict. The first is the whole change between the two counts. The second is the size of a typical yearly step. About ten years of 1.8% a year add up to roughly a fifth.
+Table 2.2 gives 51,770,560 people in 2011 and 62,027,503 in 2022, a change of 19.8%. The summary also gives a growth rate of 1.8% for the same period. They do not conflict. The first is the whole change between the two counts. The second is the size of a typical yearly step. About ten years of 1.8% a year add up to roughly a fifth.
 :::
 
 :::tryit

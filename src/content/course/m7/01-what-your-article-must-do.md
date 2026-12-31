@@ -74,7 +74,7 @@ Decide what you found before you write. If you cannot say it in one plain senten
 
 ## How long should it be
 
-For the capstone article in Module 8, the course sets these targets for the article text: 350 to 600 words for Grades 8 and 9, and 500 to 800 words for Grades 10 to 12. The headline and the source list are not counted. These are targets for this course. When IYP opens its writing competition, it will announce the rules for entries, and they may differ.
+For the capstone article in Module 8, the word limits for the article text are 350 to 600 words for Grades 8 and 9, and 500 to 850 words for Grades 10 to 12. The headline and the source list are not counted.
 
 Length follows the question. One measure, one place and one period can be answered well in a few hundred words. If your finding will not fit in your range, the question is probably too wide, so narrow it instead of cramming. The opposite fault is padding. If you have 250 words of evidence, do not stretch to 350 with general remarks. Ask instead whether you have explained the context and the limits.
 

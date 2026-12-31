@@ -17,11 +17,11 @@ checks:
       - { text: "Accept 8.5%, because a report printed it", correct: false, why: "A printed figure is a claim. You can recompute it from the figures beside it." }
       - { text: "Average 8.5% and 9.3% and use 8.9%", correct: false, why: "You should not blend two figures. Find out which is right and why they differ." }
   - type: mc
-    q: "A statistics table headed \"Thousand\" gives 7 836 for the number of unemployed people. How should you write it in a sentence?"
+    q: "A statistics table headed \"Thousand\" gives 7,836 for the number of unemployed people. How should you write it in a sentence?"
     options:
       - { text: "7,836 people", correct: false, why: "That ignores the heading. The table is in thousands, so the real figure is 1,000 times larger." }
       - { text: "About 78 million people", correct: false, why: "That multiplies by 10,000 instead of 1,000. Check that your answer is the right size for the place." }
-      - { text: "About 7.8 million people", correct: true, why: "7 836 thousand is 7,836,000, which is about 7.8 million. Always write the unit with the figure." }
+      - { text: "About 7.8 million people", correct: true, why: "7,836 thousand is 7,836,000, which is about 7.8 million. Always write the unit with the figure." }
   - type: tfr
     q: "If three rounded shares add up to 99.9% instead of 100%, at least one of them must be wrong."
     answer: false
@@ -44,15 +44,15 @@ You can check most numbers in a few minutes, using only the document in front of
 Check these five causes first: the wrong base, a different unit, a different period, rounding, or a change in definition.
 
 :::practice
-The made-up Tinderwood Library Service Report says total visits rose from 142,000 in 2024/25 to 155,200 in 2025/26, "up 13,200, or 8.5%". The rise, 13,200, is right. For the percentage, divide by the starting year: 13,200 divided by 142,000 is 0.093, or 9.3%. The report's 8.5% comes from dividing by 155,200, the later year. Cause: the wrong base.
+The made-up Tinderwood Library Services Report says total visits rose from 142,000 in 2024/25 to 155,200 in 2025/26, "up 13,200, or 8.5%". The rise, 13,200, is right. For the percentage, divide by the starting year: 13,200 divided by 142,000 is 0.093, or 9.3%. The report's 8.5% comes from dividing by 155,200, the later year. Cause: the wrong base.
 :::
 
 ## Units and periods
 
-Read the heading. A table marked "Thousand" gives 17 099 for employment, which is 17 099 000 people. Check whether a figure is per month or per year, and whether a year is a calendar year or runs from July to June, as the Practice Pack's years do. Two figures can only be compared if their units and periods agree.
+Read the heading. A table marked "Thousand" gives 17,099 for employment, which is 17,099,000 people. Check whether a figure is per month or per year, and whether a year is a calendar year or runs from July to June, as the Practice Pack's years do. Two figures can only be compared if their units and periods agree.
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 4: 2025, Table A" url="https://www.statssa.gov.za/publications/P0211/P02114thQuarter2025.pdf" date="2026-12-31"}
-Table A, in thousands, gives employment of 17 099, made up of the formal sector 12 303, the informal sector 3 667 and the household sector 1 129. Those three add to 17 099, so the parts match the total. The table also gives employment 17 099 plus unemployment 7 836, which makes the labour force of 24 935. The table carries the note that, due to rounding, numbers do not necessarily add up to totals. The table names its unit, its period and its rounding note, and each one matters.
+Table A, in thousands, gives employment of 17,099, made up of the formal sector 12,303, the informal sector 3,667 and the household sector 1,129. Those three add to 17,099, so the parts match the total. The table also gives employment 17,099 plus unemployment 7,836, which makes the labour force of 24,935. The table carries the note that, due to rounding, numbers do not necessarily add up to totals. The table names its unit, its period and its rounding note, and each one matters.
 :::
 
 ## Rounding and sense checks
@@ -68,7 +68,7 @@ Then ask whether the number makes sense:
 
 ## Number styles
 
-Official documents differ in how they write numbers. Stats SA uses a decimal comma and a space for thousands: 31,4 and 17 099. The Practice Pack uses a comma for thousands and a point for decimals: 37,840 and 27.0. Copy a figure exactly as printed in your notes, then check which style the document uses. In your own writing, pick one style and keep to it.
+Official documents differ in how they write numbers. The Practice Pack uses a comma for thousands and a point for decimals: 37,840 and 27.0. Copy a figure exactly as printed in your notes, then check which style the document uses. In your own writing, pick one style and keep to it.
 
 ## What to record
 
@@ -81,7 +81,7 @@ A fair sentence gives the figure, what it is a share or count of, the period, th
 :::practice
 Weak: "Library use has exploded in Tinderwood."
 
-Fairer: "Visits to Tinderwood's libraries rose 9.3% in 2025/26, from 142,000 to 155,200, according to the Tinderwood Library Service Report 2025/26."
+Fairer: "Visits to Tinderwood's libraries rose 9.3% in 2025/26, from 142,000 to 155,200, according to the Tinderwood Library Services Report 2025/26."
 
 The second gives the base, the period and the source, and "rose" fits the number. "Exploded" claims more than 9.3% shows.
 :::

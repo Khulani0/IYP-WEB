@@ -11,11 +11,11 @@ objectives:
   - Check a summary against the tables and notes behind it
 checks:
   - type: mc
-    q: "A statistics table has the heading \"Thousand\" and shows 17 055 for employment. How many people is that?"
+    q: "A statistics table has the heading \"Thousand\" and shows 17,055 for employment. How many people is that?"
     options:
-      - { text: "Exactly 17 055 people in total", correct: false, why: "The heading gives the unit. Ignoring it makes the number a thousand times too small." }
-      - { text: "About 17 million people", correct: true, why: "17 055 thousand is 17 055 000, about 17 million. Always write down the unit with the figure." }
-      - { text: "About 170 000 people", correct: false, why: "That moves the decimal the wrong way. The unit is thousands, so you multiply by 1 000." }
+      - { text: "Exactly 17,055 people in total", correct: false, why: "The heading gives the unit. Ignoring it makes the number a thousand times too small." }
+      - { text: "About 17 million people", correct: true, why: "17,055 thousand is 17,055,000, about 17 million. Always write down the unit with the figure." }
+      - { text: "About 170,000 people", correct: false, why: "That moves the decimal the wrong way. The unit is thousands, so you multiply by 1,000." }
   - type: mc
     q: "In the Tinderwood Water Services Report, which part tells you that households are counted from billing and housing lists?"
     options:
@@ -48,7 +48,7 @@ A government report can run to hundreds of pages. You do not read it like a nove
 7. **Search within the file.** Use your browser's find-in-page, usually Ctrl and F on a computer or Find in page in a phone browser's menu. A scanned PDF may not be searchable.
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 3: 2025" url="https://www.statssa.gov.za/publications/P0211/P02113rdQuarter2025.pdf" date="2026-12-31"}
-The cover shows the release code P0211 and the embargo date, 11 November 2025. The contents list the tables. The introduction and Table A, on page 1, give the headline figures. The technical notes, from page 14, cover response rates, design and the reliability of estimates. The appendices run from page 20. The headline figures use the unit "Thousand", and the release writes decimals with a comma: 31,9.
+The cover shows the release code P0211 and the embargo date, 11 November 2025. The contents list the tables. The introduction and Table A, on page 1, give the headline figures. The technical notes, from page 14, cover response rates, design and the reliability of estimates. The appendices run from page 20. The headline figures use the unit "Thousand".
 :::
 
 :::example{source="Auditor-General of South Africa, Consolidated general report on local government audit outcomes 2024-25" url="https://www.agsa.co.za/storage/app/media/reporting/mfma-2025/mfma_report_2024_25.pdf" date="2026-12-31"}

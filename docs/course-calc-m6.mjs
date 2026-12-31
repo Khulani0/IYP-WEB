@@ -2,9 +2,12 @@
 // Run: node docs/course-calc-m6.mjs . It prints each figure with its inputs and stops with an error if a figure
 // that the lessons state does not match. The results are re-done by hand in docs/course-facts-m6.md.
 //
-// MADE UP FOR PRACTICE: the Tinderwood Library Service Report, the Tinderwood Bus Service Report and the Quarry Hill
+// MADE UP FOR PRACTICE: the Tinderwood Library Services Report, the Tinderwood Bus Service Report and the Quarry Hill
 // figures. REAL: the Stats SA releases named next to each block (opened and read on 2026-12-31).
 
+import { library as L, selfCheck } from './tinderwood-master.mjs';
+const bad = selfCheck();
+if (bad.length) throw new Error('master data check failed:\n' + bad.join('\n'));
 const half = (x, d) => { const f = 10 ** d; return Math.round(x * f + 1e-9) / f; }; // round half up, d decimals
 const r1 = (x) => half(x, 1);
 const r2 = (x) => half(x, 2);
@@ -14,12 +17,8 @@ const out = [];
 const say = (k, v) => out.push([k, v]);
 const must = (k, got, want) => { if (got !== want) throw new Error(`${k}: got ${got}, the lessons say ${want}`); say(k, got); };
 
-// ---------- MADE UP: Tinderwood Library Service Report 2025/26, Table 1 ----------
-const lib = [
-  { name: 'Main Library', pop: 21500, visits: 86000, members: 4515 },
-  { name: 'Riverside Branch', pop: 7800, visits: 46800, members: 3276 },
-  { name: 'Hilltop Branch', pop: 3200, visits: 22400, members: 1184 },
-];
+// ---------- MADE UP: Tinderwood Library Services Report 2025/26, Table 1 ----------
+const lib = L.byLibrary.map((b) => ({ name: b.name, pop: b.residents, visits: b.visits, members: b.members })); // master data set
 const totVisits = lib.reduce((s, b) => s + b.visits, 0);
 const totPop = lib.reduce((s, b) => s + b.pop, 0);
 must('library: total visits', totVisits, 155200);

@@ -52,7 +52,7 @@ Rates are written "per 100", "per 1,000" or "per 100,000". The choice only makes
 Whichever base you pick, state it in the sentence.
 
 :::practice
-The Tinderwood Library Service Report 2025/26 (made up) gives each branch's visits and the residents of the ward it serves.
+The Tinderwood Library Services Report 2025/26 (made up) gives each branch's visits and the residents of the ward it serves.
 
 | Branch | Residents | Visits | Visits per resident |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Main Library has 55.4% of all 155,200 visits, but 66.2% of the residents of the 
 The same count can describe different shares. Always find which whole was used. If a report says "9 in 10", ask: 9 in 10 of what? All households, or only households that answered?
 
 :::example{source="Statistics South Africa, Quarterly Labour Force Survey, Quarter 4: 2025, Table A and concepts (page 18)" url="https://www.statssa.gov.za/publications/P0211/P02114thQuarter2025.pdf" date="2026-12-31"}
-Table A gives, in thousands, 7 836 unemployed people and a labour force of 24 935. The release defines the unemployment rate as the proportion of the labour force that is unemployed, and prints 31,4%. Divide 7 836 by 24 935 and you get 0.314. The working-age population (15 to 64 years) is 42 068 thousand. The same 7 836 thousand are 18.6% of that larger group. Which whole you divide by changes the answer. The release prints a decimal comma and writes thousands with a space: 31,4 and 24 935.
+Table A gives, in thousands, 7,836 unemployed people and a labour force of 24,935. The release defines the unemployment rate as the proportion of the labour force that is unemployed, and prints 31.4%. Divide 7,836 by 24,935 and you get 0.314. The working-age population (15 to 64 years) is 42,068 thousand. The same 7,836 thousand are 18.6% of that larger group. Which whole you divide by changes the answer. Stats SA writes a decimal comma, so its own release prints 31,4% where this course writes 31.4%, and it puts a space in thousands, such as 24 935.
 :::
 
 The release is careful to name its whole. Your sentence must do the same: "the unemployment rate, the share of people in the labour force who are unemployed, was 31.4%."

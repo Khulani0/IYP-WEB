@@ -4,9 +4,9 @@ order: 4
 page: the-last-safety-and-legal-check
 title: "The last safety and legal check"
 minutes: 6
-description: "Go through the 'Are you sure?' checklist item by item: own words, evidence, fairness, privacy, children, defamation and the adults who must know."
+description: "Go through the five 'Are you sure?' items: one clear question, numbers that match your record, safety, no AI, and your parent's permission."
 objectives:
-  - Explain each item on the "Are you sure?" checklist and the rule behind it
+  - Explain each of the five "Are you sure?" items and the rules behind them
   - Spot private information, contact with a person and unsafe claims in a draft
   - Rewrite a risky sentence so that it states only what a document shows
 checks:
@@ -33,27 +33,21 @@ checks:
       - { text: "Quoting a short phrase from a published news report, with the report named", correct: false, why: "The report is a document, and a short, credited quotation is allowed." }
 exercises: [m8-sort-safety]
 ---
-You have checked your facts. The last pass checks your article against the rules that protect people: the people in it, you, and IYP. The "Are you sure?" checklist on the capstone page lists what to confirm. This lesson explains every item, so that you tick each one for a reason.
+You have checked your facts. The last pass checks your article against the rules that protect people: the people in it, you, and IYP. The "Are you sure?" checklist on the capstone page has five items. Each one covers several rules, and this lesson explains them, so that you tick each box for a reason.
 
-## Your own work
+## 1. My article answers one clear question using checked facts
 
-**I wrote every word myself.** IYP's rule, from its Editorial Ethics Policy, is that learners use their own words and original work and do not copy and paste from websites, books or other articles.
+Read the article from the top. Can you say the question in one sentence, and does the opening give the answer? Then check that every fact in it came from a published document you have read, and that you checked it using the steps in lessons 2 and 3. A reader should never have to guess what a figure counts, what period it covers or what the evidence cannot show. Your headline should say no more than your article and your evidence show. Reread it against the finished text.
 
-**I used no AI tool.** In this course you do not use AI tools to research, write, summarise, translate or check. If you cannot explain a sentence in your own words, rewrite it until you can.
+## 2. Every important number and claim matches a source in my research record
 
-**Any quotation is short, in quotation marks, and credited.** Module 3 covered quotation and attribution. Keep a quotation to a few words that you cannot say better, and name the source.
+Open your research record next to your article. For each important number, find the source line that holds it. The organisation, title, date and link should be there. Work out every calculation again from the source figures. If a number or a claim is in the article but not in the record, either add its source or take it out.
 
-## Your evidence
+Keep any quotation short, in quotation marks, with its source named. Module 3 covered quotation and attribution: use a few words that you cannot say better.
 
-**Every source is named on my source list. Every number is checked, with its unit and period. I say what the evidence cannot show.** These come from lessons 2 and 3 and from your research record. A reader should never have to guess where a figure came from, what it counts or what it leaves out.
+## 3. I followed all the safety rules and included no one's private information
 
-## Fairness
-
-**I keep to fair, neutral writing, and I label any opinion.** The Press Code says opinions, allegations and suppositions must be presented clearly as such. An opinion must rest on facts you have stated. Do not campaign for or against a party or a person.
-
-**My headline matches my article.** Reread it against the finished text.
-
-## People and safety
+This item covers the rules that protect people.
 
 **I did not contact, interview, message or visit anyone, and I did not photograph anyone or anywhere.** This is the Student Agreement: research only from published documents and do not contact anyone or go anywhere to collect information.
 
@@ -67,26 +61,20 @@ Clause 3.5 says the media should disclose only sufficient personal information t
 
 **It does not name or accuse any private person.** A study built from documents about budgets, policies and statistics rarely needs one. Where a document names an official in a public role, use the job title.
 
+**It is fair and neutral, and any opinion is labelled.** The Press Code says opinions, allegations and suppositions must be presented clearly as such. An opinion must rest on facts you have stated. Do not campaign for or against a party or a person.
+
 :::legal
 Module 3 explained defamation in outline: a statement that would lower a person's standing can be defamatory, and truth alone is not a complete defence. Copyright law allows short quotation with the source named. IYP's rule, from the Student Agreement, is that learners may not create defamatory content, and the Editorial Ethics Policy says IYP does not publish unverified allegations. This is a reminder in outline. IYP is not a law firm and this is not legal advice.
 :::
 
 The safest way to meet this item is to describe what a document shows and say whose document it is. "The report shows 33% of water was lost" is a statement about a document. "The manager is wasting water" is an accusation. The Editorial Ethics Policy says that when a story makes a critical claim about an identifiable person or organisation, IYP gives them a chance to respond. That is IYP's job. You never contact anyone.
 
-## The adults
+## 4. I did not use AI tools and I recorded any help I received
 
-**A parent or guardian knows I am doing this project.** IYP's rule is that every participant has parental consent, and a parent or guardian knows about the work.
+IYP's rule, from its Editorial Ethics Policy, is that learners use their own words and original work and do not copy and paste from websites, books or other articles. In this course you also do not use AI tools to research, write, summarise, translate or check. If you cannot explain a sentence in your own words, rewrite it until you can.
 
-**I understand that an IYP editor decides whether anything is published.** Nothing you write in this course is sent anywhere, and nothing is published unless an IYP editor decides so. The next lesson explains how.
+Help from a parent, guardian or teacher is fine, and you write it down in your research record. A teacher may review a draft and you may be asked to make changes. You then make them in your own words.
 
-:::keyidea
-Tick an item only when you have checked it in the text. A tick that says "I think so" is a guess.
-:::
+## 5. I know a real entry needs my parent's or guardian's registration and permission
 
-:::watchout
-Reading a sentence does not tell you whether it breaks a rule. Search your article for every name, number and place, and ask whether each one is needed.
-:::
-
-:::tryit
-Take your draft, or the made-up paragraph in the exercise. Find every proper name in it. Next to each, write the document it comes from, and whether the article would lose anything if the name were a job title.
-:::
+This course capstone is practice, and nothing you write in it is sent anywhere. A real competition entry is different. IYP's rule is that a parent or guardian knows about the work, registers the learner and gives permission. An IYP editor decides whether anything is published, and the next lesson explains how.

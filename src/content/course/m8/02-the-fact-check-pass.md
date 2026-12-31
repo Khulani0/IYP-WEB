@@ -11,11 +11,11 @@ objectives:
   - Decide what to change when a check fails
 checks:
   - type: mc
-    q: "A draft says a share \"rose 3%\", from 31% to 34%. What should the sentence say?"
+    q: "A draft says a share \"rose 2.4%\", from 25.2% to 27.6%. What should the sentence say?"
     options:
-      - { text: "It rose 3 percentage points, from 31% to 34%", correct: true, why: "When you compare two percentages, the difference between them is measured in percentage points." }
-      - { text: "It rose 3%, because 34 minus 31 is 3", correct: false, why: "The subtraction is right, but the unit is not. A rise of 3% would mean 31% became about 31.9%." }
-      - { text: "It rose 31%, because that is where it started", correct: false, why: "The starting value is not the change. The change is the difference between 31% and 34%." }
+      - { text: "It rose 2.4 percentage points, from 25.2% to 27.6%", correct: true, why: "When you compare two percentages, the difference between them is measured in percentage points." }
+      - { text: "It rose 2.4%, because 27.6 minus 25.2 is 2.4", correct: false, why: "The subtraction is right, but the unit is not. A rise of 2.4% would mean 25.2% became about 25.8%." }
+      - { text: "It rose 25.2%, because that is where it started", correct: false, why: "The starting value is not the change. The change is the difference between 25.2% and 27.6%." }
   - type: tfr
     q: "When your sum does not match your sentence, you should change your research record to match the sentence."
     answer: false
@@ -57,13 +57,13 @@ Every figure that you worked out yourself, such as a rise, a share or a differen
 The commonest slip is mixing up a change in per cent with a change in **percentage points**. A percentage point is the difference between two percentages. A value of 10% that falls by 1 percentage point becomes 9%. A fall of 1% would give 9.9%.
 
 :::practice
-Made-up figures from a "Tinderwood Public Library Services Report 2025/26". Each year runs from 1 July to 30 June. In 2024/25: 118,400 books borrowed, 9,500 registered members, 30,600 residents. In 2025/26: 129,300 books, 10,640 members, 31,300 residents. The report gives no reasons for any change.
+Made-up figures from a "Tinderwood Library Services Report 2025/26". Each year runs from 1 July to 30 June. In 2024/25: 118,400 books borrowed, 8,000 registered members, 31,700 residents of the three wards. In 2025/26: 129,300 books, 8,975 members, 32,500 residents. The report gives no reasons for any change.
 
 A learner's draft says: "Loans rose by almost a fifth." The sum is (129,300 minus 118,400) divided by 118,400, which is 9.2%. A fifth is 20%. The article must change to 9.2%.
 
-The draft says: "The share of residents who are members went up 3%." The shares are 31% (9,500 divided by 30,600) and 34% (10,640 divided by 31,300). The difference is 3 percentage points.
+The draft says: "The share of residents who are members went up 2.4%." The shares are 25.2% (8,000 divided by 31,700) and 27.6% (8,975 divided by 32,500). The difference is 2.4 percentage points.
 
-The draft says: "Each member borrowed more books." Loans per member were 12.5 in 2024/25 (118,400 divided by 9,500) and 12.2 in 2025/26 (129,300 divided by 10,640). The average fell slightly. The sentence is wrong.
+The draft says: "Each member borrowed more books." Loans per member were 14.8 in 2024/25 (118,400 divided by 8,000) and 14.4 in 2025/26 (129,300 divided by 8,975). The average fell slightly. The sentence is wrong.
 :::
 
 ## When a check fails

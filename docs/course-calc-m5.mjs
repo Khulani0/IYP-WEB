@@ -3,6 +3,9 @@
 // Two data sets are MADE UP FOR PRACTICE: the Tinderwood water pack (src/course/practice-pack.md) and the
 // Tinderwood Library pack that lives inside Module 5, lesson 6 (a short table of library loans and branches).
 // One data set is REAL: Table A of Statistics South Africa, Quarterly Labour Force Survey, Quarter 3: 2025 (P0211).
+import { library as L, water as W, selfCheck } from './tinderwood-master.mjs';
+const bad = selfCheck();
+if (bad.length) throw new Error('master data check failed:\n' + bad.join('\n'));
 const r1 = (x) => Math.round(x * 10) / 10; // one decimal place, half up (no value here sits exactly on a half)
 const out = [];
 const say = (k, v) => out.push([k, v]);
@@ -37,7 +40,7 @@ say('water lost: number of years in Table 2', lost.length);
 
 // ---- Library pack (made up for Module 5, lesson 6) ----
 const libYears = ['2021/22', '2022/23', '2023/24', '2024/25', '2025/26'];
-const loans = [158000, 171500, 183200, 192600, 201300]; // items borrowed in the year, all branches
+const loans = L.loans; // items borrowed in the year, all three libraries (master data set)
 say('library: loans 2021/22', loans[0]);
 say('library: loans 2025/26', loans[4]);
 say('library: loans, rise over 4 years', loans[4] - loans[0]);
@@ -47,11 +50,11 @@ say('library: loans, rise in the last year', loans[4] - loans[3]);
 say('library: loans, % rise in the last year (one decimal)', r1(((loans[4] - loans[3]) / loans[3]) * 100));
 say('library: did loans rise in every year? (1 = yes)', loans.every((v, i) => i === 0 || v > loans[i - 1]) ? 1 : 0);
 say('library: loans, the wrong way: halving 2021/22 would give', loans[0] / 2);
-const branches = 5;
-say('library: "close 3 of 5" is this % of branches', (3 / branches) * 100);
+const branches = L.branches.length; // 3
+say('library: "close 2 of 3" is this % of branches', (2 / branches) * 100);
 say('library: the proposal (merge 2 branches into 1) leaves this many branches', branches - 2 + 1);
 say('library: the proposal removes this % of branches', ((branches - (branches - 2 + 1)) / branches) * 100);
-say('library: "close 3 of 5" would leave this many branches', branches - 3);
+say('library: "close 2 of 3" would leave this many branches', branches - 2);
 
 // ---- Real figures: Stats SA QLFS Q3 2025, Table A (page 1), percent. Decimal comma in the release. ----
 const lu = { LU1: 31.9, LU2: 34.9, LU3: 42.4, LU4: 44.9 };

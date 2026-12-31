@@ -1,5 +1,5 @@
 ---
-// The capstone: she picks a question, fills in a research record, writes her article, marks it against the judging guide and ticks the
+// The capstone: she picks a question, fills in a research record, writes her article, marks it out of 100 against the IYP judging guide and ticks the
 // "Are you sure?" checklist. Everything is kept on this device by src/scripts/course-capstone.ts and nothing is sent anywhere.
 // It is complete when the word count is in range, every research record part is filled and every checklist item is ticked.
 import CourseLayout from '../../components/course/CourseLayout.astro';
@@ -12,7 +12,7 @@ import questions from '../../data/capstone-questions.json';
 const course = await loadCourse();
 const cats = SECTIONS.filter((s) => s.fromCompetition).flatMap((s) => s.covers).map((c) => c.charAt(0).toUpperCase() + c.slice(1));
 const LEVELS = ['Needs work', 'Solid', 'Strong'];
-const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) => j.id), checklist: guide.checklist.map((c) => c.id), minSources: 2, cats };
+const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) => ({ id: j.id, marks: j.marks })), total: guide.total, checklist: guide.checklist.map((c) => c.id), minSources: 2, cats };
 ---
 <CourseLayout title="The capstone article" description={`The last project of the free course ${COURSE.name}: choose a question, keep a research record, write your article and check it. Nothing you write is sent anywhere.`} path={FINISH.capstone.url} kind="capstone" course={course} noindex>
   <header class="c-band">
@@ -36,8 +36,8 @@ const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) 
           <ul class="c-learn">
             <li><b>Nothing you write is sent anywhere.</b> What you write is saved on this device only, as you type. IYP never sees it. If you clear this browser's data or use another device, it is gone, so copy anything you want to keep onto paper.</li>
             <li><b>You write every word yourself.</b> No AI tools, no copying and pasting from a document. The same safety rules as the rest of the course apply: documents only, never contact anyone, never go anywhere to collect information, nothing about problems at your own school, no private information about anyone.</li>
-            <li><b>It is finished when three things are true:</b> your word count is in range, every part of the research record is filled in, and every "Are you sure?" box is ticked. Then the final exam opens.</li>
-            <li><b>This is practice.</b> An IYP editor does not read it. If you want to enter the real competition when it opens, IYP will say how. A real competition entry needs IYP's approval first.</li>
+            <li><b>It is finished when three things are true:</b> your word count is in range, every part of the research record is filled in, and all five "Are you sure?" boxes are ticked. Then the final exam opens.</li>
+            <li><b>This is practice.</b> An IYP editor does not read it. If you want to enter the real competition when it opens, IYP will say how. A real competition entry needs IYP's approval of the question first, and your parent's or guardian's registration and permission.</li>
           </ul>
         </section>
 
@@ -58,7 +58,7 @@ const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) 
         <form class="cap-form" novalidate data-form>
           <section class="cap-step" aria-labelledby="s1">
             <h2 id="s1">1. Your grade band</h2>
-            <p class="c-note">This sets how long your article should be. These are the targets for this course project, not competition rules.</p>
+            <p class="c-note">This sets how long your article may be.</p>
             <fieldset class="c-fs">
               <legend class="c-fs-l">Which grades are you in?</legend>
               {CAPSTONE.bands.map((b) => (
@@ -147,16 +147,20 @@ const data = { bands: CAPSTONE.bands, questions, judging: guide.judging.map((j) 
           </section>
 
           <section class="cap-step" aria-labelledby="s5">
-            <h2 id="s5">5. Mark your article with the IYP judging guide</h2>
-            <p class="c-note">Read your article as a judge would. For each question, choose the description that fits it best today. This is for you: it is saved on this device, and it is not needed to finish the capstone.</p>
+            <h2 id="s5">5. Mark your article out of 100</h2>
+            <p class="c-note">IYP's judges mark every entry out of 100 on these eight questions. They do not see the writer's name or school. Read your article as a judge would. For each question, find the description that fits best today and type a mark in its range. This is for you: it is saved on this device, and it is not needed to finish the capstone.</p>
             {guide.judging.map((j) => (
               <fieldset class="cap-judge c-fs">
-                <legend class="c-fs-l">{j.title}: <span class="cap-ask">{j.ask}</span></legend>
-                {j.levels.map((lv, i) => (
-                  <div class="c-radio"><input type="radio" name={`rate-${j.id}`} id={`rate-${j.id}-${i + 1}`} value={i + 1} data-rate={j.id} /><label for={`rate-${j.id}-${i + 1}`}><b>{LEVELS[i]}.</b> {lv}</label></div>
-                ))}
+                <legend class="c-fs-l">{j.title} ({j.marks} marks): <span class="cap-ask">{j.ask}</span></legend>
+                <ul class="cap-levels">
+                  {j.levels.map((lv, i) => (
+                    <li><b>{LEVELS[i]}, {j.ranges[i][0]} to {j.ranges[i][1]}.</b> {lv}</li>
+                  ))}
+                </ul>
+                <p class="cap-mark-row"><label for={`rate-${j.id}`}>My mark, out of {j.marks}</label> <input type="number" inputmode="numeric" min="0" max={j.marks} step="1" id={`rate-${j.id}`} class="cap-num" data-rate={j.id} data-max={j.marks} /></p>
               </fieldset>
             ))}
+            <p class="cap-total" role="status" aria-live="polite"><b>Your total:</b> <span data-total>0</span> out of {guide.total}</p>
           </section>
 
           <section class="cap-step" aria-labelledby="s6">

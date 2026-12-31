@@ -62,12 +62,12 @@ The mean fits when the total matters, such as the average number of passengers p
 There is no rule that says one is correct. There is a rule that says you name the one you used.
 
 :::example{source="Statistics South Africa, Monthly earnings in South Africa, 2017 to 2022 (report 02-11-20), Table 1.1 and introduction" url="https://www.statssa.gov.za/publications/02-11-20/02-11-202022.pdf" date="2026-12-31"}
-The report says Stats SA will publish only medians and other quantiles for earnings, because they describe the spread of earnings well and are more stable over time. For employees in 2022 it gives a median of R5 417 a month. It also gives the level that a quarter of employees were above, R15 000, and the level that 5% were above, R35 000. The top 5% level is about 6.5 times the median. That spread is why one "average" would hide a lot.
+The report says Stats SA will publish only medians and other quantiles for earnings, because they describe the spread of earnings well and are more stable over time. For employees in 2022 it gives a median of R5,417 a month. It also gives the level that a quarter of employees were above, R15,000, and the level that 5% were above, R35,000. The top 5% level is about 6.5 times the median. That spread is why one "average" would hide a lot.
 :::
 
 ## Spread: more than one number
 
-An average alone says nothing about spread. Two sets can have the same median and very different spreads. The range is quick to find, but one extreme value can set it, as the 47 did. A better habit is to give the middle and some of the ends. The same report gives the earnings level that a quarter of employees were below, R3 467, and the level that a quarter were above, R15 000. So the middle half of employees earned between those two levels.
+An average alone says nothing about spread. Two sets can have the same median and very different spreads. The range is quick to find, but one extreme value can set it, as the 47 did. A better habit is to give the middle and some of the ends. The same report gives the earnings level that a quarter of employees were below, R3,467, and the level that a quarter were above, R15,000. So the middle half of employees earned between those two levels.
 
 :::example{source="Statistics South Africa, Census 2022 statistical release (P0301.4), section 2.6" url="https://www.gov.za/sites/default/files/P03014_Census_2022_Statistical_Release.pdf" date="2026-12-31"}
 The release defines the median age as the age above which one half of the population is located and below which the other half is located. It gives a national median age of 28 years in 2022, against 25 years in 2011. A median age of 28 does not mean everyone is about 28. It means half the people are younger and half are older.

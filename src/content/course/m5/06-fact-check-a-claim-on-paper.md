@@ -65,23 +65,23 @@ Note the step you did not take: you did not phone anyone to ask. A fact-check on
 ## Worked example 2: a viral post
 
 :::practice
-Made up for practice. A second Tinderwood pack. **Tinderwood Library Services Annual Summary 2025/26**, published July 2026 by the Library Services department: the municipality has five library branches. Items borrowed in the year:
+Made up for practice. A second Tinderwood pack. **Tinderwood Library Services Report 2025/26**, published July 2026 by the Library Services department: the municipality has three libraries, Main Library, Riverside Branch and Hilltop Branch. Items borrowed in the year:
 
 | Year | Items borrowed |
 |---|---|
-| 2021/22 | 158,000 |
-| 2022/23 | 171,500 |
-| 2023/24 | 183,200 |
-| 2024/25 | 192,600 |
-| 2025/26 | 201,300 |
+| 2021/22 | 95,000 |
+| 2022/23 | 101,500 |
+| 2023/24 | 109,200 |
+| 2024/25 | 118,400 |
+| 2025/26 | 129,300 |
 
-**Council minutes, 27 May 2026, item 9:** a proposal to merge the Eastside and Riverbend branches into one library will be considered after public participation. No merger may take effect before 1 July 2027.
+**Council minutes, 27 May 2026, item 9:** a proposal to merge the Riverside and Hilltop branches into one library will be considered after public participation. No merger may take effect before 1 July 2027.
 
-**Post, 2 August 2026:** "BREAKING: council is CLOSING 3 of our 5 libraries! Nobody borrows books anymore! Share before they delete this!" It has a photo of a boarded-up building with no caption.
+**Post, 2 August 2026:** "BREAKING: council is CLOSING 2 of our 3 libraries! Nobody borrows books anymore! Share before they delete this!" It has a photo of a boarded-up building with no caption.
 :::
 
-- **"Closing 3 of our 5 libraries."** The minutes propose merging two branches into one, which would leave four, and only after public participation. Closing three would leave two. *Not supported.*
-- **"Nobody borrows books anymore."** Loans rose every year, from 158,000 to 201,300. That is 43,300 more, a rise of 27.4%. *Not supported.*
+- **"Closing 2 of our 3 libraries."** The minutes propose merging two branches into one, which would leave two libraries, and only after public participation. Closing two of the three would leave one. *Not supported.*
+- **"Nobody borrows books anymore."** Loans rose every year, from 95,000 to 129,300. That is 34,300 more, a rise of 36.1%. *Not supported.*
 - **The photo.** No date, no place, no photographer. *Cannot be checked from my documents.*
 - **"Share before they delete this."** A pressure cue, not a claim.
 

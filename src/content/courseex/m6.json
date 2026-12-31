@@ -83,7 +83,7 @@
   "id": "m6-notes-library-table",
   "type": "notes",
   "title": "Work out members per 100 residents",
-  "prompt": "Here is another column of the made-up Tinderwood Library Service Report. Main Library: 21,500 residents, 4,515 registered members. Riverside Branch: 7,800 residents, 3,276 members. Hilltop Branch: 3,200 residents, 1,184 members. Work each answer out on paper or here, and write your working. Your notes are saved on this device only.",
+  "prompt": "Here is another column of the made-up Tinderwood Library Services Report. Main Library: 21,500 residents, 4,515 registered members. Riverside Branch: 7,800 residents, 3,276 members. Hilltop Branch: 3,200 residents, 1,184 members. Work each answer out on paper or here, and write your working. Your notes are saved on this device only.",
   "prompts": [
    {
     "id": "main",

@@ -62,7 +62,7 @@ The Tinderwood press release says 95% of households have water. The Water Servic
 Two sites repeating one announcement count as one source.
 
 :::example{source="SAnews (government news service), \"Minister Meth welcomes decline in unemployment rate\", 12 November 2025" url="https://www.sanews.gov.za/node/78198" date="2026-12-31"}
-The article reports the unemployment rate for the third quarter of 2025, 31,9%, as published by Statistics South Africa. Like other news reports of the same figure, it traces back to one Statistics South Africa release. Such reports show that the figure was widely reported. They do not check it. For that, you need the release and its notes.
+The article reports the unemployment rate for the third quarter of 2025, 31.9%, as published by Statistics South Africa. Like other news reports of the same figure, it traces back to one Statistics South Africa release. Such reports show that the figure was widely reported. They do not check it. For that, you need the release and its notes.
 :::
 
 ## IYP's rules about evidence

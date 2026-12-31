@@ -834,20 +834,20 @@
   "id": "m5-q34",
   "lesson": "fact-check-a-claim-on-paper",
   "type": "mc",
-  "q": "A post says library loans fell last year. Library Services reports 192,600 items borrowed in 2024/25 and 201,300 in 2025/26. What do the figures show?",
+  "q": "A post says library loans fell last year. Library Services reports 118,400 items borrowed in 2024/25 and 129,300 in 2025/26. What do the figures show?",
   "options": [
    {
-    "text": "Loans fell by 8,700",
+    "text": "Loans fell by 10,900",
     "correct": false,
     "why": "The figures are the other way round."
    },
    {
-    "text": "Loans rose by 8,700, about 4.5%",
+    "text": "Loans rose by 10,900, about 9.2%",
     "correct": true,
-    "why": "201,300 minus 192,600 is 8,700, and 8,700 divided by 192,600 is about 4.5%. The post is not supported."
+    "why": "129,300 minus 118,400 is 10,900, and 10,900 divided by 118,400 is about 9.2%. The post is not supported."
    },
    {
-    "text": "Loans rose by 4.5 percentage points",
+    "text": "Loans rose by 9.2 percentage points",
     "correct": false,
     "why": "A percentage rise in a count is not a percentage-point change."
    },

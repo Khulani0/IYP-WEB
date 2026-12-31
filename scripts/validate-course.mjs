@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -177,6 +178,12 @@ for (const n of mods) {
     }
   }
   if (lessons.length) console.log(`module ${n}: ${lessons.length} lessons, ${minutes} lesson minutes, ${words} words, ${exs.length} exercises`);
+}
+// The made-up town of Tinderwood must have one set of figures (docs/tinderwood-master.mjs).
+if (!only.length) {
+  const t = spawnSync(process.execPath, [join(root, 'scripts/check-tinderwood.mjs')], { encoding: 'utf8' });
+  if (t.status !== 0) err('scripts/check-tinderwood.mjs', (t.stderr || t.stdout || 'failed').trim().replace(/\n/g, ' | '));
+  else console.log(t.stdout.trim());
 }
 warns.forEach((w) => console.log('warning: ' + w));
 errors.forEach((e) => console.error('ERROR: ' + e));

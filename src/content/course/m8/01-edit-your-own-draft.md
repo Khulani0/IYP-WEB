@@ -59,7 +59,7 @@ Do not try to fix everything at once. Work in four passes, from the largest unit
 **Padding** is words that add length and no information. It comes in a few kinds. Throat-clearing opens a sentence with "It is a fact that" or "It should be noted that". Doubling says one thing twice: "really significant and quite substantial". Filler time phrases such as "in the current period of time" mean "now", or are better replaced with the exact year. And a long way round names a document as "a report that was published by the municipality, which is called".
 
 :::practice
-A made-up paragraph about the Tinderwood Public Library Services Report 2025/26, before editing (71 words):
+A made-up paragraph about the Tinderwood Library Services Report 2025/26, before editing (71 words):
 
 "It is a fact that, in the current period of time, there has been a really significant and quite substantial increase in the number of books that were borrowed from the libraries of Tinderwood, according to a report that was published by the municipality, which is called the Library Services Report 2025/26, and which says that the number of books borrowed went up from 118,400 in 2024/25 to 129,300 in 2025/26."
 

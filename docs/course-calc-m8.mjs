@@ -1,14 +1,18 @@
 // Computes every figure in Module 8 (Editing and publishing). All the data is MADE UP FOR PRACTICE
-// (the fictional "Tinderwood Public Library Services Report 2025/26"). Run: node docs/course-calc-m8.mjs
+// (the fictional "Tinderwood Library Services Report 2025/26"). Run: node docs/course-calc-m8.mjs
 // The results are copied into docs/course-facts-m8.md and checked by hand there.
 const r1 = (x) => Math.round(x * 10) / 10;
 const pct = (part, whole) => r1((part / whole) * 100);
 const change = (a, b) => r1(((b - a) / a) * 100);
 const words = (s) => s.trim().split(/\s+/).length;
 
+// The figures come from the master data set (docs/tinderwood-master.mjs). Do not type them here.
+import { library as L, selfCheck } from './tinderwood-master.mjs';
+const bad = selfCheck();
+if (bad.length) throw new Error('master data check failed:\n' + bad.join('\n'));
 const d = {
-  '2024/25': { loans: 118400, members: 9500, residents: 30600 },
-  '2025/26': { loans: 129300, members: 10640, residents: 31300 },
+  '2024/25': { loans: L.loans[3], members: L.members['2024/25'], residents: L.residents['2024/25'] },
+  '2025/26': { loans: L.loans[4], members: L.members['2025/26'], residents: L.residents['2025/26'] },
 };
 const a = d['2024/25'], b = d['2025/26'];
 const out = [];
