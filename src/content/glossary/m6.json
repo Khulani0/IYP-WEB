@@ -1,0 +1,14 @@
+[
+  { "id": "denominator", "term": "denominator", "def": "The number you divide by, which names the whole or the base of a share or rate, such as the residents of a ward. Always ask what it is.", "lesson": "counts-shares-and-rates" },
+  { "id": "rate", "term": "rate", "def": "A count compared with a base such as people, distance or time, often written per 100, per 1,000 or per 100,000. It lets you compare places of different sizes.", "lesson": "counts-shares-and-rates" },
+  { "id": "percent-change", "term": "percent change", "def": "The change between two figures divided by the starting figure, times 100. A rise from 12 to 15 is 3 divided by 12, which is 25%.", "lesson": "change-over-time" },
+  { "id": "percentage-points", "term": "percentage points", "def": "The unit for the difference between two percentages. A share that goes from 38% to 50% has risen by 12 percentage points.", "lesson": "change-over-time" },
+  { "id": "index", "term": "index", "def": "A series of numbers that sets a base period to 100, so that later figures show how far something has moved from the base. The CPI is an index.", "lesson": "change-over-time" },
+  { "id": "real-terms", "term": "real terms", "def": "Amounts adjusted for changes in prices, so that money from different years can be compared. Unadjusted amounts are in money, or nominal, terms.", "lesson": "change-over-time" },
+  { "id": "mean", "term": "mean", "def": "The total of the values divided by how many there are. One very large value can pull the mean far from what is typical.", "lesson": "averages-and-spread" },
+  { "id": "median", "term": "median", "def": "The middle value when the values are put in order, so that half are below it and half above. With two middle values it is halfway between them.", "lesson": "averages-and-spread" },
+  { "id": "random-sample", "term": "random sample", "def": "A sample in which chance decides who is picked, so that each member of the population has a known chance of being chosen.", "lesson": "samples-and-uncertainty" },
+  { "id": "margin-of-error", "term": "margin of error", "def": "How far a survey estimate is likely to be from the true figure because only some people were asked, quoted with a confidence level such as 95%.", "lesson": "samples-and-uncertainty" },
+  { "id": "correlation", "term": "correlation", "def": "A pattern in which two measures rise and fall together. It does not show that one causes the other, because a third factor may drive both.", "lesson": "samples-and-uncertainty" },
+  { "id": "recompute-and-compare", "term": "recompute and compare", "def": "A check in which you work a figure out yourself from its inputs, then compare your answer with the printed figure and explain any gap.", "lesson": "checking-a-number" }
+]
