@@ -30,6 +30,7 @@ const jsonLd = [{
         </div>
       )}
     </div></details>
+    {slug === 'fivefold' && <script is:inline set:html={"try{if(!JSON.parse(localStorage.getItem('iyp-games-v1:fivefold-how')||'{}').how)document.currentScript.previousElementSibling.open=true}catch(e){}"}></script>}
   </div>
   <div class="wrap g-stage" style={`--accent:${game.accent}`}>
     <noscript>

@@ -24,7 +24,7 @@ const more = [
     <h2>Sections</h2>
     <ul>{SECTIONS.map((s) => <li><a href={`/section/${s.slug}/`}>{s.name}</a></li>)}</ul>
     <h2>Stories</h2>
-    <p>Newest first. {stories.length} stories.</p>
+    <p>Newest first.</p>
     <ul>{stories.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a> <span class="cap credit">{sectionBySlug(a.data.section).name} · {fmtDate(a.data.publishDate)}</span></li>)}</ul>
     <h2>Games</h2>
     <ul>

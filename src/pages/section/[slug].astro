@@ -32,7 +32,6 @@ const jsonLd = [{
       <h1>{s.name}</h1>
       <p class="sp-blurb">{s.blurb}</p>
       <p class="sp-covers"><b>Stories here cover</b> {listWords(s.covers)}.</p>
-      {items.length > 0 && <p class="cap credit sp-count">{items.length === 1 ? '1 story' : `${items.length} stories`}</p>}
     </header>
     {lead ? (
       <>
