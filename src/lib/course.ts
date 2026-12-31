@@ -1,7 +1,7 @@
 // Loads the course from the content collections and builds the structure the pages and the browser script share.
 // Everything here runs at build time. The browser gets only the small manifest (see manifestOf).
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { MODULES, COURSE, type ModuleMeta } from '../data/course';
+import { MODULES, COURSE, FINISH, type ModuleMeta } from '../data/course';
 import type { QuestionData } from '../content.config';
 
 export interface Lesson {
@@ -84,6 +84,7 @@ export function manifestOf(c: Course) {
   return {
     key: COURSE.key,
     pass: COURSE.pass,
+    finish: { capstone: FINISH.capstone.url, exam: FINISH.exam.url, certificate: FINISH.certificate.url },
     modules: c.modules.map((m) => ({
       n: m.n, slug: m.slug, title: m.title, live: m.live, url: m.url,
       lessons: m.lessons.map((l) => ({ id: l.id, title: l.title, url: l.url })),

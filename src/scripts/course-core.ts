@@ -7,10 +7,10 @@ export interface ManifestModule {
   lessons: { id: string; title: string; url: string }[];
   test: { url: string } | null;
 }
-export interface Manifest { key: string; pass: number; modules: ManifestModule[] }
+export interface Manifest { key: string; pass: number; finish: { capstone: string; exam: string; certificate: string }; modules: ManifestModule[] }
 
 export const manifest: Manifest = (() => {
-  try { return JSON.parse(document.getElementById('course-manifest')?.textContent || ''); } catch { return { key: '', pass: 0.8, modules: [] }; }
+  try { return JSON.parse(document.getElementById('course-manifest')?.textContent || ''); } catch { return { key: '', pass: 0.8, finish: { capstone: '', exam: '', certificate: '' }, modules: [] }; }
 })();
 export const liveModules = manifest.modules.filter((m) => m.live);
 
@@ -39,6 +39,30 @@ export function testOpen(s: CourseState, n: number): boolean {
   return moduleOpen(s, n) && lessonDone(s, m.lessons[m.lessons.length - 1].id);
 }
 
+// ----- The last three steps: the capstone, the final exam and the certificate -----
+const lastLive = () => liveModules[liveModules.length - 1];
+export const capstoneDone = (s: CourseState) => !!s.capstone?.done;
+export const examPassed = (s: CourseState) => !!s.tests['final']?.passed;
+/** The capstone opens when the last lesson of the last module is done (the same moment that module's test opens). */
+export function capstoneOpen(s: CourseState): boolean {
+  if (free()) return true;
+  const m = lastLive();
+  return !!m && testOpen(s, m.n);
+}
+/** The final exam opens when every module test is passed and the capstone is done. */
+export function examOpen(s: CourseState): boolean {
+  if (free()) return true;
+  return liveModules.length > 0 && liveModules.every((m) => testPassed(s, m.n)) && capstoneDone(s);
+}
+/** The certificate opens when the final exam is passed. */
+export const certificateOpen = (s: CourseState): boolean => free() || examPassed(s);
+export type FinishId = 'capstone' | 'exam' | 'certificate';
+export function finishState(s: CourseState, id: FinishId): 'locked' | 'open' | 'passed' {
+  if (id === 'capstone') return capstoneDone(s) ? 'passed' : capstoneOpen(s) ? 'open' : 'locked';
+  if (id === 'exam') return examPassed(s) ? 'passed' : examOpen(s) ? 'open' : 'locked';
+  return s.cert?.name ? 'passed' : certificateOpen(s) ? 'open' : 'locked';
+}
+
 export type ModState = 'locked' | 'open' | 'progress' | 'passed';
 export function moduleState(s: CourseState, n: number): ModState {
   const m = liveModules.find((x) => x.n === n);
@@ -60,11 +84,16 @@ export function resume(s: CourseState): { url: string; title: string } | null {
     for (const l of m.lessons) if (!lessonDone(s, l.id)) return { url: l.url, title: l.title };
     if (!testPassed(s, m.n) && m.test) return { url: m.test.url, title: `Module ${m.n} test` };
   }
-  return null;
+  if (!capstoneDone(s)) return { url: manifest.finish.capstone, title: 'The capstone article' };
+  if (!examPassed(s)) return { url: manifest.finish.exam, title: 'The final exam' };
+  return { url: manifest.finish.certificate, title: 'Your certificate' };
 }
 
 /** The title of a course page by its address, for "Continue where you stopped". */
 export function titleOfUrl(url: string): string | null {
+  if (url === manifest.finish.capstone) return 'The capstone article';
+  if (url === manifest.finish.exam) return 'The final exam';
+  if (url === manifest.finish.certificate) return 'Your certificate';
   for (const m of manifest.modules) {
     if (m.url === url) return `Module ${m.n}: ${m.title}`;
     if (m.test && m.test.url === url) return `Module ${m.n} test`;
@@ -80,7 +109,14 @@ export function started(s: CourseState): boolean {
 }
 
 /** What to tell a learner who opens a page that is not open yet. */
-export function lockedText(s: CourseState, kind: 'lesson' | 'test', n: number, index: number): string {
+export function lockedText(s: CourseState, kind: 'lesson' | 'test' | 'capstone' | 'exam' | 'certificate', n: number, index: number): string {
+  if (kind === 'capstone') return 'The capstone opens when you have finished every lesson in the last module.';
+  if (kind === 'exam') {
+    const miss = liveModules.find((m) => !testPassed(s, m.n));
+    if (miss) return `The final exam opens when you have passed every module test. Next: the Module ${miss.n} test.`;
+    return 'The final exam opens when you have finished the capstone article.';
+  }
+  if (kind === 'certificate') return 'Your certificate opens when you pass the final exam.';
   const m = liveModules.find((x) => x.n === n);
   if (!m) return 'Finish the earlier lessons first.';
   if (kind === 'lesson' && index === 0) {

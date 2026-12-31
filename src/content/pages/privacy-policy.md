@@ -14,6 +14,8 @@ We use Cloudflare Web Analytics to count visits and see which pages are read. It
 
 This website sets no cookies. The free course and the app save your progress, your answers, your notes and your settings only on your own device, in your browser's local storage. We cannot see them. So that the site works without a connection, copies of pages you open are saved on your own device. You can remove them by clearing this site's data in your browser.
 
+When you start the course, pass a module or finish it, the site adds one to an anonymous count. It records only the event and the day. It does not record who you are, your name, your device or your location. The name you type for your certificate stays on your own device.
+
 Our hosting provider, Cloudflare, processes technical data such as IP addresses and browser details to deliver the site and protect it from attacks. We use this only to keep the website running securely.
 
 ## Information you send us

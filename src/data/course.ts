@@ -38,3 +38,22 @@ export const SAFETY = [
   'Never investigate a person or write about problems at your own school. Never collect anyone\u2019s private information.',
   'Write every word yourself. Do not use AI tools to research, write, summarise or translate.',
 ] as const;
+
+// The capstone article: how long it must be. These are targets for this course, not competition rules (IYP announces those before entries open).
+// The word count covers the article text only, not the headline, standfirst or source list.
+export const CAPSTONE = {
+  bands: [
+    { id: 'g8-9', label: 'Grades 8 and 9', min: 350, max: 600 },
+    { id: 'g10-12', label: 'Grades 10 to 12', min: 500, max: 800 },
+  ],
+} as const;
+
+// The final exam: drawn from all eight module banks.
+export const EXAM = { size: 25, pass: 0.8, need: 20 } as const;
+
+// The last three steps after the eight modules.
+export const FINISH = {
+  capstone: { url: '/course/capstone/', title: 'The capstone article' },
+  exam: { url: '/course/final-exam/', title: 'The final exam' },
+  certificate: { url: '/course/certificate/', title: 'Your certificate' },
+} as const;

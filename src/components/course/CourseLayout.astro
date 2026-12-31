@@ -8,7 +8,7 @@ import { COURSE, moduleByN } from '../../data/course';
 
 interface Props {
   title: string; description: string; path: string;
-  kind: 'landing' | 'module' | 'lesson' | 'test' | 'glossary' | 'pack';
+  kind: 'landing' | 'module' | 'lesson' | 'test' | 'glossary' | 'pack' | 'capstone' | 'exam' | 'certificate';
   course: Course;
   n?: number;        // module number, for module, lesson and test pages
   id?: string;       // lesson id
@@ -25,6 +25,9 @@ const nojs: Record<string, string> = {
   module: 'The lessons can be read without JavaScript. The checks, the tests and your progress need it.',
   glossary: 'The list of words works without JavaScript. Marking the words you have learned needs it.',
   pack: '',
+  capstone: 'The capstone needs JavaScript, because it saves your work on this device. Turn JavaScript on in your browser to use it.',
+  exam: 'The final exam needs JavaScript to run. Turn JavaScript on in your browser to take it.',
+  certificate: 'The certificate needs JavaScript, because your progress and the name you type are kept only on this device. Turn JavaScript on in your browser to make it.',
 };
 ---
 <Base title={title} description={description} path={path} noindex={noindex} jsonLd={jsonLd}>

@@ -2,7 +2,7 @@
 // The module test: 10 questions drawn at random from the module's bank (src/content/coursebank/m<N>.json). Run by src/scripts/course-test.ts.
 import CourseLayout from '../../../components/course/CourseLayout.astro';
 import { loadCourse, jsonForScript } from '../../../lib/course';
-import { COURSE } from '../../../data/course';
+import { COURSE, FINISH } from '../../../data/course';
 
 export async function getStaticPaths() {
   const course = await loadCourse();
@@ -14,7 +14,8 @@ const next = course.modules.find((x) => x.n === m.n + 1);
 const lessons = Object.fromEntries(m.lessons.map((l) => [l.page, { title: l.title, url: l.url }]));
 const size = Math.min(COURSE.testSize, m.bank.length);
 const need = Math.ceil(size * COURSE.pass);
-const data = { n: m.n, id: m.testId, size, need, bank: m.bank.map(({ ...q }) => q), lessons, url: m.testUrl, moduleUrl: m.url, next: next ? { n: next.n, title: next.title, live: next.live, url: next.live ? next.lessons[0].url : null } : null };
+const after = next ? null : { title: FINISH.capstone.title, url: FINISH.capstone.url };
+const data = { n: m.n, id: m.testId, size, need, bank: m.bank.map(({ ...q }) => q), lessons, url: m.testUrl, moduleUrl: m.url, next: next ? { n: next.n, title: next.title, live: next.live, url: next.live ? next.lessons[0].url : null } : null, after };
 const lastLesson = m.lessons[m.lessons.length - 1];
 ---
 <CourseLayout title={`Module ${m.n} test: ${m.title}`} description={`The Module ${m.n} test for the free course ${COURSE.name}: ${size} questions on ${m.title.toLowerCase()}. You need ${need} right to pass and can retake it.`} path={m.testUrl} kind="test" n={m.n} course={course}>
@@ -41,7 +42,7 @@ const lastLesson = m.lessons[m.lessons.length - 1];
             <li>You need {need} out of {size} ({Math.round(COURSE.pass * 100)} per cent) to pass.</li>
             <li>You can retake the test as often as you like. Each time you get a fresh draw.</li>
             <li>At the end you see every question, the right answer and why, and a list of lessons to read again.</li>
-            <li>Passing records your result on this device and {next ? (next.live ? `opens Module ${next.n}` : `will open Module ${next.n} when it arrives`) : 'finishes this part of the course'}.</li>
+            <li>Passing records your result on this device and {next ? (next.live ? `opens Module ${next.n}` : `will open Module ${next.n} when it arrives`) : 'finishes the eight modules. The capstone article and the final exam come next'}.</li>
           </ul>
           <p class="c-resume" data-resume hidden role="status"></p>
           <p><button type="button" class="c-btn" data-test-start>Start the test</button></p>

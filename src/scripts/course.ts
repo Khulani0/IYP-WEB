@@ -9,7 +9,8 @@
 //  - States: every [data-lesson], [data-test] and [data-mod] element on a page gets its data-state (locked, open, progress, passed, done).
 //  - If the browser blocks storage, nothing can be remembered, so every page is open and a kind note explains.
 import { getState, update, storageOk, clearAll } from './course-store';
-import { liveModules, lessonDone, lessonOpen, testOpen, testPassed, moduleOpen, moduleState, moduleProgress, resume, titleOfUrl, started, lockedText } from './course-core';
+import { liveModules, lessonDone, lessonOpen, testOpen, testPassed, moduleOpen, moduleState, moduleProgress, resume, titleOfUrl, started, lockedText, capstoneOpen, examOpen, certificateOpen, finishState, type FinishId } from './course-core';
+import { sendPending } from './course-counter';
 
 const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
@@ -19,6 +20,11 @@ const here = location.pathname.endsWith('/') ? location.pathname : location.path
 
 const MOD_LABEL: Record<string, string> = { locked: 'Locked', open: 'Open', progress: 'In progress', passed: 'Passed', soon: 'Coming in the next update' };
 const LES_LABEL: Record<string, string> = { locked: 'Locked', open: 'Open', done: 'Done', passed: 'Passed' };
+const FIN_LABEL: Record<FinishId, Record<string, string>> = {
+  capstone: { locked: 'Locked', open: 'Open', passed: 'Done' },
+  exam: { locked: 'Locked', open: 'Open', passed: 'Passed' },
+  certificate: { locked: 'Locked', open: 'Open', passed: 'Ready' },
+};
 
 // ---------- States on the page ----------
 function renderStates() {
@@ -38,6 +44,14 @@ function renderStates() {
     });
     const tstate = testPassed(s, m.n) ? 'passed' : testOpen(s, m.n) ? 'open' : 'locked';
     for (const el of $$(`[data-test="${m.n}"]`)) setItem(el, tstate);
+  }
+  for (const id of ['capstone', 'exam', 'certificate'] as FinishId[]) {
+    const st = finishState(s, id);
+    for (const el of $$(`[data-finish="${id}"]`)) {
+      el.dataset.state = st;
+      const t = $('[data-state-text]', el);
+      if (t) t.textContent = (t.classList.contains('sr') ? ' ' : '') + FIN_LABEL[id][st];
+    }
   }
 }
 function setItem(el: HTMLElement, state: string) {
@@ -61,6 +75,12 @@ function gate() {
     open = index >= 0 && lessonOpen(s, n, index);
   } else if (kind === 'test') {
     open = testOpen(s, n);
+  } else if (kind === 'capstone') {
+    open = capstoneOpen(s);
+  } else if (kind === 'exam') {
+    open = examOpen(s);
+  } else if (kind === 'certificate') {
+    open = certificateOpen(s);
   }
   const lock0 = $('[data-lock]');
   if (open) { box.dataset.open = '1'; lock0?.removeAttribute('data-pending'); return true; }
@@ -71,7 +91,7 @@ function gate() {
     const ttl = $('[data-lock-title]', lock); if (ttl) ttl.textContent = ttl.getAttribute('data-lock-title') || '';
     const r = resume(s);
     const txt = $('[data-lock-text]', lock);
-    if (txt) txt.textContent = lockedText(s, kind as 'lesson' | 'test', n, index) + ' Your next step is waiting for you.';
+    if (txt) txt.textContent = lockedText(s, kind as 'lesson' | 'test' | 'capstone' | 'exam' | 'certificate', n, index) + ' Your next step is waiting for you.';
     const link = $<HTMLAnchorElement>('[data-lock-link]', lock);
     if (link && r) { link.href = r.url; link.textContent = `Go to where you stopped: ${r.title}`; }
   }
@@ -96,6 +116,7 @@ function initChecks() {
       if (next) { next.dataset.open = '1'; next.removeAttribute('aria-disabled'); }
       if (note) note.textContent = announce ? 'All correct. You can go on.' : 'You have finished this lesson. You can go on.';
       renderStates();
+      sendPending();
     }
   };
   if (next) {
@@ -268,6 +289,7 @@ function start() {
     });
   }
   renderStates();
+  sendPending();
   if (open && kind === 'lesson') initChecks();
   if (kind === 'landing') { initLanding(); initClear(); }
   if (kind === 'module') initModule();
@@ -275,5 +297,5 @@ function start() {
   if (kind === 'lesson' || kind === 'module') initClear();
   document.documentElement.classList.add('course-ready');
 }
-document.addEventListener('course:changed', renderStates); // sent by course-test.ts after a result
+document.addEventListener('course:changed', () => { renderStates(); sendPending(); }); // sent by the test, exam and capstone scripts after a result
 if (page) start();

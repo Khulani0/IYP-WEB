@@ -2,13 +2,15 @@
 // 80 per cent to pass, unlimited retakes. One question at a time. An attempt in progress and a finished one are kept in this
 // device's state under ex["_test-m<N>"], so a reload loses nothing. Order and match questions count as one question each.
 import { getState, update } from './course-store';
-import { testOpen } from './course-core';
+import { testOpen, examOpen } from './course-core';
 
 type Q = any;
 interface Data {
   n: number; id: string; size: number; need: number; bank: Q[]; url: string; moduleUrl: string;
+  final?: boolean;   // the final exam: the bank holds every module's questions (each has "m", its module number) and the draw is spread over the modules
   lessons: Record<string, { title: string; url: string }>;
   next: { n: number; title: string; live: boolean; url: string | null } | null;
+  after?: { title: string; url: string } | null;   // what follows the last module test
 }
 interface Attempt { draw: { id: string; perm: number[] }[]; ans: Record<string, any>; idx: number; done?: boolean; score?: number; at?: number }
 
@@ -33,6 +35,7 @@ function init(d: Data, root: HTMLElement) {
   const run = root.querySelector<HTMLElement>('[data-test-run]')!;
   const result = root.querySelector<HTMLElement>('[data-test-result]')!;
   const key = `_test-${d.id}`;
+  const tkey = d.final ? 'final' : String(d.n);
   const byId = new Map<string, Q>(d.bank.map((q) => [q.id, q]));
   let at: Attempt | null = (getState().ex[key] as Attempt) ?? null;
   if (at && !at.draw?.every((x) => byId.has(x.id))) at = null; // the bank changed since: start fresh
@@ -40,11 +43,34 @@ function init(d: Data, root: HTMLElement) {
 
   // ----- drawing -----
   function newAttempt(): Attempt {
+    if (d.final) return newFinalAttempt();
     const byType: Record<string, Q[]> = {};
     for (const q of shuffle(d.bank)) (byType[q.type] ??= []).push(q);
     const pick: Q[] = [];
     for (const t of ['order', 'match', 'tfr', 'mc']) if (byType[t]?.length && pick.length < d.size) pick.push(byType[t].shift()!); // one of each kind, when the bank has them
     const rest = shuffle(Object.values(byType).flat());
+    while (pick.length < d.size && rest.length) pick.push(rest.shift()!);
+    const draw = shuffle(pick).map((q) => {
+      let perm: number[] = [];
+      if (q.type === 'mc') perm = shuffle(range(q.options.length));
+      if (q.type === 'tfr') perm = shuffle(range(q.reasons.length));
+      if (q.type === 'order') { perm = shuffle(range(q.items.length)); for (let k = 0; k < 8 && sameArr(perm, range(q.items.length)); k++) perm = shuffle(range(q.items.length)); }
+      if (q.type === 'match') perm = shuffle(range(q.pairs.length));
+      return { id: q.id, perm };
+    });
+    return { draw, ans: {}, idx: 0 };
+  }
+
+  // The final exam: the same number of questions from each module (the few left over go to modules picked at random), then shuffled.
+  function newFinalAttempt(): Attempt {
+    const byMod: Record<number, Q[]> = {};
+    for (const q of shuffle(d.bank)) (byMod[q.m] ??= []).push(q);
+    const mods = Object.keys(byMod).map(Number);
+    const per = Math.floor(d.size / mods.length);
+    const extra = shuffle(mods).slice(0, d.size - per * mods.length);
+    const pick: Q[] = [];
+    for (const m of mods) pick.push(...byMod[m].splice(0, per + (extra.includes(m) ? 1 : 0)));
+    const rest = shuffle(Object.values(byMod).flat());
     while (pick.length < d.size && rest.length) pick.push(rest.shift()!);
     const draw = shuffle(pick).map((q) => {
       let perm: number[] = [];
@@ -83,11 +109,11 @@ function init(d: Data, root: HTMLElement) {
     intro.querySelector('[data-test-restart]')?.remove();
     if (at && !at.done && Object.keys(at.ans).length) {
       const n = Object.keys(at.ans).length;
-      resume.hidden = false; resume.textContent = `You have a test in progress: ${n} of ${at.draw.length} questions answered.`;
-      btn.textContent = 'Continue the test';
+      resume.hidden = false; resume.textContent = `You have ${d.final ? 'an exam' : 'a test'} in progress: ${n} of ${at.draw.length} questions answered.`;
+      btn.textContent = d.final ? 'Continue the exam' : 'Continue the test';
       btn.parentElement!.append(' ', h('button', { type: 'button', class: 'c-btn c-btn-line', 'data-test-restart': true, text: 'Start over with a new draw' }));
       intro.querySelector('[data-test-restart]')!.addEventListener('click', () => { at = newAttempt(); save(); renderQ(); });
-    } else { resume.hidden = true; btn.textContent = 'Start the test'; }
+    } else { resume.hidden = true; btn.textContent = d.final ? 'Start the exam' : 'Start the test'; }
   }
   root.querySelector('[data-test-start]')!.addEventListener('click', () => {
     if (!at || at.done) { at = newAttempt(); save(); }
@@ -212,14 +238,15 @@ function init(d: Data, root: HTMLElement) {
     at.done = true; at.score = score; at.at = Date.now();
     update((s) => {
       s.ex[key] = at;
-      const t = s.tests[String(d.n)] ?? { passed: false, best: 0, attempts: 0 };
-      t.attempts += 1; t.best = Math.max(t.best, score); t.last = score; t.passed = t.passed || score >= need();
-      s.tests[String(d.n)] = t;
+      const t = s.tests[tkey] ?? { passed: false, best: 0, attempts: 0 };
+      t.attempts += 1; t.best = Math.max(t.best, score); t.last = score;
+      if (!t.passed && score >= need()) { t.passed = true; t.passedAt = Date.now(); } // the day she first passed is the day on the certificate
+      s.tests[tkey] = t;
     });
     document.dispatchEvent(new Event('course:changed'));
     showResult(true);
   }
-  const need = () => Math.ceil((at?.draw.length ?? d.size) * 0.8);
+  const need = () => Math.ceil((at?.draw.length ?? d.size) * 0.8 - 1e-9);
 
   function showResult(focus: boolean) {
     if (!at) return;
@@ -235,20 +262,22 @@ function init(d: Data, root: HTMLElement) {
     if (pass) {
       const nx = d.next;
       const p = h('p');
-      if (nx && nx.live && nx.url) p.append(`Your result is saved and Module ${nx.n} is now open: `, h('a', { href: nx.url, text: nx.title }), '.');
+      if (d.final) p.append('Your result is saved. ', h('a', { href: '/course/certificate/', text: 'Get your certificate' }), '.');
+      else if (d.after) p.append(`Your result is saved. Next: `, h('a', { href: d.after.url, text: d.after.title }), '.');
+      else if (nx && nx.live && nx.url) p.append(`Your result is saved and Module ${nx.n} is now open: `, h('a', { href: nx.url, text: nx.title }), '.');
       else if (nx) p.append(`Your result is saved. Module ${nx.n}, ${nx.title}, is coming in the next update.`);
       else p.append('Your result is saved.');
       out.append(p);
     } else {
-      out.append(h('p', { text: 'You can take the test again as often as you like. You get a new draw of questions each time. Read the lessons below first, then try again.' }));
+      out.append(h('p', { text: `You can take the ${d.final ? 'exam' : 'test'} again as often as you like. You get a new draw of questions each time. Read the lessons below first, then try again.` }));
     }
     if (revisit.length) {
       out.append(h('h3', { text: pass ? 'Lessons to look at again' : 'Lessons to read again' }),
         h('ul', { class: 'c-revisit' }, ...revisit.map((l) => h('li', {}, h('a', { href: d.lessons[l].url, text: d.lessons[l].title })))));
     }
     const acts = h('p', { class: 'c-result-act' },
-      h('button', { type: 'button', class: 'c-btn', 'data-retake': true, text: pass ? 'Take the test again' : 'Retake the test' }), ' ',
-      h('a', { class: 'c-btn c-btn-line', href: d.moduleUrl, text: `Module ${d.n} overview` }));
+      h('button', { type: 'button', class: 'c-btn', 'data-retake': true, text: d.final ? (pass ? 'Take the exam again' : 'Retake the exam') : (pass ? 'Take the test again' : 'Retake the test') }), ' ',
+      h('a', { class: 'c-btn c-btn-line', href: d.moduleUrl, text: d.final ? 'Back to the course map' : `Module ${d.n} overview` }));
     out.append(acts);
     out.append(h('h3', { text: 'Your answers' }), review());
     result.replaceChildren(out);
@@ -295,7 +324,7 @@ function init(d: Data, root: HTMLElement) {
   }
 
   // ----- start -----
-  if (!testOpen(getState(), d.n)) return;
+  if (d.final ? !examOpen(getState()) : !testOpen(getState(), d.n)) return;
   if (at?.done) showResult(false); else showIntro();
 }
 

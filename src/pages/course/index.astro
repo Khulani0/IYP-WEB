@@ -4,7 +4,7 @@ import CourseLayout from '../../components/course/CourseLayout.astro';
 import Node from '../../components/course/Node.astro';
 import StateIcon from '../../components/course/StateIcon.astro';
 import { loadCourse } from '../../lib/course';
-import { COURSE, MODULES, SAFETY } from '../../data/course';
+import { COURSE, MODULES, SAFETY, FINISH, EXAM } from '../../data/course';
 import { SITE } from '../../data/site';
 import hero from '../../course-art/hero.svg?raw';
 const motifs = import.meta.glob('../../course-art/module-*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -22,6 +22,12 @@ const jsonLd = [{
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'ZAR', category: 'Free' },
 }];
 const initial = (m: { n: number; live: boolean }) => (!m.live ? 'soon' : m.n === live[0]?.n ? 'open' : 'locked');
+const allLive = course.modules.every((m) => m.live);
+const finish = [
+  { id: 'capstone', ...FINISH.capstone, note: 'Write your own article from a research record. Opens when you finish the last lesson of Module 8.' },
+  { id: 'exam', ...FINISH.exam, note: `${EXAM.size} questions from all eight modules. Opens when every module test is passed and the capstone is done.` },
+  { id: 'certificate', ...FINISH.certificate, note: 'A certificate of completion with your name on it. Opens when you pass the final exam.' },
+];
 const stateLabel: Record<string, string> = { soon: 'Coming in the next update', locked: 'Locked', open: 'Open', progress: 'In progress', passed: 'Passed' };
 ---
 <CourseLayout title="Journalism Foundations: a free course" description={desc} path="/course/" kind="landing" course={course} jsonLd={jsonLd}>
@@ -76,6 +82,16 @@ const stateLabel: Record<string, string> = { soon: 'Coming in the next update', 
           );
         })}
       </ol>
+      {allLive && (
+        <div class="c-finish-sec">
+          <h3>Then finish the course</h3>
+          <ol class="c-finish">
+            {finish.map((f) => (
+              <li data-finish={f.id} data-state="locked"><a href={f.url}><span class="c-tick"><StateIcon /></span><span><b>{f.title}</b><span class="cap credit">{f.note} <span data-state-text>Locked</span></span></span></a></li>
+            ))}
+          </ol>
+        </div>
+      )}
       <p class="c-legend cap" aria-label="Key to the symbols"><span><span class="c-lg" data-state="locked"><StateIcon /></span> Locked</span> <span><span class="c-lg" data-state="open"><StateIcon /></span> Open</span> <span><span class="c-lg" data-state="progress"><StateIcon /></span> In progress</span> <span><span class="c-lg" data-state="passed"><StateIcon /></span> Passed</span></p>
     </section>
 
@@ -87,6 +103,7 @@ const stateLabel: Record<string, string> = { soon: 'Coming in the next update', 
         <li><b>A test ends each module.</b> Ten questions drawn at random. You need 8 out of 10, which is 80 per cent.</li>
         <li><b>You can retake a test as often as you like.</b> Each time you get a fresh draw, and a list of the lessons to read again.</li>
         <li><b>Passing opens the next module.</b></li>
+        {allLive && <li><b>After Module 8 you write a capstone article, pass a final exam and get your certificate.</b> The final exam has {EXAM.size} questions from all eight modules. You need 80 per cent, and you can retake it.</li>}
       </ol>
     </section>
 
@@ -119,7 +136,7 @@ const stateLabel: Record<string, string> = { soon: 'Coming in the next update', 
       <ul>
         <li><b>Free, with no account.</b> You do not sign up or log in.</li>
         <li><b>Your progress stays on your device.</b> It is saved in this browser only. IYP cannot see it, and nothing is sent anywhere. If you use another device or clear your browser data, you start again.</li>
-        <li><b>The certificate is a record of completion.</b> It will arrive with the last modules. It shows that you finished the course. It is not an accredited qualification.</li>
+        <li><b>The certificate is a record of completion.</b> {allLive ? 'You get it when you pass the final exam. You type the name you want on it, and the name stays on your device.' : 'It will arrive with the last modules.'} It shows that you finished the course. It is not an accredited qualification.</li>
         <li><b>It works offline.</b> Open the course once with a connection and the saved pages open without data.</li>
       </ul>
     </section>
@@ -142,6 +159,16 @@ const stateLabel: Record<string, string> = { soon: 'Coming in the next update', 
           </li>
         ))}
       </ol>
+      {allLive && (
+        <>
+          <h3 class="c-toc-fin">The last three steps</h3>
+          <ol class="c-finish">
+            {finish.map((f) => (
+              <li data-finish={f.id} data-state="locked"><a href={f.url}><span class="c-tick"><StateIcon /></span><span><b>{f.title}</b><span class="sr" data-state-text> (locked)</span></span></a></li>
+            ))}
+          </ol>
+        </>
+      )}
       <p><a href="/course/glossary/">Glossary: all the new words, A to Z</a></p>
       <p><a href="/course/practice-pack/">The Practice Pack: made-up documents to practise with</a></p>
     </section>

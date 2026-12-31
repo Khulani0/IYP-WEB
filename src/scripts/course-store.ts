@@ -8,13 +8,37 @@ export interface CourseState {
   /** lesson id (for example "m1-what-journalism-is-for") -> which check questions were answered correctly, and whether the lesson is done */
   lessons: Record<string, { checks: Record<string, true>; done?: boolean }>;
   /** module number as text ("1") -> its test result */
-  tests: Record<string, { passed: boolean; best: number; attempts: number; last?: number }>;
+  tests: Record<string, { passed: boolean; best: number; attempts: number; last?: number; passedAt?: number }>;
   /** exercise id -> that exercise's saved state (each exercise type decides its own shape) */
   ex: Record<string, any>;
   /** note id -> text typed by the learner */
   notes: Record<string, string>;
   /** the last course page opened, for "Continue where you stopped" */
   last?: string;
+  /** the capstone article and its research record (see src/scripts/course-capstone.ts). Never leaves this device. */
+  capstone?: Capstone;
+  /** the name she typed for the certificate. Never leaves this device. */
+  cert?: { name: string };
+  /** anonymous counter events already sent (see src/scripts/course-counter.ts): event name -> true */
+  sent?: Record<string, true>;
+}
+export interface Source { org: string; title: string; date: string; link: string }
+export interface Capstone {
+  band?: string;                 // grade band id from CAPSTONE.bands
+  pick?: string;                 // 'own' or the id of a practice question
+  category?: string;
+  question: string;
+  finding: string;
+  sources: Source[];
+  numbers: string;               // how she checked numbers
+  limits: string;                // what the evidence cannot show
+  help: string;                  // help received
+  headline: string;
+  article: string;
+  sourceList: string;
+  rate: Record<string, number>;  // judging guide criterion id -> 1 to 3
+  check: Record<string, true>;   // "Are you sure?" item id -> ticked
+  done?: boolean;                // set once, the first time everything was in place
 }
 const fresh = (): CourseState => ({ v: 2, lessons: {}, tests: {}, ex: {}, notes: {} });
 
