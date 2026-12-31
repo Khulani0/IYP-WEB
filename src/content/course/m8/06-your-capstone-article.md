@@ -68,7 +68,7 @@ The capstone is complete when your word count is in range, every research record
 
 ## Where it goes
 
-Nowhere. Your capstone is saved only on this device, in this browser. Nothing is sent to IYP or to anyone else, and nobody reads it. If you clear your browser's data, it is gone, so keep your own copy of the finished article somewhere you control, with a parent or guardian's help.
+Nowhere. Your capstone is saved only on this device, in this browser. Nothing is sent to IYP or to anyone else, and nobody reads it. If you clear your browser's data, it is gone, and some browsers also delete a site's saved data after a long time without a visit. Keep your own copy of the finished article somewhere you control, with a parent or guardian's help.
 
 If you want to enter the real competition when it opens, IYP will say how. You would then send your question to IYP for approval first, with a parent or guardian knowing about it. IYP's editors decide what is published, and no one can promise that they will.
 

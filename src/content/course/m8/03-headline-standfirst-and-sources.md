@@ -65,7 +65,7 @@ The **standfirst** is the line or two under the headline. It adds something the 
 
 ## The byline and the picture
 
-The **byline** names the writer. IYP's rule is that it does not publish anonymous content, and that every participant has parental consent. If IYP publishes an article, the byline uses a name IYP has consent to use, and a parent or guardian's consent comes first. You do not choose a pen name. In this course nothing is published, so you will not write a byline.
+The **byline** names the writer. IYP's rule is that it does not publish anonymous content, and that every participant has parental consent. So if IYP publishes an article, the byline is a name IYP has consent to use, and a parent or guardian's consent comes first. In this course nothing is published, so you will not write a byline.
 
 You never take, collect or add a photograph. If IYP publishes an article, IYP chooses any picture and credits it. A **caption** says what the picture shows and who made it. A caption must not claim more than the picture shows, and Press Code clause 10.2 adds that pictures must not be manipulated to mislead.
 
