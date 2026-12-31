@@ -1,5 +1,5 @@
 ---
-import { NAV_PAGES, SECTIONS, SITE } from '../data/site';
+import { NAV_PAGES, SECTIONS } from '../data/site';
 import { allArticles } from '../lib/articles';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
@@ -17,11 +17,6 @@ const icon = {
 };
 ---
 <header class={`mast${home ? ' mast--home' : ''}`} id="masthead">
-  <div class="wrap mast-top cap">
-    <span class="lg" style="white-space:nowrap">{SITE.tagline}</span><span class="sm-only"></span>
-    <span class="where">Cape Town, South Africa</span>
-    <a href="/writing-competition/" style="white-space:nowrap">Writing competition →</a>
-  </div>
   <div class="wrap plate">
     <div class="plate-side">
       <button class="btn-text cap" type="button" data-menu-open aria-expanded="false" aria-controls="overlay">
@@ -46,8 +41,8 @@ const icon = {
 <div class="bar" id="bar" role="region" aria-label="Quick links">
   <div class="wrap">
     <a class="bar-mark" href="/" aria-label="Independent Youth Press, front page"><Logo variant="monogram" decorative /><Logo decorative /></a>
-    <nav class="cap" aria-label="Sections, compact"><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
     <div class="bar-r">
+      <a class="btn-text" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.search} /></a>
       <button class="btn-text cap" type="button" data-menu-open aria-expanded="false" aria-controls="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.menu} />Contents</button>
       <a class="btn-red cap" href="/writing-competition/">Writing competition</a>
     </div>
@@ -57,7 +52,7 @@ const icon = {
 <nav class="thumb" aria-label="Quick links">
   <button type="button" data-menu-open aria-expanded="false" aria-controls="overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.menu} />Contents</button>
   <a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={icon.search} />Search</a>
-  <a class="go" href="/course/">Free course</a>
+  <a class="go" href="/course/" aria-label="Free course"><span class="t-long">Free course</span><span class="t-short" aria-hidden="true">Course</span></a>
 </nav>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Contents" tabindex="-1">

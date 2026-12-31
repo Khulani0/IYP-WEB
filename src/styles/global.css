@@ -108,12 +108,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Masthead ---------- */
 .mast { position: relative; z-index: 5; }
-.mast-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; border-bottom: 1px solid var(--line); }
-.mast-top a { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap); }
-.mast-top a:hover { color: var(--red); }
-.mast-top .where { display: none; white-space: nowrap; }
-@media (max-width: 759px) { .lg { display: none; } }
-@media (min-width: 1000px) { .mast-top .where { display: inline; } }
 .plate { display: grid; grid-template-columns: 1fr; align-items: center; padding-block: clamp(14px, 2.4vw, 28px) clamp(10px, 1.6vw, 18px); }
 .plate-side { display: none; }
 .plate-mark { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; }
@@ -148,22 +142,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 18px; border: 1px solid currentColor; text-decoration: none; transition: background .25s, color .25s; }
 .btn-line:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
 
-/* Compact bar once the masthead has scrolled away (tablet and desktop). The wordmark and the buttons never shrink. The section links
-   sit between them on one line and show only when all of them fit there: public/scripts/site.js measures them and adds .links-off
-   when they do not, so they are never squeezed, wrapped, run into the wordmark or cut off. */
-.bar { position: fixed; inset: 0 0 auto; z-index: 90; background: var(--white); border-bottom: 1px solid var(--navy); transform: translateY(-101%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
+/* Compact bar once the masthead has scrolled away (tablet and desktop). It carries only the wordmark on the left and Search, Contents and
+   the red button on the right. It never carries section links: they are in the masthead and in the Contents menu. */
+.bar { container-type: inline-size; position: fixed; inset: 0 0 auto; z-index: 90; background: var(--white); border-bottom: 1px solid var(--navy); transform: translateY(-101%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
 .bar.show { transform: none; visibility: visible; transition-delay: 0s; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 56px; }
-.bar-mark { flex: none; display: flex; align-items: center; gap: 12px; min-height: var(--tap); text-decoration: none; }
-.bar-mark img:first-child { width: 34px; }
-.bar-mark img + img { width: 220px; }
-.bar nav { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
-.bar nav ul { flex: none; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 22px; white-space: nowrap; }
-.bar nav a { text-decoration: none; display: flex; align-items: center; min-height: var(--tap); white-space: nowrap; }
-.bar nav a:hover { color: var(--red); }
-.bar.links-off nav ul { position: absolute; visibility: hidden; pointer-events: none; }
+.bar-mark { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: var(--tap); text-decoration: none; }
+.bar-mark img:first-child { width: 34px; flex: none; }
+.bar-mark img + img { width: 220px; min-width: 0; flex: 0 1 auto; height: auto; }
 .bar-r { flex: none; display: flex; align-items: center; gap: 14px; }
 @media (max-width: 759px) { .bar { display: none; } }
+/* Only when the bar is squeezed (a very large text size or zoom): the monogram stays and the wordmark steps aside, so nothing overlaps. */
+@container (max-width: 700px) { .bar-mark img + img { display: none; } }
 
 /* Thumb bar on phones: Contents, Search, Register */
 .thumb { display: none; }
@@ -172,6 +162,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .thumb { display: grid; grid-template-columns: 1fr 1fr 1.25fr; position: fixed; inset: auto 0 0; z-index: 95; background: var(--navy); color: var(--white); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid #ffffff22; }
   .thumb a, .thumb button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; background: none; border: 0; color: inherit; text-decoration: none; font-family: var(--label); font-size: .8125rem; font-weight: 600; letter-spacing: .005em; }
   .thumb svg { width: 20px; height: 20px; }
+  .thumb .t-short { display: none; }
+  .thumb > * { min-width: 0; white-space: nowrap; }
+  @media (max-width: 300px) { .thumb .t-long { display: none; } .thumb .t-short { display: inline; } .thumb a, .thumb button { font-size: .75rem; } }
   .thumb .go { background: var(--red); color: var(--white); text-align: center; padding-inline: 6px; }
   @media (max-width: 400px) { .thumb { grid-template-columns: 1fr 1fr 1.5fr; } }
 }
@@ -733,7 +726,7 @@ a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print { .mast-top, .mast-nav, .strip, .bar, .thumb, .overlay, .a-end, .share, .wa-line, .app-card, .back, .progress { display: none; } }
+@media print { .mast-nav, .strip, .bar, .thumb, .overlay, .a-end, .share, .wa-line, .app-card, .back, .progress { display: none; } }
 
 /* ---------- Gallery (2 to 12 photos) ---------- */
 .gallery { margin-block: clamp(40px, 6vw, 72px); }
